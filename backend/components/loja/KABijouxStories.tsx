@@ -11,6 +11,7 @@ import StoreLoveButton from "@/components/loja/StoreLoveButton";
 
 const seenStorageKey = "ka-bijoux-seen-stories";
 const storyLogo = "/images/brand/ka-bijoux-logo-natal-story.png";
+const instagramStoriesFallback = "https://www.instagram.com/stories/kabijoux_/";
 const HERO_IMAGE_DURATION = 5000;
 const storyCategories: StoryCategory[] = ["OFFICIAL", "CUSTOMER", "REVIEW", "HIGHLIGHT"];
 
@@ -102,6 +103,7 @@ export default function KABijouxStories({ presentation }: { presentation: HomePr
   const [activeItemIndex, setActiveItemIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [mediaError, setMediaError] = useState(false);
+  const [instagramStoryUrl, setInstagramStoryUrl] = useState(instagramStoriesFallback);
   const timerRef = useRef<number | null>(null);
   const errorSkipTimeoutRef = useRef<number | null>(null);
 
@@ -117,6 +119,34 @@ export default function KABijouxStories({ presentation }: { presentation: HomePr
         setSeenIds(new Set());
       }
     }
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    async function refreshInstagramStory() {
+      try {
+        const response = await fetch("/api/instagram/stories", { cache: "no-store" });
+        const payload = await response.json();
+        const value = payload?.data?.url;
+        if (!alive || typeof value !== "string") return;
+        const url = new URL(value);
+        if (
+          url.protocol === "https:" &&
+          (url.hostname === "instagram.com" || url.hostname === "www.instagram.com") &&
+          /^\/stories\/kabijoux_\/[^/]+\/?$/.test(url.pathname)
+        ) {
+          setInstagramStoryUrl(url.toString());
+        }
+      } catch {
+        // Keep the official account Stories page if the Meta API is temporarily unavailable.
+      }
+    }
+    void refreshInstagramStory();
+    const timer = window.setInterval(() => void refreshInstagramStory(), 60_000);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+    };
   }, []);
 
   useEffect(() => {
@@ -153,6 +183,10 @@ export default function KABijouxStories({ presentation }: { presentation: HomePr
 
   const openCategory = useCallback(
     (category: StoryCategory) => {
+      if (category === "OFFICIAL") {
+        window.location.assign(instagramStoryUrl);
+        return;
+      }
       const categoryGroups = visibleGroups.filter((group) => group.category === category);
       const items = categoryGroups.flatMap((group) => group.items);
       if (!items.length) {
@@ -171,7 +205,7 @@ export default function KABijouxStories({ presentation }: { presentation: HomePr
       setActiveItemIndex(0);
       categoryGroups.forEach((group) => markSeen(group.id));
     },
-    [markSeen, visibleGroups]
+    [instagramStoryUrl, markSeen, visibleGroups]
   );
 
   const closeViewer = useCallback(() => {

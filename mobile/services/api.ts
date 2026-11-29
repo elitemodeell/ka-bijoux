@@ -289,6 +289,10 @@ export const storiesApi = {
   list: () => api.get(`${MOBILE_API_PREFIX}/stories`),
 };
 
+export const instagramStoriesApi = {
+  getActive: () => api.get<{ data?: { url?: string; source?: string } }>("/api/instagram/stories", { timeout: 9000 }),
+};
+
 export const homeApi = {
   get: (signal?: AbortSignal) => api.get(`${MOBILE_API_PREFIX}/home`, { signal }),
 };

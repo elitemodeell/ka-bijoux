@@ -33,10 +33,16 @@ describe("correção completa da Home mobile", () => {
   it("abre KA Stories pelo link de Stories e mantém browser e perfil como fallback", () => {
     expect(mobileBrand).toContain("instagramUsername = 'kabijoux_'");
     expect(mobileBrand).toContain("/stories/${instagramUsername}/");
-    expect(mobileHome).toContain("Linking.openURL(instagramStoriesUrl)");
-    expect(mobileHome).toContain("WebBrowser.openBrowserAsync(instagramStoriesUrl)");
+    expect(mobileHome).toContain("instagramStoriesApi.getActive()");
+    expect(mobileHome).toContain("Linking.openURL(targetUrl)");
+    expect(mobileHome).toContain("WebBrowser.openBrowserAsync(targetUrl)");
+    expect(mobileHome).toContain("targetUrl = instagramStoriesUrl");
     expect(mobileHome).toContain("Linking.openURL(instagramProfile)");
     expect(mobileHome).toContain('category.key === "OFFICIAL" ? void openInstagram() : openCategory(category)');
+    expect(mobileHome).not.toContain("META_SYSTEM_USER_ACCESS_TOKEN");
+    expect(siteStories).toContain('fetch("/api/instagram/stories"');
+    expect(siteStories).toContain('category === "OFFICIAL"');
+    expect(siteStories).toContain("window.location.assign(instagramStoryUrl)");
   });
 
   it("usa o endpoint mobile dedicado", () => {
