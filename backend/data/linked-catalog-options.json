@@ -252,5 +252,317 @@
         "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/pop-ball-morango-champanhe.png"
       }
     ]
+  },
+  {
+    "blingParentId": 16669923784,
+    "name": "Capinha de silicone fechada para iPhone 13",
+    "options": [
+      {
+        "id": "ka-lot001-16669923784",
+        "sku": "3104000005627",
+        "label": "Cinza Escuro",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923784/gallery/2eb0fb11e61947db0b437d6bf8e6c2f96aa7e3a1e234c45108601f2538aa9dac.webp"
+      },
+      {
+        "id": "ka-lot001-16669923780",
+        "sku": "3104000005626",
+        "label": "Bordô",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923780/gallery/3a1a5d0d921007beb8120043e972556c2d93a2efe69bddac27a3b30f2c2708cf.webp"
+      },
+      {
+        "id": "ka-lot001-16669923777",
+        "sku": "3104000005625",
+        "label": "Verde água",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923777/gallery/d723221377637b52f60da7e892eadb29384f489e10d39d1a6d7d89837a5800c1.webp"
+      },
+      {
+        "id": "ka-lot001-16669923774",
+        "sku": "3104000005624",
+        "label": "Roxo Escuro",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923774/gallery/6064c097c83c02b390671cd86a9dee3c03b0046b5f2819f40522e502a5ba33f8.webp"
+      },
+      {
+        "id": "ka-lot001-16669923773",
+        "sku": "3104000005623",
+        "label": "Pink",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923773/gallery/ef77280db102c9da1de278515e051579590cc2fdae217f2f768d5c1e1a30d4e3.webp"
+      },
+      {
+        "id": "ka-lot001-16669923771",
+        "sku": "3104000005622",
+        "label": "Preto",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923771/gallery/93e515493c1e31cb8bbdb7e9766ff321278725af728b38f8680a348df0411176.webp"
+      },
+      {
+        "id": "ka-lot001-16669923769",
+        "sku": "3104000005621",
+        "label": "Beje",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923769/gallery/2f3a4eb802c1ee47a2df7f95f1b2fd74c4e65990420b7879067745dd96331e11.webp"
+      },
+      {
+        "id": "ka-lot001-16669923766",
+        "sku": "3104000005620",
+        "label": "Azul Escuro",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923766/gallery/c63b0ff4a76856a4f3645cd3b9fb17d6136650bebd85b5fe2ee007fa25d7fe09.webp"
+      },
+      {
+        "id": "ka-lot001-16669923762",
+        "sku": "3104000005619",
+        "label": "Roxo Açai",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923762/gallery/9fb1ac812ada702eec0c7e5dfa03d33fc0ba19ba870fae2e02adc45e6d6f46f8.webp"
+      },
+      {
+        "id": "ka-lot001-16669923759",
+        "sku": "3104000005618",
+        "label": "Lilás escuro",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923759/gallery/ac0a2615772b54efc66dd1dceff1c7412995e07eb8e08c27669f2372bb4b1845.webp"
+      },
+      {
+        "id": "ka-lot001-16669923757",
+        "sku": "3104000005617",
+        "label": "Lavanda",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923757/gallery/206771a42440a83e1ed40858b636e04bcdf12b9d2a5f9f07c2eb8d39c93269ad.webp"
+      },
+      {
+        "id": "ka-lot001-16669923754",
+        "sku": "3104000005616",
+        "label": "Azul Claro",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923754/gallery/1a00a52c1e0d874ff558bf321a9c976920b15d1d5fb05cc6fc29d6c77c33e5d3.webp"
+      },
+      {
+        "id": "ka-lot001-16669923752",
+        "sku": "3104000005615",
+        "label": "Cinza Claro",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923752/gallery/efe0a8254fba79d926f71cb6b36c322f080f00474866875aef25917865a05328.webp"
+      },
+      {
+        "id": "ka-lot001-16669923749",
+        "sku": "3104000005614",
+        "label": "Azul petróleo",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923749/gallery/669935aac343893e98b72220c1554628a9a2c7d42b88905fc18d9e0ea78bc715.webp"
+      },
+      {
+        "id": "ka-lot001-16669923747",
+        "sku": "3104000005613",
+        "label": "Rosa Chiclete",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923747/gallery/f1316e3ddfa29c99fca61874484a1e85fb6989f1479af3b78050cba03b6eb209.webp"
+      },
+      {
+        "id": "ka-lot001-16669923745",
+        "sku": "3104000005612",
+        "label": "Vermelho",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923745/gallery/d5cea4734e3c7d6b43f73086d80d1dd8273bedd3baa5b2a48d5ee786d9948dbb.webp"
+      },
+      {
+        "id": "ka-lot001-16669923733",
+        "sku": "3104000005607",
+        "label": "Rosa Claro",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923733/gallery/5cfeef8b6c3255c6511e4e5d41a0a5417a6dc292bd8aac9c875dc9accbe2bd64.webp"
+      },
+      {
+        "id": "ka-lot001-16669923730",
+        "sku": "3104000005606",
+        "label": "Lilás",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923730/gallery/1c891fad6a5f7a5b067dd6253ec5f5e8553fedf81eb63a8dd39d32af67fe5495.webp"
+      },
+      {
+        "id": "ka-lot001-16669923729",
+        "sku": "3104000005605",
+        "label": "Branco",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923729/gallery/481975b8271b083cd83c244f56c6aad17f4483b2b8a9f458758b5e707ad5c8f5.webp"
+      },
+      {
+        "id": "ka-lot001-16669923726",
+        "sku": "3104000005604",
+        "label": "Verde Escuro",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923726/gallery/a2512bb7fd4c99feb04118877164c041b94850fb81cfa493d2db584077a555e3.webp"
+      },
+      {
+        "id": "ka-lot001-16669923719",
+        "sku": "3104000005603",
+        "label": "Mostarda",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923719/gallery/acf23a020fe62ffb13d62e28fae78535be0d7fffbc04a85c4ec9d3b0bcfa8a56.webp"
+      },
+      {
+        "id": "ka-lot001-16669923716",
+        "sku": "3104000005602",
+        "label": "Laranja Escuro",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923716/gallery/9fd9b4788af7cf2a66fe7af4216ba7b1f1e3a6d7b57b242259437447c97ee8c6.webp"
+      },
+      {
+        "id": "ka-lot001-16669923714",
+        "sku": "3104000005601",
+        "label": "Marrom",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923714/gallery/b743097f284406569bb64394a47d8d7d7379e5154141dc0f263b5068f4144045.webp"
+      },
+      {
+        "id": "ka-lot001-16669923712",
+        "sku": "3104000005600",
+        "label": "Verde Eucalipto",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923712/gallery/a0be642c4a1d29df21ef1914f2b141c244609bb7ffb2352556d45e2c1ea75371.webp"
+      }
+    ]
+  },
+  {
+    "blingParentId": 16669923744,
+    "name": "Capinha de silicone aberta para iPhone 13",
+    "options": [
+      {
+        "id": "ka-lot001-16669923744",
+        "sku": "3104000005611",
+        "label": "Roxo Açai",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923744/gallery/0c287e8f1378932e68240d4f39223243dd7b398e07fce696819da6ec3a679f3a.webp"
+      },
+      {
+        "id": "ka-lot001-16669923742",
+        "sku": "3104000005610",
+        "label": "Verde Militar",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923742/gallery/560cbe8544c738bc3be1a68ae76ffea2c2fbaa2a35dfb5dcc252cddeef8d89bf.webp"
+      },
+      {
+        "id": "ka-lot001-16669923741",
+        "sku": "3104000005609",
+        "label": "Laranja",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669923741/gallery/231cd9c004690ed6da908bdd2a0e18f53033c4d54d3a0ac4fa56a816f8148b29.webp"
+      }
+    ]
+  },
+  {
+    "blingParentId": 16669900028,
+    "name": "Capinha de silicone fechada para iPhone 13 PRO MAX",
+    "options": [
+      {
+        "id": "ka-lot001-16669900028",
+        "sku": "3104000005297",
+        "label": "Roxo Escuro",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669900028/gallery/ce3f8f120f32743ff92dc117ef0f2f417713753518350111eb5e53ab8fff9b89.webp"
+      },
+      {
+        "id": "ka-lot001-16669900024",
+        "sku": "3104000005296",
+        "label": "Azul Escuro",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669900024/gallery/fefcefdc894acc5d5d98d101c92d1b214ec1703da8e2934b1e78f945ab18f01e.webp"
+      },
+      {
+        "id": "ka-lot001-16669900023",
+        "sku": "3104000005295",
+        "label": "Verde Escuro",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669900023/gallery/26c4e1e07ce2c382de07bdb5f0743d5cc05f29b7935cf6405393c1f8ead4ff33.webp"
+      },
+      {
+        "id": "ka-lot001-16669900022",
+        "sku": "3104000005294",
+        "label": "Lilás",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669900022/gallery/582cf908f79426b23a2efefad08f0c595ad1b06c80c61ada454cdcb5b6a29cb4.webp"
+      },
+      {
+        "id": "ka-lot001-16669900019",
+        "sku": "3104000005293",
+        "label": "Lavanda",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669900019/gallery/16fe2df4953f59df8b0432eac7e1220eabedb25411595fe366eca62ab2366b5e.webp"
+      },
+      {
+        "id": "ka-lot001-16669900017",
+        "sku": "3104000005292",
+        "label": "Verde Eucalipto",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669900017/gallery/e485f5e0e1a87e11c6b5dedf41482ed3884101c2f3b9d7ccd88f7cbf3ff50691.webp"
+      },
+      {
+        "id": "ka-lot001-16669900012",
+        "sku": "3104000005290",
+        "label": "Pink",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669900012/gallery/f64b0d71b630e64a48f0153c06b9e0bfdb47fcef1fb7d399817ec0c4fb589c51.webp"
+      },
+      {
+        "id": "ka-lot001-16669900011",
+        "sku": "3104000005289",
+        "label": "Marrom",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669900011/gallery/5fe8757f42d2fa89b26ba67bf7e34b9a5e362958cb9394d5a7c8248aed138d75.webp"
+      },
+      {
+        "id": "ka-lot001-16669900010",
+        "sku": "3104000005288",
+        "label": "Vermelho",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669900010/gallery/9bcef695dbfdec3d113d3439653f35cb952aff22bba466a0b92301ce15b9b138.webp"
+      },
+      {
+        "id": "ka-lot001-16669900008",
+        "sku": "3104000005287",
+        "label": "Bordô",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669900008/gallery/889050f6fe5cd9edd7f1255561b10b27f23ba1be30d709488cb2d30451872cb7.webp"
+      },
+      {
+        "id": "ka-lot001-16669900002",
+        "sku": "3104000005285",
+        "label": "Nude",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669900002/gallery/53a90c68a0a02aab3cc7eea655f2a7fb5efe4c135bbb5f317beb25d8e636a825.webp"
+      },
+      {
+        "id": "ka-lot001-16669900000",
+        "sku": "3104000005284",
+        "label": "Rosa Chiclete",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16669900000/gallery/2aa295321fccbfa23ae0206514977c97d9d9393e3bcbcf04095ea52228f81c6c.webp"
+      }
+    ]
+  },
+  {
+    "blingParentId": 16670013674,
+    "name": "Capinha de silicone fechada para iPhone 11PRO",
+    "options": [
+      {
+        "id": "ka-lot001-16670013674",
+        "sku": "3104000005588",
+        "label": "Azul acinzentado",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16670013674/gallery/7005cc39cfbdf77134e83fb112dd8a1f063ef43fc0cd636fd804df5fb508c7d8.webp"
+      },
+      {
+        "id": "ka-lot001-16670013663",
+        "sku": "3104000005584",
+        "label": "Nude",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16670013663/gallery/38734284627bfad9f5ae261b9636658568bb744b5886eb1a0620245c5a8bc82a.webp"
+      },
+      {
+        "id": "ka-lot001-16670013653",
+        "sku": "3104000005578",
+        "label": "Rosa Chiclete",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16670013653/gallery/b68d2741c4ffb84622dfb403426ff554552aef8d3d0c070615e23b8ce98c6d3c.webp"
+      }
+    ]
+  },
+  {
+    "blingParentId": 16670013681,
+    "name": "Capinha de silicone aberta para iPhone 11PRO",
+    "options": [
+      {
+        "id": "ka-lot001-16670013681",
+        "sku": "3104000005589",
+        "label": "Pêssego",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16670013681/gallery/adeb9989b15de4dd0924d8356580706f04d1eed7435100dffa94be578de56f1c.webp"
+      },
+      {
+        "id": "ka-lot001-16670013666",
+        "sku": "3104000005586",
+        "label": "Vermelho Escuro",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16670013666/gallery/8b348b36a3edd06b88a5057b074aa31da3a37dca013fb26ffdfe203613a88a31.webp"
+      },
+      {
+        "id": "ka-lot001-16670013658",
+        "sku": "3104000005581",
+        "label": "Colorida",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16670013658/gallery/bcab5b55618e30e22cd360554e9aa49d5ad968f860f19ac07b360c20659b38f6.webp"
+      },
+      {
+        "id": "ka-lot001-16670013657",
+        "sku": "3104000005580",
+        "label": "Amarelo",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16670013657/gallery/157a995a80e82b51389967a8c8e06ce504bb8011c0dfa4d1cf81356e11467a57.webp"
+      },
+      {
+        "id": "ka-lot001-16670013655",
+        "sku": "3104000005579",
+        "label": "Laranja",
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot001-16670013655/gallery/45fbd9439ad8bacc3f60e27b2c45a9360f17b3f8ae0652b72282f15bb97a4ed4.webp"
+      }
+    ]
   }
 ]
