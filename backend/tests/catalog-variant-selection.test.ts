@@ -4,7 +4,8 @@ const { findBlingProductForSource } = vi.hoisted(() => ({ findBlingProductForSou
 vi.mock("@/lib/bling-catalog", () => ({ findBlingProductForSource }));
 vi.mock("@/lib/catalog-photo", () => ({ isOfficialCatalogPhoto: (url: string | null | undefined) => Boolean(url) }));
 
-import { catalogVariantsForSelection } from "@/lib/catalog-storefront-eligibility";
+import { catalogVariantsForSelection, saleReadyProduct } from "@/lib/catalog-storefront-eligibility";
+import caseRelease from "@/data/verified-bling-case-release.json";
 
 const candidate = {
   id: "family-1",
@@ -48,5 +49,34 @@ describe("catalog selector options", () => {
       { stock: 3, available: false },
       { stock: 3, available: true },
     ]);
+  });
+
+  it("accepts a verified family without a parent SKU and preserves the child identity", () => {
+    const family = caseRelease[0];
+    const option = family.options[0];
+    const verified = {
+      id: family.id,
+      blingId: family.blingId,
+      images: [{ url: option.photo }],
+      price: option.price,
+      stock: 0,
+      variations: [{
+        id: option.id,
+        sku: option.sku,
+        name: "Cor",
+        value: "Azul",
+        imageUrl: option.photo,
+        stock: option.stock + 1,
+        priceModifier: 0,
+      }],
+    };
+    expect(saleReadyProduct(verified)?.variations).toMatchObject([{ sku: option.sku, stock: option.stock, imageUrl: option.photo }]);
+    expect(catalogVariantsForSelection(verified)).toMatchObject([{ id: option.id, stock: option.stock }]);
+    expect(saleReadyProduct({ ...verified, blingId: "wrong-parent" })).toBeNull();
+    expect(catalogVariantsForSelection({ ...verified, price: option.price + 1 })).toEqual([]);
+    expect(saleReadyProduct({
+      ...verified,
+      variations: [{ ...verified.variations[0], imageUrl: "/wrong-photo.webp" }],
+    })).toBeNull();
   });
 });

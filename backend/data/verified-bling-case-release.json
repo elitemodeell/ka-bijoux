@@ -1,0 +1,148 @@
+[
+  {
+    "id": "cmrw6y2f70017xg38vogn2n51",
+    "blingId": "16440936136",
+    "options": [
+      {
+        "id": "ka-case-v-16677329568",
+        "sku": "3104000000171",
+        "price": 12,
+        "stock": 10,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000000171-7f8f3ce162b3.webp"
+      },
+      {
+        "id": "ka-case-v-16677329571",
+        "sku": "3104000006580",
+        "price": 12,
+        "stock": 7,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000006580-a066ec5c5615.webp"
+      },
+      {
+        "id": "ka-case-v-16677622840",
+        "sku": "3104000006658",
+        "price": 12,
+        "stock": 13,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000006658-d3f09d8d2fb7.webp"
+      },
+      {
+        "id": "ka-case-v-16677622838",
+        "sku": "3104000006659",
+        "price": 12,
+        "stock": 6,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000006659-e2bb54c8a7d4.webp"
+      },
+      {
+        "id": "ka-case-v-16677622839",
+        "sku": "3104000006660",
+        "price": 12,
+        "stock": 25,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000006660-4d12b84bf4eb.webp"
+      },
+      {
+        "id": "ka-case-v-16677329570",
+        "sku": "3104000006579",
+        "price": 12,
+        "stock": 2,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000006579-31fa0d14ffa6.webp"
+      },
+      {
+        "id": "ka-case-v-16677329569",
+        "sku": "3104000006578",
+        "price": 12,
+        "stock": 2,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000006578-c0a5af0b8b47.webp"
+      }
+    ]
+  },
+  {
+    "id": "ka-case-16686608090",
+    "blingId": "16686608090",
+    "options": [
+      {
+        "id": "ka-case-v-16726853240",
+        "sku": "3104000011223",
+        "price": 12,
+        "stock": 1,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000011223-fc73dcf16e48.webp"
+      }
+    ]
+  },
+  {
+    "id": "ka-case-16694864447",
+    "blingId": "16694864447",
+    "options": [
+      {
+        "id": "ka-case-v-16694877517",
+        "sku": "3104000009476",
+        "price": 12,
+        "stock": 1,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000009476-f737219684fa.webp"
+      }
+    ]
+  },
+  {
+    "id": "ka-case-16694921706",
+    "blingId": "16694921706",
+    "options": [
+      {
+        "id": "ka-case-v-16694931991",
+        "sku": "3104000009552",
+        "price": 12,
+        "stock": 1,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000009552-a6f19d3bd700.webp"
+      }
+    ]
+  },
+  {
+    "id": "ka-case-16694974927",
+    "blingId": "16694974927",
+    "options": [
+      {
+        "id": "ka-case-v-16694991277",
+        "sku": "3104000009589",
+        "price": 12,
+        "stock": 2,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000009589-a70683efb8f6.webp"
+      }
+    ]
+  },
+  {
+    "id": "ka-case-16676869231",
+    "blingId": "16676869231",
+    "options": [
+      {
+        "id": "ka-case-v-16676885343",
+        "sku": "3104000006408",
+        "price": 12,
+        "stock": 3,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000006408-596bde9a5150.webp"
+      }
+    ]
+  },
+  {
+    "id": "ka-case-16717671223",
+    "blingId": "16717671223",
+    "options": [
+      {
+        "id": "ka-case-v-16717687115",
+        "sku": "3104000010803",
+        "price": 12,
+        "stock": 1,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000010803-472bdff1f982.webp"
+      }
+    ]
+  },
+  {
+    "id": "ka-case-16669439881",
+    "blingId": "16669439881",
+    "options": [
+      {
+        "id": "ka-case-v-16718714860",
+        "sku": "3104000010847",
+        "price": 12,
+        "stock": 2,
+        "photo": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/produtos-novos/capinha-3104000010847-a5d4b6e7eee9.webp"
+      }
+    ]
+  }
+]

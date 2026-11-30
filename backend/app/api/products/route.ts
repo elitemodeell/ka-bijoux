@@ -228,7 +228,7 @@ function mapDbProductToCard(product: Prisma.ProductGetPayload<{ select: typeof p
     sku: product.sku,
     brand: product.brand,
     ean: product.ean,
-    blingId: bling?.blingId ?? product.blingId,
+    blingId: product.blingId ?? bling?.blingId ?? null,
     category,
     subcategory,
     images,
