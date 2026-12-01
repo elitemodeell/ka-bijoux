@@ -554,17 +554,22 @@ function Stories({ stories, logoUrl, onOpen }: { stories: HomeStory[]; logoUrl?:
 }
 
 function QuickCategories({ categories, onNavigate }: { categories: HomeQuickCategory[]; onNavigate: (href: string) => void }) {
+  const { width } = useWindowDimensions();
   if (!categories.length) return null;
-  const icons: Record<HomeQuickCategory["icon"], keyof typeof Ionicons.glyphMap> = {
-    sparkles: "sparkles-outline", tag: "pricetag-outline", new: "flash-outline",
-    diamond: "diamond-outline", phone: "phone-portrait-outline", grid: "grid-outline",
+  const icons: Record<HomeQuickCategory["icon"], ImageSource> = {
+    sparkles: require("@/assets/home/shortcuts-3d/01-novidades.webp"),
+    tag: require("@/assets/home/shortcuts-3d/02-promocoes.webp"),
+    new: require("@/assets/home/shortcuts-3d/03-lancamentos.webp"),
+    diamond: require("@/assets/home/shortcuts-3d/04-bijuterias.webp"),
+    phone: require("@/assets/home/shortcuts-3d/05-capinhas.webp"),
+    grid: require("@/assets/home/shortcuts-3d/06-categorias.webp"),
   };
   return <View style={styles.quickSection}>
     <ScrollView horizontal scrollEnabled={false} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.quickRow}>
       {categories.map((category, index) => <TouchableOpacity key={category.href} style={[styles.quickCard, index < categories.length - 1 && styles.quickCardDivider]}
         accessibilityLabel={`Abrir categoria ${category.label}. ${category.description}`} onPress={() => onNavigate(category.href)}>
-        <Ionicons name={icons[category.icon]} size={19} color={Colors.primary} />
-        <Text numberOfLines={1} style={styles.quickTitle}>{category.label === "Ver categorias" ? "Categorias" : category.label}</Text>
+        <Image source={icons[category.icon]} style={[styles.quickIcon, { maxWidth: width >= 600 ? 80 : 48 }]} contentFit="contain" />
+        <Text numberOfLines={1} style={[styles.quickTitle, { fontSize: width >= 600 ? 14 : width >= 430 ? 10 : width >= 375 ? 9 : 8, lineHeight: width >= 600 ? 18 : 12 }]}>{category.label === "Ver categorias" ? "Categorias" : category.label}</Text>
       </TouchableOpacity>)}
     </ScrollView>
   </View>;
@@ -1036,11 +1041,12 @@ const styles = StyleSheet.create({
   storyNavText: { color: "#fff", fontSize: 12, fontWeight: "700" },
   storyLinkButton: { backgroundColor: Colors.primary, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 10 },
   storyLinkText: { color: "#fff", fontSize: 11, fontWeight: "900" },
-  quickSection: { marginHorizontal: 10, marginTop: 7, marginBottom: 2, paddingVertical: 5, borderRadius: 17, borderWidth: 1, borderColor: "#f7d8e2", backgroundColor: "#fff", ...Shadows.sm },
+  quickSection: { marginHorizontal: 8, marginTop: 12, marginBottom: 4, paddingVertical: 12, borderRadius: 20, borderWidth: 1, borderColor: "#efd0dd", backgroundColor: "#fff", shadowColor: "#db2777", shadowOpacity: 0.15, shadowRadius: 15, shadowOffset: { width: 0, height: 5 }, elevation: 3 },
   quickRow: { width: "100%", flexGrow: 1, paddingHorizontal: 4, alignItems: "center", gap: 0 },
-  quickCard: { flex: 1, minWidth: 0, height: 48, paddingHorizontal: 1, flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2 },
+  quickCard: { flex: 1, minWidth: 0, paddingHorizontal: 1, flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4 },
+  quickIcon: { width: "100%", maxWidth: 48, aspectRatio: 1 },
   quickCardDivider: { borderRightWidth: StyleSheet.hairlineWidth, borderRightColor: "#e7bdcc" },
-  quickTitle: { color: '#21181d', fontSize: 8.5, fontWeight: '800', textAlign: 'center', lineHeight: 10 },
+  quickTitle: { color: '#21181d', fontSize: 9, fontWeight: '500', textAlign: 'center', lineHeight: 12 },
   specialArea: { margin: 10, borderRadius: 28, overflow: 'hidden' },
   specialInner: { padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
   specialLabel: { color: '#fff', fontSize: 10, fontWeight: '700', letterSpacing: 1 },
