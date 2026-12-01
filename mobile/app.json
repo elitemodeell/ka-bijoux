@@ -16,7 +16,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.kabijoux.app",
-      "buildNumber": "45",
+      "buildNumber": "48",
       "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
@@ -31,7 +31,7 @@
         "backgroundColor": "#fff8fa"
       },
       "package": "com.kabijoux.app",
-      "versionCode": 13,
+      "versionCode": 14,
       "permissions": [],
       "blockedPermissions": [
         "android.permission.ACCESS_COARSE_LOCATION",

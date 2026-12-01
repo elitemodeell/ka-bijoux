@@ -19,7 +19,7 @@ workflows:
       vars:
         BUNDLE_ID: com.kabijoux.app
         MARKETING_VERSION: "1.1.2"
-        BUILD_NUMBER: "45"
+        BUILD_NUMBER: "48"
         APP_STORE_APPLE_ID: "6798015933"
         XCODE_WORKSPACE: KABijoux.xcworkspace
         XCODE_SCHEME: KABijoux
@@ -316,7 +316,7 @@ workflows:
       vars:
         BUNDLE_ID: com.kabijoux.app
         MARKETING_VERSION: "1.1.2"
-        BUILD_NUMBER: "45"
+        BUILD_NUMBER: "48"
         APP_STORE_APPLE_ID: "6798015933"
         XCODE_WORKSPACE: KABijoux.xcworkspace
         XCODE_SCHEME: KABijoux

@@ -34,7 +34,7 @@ import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { ProductCard } from "@/components/product/ProductCard";
 import { MasonryColumns, masonryImageAspectRatio } from "@/components/product/MasonryColumns";
 import { Colors, BorderRadius, Shadows } from "@/constants/theme";
-import { favoritesApi, homeApi, instagramStoriesApi, storeLikesApi } from "@/services/api";
+import { favoritesApi, homeApi, storeLikesApi } from "@/services/api";
 import { useAuthStore } from "@/stores/authStore";
 import { useCartStore } from "@/stores/cartStore";
 import type {
@@ -70,35 +70,13 @@ function resolveUrl(value?: string | number | ImageSource | null) {
   return `${SITE}${value.startsWith("/") ? value : `/${value}`}`;
 }
 
-function isOfficialInstagramStoryUrl(value: unknown): value is string {
-  if (typeof value !== "string") return false;
-  try {
-    const url = new URL(value);
-    return (
-      url.protocol === "https:" &&
-      (url.hostname === "instagram.com" || url.hostname === "www.instagram.com") &&
-      /^\/stories\/kabijoux_\/[^/]+\/?$/.test(url.pathname)
-    );
-  } catch {
-    return false;
-  }
-}
-
 async function openInstagram() {
-  let targetUrl = instagramStoriesUrl;
   try {
-    const result = await instagramStoriesApi.getActive();
-    const candidate = result.data?.data?.url;
-    if (isOfficialInstagramStoryUrl(candidate)) targetUrl = candidate;
-  } catch {
-    // Keep the official Stories page as a reliable fallback when the API is unavailable.
-  }
-
-  try {
-    await Linking.openURL(targetUrl);
+    // A entrada genérica deixa o Instagram escolher o primeiro story não visto.
+    await Linking.openURL(instagramStoriesUrl);
   } catch {
     try {
-      await WebBrowser.openBrowserAsync(targetUrl).catch(() => Linking.openURL(instagramProfile));
+      await WebBrowser.openBrowserAsync(instagramStoriesUrl).catch(() => Linking.openURL(instagramProfile));
     } catch {
       Alert.alert("Instagram", "Não foi possível abrir o Instagram. Tente novamente.");
     }
