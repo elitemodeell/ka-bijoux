@@ -19,10 +19,12 @@ const appConfig = JSON.parse(read("app.json")).expo;
 assert.equal(packageJson.dependencies["@shopify/flash-list"], "2.3.3");
 for (const [name, source] of [["products", productListing], ["search", search], ["favorites", favorites]]) {
   assert.match(source, /<FlashList[\s\S]*?masonry[\s\S]*?numColumns=\{2\}/, `${name} must use a virtualized two-column masonry list`);
+  assert.match(source, /optimizeItemArrangement(?:\s|\/>)/, `${name} must balance measured card heights across both columns`);
 }
 assert.match(home, /<MasonryColumns[\s\S]*?section\.products/, "Home showcases must use independent masonry columns");
 assert.match(details, /<MasonryColumns[\s\S]*?data=\{products\}/, "Related products must use independent masonry columns");
 assert.match(columns, /flexDirection: "row"[\s\S]*alignItems: "flex-start"/, "Short showcases must not align product heights");
+assert.match(columns, /pair % 2 === 0 \? positionInPair : 1 - positionInPair/, "Short showcases must interleave varied cards across both columns");
 assert.match(productCard, /contentFit="cover"/, "Card photos must fill their natural-ratio image area");
 assert.match(productCard, /onImageDimensions=\{updateImageDimensions\}/, "Photo dimensions must determine the card's natural ratio");
 assert.match(productCard, /styles\.priceRow[\s\S]*styles\.floatingCart/, "Circular add-to-cart action must sit beside the price");

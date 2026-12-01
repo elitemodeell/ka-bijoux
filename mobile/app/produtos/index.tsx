@@ -187,7 +187,7 @@ export default function ProdutosScreen() {
           masonry
           numColumns={2}
           contentContainerStyle={[styles.list, { paddingBottom: Math.max(insets.bottom, 12) + 16 }]}
-          optimizeItemArrangement={false}
+          optimizeItemArrangement
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />

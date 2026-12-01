@@ -153,7 +153,7 @@ export default function FavoritosScreen() {
           masonry
           numColumns={2}
           contentContainerStyle={styles.list}
-          optimizeItemArrangement={false}
+          optimizeItemArrangement
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />

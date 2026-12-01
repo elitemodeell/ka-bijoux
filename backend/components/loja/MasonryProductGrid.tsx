@@ -15,14 +15,35 @@ export default function MasonryProductGrid({
   desktopColumns = 4,
 }: Props) {
   const desktop = desktopColumns === 3 ? "lg:columns-3" : desktopColumns === 5 ? "xl:columns-5" : "lg:columns-4";
+  const items = Children.toArray(children);
+  const mobileColumns: ReactNode[][] = [[], []];
+  items.forEach((child, index) => {
+    const positionInPair = index % 2;
+    const pair = Math.floor(index / 2);
+    const column = pair % 2 === 0 ? positionInPair : 1 - positionInPair;
+    mobileColumns[column].push(child);
+  });
 
   return (
-    <div className={`ka-product-masonry columns-2 gap-[7px] sm:columns-3 sm:gap-2 ${desktop} ${className}`}>
-      {Children.toArray(children).map((child, index) => (
-        <div key={index} className={`ka-product-masonry-item mb-[7px] break-inside-avoid sm:mb-2 ${itemClassName}`}>
-          {child}
-        </div>
-      ))}
-    </div>
+    <>
+      <div className={`ka-product-masonry flex items-start gap-[7px] sm:hidden ${className}`}>
+        {mobileColumns.map((columnItems, columnIndex) => (
+          <div key={columnIndex} className="flex min-w-0 flex-1 flex-col gap-[7px]">
+            {columnItems.map((child, itemIndex) => (
+              <div key={`${columnIndex}-${itemIndex}`} className={`ka-product-masonry-item w-full ${itemClassName}`}>
+                {child}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className={`ka-product-masonry hidden gap-2 sm:block sm:columns-3 ${desktop} ${className}`}>
+        {items.map((child, index) => (
+          <div key={index} className={`ka-product-masonry-item mb-2 break-inside-avoid ${itemClassName}`}>
+            {child}
+          </div>
+        ))}
+      </div>
+    </>
   );
 }

@@ -425,7 +425,7 @@ export default function BuscaScreen() {
         masonry
         numColumns={2}
         contentContainerStyle={[styles.list, { paddingBottom: tabBarHeight + 16 }, results.length === 0 && styles.emptyList]}
-        optimizeItemArrangement={false}
+        optimizeItemArrangement
         automaticallyAdjustKeyboardInsets
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"

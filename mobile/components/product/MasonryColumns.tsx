@@ -17,8 +17,15 @@ export function MasonryColumns<T>({
   columnGap = 8,
   rowGap = 8,
 }: MasonryColumnsProps<T>) {
-  const indexed = data.map((item, index) => ({ item, index }));
-  const columns = [indexed.filter(({ index }) => index % 2 === 0), indexed.filter(({ index }) => index % 2 === 1)];
+  const columns: Array<Array<{ item: T; index: number }>> = [[], []];
+  data.forEach((item, index) => {
+    // Alternate the direction of every pair. A plain odd/even split can put
+    // every tall card on one side when the source alternates image formats.
+    const positionInPair = index % 2;
+    const pair = Math.floor(index / 2);
+    const column = pair % 2 === 0 ? positionInPair : 1 - positionInPair;
+    columns[column].push({ item, index });
+  });
   return (
     <View style={[styles.columns, { columnGap }]}>
       {columns.map((items, columnIndex) => (
