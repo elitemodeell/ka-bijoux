@@ -1,23 +1,29 @@
-# EAS builds only the mobile app and its shared package.
 node_modules/
 **/node_modules/
+.expo/
+dist/
+
 backend/
 tmp/
 reports/
 artifacts/
 appstore-screenshots/
-
-# Local build products and checkpoints.
-*.apk
-*.aab
-*.apks
-*.zip
+play-store-assets/
+KA_Bijoux_Lote_003/
+Bijoux
+app.json
+KA-Bijoux-*.apk
+checkpoint-*.zip
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/dist-ios-validation/
+mobile/*.pid
 mobile/android/.gradle/
 mobile/android/build/
 mobile/android/app/build/
 mobile/android/app/.cxx/
-mobile/.expo/
-mobile/dist/
+
 **/.expo/
 **/dist/
 **/android/.gradle/
@@ -25,7 +31,13 @@ mobile/dist/
 **/android/app/build/
 **/android/app/.cxx/
 
-# Local credentials and environment files.
+*.apk
+*.aab
+*.apks
+*.zip
+*.log
+*.tsbuildinfo
+
 .env
 .env.*
 *.jks
@@ -37,15 +49,10 @@ google-service-account.json
 *.key
 *.mobileprovision
 
-# Editor, OS, logs and caches.
 .git/
 .git/**
-**/.git/**
 .github/
 .vscode/
 .idea/
-.claude/
-*.log
-*.tsbuildinfo
 .DS_Store
 Thumbs.db
