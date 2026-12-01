@@ -321,7 +321,7 @@ workflows:
         XCODE_WORKSPACE: KABijoux.xcworkspace
         XCODE_SCHEME: KABijoux
       node: 22.12.0
-      xcode: latest
+      xcode: 26.6
       cocoapods: default
     cache:
       cache_paths:
