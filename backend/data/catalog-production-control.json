@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T18:37:49.891Z",
+  "updatedAt": "2026-12-01T09:05:45.365Z",
   "rules": {
     "deduplicateBy": [
       "sku",
@@ -1389,17 +1389,20 @@
       "historicalStock": 1,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005647.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16670031692/gallery/0b7cfe29301153797cda54ca2a3f830a4f89a995379ab4cdb6a7816dbb227f61.webp",
+      "productId": "ka-lot002-16670031692"
     },
     {
       "sequence": "004",
@@ -2117,17 +2120,20 @@
       "historicalStock": 3,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005553.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669978301/gallery/25beb480ec39fbe170086c91976d72800ca934a8cb3bae5a8cd47a3fecad99b1.webp",
+      "productId": "ka-lot002-16669978301"
     },
     {
       "sequence": "032",
@@ -2143,17 +2149,20 @@
       "historicalStock": 1,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005552.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669978296/gallery/d17a521b68515bd52b73386432981f0578bb80c3092c201f64859a273cf640d8.webp",
+      "productId": "ka-lot002-16669978296"
     },
     {
       "sequence": "033",
@@ -2169,17 +2178,20 @@
       "historicalStock": 1,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005551.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669978293/gallery/203c9b0006a297282d659b29e15868c1f3ffde20bd9f92c226b903674b11f0d4.webp",
+      "productId": "ka-lot002-16669978293"
     },
     {
       "sequence": "034",
@@ -2195,17 +2207,20 @@
       "historicalStock": 2,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005549.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669978290/gallery/7883520fb97d8283c751681325278404f2475a6d59bd932bc10ef5a6bd02fe75.webp",
+      "productId": "ka-lot002-16669978290"
     },
     {
       "sequence": "035",
@@ -2507,17 +2522,20 @@
       "historicalStock": 1,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005536.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669954377/gallery/ebac3d4676f14e552f30e300456898775fd1a6f271219178454b54c5d344c6ea.webp",
+      "productId": "ka-lot002-16669954377"
     },
     {
       "sequence": "047",
@@ -2533,17 +2551,20 @@
       "historicalStock": 1,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005535.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669954376/gallery/5b5df271f82feac414d2936c1f3c998505845a1fc072d1fe3d82da03da87df84.webp",
+      "productId": "ka-lot002-16669954376"
     },
     {
       "sequence": "048",
@@ -2559,17 +2580,20 @@
       "historicalStock": 1,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005534.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669954373/gallery/4efa644f41fe95465f7b954468b272e804745475332946d5762486b29370ded8.webp",
+      "productId": "ka-lot002-16669954373"
     },
     {
       "sequence": "049",
@@ -2585,17 +2609,20 @@
       "historicalStock": 2,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005533.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669954371/gallery/f654be607393028c0ca884d6197d610db8ac6caf2eb2706f7c93f8f4806a05b6.webp",
+      "productId": "ka-lot002-16669954371"
     },
     {
       "sequence": "050",
@@ -2611,17 +2638,20 @@
       "historicalStock": 1,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005532.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669954369/gallery/06779ebe841341f30dff1e6627c6a72f77ac44fff8afc4d0404e3de20d4d1666.webp",
+      "productId": "ka-lot002-16669954369"
     },
     {
       "sequence": "051",
@@ -2663,17 +2693,20 @@
       "historicalStock": 1,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005530.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669954366/gallery/92ef7518c83200e41616df3b6081e81f363d7710a6070360204ff7cfb61c2194.webp",
+      "productId": "ka-lot002-16669954366"
     },
     {
       "sequence": "053",
@@ -2689,17 +2722,20 @@
       "historicalStock": 1,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005529.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669954364/gallery/f0170e9eac2875a584393aba9a04722ea34ea4f00adad383455ed9016f9ba157.webp",
+      "productId": "ka-lot002-16669954364"
     },
     {
       "sequence": "054",
@@ -2715,17 +2751,20 @@
       "historicalStock": 2,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005528.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669954362/gallery/b84dc783c9265a3c9c6e28a667c9a6a7247b6bbefaee4f32df30445f4169f309.webp",
+      "productId": "ka-lot002-16669954362"
     },
     {
       "sequence": "055",
@@ -2741,17 +2780,20 @@
       "historicalStock": 1,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005527.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669954361/gallery/2f45e169a1c9f5a9f07c21c775f35aa591ce216bdc82ea171b3ae6f410c70151.webp",
+      "productId": "ka-lot002-16669954361"
     },
     {
       "sequence": "056",
@@ -2767,17 +2809,20 @@
       "historicalStock": 3,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005525.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669954357/gallery/0cb3a1ceaa1a4f20c7d8b366d6c9cb3ce44f38810ef100d41bc7a90eafeb738d.webp",
+      "productId": "ka-lot002-16669954357"
     },
     {
       "sequence": "057",
@@ -2845,17 +2890,20 @@
       "historicalStock": 6,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005522.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669952052/gallery/7005d6dd376d06e2151cef2e69fc02229a34f8d395fef561ed6d6db0cf9cdff7.webp",
+      "productId": "ka-lot002-16669952052"
     },
     {
       "sequence": "060",
@@ -2871,17 +2919,20 @@
       "historicalStock": 1,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000005521.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16669946188/gallery/987565c9fc81f718f1b0586154b3cc33f11eb8bbd6a4b8a77e19ce662f5a73a8.webp",
+      "productId": "ka-lot002-16669946188"
     },
     {
       "sequence": "061",
@@ -2923,17 +2974,20 @@
       "historicalStock": 16,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000004180.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16641373080/gallery/a4cf3f831598f227013bd5bfb410d6d3e0c9b48e9db26ad49d6863dae3b733d0.webp",
+      "productId": "ka-lot002-16641373080"
     },
     {
       "sequence": "063",
@@ -2949,17 +3003,20 @@
       "historicalStock": 10,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000004179.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16641372496/gallery/e4b9c472c8bc4e3e9a84790611d7aa54779bd186f4cc3fdf434c5e306f5d81c3.webp",
+      "productId": "ka-lot002-16641372496"
     },
     {
       "sequence": "064",
@@ -2975,17 +3032,20 @@
       "historicalStock": 10,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000004178.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16641206245/gallery/751c3f03493ff789ef3105da85132315fddfd4de462f39cff126768ac2eb9607.webp",
+      "productId": "ka-lot002-16641206245"
     },
     {
       "sequence": "065",
@@ -3079,17 +3139,20 @@
       "historicalStock": 1,
       "historicalPrice": 24,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000003773.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16617729107/gallery/a24bbe494c0d734663f1578a3b1c75efb6cab6738cffbc213ceb58b756cff42c.webp",
+      "productId": "ka-lot002-16617729107"
     },
     {
       "sequence": "069",
@@ -3105,17 +3168,20 @@
       "historicalStock": 26,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000003653.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16608948828/gallery/39957ca8a3281274893df2708b8a9d91c80cdb882e3ae6553877a46796235f9c.webp",
+      "productId": "ka-lot002-16608948828"
     },
     {
       "sequence": "070",
@@ -3131,17 +3197,20 @@
       "historicalStock": 15,
       "historicalPrice": 36,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000003398.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16594737534/gallery/6d031f3ad7de9b3baed28138eb79d3c9bfae552ea033e0e051846b33a8549be8.webp",
+      "productId": "ka-lot002-16594737534"
     },
     {
       "sequence": "071",
@@ -3157,17 +3226,20 @@
       "historicalStock": 65,
       "historicalPrice": 36,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000003397.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16594736121/gallery/6c7c18d24bd58c15283b13eeb853d82ede41d9f9fb4e037c76c62758c50f37e9.webp",
+      "productId": "ka-lot002-16594736121"
     },
     {
       "sequence": "072",
@@ -3235,17 +3307,20 @@
       "historicalStock": 11,
       "historicalPrice": 24,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000003394.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16594729852/gallery/9be80fa84e454f29e045a6055d9ec03bbd2fb4a7dfb452c258b7d13f6e7af155.webp",
+      "productId": "ka-lot002-16594729852"
     },
     {
       "sequence": "075",
@@ -3313,17 +3388,20 @@
       "historicalStock": 7,
       "historicalPrice": 24,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000003390.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16594725218/gallery/a7eeea93418415883f957efdc2e62430070e4e74499eeeff70bf165ca765f20a.webp",
+      "productId": "ka-lot002-16594725218"
     },
     {
       "sequence": "078",
@@ -3469,17 +3547,20 @@
       "historicalStock": 3,
       "historicalPrice": 36,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000003345.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16594036143/gallery/f88057ed297746b431778592ebf99a35f1edf407ef0cfd1bd591357964e5b119.webp",
+      "productId": "ka-lot002-16594036143"
     },
     {
       "sequence": "084",
@@ -3495,17 +3576,20 @@
       "historicalStock": 1,
       "historicalPrice": 24,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000003344.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16594033311/gallery/d61a939786bc9a74f8bf84f50c9884f74571014ce94d97ef14ca381eb1816347.webp",
+      "productId": "ka-lot002-16594033311"
     },
     {
       "sequence": "085",
@@ -3521,17 +3605,20 @@
       "historicalStock": 13,
       "historicalPrice": 24,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000003337.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16593941378/gallery/7e99e01ee3fb50d437dbbad70c2864be39a091a5d0b796b6e46a49b37c8046dd.webp",
+      "productId": "ka-lot002-16593941378"
     },
     {
       "sequence": "086",
@@ -3547,17 +3634,20 @@
       "historicalStock": 11,
       "historicalPrice": 24,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000003336.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16593938937/gallery/37e8a859f2972b7b2bcc28897549eed85e2f320b6f6da802a2144d23bc3dcd8c.webp",
+      "productId": "ka-lot002-16593938937"
     },
     {
       "sequence": "087",
@@ -3573,17 +3663,20 @@
       "historicalStock": 2,
       "historicalPrice": 17,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000002642.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16567978059/gallery/0eb02da06618ba0737c4d0c7f582777273dc5687da9a6becb53bfb39d561ac97.webp",
+      "productId": "ka-lot002-16567978059"
     },
     {
       "sequence": "088",
@@ -3599,17 +3692,20 @@
       "historicalStock": 75,
       "historicalPrice": 24,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000001564.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16534456913/gallery/7243be37a464aec5c039ff58755119284d9c2e59e25f8b7dd63cb4297a596d36.webp",
+      "productId": "ka-lot002-16534456913"
     },
     {
       "sequence": "089",
@@ -3651,17 +3747,20 @@
       "historicalStock": 1,
       "historicalPrice": 36,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000000167.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16440936130/gallery/a1feffee393da9739c0ccb020d47fee63f8c4db2c6b7afa24a11fa9143c1f08d.webp",
+      "productId": "ka-lot002-16440936130"
     },
     {
       "sequence": "091",
@@ -3677,17 +3776,20 @@
       "historicalStock": 32,
       "historicalPrice": 24,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000004345.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16652220472/gallery/c834ff0e3e93fd6512942b75c71c7b6f5b22c57a56a8784cd07df5cdae17bea4.webp",
+      "productId": "ka-lot002-16652220472"
     },
     {
       "sequence": "092",
@@ -3755,17 +3857,20 @@
       "historicalStock": 8,
       "historicalPrice": 48,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000000610.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16513309627/gallery/1710eeff0434550f8620996b10ee985f6d2b996650c2a0396e0eb15eae6ec573.webp",
+      "productId": "ka-lot002-16513309627"
     },
     {
       "sequence": "095",
@@ -3807,17 +3912,20 @@
       "historicalStock": 3,
       "historicalPrice": 17,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000004100.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16629407027/gallery/e2b9273d4c93badeaeea6204a71578b249449039667a8d74e11d9da946323038.webp",
+      "productId": "ka-lot002-16629407027"
     },
     {
       "sequence": "097",
@@ -3833,17 +3941,20 @@
       "historicalStock": 6,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000004089.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16629399418/gallery/a6859a66d59c7cc0695f8645ee7469c071aa0dda4fb986957f781c76b206aff1.webp",
+      "productId": "ka-lot002-16629399418"
     },
     {
       "sequence": "098",
@@ -3859,17 +3970,20 @@
       "historicalStock": 3,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000004085.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16629396571/gallery/2593571b74e0bf3603423316e366da2287cae226c550e3d3ad76984ae9f2f7b2.webp",
+      "productId": "ka-lot002-16629396571"
     },
     {
       "sequence": "099",
@@ -3885,17 +3999,20 @@
       "historicalStock": 335,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000004084.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16629393648/gallery/7d53e3c3f249be0ac45bec9d00898c665dbedbd81d1382019b6d75a5368f8b17.webp",
+      "productId": "ka-lot002-16629393648"
     },
     {
       "sequence": "100",
@@ -3911,17 +4028,20 @@
       "historicalStock": 14,
       "historicalPrice": 12,
       "commercialDataStatus": "HISTORICO_REQUER_VALIDACAO_ATUAL",
-      "imageStatus": "SEM_IMAGEM_UTILIZAVEL_LOCALIZADA",
+      "imageStatus": "APROVADA_PUBLICADA_SUPABASE",
       "status": {
         "selecionado": true,
-        "imagemPendente": true,
-        "imagemProduzida": false,
+        "imagemPendente": false,
+        "imagemProduzida": true,
         "correcaoNecessaria": false,
-        "imagemAprovada": false,
+        "imagemAprovada": true,
         "imagemVinculadaBling": false,
-        "publicadoSite": false,
-        "disponivelAplicativo": false
-      }
+        "publicadoSite": true,
+        "disponivelAplicativo": true
+      },
+      "imageFile": "data/catalog-lot-002/images/3104000004088.webp",
+      "imagePublicUrl": "https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/catalog/products/ka-lot002-16629370941/gallery/5158ffef374314a8d68ab5394668faeb3ebd35241138c59b5de622587abf0b1d.webp",
+      "productId": "ka-lot002-16629370941"
     }
   ]
 }

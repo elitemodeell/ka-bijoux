@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "batchId": "Lote 002",
+  "auditedAt": "2026-12-01",
+  "sourceControl": "backend/data/catalog-production-control.json",
+  "sourceImages": "C:/Users/bruno/Downloads/lote 02",
+  "publicationAuthorized": false,
+  "commercialValidation": {
+    "status": "PENDENTE_BLING_FORBIDDEN_COBRANCA",
+    "appliesToAllItems": true
+  },
+  "visualPreparation": {
+    "candidateCount": 47,
+    "reviewRequiredCount": 53,
+    "candidateSequences": [
+      "001", "002", "003", "028", "031", "032", "033", "034",
+      "046", "047", "048", "049", "050", "052", "053", "054", "055", "056",
+      "059", "060", "062", "063", "064", "068", "069", "070",
+      "071", "072", "073", "074", "075", "077",
+      "083", "084", "085", "086", "087", "088", "089", "090",
+      "091", "094", "096", "097", "098", "099", "100"
+    ],
+    "reviewRequiredSequences": [
+      "004", "005", "006", "007", "008", "009", "010", "011", "012", "013",
+      "014", "015", "016", "017", "018", "019", "020", "021", "022", "023",
+      "024", "025", "026", "027", "029", "030", "035", "036", "037", "038",
+      "039", "040", "041", "042", "043", "044", "045", "051", "057", "058",
+      "061", "065", "066", "067", "076", "078", "079", "080", "081", "082",
+      "092", "093", "095"
+    ]
+  },
+  "supabase": {
+    "existingLote002ProductsOrVariations": 0,
+    "duplicateCount": 0,
+    "writePerformed": false
+  },
+  "notes": [
+    "Candidato significa associação visual suficientemente clara para preparação local, não aprovação final.",
+    "Todos os candidatos continuam bloqueados para publicação até a validação comercial atual no Bling.",
+    "As 118 imagens originais permanecem preservadas; três arquivos excedentes são duplicatas binárias.",
+    "Nenhuma imagem foi enviada ao Storage e nenhum produto foi criado nesta etapa."
+  ]
+}
