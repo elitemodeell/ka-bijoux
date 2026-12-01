@@ -9,6 +9,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { ProductCard } from "@/components/product/ProductCard";
+import { masonryImageAspectRatio } from "@/components/product/MasonryColumns";
 import { FlashList } from "@shopify/flash-list";
 import { useProductFavorites } from "@/hooks/useProductFavorites";
 import { productsApi } from "@/services/api";
@@ -199,9 +200,10 @@ export default function ProdutosScreen() {
               ? <ActivityIndicator color={Colors.primary} style={{ marginVertical: 16 }} />
               : null
           }
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <View style={styles.masonryItem}>
-              <ProductCard product={item} compact showFavorite isFavorite={Boolean(favoriteIds[item.id])} onFavoriteToggle={toggleFavorite} />
+              <ProductCard product={item} compact showFavorite imageAspectRatio={masonryImageAspectRatio(index)} preserveEntireImage
+                isFavorite={Boolean(favoriteIds[item.id])} onFavoriteToggle={toggleFavorite} />
             </View>
           )}
         />

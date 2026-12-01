@@ -32,7 +32,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { ProductCard } from "@/components/product/ProductCard";
-import { MasonryColumns } from "@/components/product/MasonryColumns";
+import { MasonryColumns, masonryImageAspectRatio } from "@/components/product/MasonryColumns";
 import { Colors, BorderRadius, Shadows } from "@/constants/theme";
 import { favoritesApi, homeApi, instagramStoriesApi, storeLikesApi } from "@/services/api";
 import { useAuthStore } from "@/stores/authStore";
@@ -609,7 +609,8 @@ function ProductSection({ section, onNavigate, favoriteIds, onFavoriteToggle }: 
       <MasonryColumns
         data={section.products}
         keyExtractor={(product) => product.id}
-        renderItem={(product) => <ProductCard product={{ ...product, badge: showNewBadge && product.badge === "Novo" ? "Novo" : null }} badgeSeal={false} compact showFavorite
+        renderItem={(product, index) => <ProductCard product={{ ...product, badge: showNewBadge && product.badge === "Novo" ? "Novo" : null }} badgeSeal={false} compact showFavorite
+          imageAspectRatio={masonryImageAspectRatio(index)} preserveEntireImage
           isFavorite={Boolean(favoriteIds[product.id])} onFavoriteToggle={onFavoriteToggle} />}
       />
       <TouchableOpacity style={styles.allButton} onPress={() => onNavigate(section.route)}>

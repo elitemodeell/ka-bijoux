@@ -9,6 +9,16 @@ type MasonryColumnsProps<T> = {
   rowGap?: number;
 };
 
+const MASONRY_IMAGE_ASPECT_RATIOS = [0.72, 0.98, 1.22, 0.92, 1.12, 0.76] as const;
+
+/**
+ * A deliberately visible but balanced tall/medium/compact rhythm. Product
+ * artwork is rendered with `contain`, so these frames never stretch or crop it.
+ */
+export function masonryImageAspectRatio(index: number): number {
+  return MASONRY_IMAGE_ASPECT_RATIOS[index % MASONRY_IMAGE_ASPECT_RATIOS.length];
+}
+
 /** Short, already-paginated showcases (Home/related items) with independent column heights. */
 export function MasonryColumns<T>({
   data,

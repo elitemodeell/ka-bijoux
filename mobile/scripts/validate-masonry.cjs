@@ -20,12 +20,15 @@ assert.equal(packageJson.dependencies["@shopify/flash-list"], "2.3.3");
 for (const [name, source] of [["products", productListing], ["search", search], ["favorites", favorites]]) {
   assert.match(source, /<FlashList[\s\S]*?masonry[\s\S]*?numColumns=\{2\}/, `${name} must use a virtualized two-column masonry list`);
   assert.match(source, /optimizeItemArrangement(?:\s|\/>)/, `${name} must balance measured card heights across both columns`);
+  assert.match(source, /imageAspectRatio=\{masonryImageAspectRatio\(index\)\}[\s\S]*?preserveEntireImage/, `${name} must show visibly varied, uncropped card artwork`);
 }
 assert.match(home, /<MasonryColumns[\s\S]*?section\.products/, "Home showcases must use independent masonry columns");
+assert.match(home, /imageAspectRatio=\{masonryImageAspectRatio\(index\)\}[\s\S]*?preserveEntireImage/, "Home cards must use the visible staggered rhythm");
 assert.match(details, /<MasonryColumns[\s\S]*?data=\{products\}/, "Related products must use independent masonry columns");
 assert.match(columns, /flexDirection: "row"[\s\S]*alignItems: "flex-start"/, "Short showcases must not align product heights");
 assert.match(columns, /pair % 2 === 0 \? positionInPair : 1 - positionInPair/, "Short showcases must interleave varied cards across both columns");
-assert.match(productCard, /contentFit="cover"/, "Card photos must fill their natural-ratio image area");
+assert.match(columns, /\[0\.72, 0\.98, 1\.22, 0\.92, 1\.12, 0\.76\]/, "Masonry cards must have visibly tall, medium and compact frames");
+assert.match(productCard, /contentFit=\{preserveEntireImage \? "contain" : "cover"\}/, "Staggered cards must preserve the complete product artwork");
 assert.match(productCard, /onImageDimensions=\{updateImageDimensions\}/, "Photo dimensions must determine the card's natural ratio");
 assert.match(productCard, /styles\.priceRow[\s\S]*styles\.floatingCart/, "Circular add-to-cart action must sit beside the price");
 assert.match(productCard, /color: Colors\.primary/, "Card prices must use the KA Bijoux pink accent");
@@ -35,4 +38,4 @@ assert.match(android, /newArchEnabled=true/, "FlashList v2 requires the app's en
 assert.equal(appConfig.newArchEnabled, true, "New architecture must be explicit for both iOS and Android builds");
 assert.equal(appConfig.android.versionCode, 13, "Android versionCode must advance beyond the latest EAS build (12)");
 
-console.log("Mobile masonry: vitrines virtuais, proporções naturais, favoritos e ação compacta aprovados.");
+console.log("Mobile masonry: alturas visivelmente variadas, imagens integrais, favoritos e ação compacta aprovados.");

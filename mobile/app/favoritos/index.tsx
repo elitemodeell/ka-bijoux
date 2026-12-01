@@ -9,6 +9,7 @@ import { useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { ProductCard } from "@/components/product/ProductCard";
+import { masonryImageAspectRatio } from "@/components/product/MasonryColumns";
 import { FlashList } from "@shopify/flash-list";
 import { useAuthStore } from "@/stores/authStore";
 import { favoritesApi } from "@/services/api";
@@ -158,9 +159,10 @@ export default function FavoritosScreen() {
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />
           }
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <View style={styles.masonryItem}>
-              <ProductCard product={item} compact showFavorite isFavorite onFavoriteToggle={() => void removeFavorite(item.favoriteId)} />
+              <ProductCard product={item} compact showFavorite imageAspectRatio={masonryImageAspectRatio(index)} preserveEntireImage
+                isFavorite onFavoriteToggle={() => void removeFavorite(item.favoriteId)} />
             </View>
           )}
         />

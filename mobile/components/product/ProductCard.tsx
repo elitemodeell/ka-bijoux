@@ -40,6 +40,8 @@ interface ProductCardProps {
   showFavorite?: boolean;
   isFavorite?: boolean;
   onFavoriteToggle?: (productId: string) => void;
+  imageAspectRatio?: number;
+  preserveEntireImage?: boolean;
 }
 
 const currencyFormatter = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -58,7 +60,16 @@ function resolveUrl(url?: string | null, version?: string | null): string | null
   return `${resolved}${resolved.includes("?") ? "&" : "?"}v=${encodeURIComponent(version)}`;
 }
 
-function ProductCardComponent({ product, badgeSeal = false, compact = false, showFavorite = false, isFavorite = false, onFavoriteToggle }: ProductCardProps) {
+function ProductCardComponent({
+  product,
+  badgeSeal = false,
+  compact = false,
+  showFavorite = false,
+  isFavorite = false,
+  onFavoriteToggle,
+  imageAspectRatio: imageAspectRatioOverride,
+  preserveEntireImage = false,
+}: ProductCardProps) {
   const router = useRouter();
   const addItem = useCartStore((state) => state.addItem);
   const actionLock = useRef(false);
@@ -78,6 +89,7 @@ function ProductCardComponent({ product, badgeSeal = false, compact = false, sho
   const imageAspectRatio = mainImageUrl
     ? measuredImage?.url === mainImageUrl ? measuredImage.ratio : productImageAspectRatios.get(mainImageUrl) ?? 1
     : 1;
+  const presentationAspectRatio = imageAspectRatioOverride ?? imageAspectRatio;
   function updateImageDimensions(width: number, height: number) {
     if (!mainImageUrl || width <= 0 || height <= 0) return;
     const ratio = width / height;
@@ -149,11 +161,11 @@ function ProductCardComponent({ product, badgeSeal = false, compact = false, sho
       activeOpacity={0.9}
     >
       {/* Imagem */}
-      <View style={[styles.imageContainer, { aspectRatio: imageAspectRatio }]}>
+      <View style={[styles.imageContainer, { aspectRatio: presentationAspectRatio }]}>
         <ResilientProductImage
           sources={[mainImageUrl ? thumbnail(mainImageUrl, PRODUCT_THUMBNAIL_WIDTH) : null, mainImageUrl]}
           style={styles.image}
-          contentFit="cover"
+          contentFit={preserveEntireImage ? "contain" : "cover"}
           accessibilityLabel={`Imagem de ${product.name}`}
           onImageDimensions={updateImageDimensions}
         />

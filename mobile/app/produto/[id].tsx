@@ -16,7 +16,7 @@ import { useCheckoutStore } from "@/stores/checkoutStore";
 import { useAuthStore } from "@/stores/authStore";
 import { Button } from "@/components/ui/Button";
 import { ProductCard } from "@/components/product/ProductCard";
-import { MasonryColumns } from "@/components/product/MasonryColumns";
+import { MasonryColumns, masonryImageAspectRatio } from "@/components/product/MasonryColumns";
 import { useProductFavorites } from "@/hooks/useProductFavorites";
 import { ProductImageGallery } from "@/components/product/ProductImageGallery";
 import { ResilientProductImage } from "@/components/product/ResilientProductImage";
@@ -236,7 +236,8 @@ function RelatedSection({ title, products, favoriteIds, onFavoriteToggle }: {
       <MasonryColumns
         data={products}
         keyExtractor={(item) => item.id}
-        renderItem={(item) => <ProductCard product={item} showFavorite isFavorite={Boolean(favoriteIds[item.id])} onFavoriteToggle={onFavoriteToggle} />}
+        renderItem={(item, index) => <ProductCard product={item} showFavorite imageAspectRatio={masonryImageAspectRatio(index)} preserveEntireImage
+          isFavorite={Boolean(favoriteIds[item.id])} onFavoriteToggle={onFavoriteToggle} />}
       />
     </View>
   );

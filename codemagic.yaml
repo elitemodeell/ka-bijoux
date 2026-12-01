@@ -587,8 +587,11 @@ workflows:
         api_key: $APP_STORE_CONNECT_PRIVATE_KEY
         key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
         issuer_id: $APP_STORE_CONNECT_ISSUER_ID
-        # This workflow is restricted to internal TestFlight distribution.
-        submit_to_testflight: true
+        # Upload the processed build for internal TestFlight distribution only.
+        # `submit_to_testflight: true` requests external Beta App Review; builds
+        # 46/45 proved that is both unnecessary for internal testers and blocks
+        # while another build in the same train is under beta review.
+        submit_to_testflight: false
         # Internal groups use App Store Connect automatic/manual distribution.
         # Explicit assignment to Team (Expo) was rejected by Apple for build 43.
         submit_to_app_store: false

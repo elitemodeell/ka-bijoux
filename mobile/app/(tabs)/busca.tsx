@@ -11,6 +11,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Image } from "expo-image";
 import { Colors, FontSizes, Spacing, BorderRadius } from "@/constants/theme";
 import { ProductCard } from "@/components/product/ProductCard";
+import { masonryImageAspectRatio } from "@/components/product/MasonryColumns";
 import { FlashList } from "@shopify/flash-list";
 import { useProductFavorites } from "@/hooks/useProductFavorites";
 import { categoriesApi, productsApi } from "@/services/api";
@@ -429,9 +430,10 @@ export default function BuscaScreen() {
         automaticallyAdjustKeyboardInsets
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
-        renderItem={({ item }) => (
+        renderItem={({ item, index }) => (
             <View style={styles.masonryItem}>
-              <ProductCard product={item} compact showFavorite isFavorite={Boolean(favoriteIds[item.id])} onFavoriteToggle={toggleFavorite} />
+              <ProductCard product={item} compact showFavorite imageAspectRatio={masonryImageAspectRatio(index)} preserveEntireImage
+                isFavorite={Boolean(favoriteIds[item.id])} onFavoriteToggle={toggleFavorite} />
           </View>
         )}
         ListHeaderComponent={
