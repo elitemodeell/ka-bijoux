@@ -569,7 +569,7 @@ function QuickCategories({ categories, onNavigate }: { categories: HomeQuickCate
       {categories.map((category, index) => <TouchableOpacity key={category.href} style={[styles.quickCard, index < categories.length - 1 && styles.quickCardDivider]}
         accessibilityLabel={`Abrir categoria ${category.label}. ${category.description}`} onPress={() => onNavigate(category.href)}>
         <Image source={icons[category.icon]} style={[styles.quickIcon, { maxWidth: width >= 600 ? 80 : 48 }]} contentFit="contain" />
-        <Text numberOfLines={1} style={[styles.quickTitle, { fontSize: width >= 600 ? 14 : width >= 430 ? 10 : width >= 375 ? 9 : 8, lineHeight: width >= 600 ? 18 : 12 }]}>{category.label === "Ver categorias" ? "Categorias" : category.label}</Text>
+        <Text numberOfLines={width < 375 ? 2 : 1} style={[styles.quickTitle, { minHeight: width < 375 ? 24 : undefined, fontSize: width >= 600 ? 14 : width >= 430 ? 10 : width >= 375 ? 9 : 8, lineHeight: width >= 600 ? 18 : 12 }]}>{category.label === "Ver categorias" ? "Categorias" : category.label}</Text>
       </TouchableOpacity>)}
     </ScrollView>
   </View>;
