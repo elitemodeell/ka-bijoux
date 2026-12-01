@@ -12,7 +12,6 @@ import {
   HOME_FINAL_CTA,
   HOME_QUICK_CATEGORIES,
   HOME_SECTION_DEFINITIONS,
-  pickHomeBadge,
   getHomePresentation,
 } from "@/lib/home-content";
 import { getHomeSections } from "@/lib/home-sections";
@@ -95,7 +94,7 @@ export async function GET() {
         stock: product.stock,
         images: product.images,
         variations: product.variations,
-        badge: pickHomeBadge(product.id, definition.badges),
+        badge: product.badge,
       })),
     }));
 

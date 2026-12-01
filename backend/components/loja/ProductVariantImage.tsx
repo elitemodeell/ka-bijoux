@@ -59,6 +59,11 @@ export default function ProductVariantImage({
         height={800}
         sizes={sizes}
         priority={priority}
+        // O otimizador do Next bloqueia, corretamente, respostas que resolvem para
+        // IP privado. No ambiente local desta máquina o DNS do Storage passa por
+        // NAT64; deixar o navegador buscar a imagem evita afrouxar a proteção do
+        // servidor e mantém AVIF/WebP e cache normalmente em produção.
+        unoptimized={process.env.NODE_ENV === "development"}
         onError={onError}
         className={crop ? "absolute max-w-none" : `${imageClassName.includes("h-auto") ? "" : "h-full"} w-full ${imageClassName}`}
         style={crop ? cropStyle(crop) : undefined}

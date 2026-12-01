@@ -197,7 +197,7 @@ export default function Navbar() {
       className={`fixed inset-x-0 ${pathname === "/" ? "top-0" : "top-12 md:top-0"} z-40 transition-all duration-300 md:z-50 ${christmasTheme ? "border-b border-white/15 bg-gradient-to-r from-[#76001f] via-[#920028] to-[#690018] text-white shadow-[0_10px_30px_rgba(73,0,18,0.2)]" : scrolled ? "border-b border-pink-50 bg-white/96 shadow-sm backdrop-blur-md" : "border-b border-pink-50 bg-white/90 backdrop-blur-md md:bg-white/82"}`}
       onMouseLeave={() => setMegaOpen(false)}
     >
-      <div className="relative mx-auto hidden h-[74px] max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-4 md:flex md:px-5">
+      <div className={`relative mx-auto hidden max-w-7xl items-center gap-2 px-3 transition-[height] duration-300 sm:gap-3 sm:px-4 md:flex md:px-5 ${scrolled ? "h-[60px]" : "h-[74px]"}`}>
         <HeaderSparkles />
 
         <Link href="/" className="ka-logo-sparkle-wrap relative z-20 flex shrink-0 items-center" aria-label="KA Bijoux">
@@ -209,7 +209,7 @@ export default function Navbar() {
             sizes={christmasTheme ? "56px" : "(max-width: 767px) 88px, 150px"}
             quality={82}
             priority
-            className={christmasTheme ? "h-12 w-12 object-contain sm:h-14 sm:w-14" : "h-10 w-auto max-w-[72px] object-contain sm:h-11 sm:max-w-[88px] md:h-12 md:max-w-[150px]"}
+            className={christmasTheme ? `${scrolled ? "h-10 w-10" : "h-12 w-12 sm:h-14 sm:w-14"} object-contain transition-all duration-300` : `${scrolled ? "h-9" : "h-10 sm:h-11 md:h-12"} w-auto max-w-[150px] object-contain transition-all duration-300`}
           />
           <span className="ka-logo-twinkle" style={{ left: "72%", top: "10%", animationDelay: "0.4s" }} />
           <span className="ka-logo-twinkle" style={{ left: "6%", top: "72%", animationDelay: "2.6s" }} />
@@ -279,13 +279,13 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className={`relative mx-auto max-w-7xl px-3 pb-3 pt-[env(safe-area-inset-top)] md:hidden ${christmasTheme ? "text-white" : "text-gray-700"}`}>
-        <div className="relative flex h-[68px] items-center justify-between">
+      <div className={`relative mx-auto max-w-7xl px-3 pt-[env(safe-area-inset-top)] transition-[padding] duration-300 md:hidden ${scrolled ? "pb-2" : "pb-3"} ${christmasTheme ? "text-white" : "text-gray-700"}`}>
+        <div className={`relative flex items-center justify-between transition-[height] duration-300 ${scrolled ? "h-[52px]" : "h-[68px]"}`}>
           <button type="button" onClick={() => setMenuOpen(true)} className="flex h-10 w-10 items-center justify-center" aria-label="Abrir menu">
             <HamburgerIcon />
           </button>
           <Link href="/" className="ka-logo-sparkle-wrap absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center" aria-label="KA Bijoux">
-            <Image src={christmasTheme ? christmasLogoUrl || "/images/brand/ka-bijoux-logo-natal.png" : "/images/brand/ka-bijoux-logo-header-320.png"} alt="KA Bijoux" width={christmasTheme ? 1024 : 320} height={christmasTheme ? 1024 : 294} sizes="92px" quality={82} priority className={christmasTheme ? "h-[86px] w-[86px] object-contain" : "h-12 w-auto max-w-[92px] object-contain"} />
+            <Image src={christmasTheme ? christmasLogoUrl || "/images/brand/ka-bijoux-logo-natal.png" : "/images/brand/ka-bijoux-logo-header-320.png"} alt="KA Bijoux" width={christmasTheme ? 1024 : 320} height={christmasTheme ? 1024 : 294} sizes="92px" quality={82} priority className={christmasTheme ? `${scrolled ? "h-[66px] w-[66px]" : "h-[86px] w-[86px]"} object-contain transition-all duration-300` : `${scrolled ? "h-10" : "h-12"} w-auto max-w-[92px] object-contain transition-all duration-300`} />
           </Link>
           <div className="flex items-center gap-0.5">
             <button type="button" onClick={() => document.getElementById("ka-mobile-search")?.focus()} className="flex h-9 w-9 items-center justify-center" aria-label="Pesquisar"><SearchIcon className="h-[21px] w-[21px]" /></button>
@@ -297,7 +297,7 @@ export default function Navbar() {
             </Link>
           </div>
         </div>
-        <AutocompleteSearch value={search} onChange={setSearch} onChoose={navigateSearch} inputId="ka-mobile-search" formClassName="relative z-40 block w-full" inputClassName="h-[44px] w-full rounded-full border border-white/80 bg-white pl-10 pr-4 text-[14px] font-medium text-gray-700 shadow-sm outline-none placeholder:text-gray-500 focus:ring-2 focus:ring-pink-200" iconClassName="left-3.5 text-gray-500" placeholder="Buscar produtos, categorias e mais..." showSubmitButton={false} />
+        <AutocompleteSearch value={search} onChange={setSearch} onChoose={navigateSearch} inputId="ka-mobile-search" formClassName="relative z-40 block w-full" inputClassName={`${scrolled ? "h-[38px]" : "h-[44px]"} w-full rounded-full border border-white/80 bg-white pl-10 pr-4 text-[14px] font-medium text-gray-700 shadow-sm outline-none transition-[height] duration-300 placeholder:text-gray-500 focus:ring-2 focus:ring-pink-200`} iconClassName="left-3.5 text-gray-500" placeholder="Buscar produtos, categorias e mais..." showSubmitButton={false} />
       </div>
 
       {megaOpen && (

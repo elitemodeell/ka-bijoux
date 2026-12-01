@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import type { MouseEvent } from "react";
 import Link from "next/link";
 import { addCartItem } from "@/lib/client-cart";
@@ -43,49 +43,7 @@ interface Props {
   compact?: boolean;
 }
 
-const productRevealCallbacks = new Map<Element, () => void>();
-let productRevealObserver: IntersectionObserver | null = null;
-
-function observeProductReveal(element: HTMLElement) {
-  if (!("IntersectionObserver" in window)) {
-    element.classList.add("ka-visible");
-    return () => undefined;
-  }
-
-  if (!productRevealObserver) {
-    productRevealObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          productRevealCallbacks.get(entry.target)?.();
-          productRevealCallbacks.delete(entry.target);
-          productRevealObserver?.unobserve(entry.target);
-        }
-
-        if (productRevealCallbacks.size === 0) {
-          productRevealObserver?.disconnect();
-          productRevealObserver = null;
-        }
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -24px 0px" }
-    );
-  }
-
-  productRevealCallbacks.set(element, () => element.classList.add("ka-visible"));
-  productRevealObserver.observe(element);
-
-  return () => {
-    productRevealCallbacks.delete(element);
-    productRevealObserver?.unobserve(element);
-    if (productRevealCallbacks.size === 0) {
-      productRevealObserver?.disconnect();
-      productRevealObserver = null;
-    }
-  };
-}
-
-function ProductCard({ product, revealDelay = 0, priority = false, badgeSeal = false, compact = false }: Props) {
-  const cardRef = useRef<HTMLDivElement>(null);
+function ProductCard({ product, priority = false, badgeSeal = false, compact = false }: Props) {
   const [imgError, setImgError] = useState(false);
   const [cartAdded, setCartAdded] = useState(false);
   const normalized = useMemo(() => normalizeProduct(product), [product]);
@@ -97,14 +55,6 @@ function ProductCard({ product, revealDelay = 0, priority = false, badgeSeal = f
     manualPercentage: product.discountPercentage ?? product.discount,
   });
   const installment = getInstallmentInfo(promo ?? price);
-
-  useEffect(() => {
-    const el = cardRef.current;
-    if (!el) return;
-
-    el.style.transitionDelay = `${Math.min(revealDelay, 260)}ms`;
-    return observeProductReveal(el);
-  }, [revealDelay]);
 
   function openQuickShop() {
     window.dispatchEvent(new CustomEvent("ka:quick-shop", { detail: normalized }));
@@ -146,8 +96,7 @@ function ProductCard({ product, revealDelay = 0, priority = false, badgeSeal = f
 
   return (
     <div
-      ref={cardRef}
-      className={`ka-product-card ka-product-reveal group flex w-full min-w-0 flex-col overflow-hidden border border-gray-100 bg-white transition-all duration-200 ${compact ? "rounded-lg shadow-[0_1px_4px_rgba(0,0,0,0.06)] hover:shadow-sm" : "rounded-xl shadow-sm hover:shadow-md"} ${compact ? "ka-home-product-card" : ""}`}
+      className={`ka-product-card group flex w-full min-w-0 flex-col overflow-hidden border border-gray-100 bg-white transition-all duration-200 ${compact ? "rounded-lg shadow-[0_1px_4px_rgba(0,0,0,0.06)] hover:shadow-sm" : "rounded-xl shadow-sm hover:shadow-md"} ${compact ? "ka-home-product-card" : ""}`}
     >
       {/* Image area */}
       <div className="relative w-full overflow-hidden bg-white">
@@ -247,13 +196,13 @@ function ProductCard({ product, revealDelay = 0, priority = false, badgeSeal = f
             onClick={rememberListingPosition}
             className="text-left"
           >
-            <h3 className={`${compact ? "line-clamp-2 text-[11px] leading-tight sm:text-[12px]" : "line-clamp-2 text-[12px] leading-snug"} font-semibold text-gray-800 transition-colors hover:text-pink-500`}>
+            <h3 className={`${compact ? "line-clamp-2 text-[12px] leading-[1.28] sm:text-[13px]" : "line-clamp-2 text-[13px] leading-snug"} font-bold text-gray-900 transition-colors hover:text-pink-600`}>
               {displayName}
             </h3>
           </Link>
         ) : (
           <button type="button" onClick={openQuickShop} className="text-left">
-            <h3 className={`${compact ? "line-clamp-2 text-[11px] leading-tight sm:text-[12px]" : "line-clamp-2 text-[12px] leading-snug"} font-semibold text-gray-800 transition-colors hover:text-pink-500`}>
+            <h3 className={`${compact ? "line-clamp-2 text-[12px] leading-[1.28] sm:text-[13px]" : "line-clamp-2 text-[13px] leading-snug"} font-bold text-gray-900 transition-colors hover:text-pink-600`}>
               {displayName}
             </h3>
           </button>
@@ -264,11 +213,11 @@ function ProductCard({ product, revealDelay = 0, priority = false, badgeSeal = f
             <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
               {promo ? (
                 <>
-                  <span className={`${compact ? "text-[15px] sm:text-[16px]" : "text-[16px]"} font-bold text-pink-600`}>{fmt(promo)}</span>
+                  <span className={`${compact ? "text-[18px] sm:text-[20px]" : "text-[19px]"} font-black tracking-tight text-[#d92f67]`}>{fmt(promo)}</span>
                   <span className="text-[10px] text-gray-400 line-through">{fmt(price)}</span>
                 </>
               ) : (
-                <span className={`${compact ? "text-[15px] sm:text-[16px]" : "text-[16px]"} font-bold text-pink-600`}>{fmt(price)}</span>
+                <span className={`${compact ? "text-[18px] sm:text-[20px]" : "text-[19px]"} font-black tracking-tight text-[#d92f67]`}>{fmt(price)}</span>
               )}
             </div>
             <button
@@ -282,6 +231,7 @@ function ProductCard({ product, revealDelay = 0, priority = false, badgeSeal = f
             </button>
           </div>
           {installment.eligible && <p className="mt-0.5 text-[10px] text-gray-500">{installment.label}</p>}
+          {(normalized.requiresOptionSelection || Boolean(normalized.variations?.length)) && !normalized.purchaseReviewRequired ? <p className="mt-1 text-[10px] font-semibold text-gray-500">Escolha a variação ao comprar</p> : null}
         </div>
       </div>
     </div>

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
 import { connection } from "next/server";
 import AnnouncementBar from "@/components/loja/AnnouncementBar";
 import ProductCard from "@/components/loja/ProductCard";
 import MasonryProductGrid from "@/components/loja/MasonryProductGrid";
+import MarketplaceCampaignCard from "@/components/loja/MarketplaceCampaignCard";
 import AnimatedSection from "@/components/loja/AnimatedSection";
 import KABijouxStories from "@/components/loja/KABijouxStories";
 import QuickCategoryBar from "@/components/loja/QuickCategoryBar";
 import type { ProductCardProduct } from "@/lib/bling-catalog";
-import { HOME_SECTION_DEFINITIONS, getHomePresentation, pickHomeBadge } from "@/lib/home-content";
+import { HOME_SECTION_DEFINITIONS, getHomePresentation } from "@/lib/home-content";
 import { getHomeSections } from "@/lib/home-sections";
 import { prisma } from "@/lib/prisma";
 import { parseHomePresentationSettings } from "@/lib/home-presentation-settings";
@@ -65,12 +67,12 @@ export default async function HomePage() {
           </AnimatedSection>
           <SectionGrid
             products={achadinhos}
-            badgeOptions={findsConfig.badges}
             keyPrefix="ach"
             revealStep={55}
             moreHref={findsConfig.route}
             moreLabel={findsConfig.moreLabel}
             compact
+            campaign={{ ...presentation.campaign, tone: "wine" }}
           />
         </div>
       </section>
@@ -97,11 +99,11 @@ export default async function HomePage() {
 
           <SectionGrid
             products={ofertasRelampago}
-            badgeOptions={offersConfig.badges}
             keyPrefix="offer"
             badgeSeal
             moreHref={offersConfig.route}
             moreLabel={offersConfig.moreLabel}
+            campaign={{ title: "Ofertas da KA", subtitle: "Produtos que possuem preço promocional cadastrado.", href: offersConfig.route, cta: "Ver ofertas", tone: "rose" }}
           />
         </div>
       </section>
@@ -128,11 +130,11 @@ export default async function HomePage() {
 
           <SectionGrid
             products={novidades}
-            badgeOptions={newConfig.badges}
             keyPrefix="new"
             revealStep={60}
             moreHref={newConfig.route}
             moreLabel={newConfig.moreLabel}
+            campaign={{ title: "Novidades da loja", subtitle: "Produtos adicionados recentemente ao catálogo.", href: newConfig.route, cta: "Ver novidades", tone: "wine" }}
           />
         </div>
       </section>
@@ -159,7 +161,6 @@ export default async function HomePage() {
 
           <SectionGrid
             products={maisVendidos}
-            badgeOptions={bestConfig.badges}
             keyPrefix="mv"
             revealStep={45}
             moreHref={bestConfig.route}
@@ -190,7 +191,6 @@ export default async function HomePage() {
 
           <SectionGrid
             products={paraPresentes}
-            badgeOptions={giftsConfig.badges}
             keyPrefix="gft"
             revealStep={60}
             moreHref={giftsConfig.route}
@@ -221,35 +221,11 @@ export default async function HomePage() {
 
           <SectionGrid
             products={belezaAutocuidado}
-            badgeOptions={beautyConfig.badges}
             keyPrefix="bel"
             revealStep={60}
             moreHref={beautyConfig.route}
             moreLabel={beautyConfig.moreLabel}
           />
-        </div>
-      </section>
-
-      {/* ── Depoimentos ────────────────────────────────────── */}
-      <section className="ka-deferred-section py-20 bg-ka-subtle">
-        <div className="max-w-7xl mx-auto px-6">
-          <AnimatedSection className="text-center mb-14">
-            <span className="text-pink-500 text-sm font-semibold tracking-widest uppercase mb-3 block">
-              Avaliações
-            </span>
-            <h2 className="font-playfair text-4xl font-bold text-gray-900 mb-4">
-              O que nossas clientes dizem
-            </h2>
-            <div className="ka-divider mx-auto" />
-          </AnimatedSection>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t, i) => (
-              <AnimatedSection key={t.name} delay={i * 100}>
-                <TestimonialCard {...t} />
-              </AnimatedSection>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -286,42 +262,35 @@ export default async function HomePage() {
     </main>
   );
 }
-
 type SectionGridProps = {
   products: ProductCardProduct[];
-  badgeOptions: readonly string[];
   moreHref: string;
   moreLabel: string;
   keyPrefix?: string;
   revealStep?: number;
   badgeSeal?: boolean;
   compact?: boolean;
+  campaign?: { title: string; subtitle: string; href: string; image?: string; cta?: string; tone?: "rose" | "wine" };
 };
 
 function SectionGrid({
   products,
-  badgeOptions,
   moreHref,
   moreLabel,
   keyPrefix = "product",
   revealStep = 50,
   badgeSeal = false,
   compact = false,
+  campaign,
 }: SectionGridProps) {
   return (
     <>
       <MasonryProductGrid desktopColumns={5}>
         {products.map((product, i) => (
-          <ProductCard
-            key={`${keyPrefix}-${product.id}`}
-            product={{
-              ...product,
-              badge: pickHomeBadge(product.id, badgeOptions),
-            }}
-            revealDelay={i * revealStep}
-            badgeSeal={badgeSeal}
-            compact={compact}
-          />
+          <Fragment key={`${keyPrefix}-${product.id}`}>
+            <ProductCard product={product} revealDelay={i * revealStep} badgeSeal={badgeSeal} compact={compact} />
+            {campaign && i === 3 ? <MarketplaceCampaignCard {...campaign} /> : null}
+          </Fragment>
         ))}
       </MasonryProductGrid>
 
@@ -335,53 +304,5 @@ function SectionGrid({
         </Link>
       </div>
     </>
-  );
-}
-
-const TESTIMONIALS = [
-  {
-    name: "Mariana Costa",
-    city: "Itaúna – MG",
-    text: "Amei os brincos que comprei! A qualidade é ótima e a entrega foi super rápida. Com certeza vou comprar mais vezes!",
-    stars: 5,
-    avatar: "MC",
-  },
-  {
-    name: "Julia Fernandes",
-    city: "Belo Horizonte – MG",
-    text: "Os óculos são lindíssimos e chegaram muito bem embalados. A loja é incrível, atendimento maravilhoso!",
-    stars: 5,
-    avatar: "JF",
-  },
-  {
-    name: "Ana Beatriz Lima",
-    city: "São Paulo – SP",
-    text: "Já é a quarta vez que compro na KA Bijoux. Os produtos são exatamente como nas fotos. Super recomendo!",
-    stars: 5,
-    avatar: "AB",
-  },
-];
-
-function TestimonialCard({
-  name, city, text, stars, avatar,
-}: { name: string; city: string; text: string; stars: number; avatar: string }) {
-  return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-card p-6 hover:shadow-card-hover transition-shadow duration-300">
-      <div className="flex gap-1 mb-4">
-        {Array.from({ length: stars }).map((_, i) => (
-          <span key={i} className="text-yellow-400 text-base">★</span>
-        ))}
-      </div>
-      <p className="text-gray-600 text-sm leading-relaxed mb-5">&ldquo;{text}&rdquo;</p>
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
-          {avatar}
-        </div>
-        <div>
-          <p className="text-sm font-semibold text-gray-800">{name}</p>
-          <p className="text-xs text-gray-400">{city}</p>
-        </div>
-      </div>
-    </div>
   );
 }

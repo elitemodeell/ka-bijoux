@@ -211,8 +211,11 @@ describe("correção completa da Home mobile", () => {
   it("site e endpoint usam a mesma definição de títulos e selos", () => {
     const siteHome = source("backend/app/(loja)/page.tsx");
     expect(siteHome).toContain("HOME_SECTION_DEFINITIONS");
-    expect(siteHome).toContain("pickHomeBadge");
-    expect(homeRoute).toContain("pickHomeBadge");
+    expect(siteHome).not.toContain("pickHomeBadge");
+    expect(siteHome).not.toContain("TESTIMONIALS");
+    expect(siteHome).toContain("MarketplaceCampaignCard");
+    expect(homeRoute).not.toContain("pickHomeBadge");
+    expect(homeRoute).toContain("badge: product.badge");
   });
 
   it("mantém a ordem compacta da Home antes das vitrines", () => {
