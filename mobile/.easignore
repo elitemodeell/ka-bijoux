@@ -9,11 +9,17 @@ tmp/
 reports/
 artifacts/
 appstore-screenshots/
+play-store-assets/
+KA_Bijoux_Lote_003/
+Bijoux
+app.json
 KA-Bijoux-*.apk
 checkpoint-*.zip
 mobile/node_modules/
 mobile/.expo/
 mobile/dist/
+mobile/dist-ios-validation/
+mobile/*.pid
 mobile/android/.gradle/
 mobile/android/build/
 mobile/android/app/build/
