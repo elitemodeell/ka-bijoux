@@ -7,6 +7,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { useAuthStore } from "@/stores/authStore";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ResilientProductImage } from "@/components/product/ResilientProductImage";
+import { formatCatalogDisplayTitle } from "@shared/product-display-title";
 
 type Variation = {
   id: string;
@@ -43,12 +44,6 @@ interface ProductCardProps {
 
 const currencyFormatter = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const formatCurrency = (v: number) => currencyFormatter.format(v);
-function displayProductName(value: string) {
-  const letters = value.match(/[A-Za-zÀ-ÖØ-öø-ÿ]/g) ?? [];
-  if (letters.length < 4 || value !== value.toLocaleUpperCase("pt-BR")) return value;
-  const normalized = value.toLocaleLowerCase("pt-BR");
-  return normalized.charAt(0).toLocaleUpperCase("pt-BR") + normalized.slice(1);
-}
 const PRODUCT_THUMBNAIL_WIDTH = Math.min(
   640,
   Math.ceil((Dimensions.get("window").width / 2) * PixelRatio.get()),
@@ -198,7 +193,7 @@ function ProductCardComponent({ product, badgeSeal = false, compact = false, sho
 
       {/* Informações */}
       <View style={[styles.info, compact && styles.compactInfo]}>
-        <Text style={[styles.name, compact && styles.compactName, styles.homeText]} numberOfLines={2}>{displayProductName(product.name)}</Text>
+        <Text style={[styles.name, compact && styles.compactName, styles.homeText]} numberOfLines={2}>{formatCatalogDisplayTitle(product.name)}</Text>
 
         <View style={styles.priceRow}>
           <View style={styles.priceCopy}>
@@ -322,7 +317,7 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     minHeight: 34,
   },
-  compactName: { fontSize: 11, lineHeight: 14, minHeight: 28, fontWeight: "600" },
+  compactName: { fontSize: 12, lineHeight: 16, minHeight: 32, fontWeight: "700" },
   homeText: { fontFamily: "Inter" },
   colorHint: {
     fontSize: 10,
@@ -334,7 +329,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     gap: 8,
-    marginTop: 1,
+    marginTop: "auto",
   },
   priceCopy: { flex: 1, minWidth: 0 },
   originalPrice: {

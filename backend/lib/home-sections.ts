@@ -62,6 +62,7 @@ const homeProductSelect = Prisma.validator<Prisma.ProductSelect>()({
 type FetchPoolOptions = {
   limit: number;
   featured?: boolean;
+  hasSales?: boolean;
   isNew?: boolean;
   promo?: boolean;
   sort?: "createdAt" | "best_sellers" | "home_order";
@@ -79,6 +80,7 @@ function mergeUniqueProducts(...pools: ProductCardProduct[][]): ProductCardProdu
 async function fetchPool(filters: FetchPoolOptions): Promise<ProductCardProduct[]> {
   const extra: Prisma.ProductWhereInput = { images: { some: {} } };
   if (filters.featured) extra.featured = true;
+  if (filters.hasSales) extra.soldCount = { gt: 0 };
   if (filters.isNew) extra.isNew = true;
   if (filters.promo) extra.promotionalPrice = { gt: 0, lt: prisma.product.fields.price };
   if (filters.sort === "home_order") extra.homeSortOrder = { not: null };
@@ -192,13 +194,33 @@ function toProductLineSource(product: ProductCardProduct) {
   };
 }
 
+function isPhoneAccessory(product: ProductCardProduct) {
+  const searchable = [
+    product.name,
+    product.category?.name,
+    product.category?.slug,
+    product.subcategory?.name,
+    product.subcategory?.slug,
+  ].filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
+  return /capinha|capa\b|pel[ií]cula|celular|smartphone|iphone|android|carregador|cabo\b|fonte\b|suporte/.test(searchable);
+}
+
+function prioritizePhoneProducts(curated: ProductCardProduct[], main: ProductCardProduct[]) {
+  return [
+    ...curated.filter(isPhoneAccessory),
+    ...main.filter(isPhoneAccessory),
+    ...curated.filter((product) => !isPhoneAccessory(product)),
+    ...main.filter((product) => !isPhoneAccessory(product)),
+  ];
+}
+
 export async function getHomeSections(
   options: { googlePlay?: boolean } = {}
 ): Promise<HomeSections> {
   const googlePlay = options.googlePlay === true;
   const [main, featured, newProducts, promo, curated] = await Promise.all([
     fetchPool({ limit: 70, googlePlay }),
-    fetchPool({ limit: 24, featured: true, sort: "best_sellers", googlePlay }),
+    fetchPool({ limit: 24, hasSales: true, sort: "best_sellers", googlePlay }),
     fetchPool({ limit: 24, isNew: true, googlePlay }),
     fetchPool({ limit: 24, promo: true, googlePlay }),
     fetchPool({ limit: 30, sort: "home_order", googlePlay }),
@@ -218,11 +240,17 @@ export async function getHomeSections(
     return result;
   }
 
+  // Reserve each editorial shelf independently so the same leading products do
+  // not open Novidades and Mais Vendidos. Best sellers contain real sales only.
+  const maisVendidos = takeSection(featured, 10);
+  const novidades = takeSection(newProducts, 8);
+  const achadinhos = takeSection(prioritizePhoneProducts(curated, main), 24);
+
   return {
     ofertasRelampago: promo.slice(0, 8),
-    achadinhos: takeSection([...curated, ...main], 24),
-    novidades: newProducts.slice(0, 8),
-    maisVendidos: takeSection([...featured, ...main], 10),
+    achadinhos,
+    novidades,
+    maisVendidos,
     paraPresentes: takeSection(main, 8),
     belezaAutocuidado: takeSection(main, 8),
   };

@@ -259,8 +259,9 @@ describe("correção completa da Home mobile", () => {
   it("carrega somente uma quantidade controlada por vitrine", () => {
     const helper = source("backend/lib/home-sections.ts");
     expect(helper).toContain("ofertasRelampago: promo.slice(0, 8)");
-    expect(helper).toContain("novidades: newProducts.slice(0, 8)");
-    expect(helper).toContain("maisVendidos: takeSection");
+    expect(helper).toContain("const novidades = takeSection(newProducts, 8)");
+    expect(helper).toContain("const maisVendidos = takeSection(featured, 10)");
+    expect(helper).toContain("extra.soldCount = { gt: 0 }");
     expect(helper).toContain("limit: 70");
   });
 

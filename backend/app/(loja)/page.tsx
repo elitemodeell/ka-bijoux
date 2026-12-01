@@ -132,6 +132,7 @@ export default async function HomePage() {
             products={novidades}
             keyPrefix="new"
             revealStep={60}
+            showProductBadge
             moreHref={newConfig.route}
             moreLabel={newConfig.moreLabel}
             campaign={{ title: "Novidades da loja", subtitle: "Produtos adicionados recentemente ao catálogo.", href: newConfig.route, cta: "Ver novidades", tone: "wine" }}
@@ -140,7 +141,7 @@ export default async function HomePage() {
       </section>
 
       {/* ── Mais Vendidos ─────────────────────────────────── */}
-      <section className="ka-deferred-section py-14 bg-white sm:py-20">
+      {maisVendidos.length > 0 ? <section className="ka-deferred-section py-14 bg-white sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <AnimatedSection className="flex items-end justify-between mb-8 sm:mb-12">
             <div>
@@ -167,7 +168,7 @@ export default async function HomePage() {
             moreLabel={bestConfig.moreLabel}
           />
         </div>
-      </section>
+      </section> : null}
 
       {/* ── Para Presentear ───────────────────────────────── */}
       <section className="ka-deferred-section py-14 bg-ka-subtle sm:py-20">
@@ -270,6 +271,7 @@ type SectionGridProps = {
   revealStep?: number;
   badgeSeal?: boolean;
   compact?: boolean;
+  showProductBadge?: boolean;
   campaign?: { title: string; subtitle: string; href: string; image?: string; cta?: string; tone?: "rose" | "wine" };
 };
 
@@ -281,6 +283,7 @@ function SectionGrid({
   revealStep = 50,
   badgeSeal = false,
   compact = false,
+  showProductBadge = false,
   campaign,
 }: SectionGridProps) {
   return (
@@ -288,7 +291,7 @@ function SectionGrid({
       <MasonryProductGrid desktopColumns={5}>
         {products.map((product, i) => (
           <Fragment key={`${keyPrefix}-${product.id}`}>
-            <ProductCard product={product} revealDelay={i * revealStep} badgeSeal={badgeSeal} compact={compact} />
+            <ProductCard product={{ ...product, badge: showProductBadge ? product.badge : null }} revealDelay={i * revealStep} badgeSeal={badgeSeal} compact={compact} />
             {campaign && i === 3 ? <MarketplaceCampaignCard {...campaign} /> : null}
           </Fragment>
         ))}

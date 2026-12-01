@@ -6,6 +6,7 @@ import Link from "next/link";
 import { addCartItem } from "@/lib/client-cart";
 import { getDiscountPercentage, getInstallmentInfo, getValidPromotionalPrice } from "@/lib/store-rules";
 import ProductFavoriteButton from "@/components/loja/ProductFavoriteButton";
+import { formatCatalogDisplayTitle } from "@shared/product-display-title";
 
 const fmt = (v: number) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v);
@@ -48,7 +49,7 @@ function ProductCard({ product, priority = false, badgeSeal = false, compact = f
   const [cartAdded, setCartAdded] = useState(false);
   const normalized = useMemo(() => normalizeProduct(product), [product]);
   const { name, price, promo, badge, image } = normalized;
-  const displayName = formatProductDisplayName(name);
+  const displayName = formatCatalogDisplayTitle(name);
   const discount = getDiscountPercentage({
     originalPrice: price,
     currentPrice: promo,
@@ -196,19 +197,19 @@ function ProductCard({ product, priority = false, badgeSeal = false, compact = f
             onClick={rememberListingPosition}
             className="text-left"
           >
-            <h3 className={`${compact ? "line-clamp-2 text-[12px] leading-[1.28] sm:text-[13px]" : "line-clamp-2 text-[13px] leading-snug"} font-bold text-gray-900 transition-colors hover:text-pink-600`}>
+            <h3 className={`${compact ? "min-h-8 line-clamp-2 text-[12px] leading-4 sm:text-[13px]" : "min-h-9 line-clamp-2 text-[13px] leading-[18px]"} font-bold text-gray-900 transition-colors hover:text-pink-600`}>
               {displayName}
             </h3>
           </Link>
         ) : (
           <button type="button" onClick={openQuickShop} className="text-left">
-            <h3 className={`${compact ? "line-clamp-2 text-[12px] leading-[1.28] sm:text-[13px]" : "line-clamp-2 text-[13px] leading-snug"} font-bold text-gray-900 transition-colors hover:text-pink-600`}>
+            <h3 className={`${compact ? "min-h-8 line-clamp-2 text-[12px] leading-4 sm:text-[13px]" : "min-h-9 line-clamp-2 text-[13px] leading-[18px]"} font-bold text-gray-900 transition-colors hover:text-pink-600`}>
               {displayName}
             </h3>
           </button>
         )}
 
-          <div className={`${compact ? "mt-1 pt-1 sm:mt-auto sm:pt-2" : "mt-auto pt-2"}`}>
+          <div className="mt-auto pt-2">
           <div className="flex items-center justify-between gap-1">
             <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
               {promo ? (
@@ -268,19 +269,6 @@ function normalizeProduct(product: Product) {
     description: product.description || "Produto selecionado com carinho pela KA Bijoux.",
     stock: product.stock ?? 1,
   };
-}
-
-function formatProductDisplayName(name: string) {
-  if (name !== name.toLocaleUpperCase("pt-BR")) return name;
-  const sentenceCase = name.toLocaleLowerCase("pt-BR").replace(/^\p{L}/u, (letter) => letter.toLocaleUpperCase("pt-BR"));
-  return sentenceCase.replace(/\b(usb(?:\/c|-c)?|iphone|sim|led|bluetooth|wi[ -]?fi)\b/gi, (token) => {
-    const normalized = token.toLocaleLowerCase("pt-BR");
-    if (normalized.startsWith("usb")) return normalized.toLocaleUpperCase("pt-BR");
-    if (normalized === "iphone") return "iPhone";
-    if (normalized === "sim" || normalized === "led") return normalized.toLocaleUpperCase("pt-BR");
-    if (normalized === "wi-fi" || normalized === "wifi") return "Wi-Fi";
-    return "Bluetooth";
-  });
 }
 
 export default memo(ProductCard);

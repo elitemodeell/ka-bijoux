@@ -595,6 +595,7 @@ function ProductSection({ section, onNavigate, favoriteIds, onFavoriteToggle }: 
   onFavoriteToggle: (productId: string) => void;
 }) {
   if (!section.products.length) return null;
+  const showNewBadge = section.id === "novidades";
   return (
     <View style={[styles.productSection, section.background === "subtle" && styles.productSectionSubtle]}>
       <View style={styles.sectionHeader}>
@@ -608,7 +609,7 @@ function ProductSection({ section, onNavigate, favoriteIds, onFavoriteToggle }: 
       <MasonryColumns
         data={section.products}
         keyExtractor={(product) => product.id}
-        renderItem={(product) => <ProductCard product={{ ...product, badge: null }} badgeSeal={false} compact showFavorite
+        renderItem={(product) => <ProductCard product={{ ...product, badge: showNewBadge && product.badge === "Novo" ? "Novo" : null }} badgeSeal={false} compact showFavorite
           isFavorite={Boolean(favoriteIds[product.id])} onFavoriteToggle={onFavoriteToggle} />}
       />
       <TouchableOpacity style={styles.allButton} onPress={() => onNavigate(section.route)}>
