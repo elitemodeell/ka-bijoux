@@ -19,3 +19,15 @@ Os seis atalhos foram clicados na home React Native Web: Novidades abriu /produt
 Validação: TypeScript mobile sem erros; 41 testes de home/Stories passaram. Não há dispositivo Android conectado, e o Windows não oferece simulador iOS: inspeção nativa permanece pendente e não deve ser confundida com a validação React Native Web. Nenhuma submissão às lojas ou atualização OTA foi realizada. O código mobile e os assets estão preparados para a próxima versão validada nos dispositivos.
 
 Publicação web confirmada: commit dc501cc, deployment dpl_9Ex6UDwv4nJcmokSnZ8bwDYZeAFV em Production Ready. O domínio kabijoux.com.br apresentou os seis elementos de imagem e os seis destinos esperados. Captura: artifacts/atalhos-3d-producao.png. Nas telas mobile menores que 375 px, o rótulo pode ocupar duas linhas para evitar abreviação. As capturas React Native Web de 320 e 768 px foram inspecionadas.
+
+## Build iOS consolidado autorizado — 2026-12-01
+
+- Escopo: somente TestFlight, sem publicação pública na App Store. Nenhum localhost, emulador, clone ou build local nesta execução.
+- Código enviado: commit `fbd637991fe5c0970676eeb8c2d387a8dbbd1bad`, sobre `3ff06ca`, preservando as melhorias anteriores.
+- React Native conferido: seis WebP locais em `mobile/assets/home/shortcuts-3d`, atalhos na home, `MasonryColumns`, `ProductCard` e consulta `instagramStoriesApi.getActive()` ao tocar nos Stories. Produtos e informações comerciais continuam carregados pelo backend.
+- Validações locais leves: TypeScript passou; lint sem erros (48 avisos existentes); teste Masonry passou. Endpoint de Stories retornou HTTP 200 e `source: active_story`. Isso não substitui teste visual no iPhone.
+- Versão `1.1.1`, build mínimo `44`; o workflow consulta a Apple e incrementa se necessário. Bundle ID `com.kabijoux.app`, Apple ID `6798015933` e certificados existentes preservados.
+- Uma única execução remota solicitada via API: `6b0eb82e603c1973563d80cc`, workflow `ka-bijoux-ios-testflight`, em https://codemagic.io/app/6a8ace7c5cac1caa32697ffd/build/6b0eb82e603c1973563d80cc.
+- O build anterior 43 havia sido processado pela Apple, mas sua tarefa posterior falhou ao associar explicitamente o grupo interno `Team (Expo)`: `Cannot add internal group to a build`. Removida apenas essa associação do YAML; distribuição interna automática/manual continua sendo gerenciada no App Store Connect. `submit_to_app_store: false` mantido.
+- A chave Apple referenciada pela configuração local não está no caminho esperado. Nenhuma credencial foi recriada ou extraída: a consulta de numeração, assinatura e envio usam as credenciais remotas existentes do Codemagic.
+- Estado verificado após mais de 15 minutos em 2026-12-01: `waiting`, `startedAt: null`, nenhuma etapa iniciada e nenhuma tarefa de upload criada. A página pública de status indicava sistemas operacionais. O envio ainda não está concluído. Não repetir a solicitação de build; acompanhar este mesmo ID até o processamento final.
