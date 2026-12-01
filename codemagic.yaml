@@ -316,7 +316,7 @@ workflows:
       vars:
         BUNDLE_ID: com.kabijoux.app
         MARKETING_VERSION: "1.1.1"
-        BUILD_NUMBER: "37"
+        BUILD_NUMBER: "44"
         APP_STORE_APPLE_ID: "6798015933"
         XCODE_WORKSPACE: KABijoux.xcworkspace
         XCODE_SCHEME: KABijoux
@@ -589,8 +589,8 @@ workflows:
         issuer_id: $APP_STORE_CONNECT_ISSUER_ID
         # This workflow is restricted to internal TestFlight distribution.
         submit_to_testflight: true
-        beta_groups:
-          - Team (Expo)
+        # Internal groups use App Store Connect automatic/manual distribution.
+        # Explicit assignment to Team (Expo) was rejected by Apple for build 43.
         submit_to_app_store: false
 
 
