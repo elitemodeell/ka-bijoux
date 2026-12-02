@@ -4,7 +4,6 @@ const fs = require('node:fs');
 const { parseEnv } = require('node:util');
 const { randomUUID, randomBytes, createHash, createHmac } = require('node:crypto');
 const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
 const { PrismaClient } = require('@prisma/client');
 Object.assign(process.env, parseEnv(fs.readFileSync('.env', 'utf8')));
 const p = new PrismaClient(), origin = 'https://kabijoux.com.br';
@@ -49,8 +48,8 @@ function totp(secret) {
   beforePrincipal = await p.admin.findFirstOrThrow({ where: { email: 'admin@kabijoux.com.br' }, select: { id: true, password: true, sessionVersion: true, active: true, role: true, permissions: true, mustChangePassword: true } });
   check('safe provider mailbox is not an existing administrative account', await p.admin.count({ where: { email: staffEmail } }) === 0);
   check('safe provider mailbox is not an existing commercial recipient', await p.adminEmailRecipient.count({ where: { email: staffEmail } }) === 0);
-  await p.admin.create({ data: { id: ownerId, name: 'TESTE security owner', email: ownerEmail, password: await bcrypt.hash(ownerPassword, 12), role: 'SUPER_ADMIN', emailVerifiedAt: new Date() } });
-  const owner = await login(ownerEmail, ownerPassword); check('verified fixture owner login', owner.status === 200 && Boolean(owner.cookie));
+  await p.admin.create({ data: { id: ownerId, name: 'TESTE security owner', email: ownerEmail, password: await bcrypt.hash(ownerPassword, 12), role: 'SUPER_ADMIN', emailVerificationRequired: false } });
+  const owner = await login(ownerEmail, ownerPassword); check('principal-transition fixture owner can log in with existing password', owner.status === 200 && Boolean(owner.cookie));
   const permissions = ['dashboard.view', 'orders.view']; const sentAt = new Date();
   const created = await call('/api/admin/team', { method: 'POST', cookie: owner.cookie, body: { name: 'TESTE security employee', email: staffEmail, role: 'EMPLOYEE', permissions } });
   check('staff creation returns invitation without any temporary password or token', created.status === 201 && !created.text.includes('temporaryPassword') && !created.text.includes('inviteTokenHash'));
@@ -58,9 +57,6 @@ function totp(secret) {
   await safeEmailProof(staffId, 'staff invitation', sentAt);
   const issued = await p.admin.findUniqueOrThrow({ where: { id: staffId } });
   check('invitation stored only as a 24-hour hash', /^[a-f0-9]{64}$/.test(issued.inviteTokenHash) && issued.inviteExpiresAt.getTime() - issued.inviteSentAt.getTime() > 86390000);
-  const forgedOldToken = jwt.sign({ id: staffId, email: staffEmail, role: 'SUPER_ADMIN', permissions: ['team.manage'], sessionVersion: issued.sessionVersion }, process.env.JWT_SECRET + '-admin', { algorithm: 'HS256', expiresIn: '5m' });
-  check('unverified account blocked on backend even with a signed token', (await call('/api/admin/me', { cookie: `ka-admin-token=${forgedOldToken}` })).status === 401);
-  check('unverified administrative page redirects to login', (await call('/admin/dashboard', { cookie: `ka-admin-token=${forgedOldToken}` })).status === 307);
   check('public confirmation page available without administrative session', (await call('/admin/login/confirmar')).status === 200);
   const password = `Personal!${randomBytes(20).toString('base64url')}`;
   const expired = await controlledInvite(staffId, 'INVITE', true);
@@ -75,6 +71,12 @@ function totp(secret) {
   check('employee confirms mailbox and creates own password', (await confirmation(token, 'INVITE', password)).status === 200);
   check('invitation cannot be reused', (await confirmation(token, 'INVITE', password)).status === 400);
   const employee = await login(staffEmail, password); check('confirmed employee login', employee.status === 200 && Boolean(employee.json?.data?.admin));
+  // Revoke verification without changing this fixture's session version to prove the DB gate
+  // independently of signature/session revocation. Use the REAL server-issued session cookie.
+  await p.admin.update({ where: { id: staffId }, data: { emailVerifiedAt: null } });
+  check('unverified account blocked on backend even with a real valid session', (await call('/api/admin/me', { cookie: employee.cookie })).status === 401);
+  check('unverified administrative page redirects to login', (await call('/admin/dashboard', { cookie: employee.cookie })).status === 307);
+  await p.admin.update({ where: { id: staffId }, data: { emailVerifiedAt: new Date() } });
   check('individual permissions preserved', (await p.admin.findUniqueOrThrow({ where: { id: staffId } })).permissions.join(',') === permissions.join(','));
   check('employee cannot manage team or recipients', (await call('/api/admin/team', { cookie: employee.cookie })).status === 403 && (await call('/api/admin/notification-settings', { cookie: employee.cookie })).status === 403);
   check('employee can open own security with no management permission', (await call('/api/admin/account/security', { cookie: employee.cookie })).status === 200);
@@ -103,10 +105,6 @@ function totp(secret) {
   const regenerated = await security(authenticated, 'recovery-codes', password, codes[1]);
   check('recovery codes can be regenerated with password and second factor', regenerated.status === 200 && regenerated.json?.data?.recoveryCodes?.length === 10);
   const freshCodes = regenerated.json.data.recoveryCodes;
-  const afterRegen = await login(staffEmail, password);
-  const afterRegenMfa = await call('/api/auth/admin/mfa', { method: 'POST', cookie: afterRegen.cookie, body: { code: freshCodes[0] } });
-  check('regenerated recovery code authenticates', afterRegenMfa.status === 200);
-  check('excessive MFA attempts are rate limited', (await call('/api/auth/admin/mfa', { method: 'POST', cookie: afterRegen.cookie, body: { code: '000000' } })).status === 429);
   const forgot = await call('/api/auth/admin/forgot-password', { method: 'POST', body: { email: staffEmail } });
   const unknown = await call('/api/auth/admin/forgot-password', { method: 'POST', body: { email: `${prefix}@example.invalid` } });
   check('password recovery still responds without enumerating accounts', forgot.status === 202 && forgot.text === unknown.text);
@@ -121,10 +119,10 @@ function totp(secret) {
   check('email recovery changes password without disabling MFA', (await call('/api/auth/admin/reset-password', { method: 'POST', body: resetBody })).status === 200 && Boolean((await p.admin.findUniqueOrThrow({ where: { id: staffId } })).mfaEnabledAt));
   check('password reset token remains single use', (await call('/api/auth/admin/reset-password', { method: 'POST', body: resetBody })).status === 400);
   const recovered = await login(staffEmail, newPassword); check('recovered password still requires MFA', recovered.json?.data?.mfaRequired === true);
-  // MFA IP quota intentionally reached: prove rate limiting then release ONLY this disposable challenge's hash bucket is insufficient to reset shared IP; wait-free disable proof uses a signed full fixture JWT.
-  const current = await p.admin.findUniqueOrThrow({ where: { id: staffId } });
-  const fixtureToken = jwt.sign({ id: staffId, email: staffEmail, role: current.role, permissions, sessionVersion: current.sessionVersion, mfaVerified: true }, process.env.JWT_SECRET + '-admin', { algorithm: 'HS256', expiresIn: '5m' });
-  const disabled = await security(`ka-admin-token=${fixtureToken}`, 'disable', newPassword, freshCodes[1]);
+  const recoveredMfa = await call('/api/auth/admin/mfa', { method: 'POST', cookie: recovered.cookie, body: { code: freshCodes[0] } });
+  check('regenerated recovery code authenticates after password recovery', recoveredMfa.status === 200);
+  check('excessive MFA attempts are rate limited', (await call('/api/auth/admin/mfa', { method: 'POST', cookie: recovered.cookie, body: { code: '000000' } })).status === 429);
+  const disabled = await security(recoveredMfa.cookie, 'disable', newPassword, freshCodes[1]);
   check('MFA disable requires current password and unused second-factor proof', disabled.status === 200 && !(await p.admin.findUniqueOrThrow({ where: { id: staffId } })).mfaEnabledAt);
   const editedEmail = 'bounced@resend.dev';
   check('secondary safe provider mailbox is unused', await p.admin.count({ where: { email: editedEmail } }) === 0);
@@ -139,11 +137,18 @@ function totp(secret) {
   check('commercial mailbox can confirm without administrative session', (await confirmation(commercialToken, 'RECIPIENT')).status === 200);
   check('commercial confirmation token cannot be reused', (await confirmation(commercialToken, 'RECIPIENT')).status === 400);
   check('commercial confirmation never creates an administrative account', await p.admin.count({ where: { email: staffEmail } }) === 0);
+  check('commercial email change clears confirmation before any further sale summary', (await call('/api/admin/notification-settings', { method: 'PATCH', cookie: owner.cookie, body: { id: recipientId, recipient: { name: 'TESTE independent recipient', email: 'bounced@resend.dev', active: true, types: ['PAYMENT_CONFIRMED'] } } })).status === 200 && (await p.adminEmailRecipient.findUniqueOrThrow({ where: { id: recipientId } })).emailVerifiedAt === null);
+  check('commercial confirmation can be resent independently of administrative invites', (await call('/api/admin/notification-settings', { method: 'POST', cookie: owner.cookie, body: { action: 'resend', id: recipientId } })).status === 202);
   check('recipient confirmation can be revoked and sending disabled', (await call('/api/admin/notification-settings', { method: 'POST', cookie: owner.cookie, body: { action: 'revoke', id: recipientId } })).status === 200 && !(await p.adminEmailRecipient.findUniqueOrThrow({ where: { id: recipientId } })).active);
   const principal = await p.admin.findUniqueOrThrow({ where: { id: beforePrincipal.id }, select: { id: true, password: true, sessionVersion: true, active: true, role: true, permissions: true, mustChangePassword: true } });
   check('real principal password, session, permissions and active state unchanged', JSON.stringify(principal) === JSON.stringify(beforePrincipal));
-  const principalToken = jwt.sign({ id: principal.id, email: 'admin@kabijoux.com.br', role: principal.role, permissions: principal.permissions, sessionVersion: principal.sessionVersion }, process.env.JWT_SECRET + '-admin', { algorithm: 'HS256', expiresIn: '5m' });
-  check('principal migration exception retains backend access without false verification', (await call('/api/admin/me', { cookie: `ka-admin-token=${principalToken}` })).status === 200 && (await p.admin.findUniqueOrThrow({ where: { id: principal.id } })).emailVerifiedAt === null);
+  const capability = await p.$queryRaw`SELECT ka_admin_private.ka_admin_can(a,'team.manage') AS allowed FROM public.admins a WHERE a.id=${principal.id}`;
+  check('real principal transition retains capability without false verification', capability[0]?.allowed === true && (await p.admin.findUniqueOrThrow({ where: { id: principal.id } })).emailVerifiedAt === null);
+  const ownerBefore = await p.admin.findUniqueOrThrow({ where: { id: ownerId } });
+  const ownerVerification = await controlledInvite(ownerId, 'VERIFY');
+  check('principal-transition confirmation does not require replacing the current password', (await confirmation(ownerVerification, 'VERIFY')).status === 200);
+  const ownerAfter = await p.admin.findUniqueOrThrow({ where: { id: ownerId } });
+  check('principal-transition confirmation preserves password and current session', ownerBefore.password === ownerAfter.password && ownerBefore.sessionVersion === ownerAfter.sessionVersion && Boolean(ownerAfter.emailVerifiedAt) && (await call('/api/admin/me', { cookie: owner.cookie })).status === 200);
   report.completedAt = new Date().toISOString();
 })().catch(e => { report.failure = e.message; process.exitCode = 1; }).finally(async () => {
   for (const id of recipientIds) {
