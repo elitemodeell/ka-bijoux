@@ -30,12 +30,14 @@ assert.match(columns, /pair % 2 === 0 \? positionInPair : 1 - positionInPair/, "
 assert.match(columns, /\[0\.72, 0\.98, 1\.22, 0\.92, 1\.12, 0\.76\]/, "Masonry cards must have visibly tall, medium and compact frames");
 assert.match(productCard, /contentFit=\{preserveEntireImage \? "contain" : "cover"\}/, "Staggered cards must preserve the complete product artwork");
 assert.match(productCard, /onImageDimensions=\{updateImageDimensions\}/, "Photo dimensions must determine the card's natural ratio");
-assert.match(productCard, /styles\.priceRow[\s\S]*styles\.floatingCart/, "Circular add-to-cart action must sit beside the price");
-assert.match(productCard, /color: Colors\.primary/, "Card prices must use the KA Bijoux pink accent");
+assert.match(productCard, /floatingCart: \{ position: "absolute", right: 8, bottom: 8/, "Cart must sit in the lower image corner");
+assert.match(productCard, /knownRatio \? imageAspectRatio/, "Loaded photos must define their natural height without white bands");
+assert.match(productCard, /cents: \{ fontSize: 14/, "Prices must have smaller cents");
+assert.match(productCard, /color: "#171717"/, "Prices and titles must be black");
 assert.ok(!productCard.includes("addButtonText") && !productCard.includes("Comprar agora"), "Product cards must not show the wide buy CTA");
 assert.match(image, /cachePolicy="memory-disk"/, "Product photos must use the native image cache");
 assert.match(android, /newArchEnabled=true/, "FlashList v2 requires the app's enabled new architecture");
 assert.equal(appConfig.newArchEnabled, true, "New architecture must be explicit for both iOS and Android builds");
-assert.equal(appConfig.android.versionCode, 13, "Android versionCode must advance beyond the latest EAS build (12)");
+assert.equal(appConfig.android.versionCode, 14, "OTA must preserve the confirmed production Android versionCode");
 
 console.log("Mobile masonry: alturas visivelmente variadas, imagens integrais, favoritos e ação compacta aprovados.");

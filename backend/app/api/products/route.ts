@@ -3,6 +3,7 @@ import { isKaCatalogAsset, isOfficialCatalogPhoto, visibleCatalogPhotos } from "
 import { Prisma, ProductEnrichmentStatus, ProductImportSource, ProductPublicationStatus } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { catalogCardMetrics } from "@/lib/catalog-card-metrics";
 import { catalogSearchAlternatives, catalogSearchRank } from "@/lib/catalog-search";
 import { catalogPurchaseBlocked, catalogPurchaseModes, validateCatalogOptions } from "@/lib/catalog-purchase-mode";
 import { saleReadyProduct, variationsShareSkuInventory } from "@/lib/catalog-storefront-eligibility";
@@ -154,9 +155,10 @@ export async function GET(req: NextRequest) {
     if (search) dbProducts.sort((a, b) => catalogSearchRank(a, search) - catalogSearchRank(b, search));
     const total = dbProducts.length;
     const products = dbProducts.slice((page - 1) * pageSize, page * pageSize);
+    const metrics = await catalogCardMetrics(products.map((product) => product.id));
 
     const response = apiSuccess({
-      products,
+      products: products.map((product) => ({ ...product, description: null, cardMetrics: metrics.get(product.id) })),
       total,
       page,
       pageSize,

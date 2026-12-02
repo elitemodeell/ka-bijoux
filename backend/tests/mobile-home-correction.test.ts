@@ -302,7 +302,8 @@ describe("correção completa da Home mobile", () => {
     expect(productCard).toContain("ResilientProductImage");
     expect(resilientProductImage).toContain('cachePolicy="memory-disk"');
     expect(productCard).toContain("Esgotado");
-    expect(productCard).toContain("formatCurrency(displayPrice)");
+    expect(productCard).toContain("catalogPriceParts(displayPrice)");
+    expect(productCard).toContain("priceParts.fraction");
     expect(productCard).toContain("disabled={!isAvailable || cartAction !== null}");
     expect(resilientProductImage).toContain('contentFit={contentFit}');
     expect(productCard).toContain("product.badge");

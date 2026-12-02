@@ -3,6 +3,14 @@ const CONNECTORS = new Set(["a", "as", "com", "da", "das", "de", "do", "dos", "e
 const CANONICAL_TOKENS = new Map<string, string>([
   ["bluetooth", "Bluetooth"],
   ["iphone", "iPhone"],
+  ["ip", "iPhone"],
+  ["pro", "Pro"],
+  ["max", "Max"],
+  ["plus", "Plus"],
+  ["relogio", "Relógio"],
+  ["oculos", "Óculos"],
+  ["pelicula", "Película"],
+  ["plastico", "Plástico"],
   ["led", "LED"],
   ["make-up", "Make-Up"],
   ["cm", "cm"],
@@ -31,20 +39,36 @@ function titleCaseToken(token: string, index: number) {
 }
 
 /** Uses only information present in the official product name. */
-export function formatCatalogDisplayTitle(value: string) {
+export function formatCatalogDisplayTitle(value: string): string {
   const original = value.trim().replace(/\s+/g, " ");
   if (!original) return value;
+
+  // Presentation only: never replace the ERP name, SKU or option identity.
+  const parts = original.split(/\s*\|\s*/).filter(Boolean);
+  if (parts.length > 1) {
+    const phone = parts.find((part) => /^iphone\s+\d/i.test(part));
+    const silicone = parts.find((part) => /^silicone$/i.test(part));
+    if (phone && silicone) {
+      const extras = parts.filter((part) => part !== phone && part !== silicone);
+      const color = extras.filter((part) => !/^(?:fechada|aberta)$/i.test(part));
+      return `Capa de Silicone para ${formatCatalogDisplayTitle(phone)}${color.length ? ` – ${color.map(formatCatalogDisplayTitle).join(" · ")}` : ""}`;
+    }
+    return parts.map(formatCatalogDisplayTitle).join(" · ");
+  }
 
   const sourceLetters = original.match(/\p{L}/gu) ?? [];
   const isUppercase = sourceLetters.length >= 4 && original === original.toLocaleUpperCase("pt-BR");
 
   let normalized = original
+    .replace(/^(?:case|capinha)\s+(?=(?:ip(?:hone)?\s|galaxy\s|samsung\s))/i, "Capa para ")
     .replace(/\bp\s*\/\s*/gi, "para ")
+    .replace(/\bc\s*\/\s*/gi, "com ")
     .replace(/\b(\d+(?:[.,]\d+)?)\s*(ml|kg|g|cm|mm)\b/gi, (_, amount: string, unit: string) => `${amount} ${unit.toLocaleLowerCase("pt-BR")}`);
 
   if (isUppercase) normalized = normalized.split(" ").map(titleCaseToken).join(" ");
 
   normalized = normalized.replace(/\s+(\d+(?:[.,]\d+)?\s*(?:ml|kg|g|cm|mm))$/i, " · $1");
+  if (/^iphone\b/i.test(normalized)) return normalized.replace(/^iphone/i, "iPhone");
   return normalized.charAt(0).toLocaleUpperCase("pt-BR") + normalized.slice(1);
 }
 

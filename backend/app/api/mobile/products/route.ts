@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { catalogCardMetrics } from "@/lib/catalog-card-metrics";
 import { catalogSearchAlternatives, catalogSearchRank } from "@/lib/catalog-search";
 import { googlePlayProductWhere } from "@/lib/google-play-distribution";
 import { apiError, apiSuccess } from "@/lib/utils";
@@ -166,9 +167,10 @@ export async function GET(req: NextRequest) {
     if (search) eligible.sort((a, b) => catalogSearchRank(a, search) - catalogSearchRank(b, search));
     const total = eligible.length;
     const products = eligible.slice((page - 1) * pageSize, page * pageSize);
+    const metrics = await catalogCardMetrics(products.map((product) => product.id), true);
 
     const response = apiSuccess({
-      products,
+      products: products.map((product) => ({ ...product, description: null, cardMetrics: metrics.get(product.id) })),
       total,
       page,
       pageSize,

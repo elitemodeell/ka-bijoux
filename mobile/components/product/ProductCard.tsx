@@ -8,6 +8,7 @@ import { useAuthStore } from "@/stores/authStore";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ResilientProductImage } from "@/components/product/ResilientProductImage";
 import { formatCatalogDisplayTitle } from "@shared/product-display-title";
+import { catalogCardFacts, catalogPriceParts } from "@shared/product-presentation";
 
 type Variation = {
   id: string;
@@ -24,6 +25,8 @@ interface ProductCardProps {
     id: string;
     slug?: string | null;
     name: string;
+    brand?: string | null;
+    cardMetrics?: { rating: number; reviewCount: number; sold: number };
     price: number;
     promotionalPrice?: number | null;
     stock: number;
@@ -89,7 +92,10 @@ function ProductCardComponent({
   const imageAspectRatio = mainImageUrl
     ? measuredImage?.url === mainImageUrl ? measuredImage.ratio : productImageAspectRatios.get(mainImageUrl) ?? 1
     : 1;
-  const presentationAspectRatio = imageAspectRatioOverride ?? imageAspectRatio;
+  // Use the staggered frame only while dimensions are unknown. Once loaded, the
+  // photograph defines its own height: no crop and no artificial white bands.
+  const knownRatio = mainImageUrl ? measuredImage?.url === mainImageUrl || productImageAspectRatios.has(mainImageUrl) : false;
+  const presentationAspectRatio = knownRatio ? imageAspectRatio : imageAspectRatioOverride ?? imageAspectRatio;
   function updateImageDimensions(width: number, height: number) {
     if (!mainImageUrl || width <= 0 || height <= 0) return;
     const ratio = width / height;
@@ -109,6 +115,8 @@ function ProductCardComponent({
 
   const hasPromo = !!product.promotionalPrice && product.promotionalPrice < product.price;
   const displayPrice = hasPromo ? product.promotionalPrice! : product.price;
+  const priceParts = catalogPriceParts(displayPrice);
+  const facts = catalogCardFacts(product.name, product.brand);
   const discount = hasPromo
     ? Math.round(((product.price - product.promotionalPrice!) / product.price) * 100)
     : 0;
@@ -201,30 +209,34 @@ function ProductCardComponent({
             <Ionicons name={isFavorite ? "heart" : "heart-outline"} size={19} color={Colors.primary} />
           </TouchableOpacity>
         ) : null}
+        <TouchableOpacity
+          style={[styles.floatingCart, !isAvailable && styles.addButtonDisabled]}
+          onPress={(event) => { event.stopPropagation(); void handleCartAction(); }}
+          disabled={!isAvailable || cartAction !== null}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !isAvailable || cartAction !== null, busy: cartAction !== null }}
+          accessibilityLabel={`Adicionar ${product.name} ao carrinho`}
+        >
+          {cartAction === "add" ? <ActivityIndicator size="small" color="#fff" /> : <Ionicons name="cart-outline" size={20} color="#fff" />}
+        </TouchableOpacity>
       </View>
 
       {/* Informações */}
       <View style={[styles.info, compact && styles.compactInfo]}>
         <Text style={[styles.name, compact && styles.compactName, styles.homeText]} numberOfLines={2}>{formatCatalogDisplayTitle(product.name)}</Text>
+        {facts ? <Text style={styles.featureText} numberOfLines={1}>{facts}</Text> : null}
+        {product.cardMetrics && product.cardMetrics.reviewCount > 0 ? <View style={styles.socialProof}><Ionicons name="star" size={12} color="#b77900" /><Text style={styles.featureText}>{product.cardMetrics.rating.toFixed(1)} ({product.cardMetrics.reviewCount})</Text></View> : product.cardMetrics && product.cardMetrics.sold > 0 ? <Text style={styles.featureText}>{product.cardMetrics.sold} {product.cardMetrics.sold === 1 ? "vendido" : "vendidos"}</Text> : null}
+        {variations.length > 1 ? <Text style={styles.optionText} numberOfLines={1}>{variations.length} opções · escolha ao comprar</Text> : null}
 
         <View style={styles.priceRow}>
           <View style={styles.priceCopy}>
             {hasPromo && (
               <Text style={styles.originalPrice}>{formatCurrency(product.price)}</Text>
             )}
-            <Text style={[styles.price, compact && styles.compactPrice, hasPromo && styles.pricePromo, showFavorite && styles.homePrice]}>
-              {formatCurrency(displayPrice)}
+            <Text style={[styles.price, compact && styles.compactPrice]} accessibilityLabel={priceParts.full}>
+              <Text style={styles.currency}>R$ </Text>{priceParts.integer}<Text style={styles.cents}>,{priceParts.fraction}</Text>
             </Text>
           </View>
-          <TouchableOpacity
-            style={[styles.floatingCart, !isAvailable && styles.addButtonDisabled]}
-            onPress={(event) => { event.stopPropagation(); void handleCartAction(); }}
-            disabled={!isAvailable || cartAction !== null}
-            accessibilityRole="button"
-            accessibilityLabel={`Adicionar ${product.name} ao carrinho`}
-          >
-            {cartAction === "add" ? <ActivityIndicator size="small" color="#fff" /> : <Ionicons name="cart-outline" size={18} color="#fff" />}
-          </TouchableOpacity>
         </View>
       </View>
     </TouchableOpacity>
@@ -236,7 +248,7 @@ export const ProductCard = memo(ProductCardComponent);
 const styles = StyleSheet.create({
   card: {
     backgroundColor: "#fff",
-    borderRadius: 12,
+    borderRadius: 16,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: "#eee7eb",
     overflow: "hidden",
@@ -244,7 +256,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   compactCard: {
-    borderRadius: 8,
+    borderRadius: 14,
     shadowColor: "#000000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.04,
@@ -270,8 +282,8 @@ const styles = StyleSheet.create({
   badgeText: { color: "#fff", fontSize: 9, fontWeight: "700" },
   badgeSeal: { minHeight: 34, maxWidth: 64, borderRadius: 17, justifyContent: "center" },
   badgeSealText: { textAlign: "center", fontSize: 8, fontWeight: "900", textTransform: "uppercase" },
-  floatingCart: { width: 36, height: 36, borderRadius: 18, backgroundColor: Colors.primary, alignItems: "center", justifyContent: "center", ...Shadows.sm },
-  favoriteButton: { position: "absolute", right: 7, top: 7, width: 32, height: 32, borderRadius: 16, borderWidth: 1, borderColor: "rgba(255,255,255,0.85)", backgroundColor: "rgba(255,255,255,0.96)", alignItems: "center", justifyContent: "center", ...Shadows.sm },
+  floatingCart: { position: "absolute", right: 8, bottom: 8, width: 44, height: 44, borderRadius: 22, backgroundColor: "#FF4D6D", alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "#fff", ...Shadows.sm },
+  favoriteButton: { position: "absolute", right: 7, top: 7, width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: "rgba(255,255,255,0.85)", backgroundColor: "rgba(255,255,255,0.96)", alignItems: "center", justifyContent: "center", ...Shadows.sm },
   unavailableOverlay: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: "rgba(0,0,0,0.35)",
@@ -324,13 +336,18 @@ const styles = StyleSheet.create({
   compactInfo: { padding: 9, gap: 5 },
   name: {
     fontSize: 13,
-    color: Colors.textPrimary,
-    fontWeight: "500",
+    color: "#171717",
+    fontWeight: "700",
     lineHeight: 18,
     minHeight: 34,
   },
   compactName: { fontSize: 12, lineHeight: 16, minHeight: 32, fontWeight: "700" },
   homeText: { fontFamily: "Inter" },
+  featureText: { fontSize: 11, lineHeight: 16, color: "#52525b" },
+  socialProof: { flexDirection: "row", alignItems: "center", gap: 4 },
+  optionText: { fontSize: 10, lineHeight: 14, color: "#71717a" },
+  currency: { fontSize: 12, fontWeight: "600" },
+  cents: { fontSize: 14, fontWeight: "700" },
   colorHint: {
     fontSize: 10,
     color: Colors.primary,
@@ -350,11 +367,11 @@ const styles = StyleSheet.create({
     textDecorationLine: "line-through",
   },
   price: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: Colors.primary,
+    fontSize: 24,
+    fontWeight: "800",
+    color: "#171717",
   },
-  compactPrice: { fontSize: 17, fontWeight: "800" },
+  compactPrice: { fontSize: 23, fontWeight: "800" },
   homePrice: { color: Colors.primary, fontFamily: "Inter", fontWeight: "700" },
   pricePromo: { color: Colors.primary },
   addButtonDisabled: { backgroundColor: Colors.textLight },

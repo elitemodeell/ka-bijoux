@@ -20,6 +20,8 @@ import { MasonryColumns, masonryImageAspectRatio } from "@/components/product/Ma
 import { useProductFavorites } from "@/hooks/useProductFavorites";
 import { ProductImageGallery } from "@/components/product/ProductImageGallery";
 import { ResilientProductImage } from "@/components/product/ResilientProductImage";
+import { formatCatalogDisplayTitle } from "@shared/product-display-title";
+import { catalogDescriptionBlocks, catalogPriceParts } from "@shared/product-presentation";
 
 const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? "https://kabijoux.com.br";
 function resolveUrl(url?: string | null, version?: string | null): string | null {
@@ -662,6 +664,8 @@ export default function ProdutoScreen() {
   );
 
   const description = publicText(product.description);
+  const descriptionBlocks = catalogDescriptionBlocks(description);
+  const priceParts = catalogPriceParts(price);
   const benefits = publicText(product.benefits);
   const howToUse = publicText(product.howToUse);
   const material = publicText(product.composition);
@@ -762,7 +766,7 @@ export default function ProdutoScreen() {
           </View>
 
           <Text style={styles.category}>{product.category.name}</Text>
-          <Text style={styles.name}>{product.name}</Text>
+          <Text style={styles.name}>{formatCatalogDisplayTitle(product.name)}</Text>
 
           {/* Rating summary */}
           <View style={styles.ratingRow}>
@@ -792,7 +796,9 @@ export default function ProdutoScreen() {
                 </View>
               </View>
             )}
-            <Text style={styles.price}>{formatCurrency(price)}</Text>
+            <Text style={styles.price} accessibilityLabel={priceParts.full}>
+              <Text style={styles.priceCurrency}>R$ </Text>{priceParts.integer}<Text style={styles.priceCents}>,{priceParts.fraction}</Text>
+            </Text>
             <Text style={styles.installmentText}>Pagamento seguro via Pix</Text>
             <Text style={styles.availabilityText}>
               {(matrix || product.variations.length > 1) && !activeVariation ? "Selecione uma opção para consultar a disponibilidade" : activeStock > 0 && isAvailable ? "Em estoque" : "Indisponível"}
@@ -822,8 +828,8 @@ export default function ProdutoScreen() {
         <View style={styles.cardSection}>
           <SectionLabel label="Descrição" />
           <View style={styles.card}>
-            {description
-              ? <Text style={styles.bodyText}>{description}</Text>
+            {descriptionBlocks.length
+              ? descriptionBlocks.map((block, index) => <Text key={index} style={[styles.bodyText, { marginBottom: 10 }]}>{block.bullet ? "• " : ""}{block.text}</Text>)
               : <Text style={styles.emptyText}>Descrição não disponível.</Text>
             }
             {benefits && (
@@ -1071,13 +1077,15 @@ const styles = StyleSheet.create({
   ratingCount: { fontSize: FontSizes.xs, fontWeight: "600", color: Colors.textMuted },
 
   // Price box
-  priceBox: { marginTop: 16, borderRadius: BorderRadius.xl, borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.pinkPale, padding: Spacing.base },
+  priceBox: { marginTop: 16, borderRadius: BorderRadius.xl, borderWidth: 1, borderColor: "#eee7eb", backgroundColor: "#fafafa", padding: Spacing.base },
   priceBoxLabel: { fontSize: 11, fontWeight: "900", textTransform: "uppercase", letterSpacing: 1.5, color: "#8b5c6d" },
   priceBoxPromoRow: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 6 },
   originalPrice: { fontSize: FontSizes.sm, color: Colors.textMuted, textDecorationLine: "line-through" },
   discountPill: { backgroundColor: "#17070C", borderRadius: BorderRadius.full, paddingHorizontal: 8, paddingVertical: 3 },
   discountPillText: { color: "#fff", fontSize: 11, fontWeight: "900" },
-  price: { fontSize: 34, fontWeight: "900", color: Colors.primary, lineHeight: 40, marginTop: 4 },
+  price: { fontSize: 36, fontWeight: "800", color: "#171717", lineHeight: 44, marginTop: 4 },
+  priceCurrency: { fontSize: 18, fontWeight: "600" },
+  priceCents: { fontSize: 21, fontWeight: "700" },
   installmentText: { fontSize: FontSizes.sm, color: Colors.textSecondary, fontWeight: "600", marginTop: 4 },
 
   // Variations

@@ -11,6 +11,8 @@ import ProductCard from "@/components/loja/ProductCard";
 import MasonryProductGrid from "@/components/loja/MasonryProductGrid";
 import ProductVariantImage from "@/components/loja/ProductVariantImage";
 import { catalogAttributeChoices, catalogOptionLabel, catalogOptionMatrix, catalogSelectionPhoto, chooseCatalogAttribute, resolveCatalogCombination } from "@shared/catalog-options";
+import { formatCatalogDisplayTitle } from "@shared/product-display-title";
+import { catalogDescriptionBlocks, catalogPriceParts } from "@shared/product-presentation";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -143,6 +145,7 @@ export default function ProductDetailPage({ product, subcategoryName }: Props) {
   useEffect(() => { setImageError(false); }, [imageUrl]);
   const promotionalPrice = getValidPromotionalPrice(product.price, product.promotionalPrice);
   const finalPrice = (promotionalPrice ?? product.price) + (selectedVariant?.priceModifier ?? 0);
+  const priceParts = catalogPriceParts(finalPrice);
   const discountPct = getDiscountPercentage({ originalPrice: product.price, currentPrice: promotionalPrice });
 
   const categoryName = product.categoryName ?? "KA Bijoux";
@@ -153,8 +156,8 @@ export default function ProductDetailPage({ product, subcategoryName }: Props) {
   const isAdult = product.isAdult ?? isAdultProduct(categorySlug, product.subcategorySlug, productSubcategoryName, product.name);
   const publicBrand = publicText(product.brand);
 
-  const description = buildCommercialDescription(product, productSubcategoryName || categoryName, isAdult);
-  const howToUse = publicText(product.howToUse) || buildSafeUsage(product.name, isAdult);
+  const description = publicText(product.longDescription) || publicText(product.shortDescription) || "";
+  const howToUse = publicText(product.howToUse);
   const benefits = publicText(product.benefits);
   const material = publicText(product.composition);
   const care = publicText(product.careInstructions);
@@ -168,7 +171,6 @@ export default function ProductDetailPage({ product, subcategoryName }: Props) {
     `Categoria: ${productSubcategoryName || categoryName}`,
     ...(publicBrand ? [`Marca: ${publicBrand}`] : []),
     ...(product.assortedColors ? ["Cor enviada conforme disponibilidade."] : color ? [`Cor: ${color}`] : []),
-    ...(product.weight ? [`Peso: ${product.weight} kg`] : []),
     ...(product.details ?? []),
     ...(isAdult ? ["Uso: Adulto (18+)"] : []),
     ...(purpose ? [`Finalidade: ${purpose}`] : []),
@@ -447,7 +449,7 @@ export default function ProductDetailPage({ product, subcategoryName }: Props) {
                 </div>
 
                 <h1 className="text-2xl font-black leading-tight tracking-tight text-gray-950 sm:text-[29px]">
-                  {product.name}
+                  {formatCatalogDisplayTitle(product.name)}
                 </h1>
 
                 <div className="mt-5 overflow-hidden rounded-[24px] border border-pink-100 bg-gradient-to-br from-white via-[#fff7fa] to-[#fff0f6] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
@@ -461,7 +463,7 @@ export default function ProductDetailPage({ product, subcategoryName }: Props) {
                     </div>
                   ) : null}
                   <div className="mt-1 flex items-end gap-2">
-                    <span className="text-[34px] font-black leading-none text-pink-600">{fmt(finalPrice)}</span>
+                    <span className="text-[38px] font-extrabold leading-none tracking-tight text-zinc-950" aria-label={priceParts.full}><span className="text-lg font-semibold">R$ </span>{priceParts.integer}<span className="text-xl">,{priceParts.fraction}</span></span>
                   </div>
                   <p className="mt-2 text-sm font-semibold text-gray-600">Pagamento seguro via Pix</p>
                   <p className="mt-2 text-sm font-semibold text-gray-600">{(matrix || variations.length > 1) && !selectedVariant ? "Selecione uma opção para consultar a disponibilidade" : available ? "Em estoque" : "Indisponível"}</p>
@@ -560,7 +562,7 @@ export default function ProductDetailPage({ product, subcategoryName }: Props) {
         <div className="mx-auto max-w-lg">
           <div className="mb-2 flex items-center justify-between">
             <div className="flex items-baseline gap-2">
-              <span className="text-xl font-black text-pink-600">{fmt(finalPrice)}</span>
+              <span className="text-2xl font-extrabold text-zinc-950" aria-label={priceParts.full}><span className="text-xs">R$ </span>{priceParts.integer}<span className="text-sm">,{priceParts.fraction}</span></span>
               {promotionalPrice && <span className="text-xs font-semibold text-gray-400 line-through">{fmt(product.price)}</span>}
             </div>
             {discountPct && (
@@ -671,7 +673,7 @@ function DescriptionTab({ description, benefits }: { description: string; benefi
   return (
     <div className="rounded-[30px] border border-pink-100 bg-white p-5 shadow-[0_20px_50px_rgba(23,7,12,0.06)] sm:p-6">
       <SectionHeader label="Descrição" />
-      <RichText value={description} />
+      {description ? <div className="space-y-3 text-sm leading-7 text-zinc-700">{catalogDescriptionBlocks(description).map((block, index) => <p key={index}>{block.bullet ? "• " : ""}{block.text}</p>)}</div> : <p className="text-sm text-zinc-500">Confira as características cadastradas abaixo.</p>}
       {benefits && (
         <div className="mt-5 border-t border-pink-100 pt-5">
           <p className="mb-3 text-sm font-black text-gray-900">Benefícios</p>

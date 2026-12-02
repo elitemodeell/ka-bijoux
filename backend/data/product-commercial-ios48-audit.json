@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-02",
+  "source": "Codemagic API, actual remote KABijoux.ipa inspected in memory without extraction",
+  "codemagicBuildId": "6b0f5d3c04a3c447db4a0838",
+  "workflow": "ka-bijoux-ios-release",
+  "sourceCommit": "a6f7d6412882f5ac94e44e3b6b307d259ea61a4e",
+  "ipaSha256": "2ca22b4d1171f03d2026d352369e309e5e8858506df665bd1fae67cb416bd37c",
+  "bundleIdentifier": "com.kabijoux.app",
+  "version": "1.1.2",
+  "buildNumber": "48",
+  "expoPlistPath": "Payload/KABijoux.app/Expo.plist",
+  "EXUpdatesEnabled": true,
+  "EXUpdatesURL": "https://u.expo.dev/0d5ab81a-3a19-47f3-96e6-90d8e2767e93",
+  "EXUpdatesRuntimeVersion": "1.0.0",
+  "EXUpdatesRequestHeaders": null,
+  "expo-channel-name": null,
+  "headerFinding": "Both keys absent from the actual native plist; current app.json is not binary evidence",
+  "appleDistributionTask": { "status": "finished", "finishedAt": "2026-12-02T00:06:20.546000+00:00" },
+  "appStoreConnectDirectRead": "Attempted; configured local P8 file is missing. Current Apple review status not independently verified.",
+  "iosOta": "NOT_PUBLISHED: production channel routing is not proven for the submitted binary",
+  "nativeBuildStarted": false,
+  "submissionChanged": false
+}
