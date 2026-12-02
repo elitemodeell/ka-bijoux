@@ -107,7 +107,7 @@ export default function PedidoDetailPage() {
                 <div key={item.id} className="flex flex-wrap items-center gap-3 py-2 border-b border-gray-50 last:border-0">
                   <div className="w-12 h-12 bg-pink-50 rounded-xl flex items-center justify-center text-pink-300 text-lg flex-shrink-0">
                     {item.productImage ? (
-                      <img src={item.productImage} alt={item.productName} className="w-full h-full object-cover rounded-xl" />
+                      <img src={item.productImage} alt={item.productName} width={48} height={48} loading="lazy" decoding="async" className="w-full h-full object-cover rounded-xl" />
                     ) : <AdminIcon name="product" />}
                   </div>
                   <div className="min-w-0 flex-1">
