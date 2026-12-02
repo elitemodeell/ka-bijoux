@@ -16,6 +16,34 @@ beforeEach(() => {
   m.hash.mockResolvedValue("chosen-password-hash"); m.email.mockResolvedValue({ ok: true, providerId: "provider-id" });
 });
 describe("individual mailbox confirmation", () => {
+  it.each(["EMPLOYEE", "MANAGER"])("automatically includes permanent access and bookmark advice in %s invitations", async role => {
+    m.find.mockResolvedValue({ ...account, role });
+    await sendVerification("staff", "INVITE");
+    expect(m.email).toHaveBeenCalledOnce();
+    const mail = m.email.mock.calls[0][0];
+    for (const content of [mail.text, mail.html]) {
+      expect(content).toContain("Seu endereço permanente de acesso ao painel administrativo:");
+      expect(content).toContain("https://kabijoux.com.br/admin/login");
+      expect(content).toContain("favoritos do celular ou computador");
+    }
+    expect(mail.html).toContain('href="https://kabijoux.com.br/admin/login"');
+    expect(mail.html).toContain("Confirmar e-mail e criar senha");
+    expect(mail.text).toContain("Link de uso único, válido por 24 horas");
+    expect(mail.html).toMatch(/#token=[A-Za-z0-9_-]{43}&kind=INVITE/);
+  });
+  it("never includes the permanent administrative login or bookmark advice in commercial mailbox confirmation emails", async () => {
+    await sendVerification("recipient", "RECIPIENT");
+    const mail = m.email.mock.calls[0][0];
+    expect(mail.html).not.toContain('href="https://kabijoux.com.br/admin/login"');
+    for (const content of [mail.text, mail.html]) {
+      expect(content).not.toContain("Seu endereço permanente");
+      expect(content).not.toContain("favoritos");
+      expect(content).not.toMatch(/https:\/\/kabijoux\.com\.br\/admin\/login(?:[\s"<]|$)/);
+      expect(content).toContain("Isso não cria conta nem dá acesso ao painel.");
+    }
+    expect(mail.html).toMatch(/#token=[A-Za-z0-9_-]{43}&kind=RECIPIENT/);
+    expect(m.find).not.toHaveBeenCalled();
+  });
   it("emails a 24-hour fragment token and stores only its hash bound to session version", async () => {
     const before = Date.now(); await sendVerification("staff", "INVITE");
     const mail = m.email.mock.calls[0][0], stored = m.update.mock.calls[0][0];
