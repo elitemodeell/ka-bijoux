@@ -2,17 +2,17 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { publicStoryGroupWhere } from "@/lib/stories";
-import { isValidStoreVisitorId } from "@/lib/store-likes";
 import { STORY_CATEGORY_LABELS } from "@/types/stories";
 
 const root = path.resolve(process.cwd(), "..");
 const source = (relativePath: string) => readFileSync(path.join(root, relativePath), "utf8");
 
 describe("Stories e curtida da loja", () => {
-  it("aceita somente um identificador persistente em formato UUID", () => {
-    expect(isValidStoreVisitorId("4e93cc1c-76a0-4ae7-9bc1-9b40522c716b")).toBe(true);
-    expect(isValidStoreVisitorId("cliente@example.com")).toBe(false);
-    expect(isValidStoreVisitorId("not-a-uuid")).toBe(false);
+  it("exige conta autenticada para alterar o amor pela KA", () => {
+    const route = source("backend/app/api/store-likes/route.ts");
+    expect(route).toContain('if (!customer) return apiError("Entre na sua conta para deixar seu amor pela KA.", 401)');
+    expect(route).toContain("setStoreLike(customer.id, input.liked)");
+    expect(route).not.toContain("setStoreLike(input.visitorId");
   });
 
   it("expira Stories e exige confirmação para conteúdo de clientes", () => {
@@ -65,5 +65,16 @@ describe("Stories e curtida da loja", () => {
     expect(migration).toContain("CREATE TABLE \"store_likes\"");
     expect(migration).toContain("CREATE UNIQUE INDEX \"store_likes_customerId_key\"");
     expect(source("backend/components/loja/StoreLoveButton.tsx")).toContain("count === null ? \"—\"");
+  });
+
+  it("mostra o convite de autenticação solicitado no aplicativo sem alterar o contador", () => {
+    const mobile = source("mobile/app/(tabs)/index.tsx");
+    expect(mobile).toContain("Deixe seu amor pela KA! ❤️");
+    expect(mobile).toContain("Entre na sua conta ou cadastre-se para demonstrar seu carinho pela KA Bijoux.");
+    expect(mobile).toContain("Criar minha conta");
+    expect(mobile).toContain("Já tenho conta");
+    expect(mobile).toContain("Agora não");
+    expect(mobile).toContain('openAuth("/(auth)/cadastro")');
+    expect(mobile).toContain('openAuth("/(auth)/login")');
   });
 });

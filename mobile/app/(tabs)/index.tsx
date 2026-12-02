@@ -26,7 +26,6 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useFocusEffect, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useVideoPlayer, VideoView } from "expo-video";
-import * as Crypto from "expo-crypto";
 import * as Haptics from "expo-haptics";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
@@ -49,7 +48,6 @@ import type {
 
 const SITE = process.env.EXPO_PUBLIC_API_URL ?? "https://kabijoux.com.br";
 const CACHE_KEY = "ka-mobile-home-v3";
-const STORE_LOVE_VISITOR_KEY = "ka-store-love-visitor-v1";
 const HIDDEN_HOME_STORY_SHORTCUTS = new Set([
   "story-novidades",
   "story-promocoes",
@@ -183,11 +181,12 @@ function Header({ itemCount, favoriteCount, theme, onNavigate }: {
 }
 
 function StoreLoveButton() {
+  const router = useRouter();
   const customer = useAuthStore((state) => state.customer);
-  const [visitorId, setVisitorId] = useState<string | null>(null);
   const [count, setCount] = useState<number | null>(null);
   const [liked, setLiked] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [loginPromptVisible, setLoginPromptVisible] = useState(false);
   const scale = useRef(new Animated.Value(1)).current;
   const countLabel = count === null
     ? "Carregando…"
@@ -199,14 +198,7 @@ function StoreLoveButton() {
     let active = true;
     void (async () => {
       try {
-        let id = await AsyncStorage.getItem(STORE_LOVE_VISITOR_KEY);
-        if (!id) {
-          id = Crypto.randomUUID();
-          await AsyncStorage.setItem(STORE_LOVE_VISITOR_KEY, id);
-        }
-        if (!active) return;
-        setVisitorId(id);
-        const response = await storeLikesApi.get(id);
+        const response = await storeLikesApi.get();
         if (active) {
           setCount(response.data.data.count);
           setLiked(response.data.data.liked);
@@ -219,7 +211,11 @@ function StoreLoveButton() {
   }, [customer?.id]);
 
   const toggle = async () => {
-    if (!visitorId || count === null || saving) return;
+    if (count === null || saving) return;
+    if (!customer) {
+      setLoginPromptVisible(true);
+      return;
+    }
     const previous = { liked, count };
     const next = !liked;
     setSaving(true);
@@ -231,7 +227,7 @@ function StoreLoveButton() {
       Animated.spring(scale, { toValue: 1, useNativeDriver: true, speed: 28 }),
     ]).start();
     try {
-      const response = await storeLikesApi.set(visitorId, next);
+      const response = await storeLikesApi.set(next);
       setCount(response.data.data.count);
       setLiked(response.data.data.liked);
     } catch {
@@ -243,8 +239,13 @@ function StoreLoveButton() {
     }
   };
 
-  return (
-    <TouchableOpacity onPress={() => void toggle()} disabled={!visitorId || count === null || saving}
+  const openAuth = (route: "/(auth)/cadastro" | "/(auth)/login") => {
+    setLoginPromptVisible(false);
+    router.push(route);
+  };
+
+  return <>
+    <TouchableOpacity onPress={() => void toggle()} disabled={count === null || saving}
       accessibilityRole="button" accessibilityState={{ selected: liked, disabled: saving || count === null }}
       accessibilityLabel={liked ? `Amor enviado! ${countLabel}. Toque para retirar a curtida.` : `Deixe seu amor. ${countLabel}.`}
       style={styles.storeLove}>
@@ -258,7 +259,29 @@ function StoreLoveButton() {
         <Text numberOfLines={1} style={styles.storeLoveCountText}>{countLabel}</Text>
       </View>
     </TouchableOpacity>
-  );
+    <Modal transparent visible={loginPromptVisible} animationType="fade" onRequestClose={() => setLoginPromptVisible(false)}>
+      <View style={styles.storeLovePromptBackdrop}>
+        <View style={styles.storeLovePromptCard}>
+          <View style={styles.storeLovePromptIcon}>
+            <Ionicons name="heart" size={31} color={Colors.primary} />
+          </View>
+          <Text style={styles.storeLovePromptTitle}>Deixe seu amor pela KA! ❤️</Text>
+          <Text style={styles.storeLovePromptText}>Entre na sua conta ou cadastre-se para demonstrar seu carinho pela KA Bijoux.</Text>
+          <TouchableOpacity style={styles.storeLovePromptPrimary} onPress={() => openAuth("/(auth)/cadastro")} accessibilityRole="button">
+            <LinearGradient colors={[Colors.primary, "#d63067"]} style={styles.storeLovePromptPrimaryFill}>
+              <Text style={styles.storeLovePromptPrimaryText}>Criar minha conta</Text>
+            </LinearGradient>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.storeLovePromptSecondary} onPress={() => openAuth("/(auth)/login")} accessibilityRole="button">
+            <Text style={styles.storeLovePromptSecondaryText}>Já tenho conta</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.storeLovePromptLater} onPress={() => setLoginPromptVisible(false)} accessibilityRole="button">
+            <Text style={styles.storeLovePromptLaterText}>Agora não</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </Modal>
+  </>;
 }
 
 function HeroCarousel({ banners, onNavigate }: { banners: HomeBanner[]; onNavigate: (href: string) => void }) {
@@ -983,6 +1006,18 @@ const styles = StyleSheet.create({
   storeLoveCopy: { flexShrink: 1, minWidth: 0, justifyContent: "center" },
   storeLoveLabel: { color: Colors.primary, fontSize: 10, lineHeight: 13, fontWeight: "800" },
   storeLoveCountText: { color: "#75495b", fontSize: 8, lineHeight: 10, fontWeight: "600", fontVariant: ["tabular-nums"] },
+  storeLovePromptBackdrop: { flex: 1, alignItems: "center", justifyContent: "center", padding: 24, backgroundColor: "rgba(45, 9, 24, 0.62)" },
+  storeLovePromptCard: { width: "100%", maxWidth: 360, alignItems: "center", borderRadius: 28, borderWidth: 1, borderColor: "#f8cfdd", paddingHorizontal: 24, paddingTop: 28, paddingBottom: 20, backgroundColor: "#fff9fb", ...Shadows.md },
+  storeLovePromptIcon: { width: 62, height: 62, borderRadius: 31, alignItems: "center", justifyContent: "center", backgroundColor: "#fce5ee", borderWidth: 1, borderColor: "#f7bfd2" },
+  storeLovePromptTitle: { marginTop: 16, color: "#721932", fontFamily: "PlayfairDisplay", fontSize: 22, lineHeight: 28, fontWeight: "800", textAlign: "center" },
+  storeLovePromptText: { marginTop: 9, marginBottom: 20, color: "#6b535c", fontSize: 13, lineHeight: 20, textAlign: "center" },
+  storeLovePromptPrimary: { width: "100%", borderRadius: 18, overflow: "hidden", ...Shadows.sm },
+  storeLovePromptPrimaryFill: { minHeight: 48, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
+  storeLovePromptPrimaryText: { color: "#fff", fontSize: 14, fontWeight: "800" },
+  storeLovePromptSecondary: { width: "100%", minHeight: 46, marginTop: 10, alignItems: "center", justifyContent: "center", borderRadius: 18, borderWidth: 1, borderColor: "#e9a9be", backgroundColor: "#fff" },
+  storeLovePromptSecondaryText: { color: Colors.primary, fontSize: 14, fontWeight: "800" },
+  storeLovePromptLater: { minHeight: 42, marginTop: 4, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
+  storeLovePromptLaterText: { color: "#806a73", fontSize: 13, fontWeight: "700" },
   eyebrow: { color: Colors.primary, fontSize: 10, fontWeight: "900", letterSpacing: 1.5, marginBottom: 4 },
   sectionHeading: { color: "#6e1430", fontSize: 23, lineHeight: 28, fontFamily: "PlayfairDisplay" },
   storyList: { paddingTop: 7, paddingBottom: 1, flexDirection: "row", justifyContent: "space-between", gap: 4 },

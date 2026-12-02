@@ -2,26 +2,26 @@ import { NextRequest } from "next/server";
 import { z } from "zod";
 import { getCustomerFromRequest } from "@/lib/auth";
 import { RATE_LIMITS, rateLimit } from "@/lib/ratelimit";
-import { isValidStoreVisitorId, setStoreLike, storeLikeState } from "@/lib/store-likes";
+import { setStoreLike, storeLikeState } from "@/lib/store-likes";
 import { apiError, apiSuccess } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 const updateSchema = z.object({
-  visitorId: z.string().uuid(),
   liked: z.boolean(),
+  // Aceito temporariamente para compatibilidade com binários anteriores.
+  // O identificador anônimo é ignorado e nunca autoriza uma mutação.
+  visitorId: z.string().uuid().optional(),
 }).strict();
 
 export async function GET(req: NextRequest) {
   try {
-    const visitorId = req.headers.get("x-ka-store-visitor");
-    if (visitorId && !isValidStoreVisitorId(visitorId)) return apiError("Identificador inválido.", 422);
     const customer = await getCustomerFromRequest(req);
-    const limited = await rateLimit(req, RATE_LIMITS.storeLike, customer?.id ?? visitorId ?? undefined);
+    const limited = await rateLimit(req, RATE_LIMITS.storeLike, customer?.id);
     if (limited) return limited;
     const ipLimited = await rateLimit(req, RATE_LIMITS.storeLikeIp);
     if (ipLimited) return ipLimited;
-    const state = await storeLikeState(visitorId, customer?.id ?? null);
+    const state = await storeLikeState(customer?.id ?? null);
     const response = apiSuccess(state);
     response.headers.set("Cache-Control", "no-store");
     return response;
@@ -32,13 +32,14 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const input = updateSchema.parse(await req.json());
     const customer = await getCustomerFromRequest(req);
-    const limited = await rateLimit(req, RATE_LIMITS.storeLike, customer?.id ?? input.visitorId);
+    if (!customer) return apiError("Entre na sua conta para deixar seu amor pela KA.", 401);
+    const input = updateSchema.parse(await req.json());
+    const limited = await rateLimit(req, RATE_LIMITS.storeLike, customer.id);
     if (limited) return limited;
     const ipLimited = await rateLimit(req, RATE_LIMITS.storeLikeIp);
     if (ipLimited) return ipLimited;
-    const state = await setStoreLike(input.visitorId, customer?.id ?? null, input.liked);
+    const state = await setStoreLike(customer.id, input.liked);
     const response = apiSuccess({ count: state.count, liked: state.liked });
     response.headers.set("Cache-Control", "no-store");
     return response;

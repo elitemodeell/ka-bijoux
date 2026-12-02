@@ -298,8 +298,8 @@ export const homeApi = {
 };
 
 export const storeLikesApi = {
-  get: (visitorId: string) => api.get("/api/store-likes", { headers: { "x-ka-store-visitor": visitorId } }),
-  set: (visitorId: string, liked: boolean) => api.post("/api/store-likes", { visitorId, liked }),
+  get: () => api.get("/api/store-likes"),
+  set: (liked: boolean) => api.post("/api/store-likes", { liked }),
 };
 
 export const favoritesApi = {
