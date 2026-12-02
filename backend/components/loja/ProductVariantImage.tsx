@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type { CSSProperties, SyntheticEvent } from "react";
+import { useState } from "react";
 
 type Crop = {
   color: string;
@@ -46,6 +47,8 @@ export default function ProductVariantImage({
   disableCrop = false,
 }: Props) {
   const crop = disableCrop ? null : getColorCrop(src, sku, productName);
+  const [originalFallback, setOriginalFallback] = useState<string | null>(null);
+  const useOriginal = originalFallback === src;
 
   return (
     <span
@@ -63,8 +66,16 @@ export default function ProductVariantImage({
         // IP privado. No ambiente local desta máquina o DNS do Storage passa por
         // NAT64; deixar o navegador buscar a imagem evita afrouxar a proteção do
         // servidor e mantém AVIF/WebP e cache normalmente em produção.
-        unoptimized={process.env.NODE_ENV === "development"}
-        onError={onError}
+        unoptimized={process.env.NODE_ENV === "development" || useOriginal}
+        onError={(event) => {
+          // Optimizer quota/outages must not turn a verified catalog photo into
+          // an empty gallery. Retry exactly the same official source, once.
+          if (process.env.NODE_ENV !== "development" && !useOriginal) {
+            setOriginalFallback(src);
+            return;
+          }
+          onError?.(event);
+        }}
         className={crop ? "absolute max-w-none" : `${imageClassName.includes("h-auto") ? "" : "h-full"} w-full ${imageClassName}`}
         style={crop ? cropStyle(crop) : undefined}
       />
