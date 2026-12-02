@@ -84,7 +84,7 @@ export default async function PedidosPage({
               <tr>
                 <th className="text-left py-3 px-4 text-gray-500 font-medium">Pedido</th>
                 <th className="text-left py-3 px-4 text-gray-500 font-medium">Cliente</th>
-                <th className="text-left py-3 px-4 text-gray-500 font-medium">Total</th>
+                {values && <th className="text-left py-3 px-4 text-gray-500 font-medium">Total</th>}
                 <th className="text-left py-3 px-4 text-gray-500 font-medium">Entrega</th>
                 <th className="text-left py-3 px-4 text-gray-500 font-medium">Status</th>
                 <th className="text-left py-3 px-4 text-gray-500 font-medium">Data</th>
@@ -102,7 +102,7 @@ export default async function PedidosPage({
                     <p className="font-medium text-gray-800">{order.customer.name}</p>
                     {contact && <p className="text-xs text-gray-400">{order.customer.email}</p>}
                   </td>
-                  <td data-label="Total" className="py-3 px-4 font-semibold">{values ? formatCurrency(order.total) : "Restrito"}</td>
+                  {values && <td data-label="Total" className="py-3 px-4 font-semibold">{formatCurrency(order.total)}</td>}
                   <td data-label="Entrega" className="py-3 px-4 text-xs text-gray-600">{shippingLabel[order.shippingType]}</td>
                   <td data-label="Status" className="py-3 px-4"><OrderStatusBadge status={order.status} /></td>
                   <td data-label="Data" className="py-3 px-4 text-gray-400 text-xs">

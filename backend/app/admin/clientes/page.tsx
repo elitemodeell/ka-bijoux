@@ -52,7 +52,7 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
       />
 
       {/* Resumo */}
-      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className={`mb-6 grid grid-cols-1 gap-4 ${values ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
         <div className="card">
           <p className="text-sm text-gray-500">Total de clientes</p>
           <p className="mt-1 text-2xl font-black text-gray-900">{total}</p>
@@ -63,12 +63,12 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
             {withOrders}
           </p>
         </div>
-        <div className="card">
+        {values && <div className="card">
           <p className="text-sm text-gray-500">Receita total (pagos)</p>
           <p className="mt-1 text-2xl font-black text-green-600">
             {values ? fmt(totalRevenue?._sum.amount ?? 0) : "Restrito"}
           </p>
-        </div>
+        </div>}
       </div>
 
       <form action="/admin/clientes" className="mb-4 flex gap-2"><input className="input-field" name="q" aria-label="Pesquisar clientes" defaultValue={q} placeholder="Nome ou e-mail" /><button className="btn-secondary">Pesquisar</button></form>

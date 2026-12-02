@@ -77,7 +77,7 @@ export default async function ProdutosPage({ searchParams }: { searchParams: Pro
                 <th className="text-left py-3 px-4 text-gray-500 font-medium">Estoque</th>
                 <th className="text-left py-3 px-4 text-gray-500 font-medium">Status</th>
                 <th className="text-left py-3 px-4 text-gray-500 font-medium">Revisão</th>
-                <th className="py-3 px-4"></th>
+                {canManage && <th className="py-3 px-4"><span className="sr-only">Ações</span></th>}
               </tr>
             </thead>
             <tbody>
@@ -145,11 +145,11 @@ export default async function ProdutosPage({ searchParams }: { searchParams: Pro
                       </p>
                     )}
                   </td>
-                  <td data-label="Ações" className="py-3 px-4">
-                    {canManage && <Link href={`/admin/produtos/${product.id}`} className="inline-flex min-h-11 items-center text-xs font-medium text-pink-500 hover:text-pink-600">
+                  {canManage && <td data-label="Ações" className="py-3 px-4">
+                    <Link href={`/admin/produtos/${product.id}`} className="inline-flex min-h-11 items-center text-xs font-medium text-pink-500 hover:text-pink-600">
                       Editar →
-                    </Link>}
-                  </td>
+                    </Link>
+                  </td>}
                 </tr>
               ))}
             </tbody>

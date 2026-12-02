@@ -56,7 +56,7 @@ export default async function EstoquePage({ searchParams }: { searchParams: Prom
               <th className="text-center py-3 px-4 text-gray-500 font-medium">Estoque Atual</th>
               <th className="text-center py-3 px-4 text-gray-500 font-medium">Mínimo</th>
               <th className="text-center py-3 px-4 text-gray-500 font-medium">Situação</th>
-              <th className="py-3 px-4"></th>
+              {canManage && <th className="py-3 px-4"><span className="sr-only">Ações</span></th>}
             </tr>
           </thead>
           <tbody>
@@ -82,11 +82,11 @@ export default async function EstoquePage({ searchParams }: { searchParams: Prom
                       <span className="badge-status bg-green-100 text-green-700">Normal</span>
                     )}
                   </td>
-                  <td data-label="Ações" className="py-3 px-4">
-                    {canManage && <Link href={`/admin/produtos/${product.id}`} className="inline-flex min-h-11 items-center text-xs font-medium text-pink-500 hover:text-pink-600">
+                  {canManage && <td data-label="Ações" className="py-3 px-4">
+                    <Link href={`/admin/produtos/${product.id}`} className="inline-flex min-h-11 items-center text-xs font-medium text-pink-500 hover:text-pink-600">
                       Editar →
-                    </Link>}
-                  </td>
+                    </Link>
+                  </td>}
                 </tr>
               );
             })}
