@@ -1,6 +1,8 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from "@/lib/prisma";
-import Link from "next/link";
+import Link from "@/components/admin/AdminLink";
+import AdminIcon from "@/components/admin/AdminIcon";
+import { OrderCount } from "@/components/admin/OperationalCounters";
 import Header from "@/components/admin/Header";
 import OrderStatusBadge from "@/components/admin/OrderStatusBadge";
 import { OrderStatus, ShippingType } from "@prisma/client";
@@ -8,17 +10,17 @@ import { adminPageSession } from "@/lib/admin-page-session";
 import { hasPermission } from "@/lib/admin-permissions";
 
 const shippingLabel: Record<ShippingType, string> = {
-  CORREIOS: "📦 Correios",
-  MOTOTAXI: "🏍️ Mototáxi",
-  RETIRADA: "🏪 Retirada",
+  CORREIOS: "Correios",
+  MOTOTAXI: "Mototáxi",
+  RETIRADA: "Retirada",
 };
 
-async function getOrders(page: number, status?: OrderStatus, customerId?: string) {
+async function getOrders(page: number, values: boolean, contact: boolean, status?: OrderStatus, customerId?: string) {
   return prisma.order.findMany({
     where: { ...(customerId ? { customerId } : {}), ...(status ? { status } : {}) },
     select: {
-      id: true, orderNumber: true, total: true, shippingType: true, status: true, createdAt: true,
-      customer: { select: { id: true, name: true, email: true } },
+      id: true, orderNumber: true, total: values, shippingType: true, status: true, createdAt: true,
+      customer: { select: { id: true, name: true, email: contact } },
       _count: { select: { items: true } },
     },
     orderBy: { createdAt: "desc" },
@@ -39,14 +41,14 @@ export default async function PedidosPage({
   const page = Math.min(100000, Math.max(1, Math.floor(Number(params.page) || 1)));
   const customer = params.customer?.trim() || undefined;
   const status = Object.values(OrderStatus).includes(params.status as OrderStatus) ? params.status as OrderStatus : undefined;
+  const values = hasPermission(admin.role, admin.permissions, "financial.view");
+  const contact = hasPermission(admin.role, admin.permissions, "customers.view");
   const [orders, total, groups] = await Promise.all([
-    getOrders(page, status, customer),
+    getOrders(page, values, contact, status, customer),
     prisma.order.count({ where: { ...(customer ? { customerId: customer } : {}), ...(status ? { status } : {}) } }),
     prisma.order.groupBy({ by: ["status"], where: customer ? { customerId: customer } : undefined, _count: { _all: true } }),
   ]);
   const statusCounts = Object.fromEntries(groups.map(row => [row.status, row._count._all]));
-  const values = hasPermission(admin.role, admin.permissions, "financial.view");
-  const contact = hasPermission(admin.role, admin.permissions, "customers.view");
   const pageUrl = (next: number) => `/admin/pedidos?${new URLSearchParams({ page: String(next), ...(customer ? { customer } : {}), ...(status ? { status } : {}) })}`;
 
   return (
@@ -68,9 +70,9 @@ export default async function PedidosPage({
           { status: OrderStatus.SAIU_PARA_ENTREGA,    label: "Saiu Entrega",  color: "bg-purple-50 text-purple-700 border border-purple-200" },
           { status: OrderStatus.ENTREGUE,             label: "Entregue",      color: "bg-emerald-50 text-emerald-700 border border-emerald-200" },
         ].map(({ status, label, color }) => (
-          <span key={status} className={`px-3 py-1.5 rounded-xl text-xs font-medium ${color}`}>
-            {label}: <strong>{statusCounts[status] ?? 0}</strong>
-          </span>
+          <Link prefetch={false} href={`/admin/pedidos?${new URLSearchParams({ status, ...(customer ? { customer } : {}) })}`} key={status} className={`inline-flex min-h-11 items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium ${color}`}>
+            {label}: <strong>{customer ? statusCounts[status] ?? 0 : <OrderCount status={status} initial={statusCounts[status] ?? 0} />}</strong>
+          </Link>
         ))}
       </div>
 
@@ -108,7 +110,7 @@ export default async function PedidosPage({
                   </td>
                   <td data-label="Ações" className="py-3 px-4">
                     <Link href={`/admin/pedidos/${order.id}`} className="inline-flex min-h-11 items-center text-xs font-medium text-pink-500 hover:text-pink-600">
-                      Gerenciar →
+                      Abrir pedido →
                     </Link>
                   </td>
                 </tr>
@@ -118,7 +120,7 @@ export default async function PedidosPage({
 
           {orders.length === 0 && (
             <div className="py-16 text-center text-gray-400">
-              <p className="text-4xl mb-3">📦</p>
+              <AdminIcon name="orders" className="mx-auto mb-3 h-8 w-8" />
               <p className="font-medium">Nenhum pedido ainda.</p>
             </div>
           )}

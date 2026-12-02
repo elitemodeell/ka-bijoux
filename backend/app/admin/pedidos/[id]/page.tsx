@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Header from "@/components/admin/Header";
+import AdminIcon from "@/components/admin/AdminIcon";
+import Link from "@/components/admin/AdminLink";
+import AdminLoading from "../../loading";
 import OrderStatusBadge from "@/components/admin/OrderStatusBadge";
 import { OrderStatus, ShippingType } from "@prisma/client";
 
@@ -22,15 +25,15 @@ type Order = {
 
 const nextStatusOptions: Partial<Record<OrderStatus, { status: OrderStatus; label: string }[]>> = {
 
-  [OrderStatus.PAGAMENTO_APROVADO]: [{ status: OrderStatus.EM_SEPARACAO, label: "📋 Iniciar Separação" }],
+  [OrderStatus.PAGAMENTO_APROVADO]: [{ status: OrderStatus.EM_SEPARACAO, label: "Iniciar Separação" }],
   [OrderStatus.EM_SEPARACAO]: [
-    { status: OrderStatus.PRONTO_PARA_RETIRADA, label: "🏪 Pronto para Retirada" },
-    { status: OrderStatus.SAIU_PARA_ENTREGA, label: "🏍️ Saiu para Entrega" },
-    { status: OrderStatus.ENVIADO_CORREIOS, label: "📦 Enviado pelos Correios" },
+    { status: OrderStatus.PRONTO_PARA_RETIRADA, label: "Pronto para Retirada" },
+    { status: OrderStatus.SAIU_PARA_ENTREGA, label: "Saiu para Entrega" },
+    { status: OrderStatus.ENVIADO_CORREIOS, label: "Enviado pelos Correios" },
   ],
-  [OrderStatus.SAIU_PARA_ENTREGA]: [{ status: OrderStatus.ENTREGUE, label: "✅ Marcar como Entregue" }],
-  [OrderStatus.ENVIADO_CORREIOS]: [{ status: OrderStatus.ENTREGUE, label: "✅ Marcar como Entregue" }],
-  [OrderStatus.PRONTO_PARA_RETIRADA]: [{ status: OrderStatus.ENTREGUE, label: "✅ Retirado pelo Cliente" }],
+  [OrderStatus.SAIU_PARA_ENTREGA]: [{ status: OrderStatus.ENTREGUE, label: "Marcar como Entregue" }],
+  [OrderStatus.ENVIADO_CORREIOS]: [{ status: OrderStatus.ENTREGUE, label: "Marcar como Entregue" }],
+  [OrderStatus.PRONTO_PARA_RETIRADA]: [{ status: OrderStatus.ENTREGUE, label: "Retirado pelo Cliente" }],
 };
 
 const formatCurrency = (v: unknown) =>
@@ -80,7 +83,7 @@ export default function PedidoDetailPage() {
     finally { setUpdating(false); }
   }
 
-  if (!order) return <div role="status" className="py-20 text-center text-gray-500">{error || "Carregando…"}</div>;
+  if (!order) return error ? <div role="alert" className="card text-red-700">{error}</div> : <AdminLoading />;
 
   const nextActions = order.canUpdateStatus ? nextStatusOptions[order.status] ?? [] : [];
 
@@ -105,7 +108,7 @@ export default function PedidoDetailPage() {
                   <div className="w-12 h-12 bg-pink-50 rounded-xl flex items-center justify-center text-pink-300 text-lg flex-shrink-0">
                     {item.productImage ? (
                       <img src={item.productImage} alt={item.productName} className="w-full h-full object-cover rounded-xl" />
-                    ) : "💎"}
+                    ) : <AdminIcon name="product" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="font-medium text-gray-800">{item.productName}</p>
@@ -199,9 +202,9 @@ export default function PedidoDetailPage() {
             <h3 className="font-semibold text-gray-900 mb-3">Entrega</h3>
             <div className="text-sm space-y-1">
               <p className="font-medium">
-                {order.shippingType === ShippingType.CORREIOS && `📦 ${order.shippingServiceName || "Correios"}`}
-                {order.shippingType === ShippingType.MOTOTAXI && "🏍️ Mototáxi - Itaúna"}
-                {order.shippingType === ShippingType.RETIRADA && "🏪 Retirada na loja"}
+                {order.shippingType === ShippingType.CORREIOS && `${order.shippingServiceName || "Correios"}`}
+                {order.shippingType === ShippingType.MOTOTAXI && "Mototáxi - Itaúna"}
+                {order.shippingType === ShippingType.RETIRADA && "Retirada na loja"}
               </p>
               {order.shippingTrackingCode && (
                 <p className="text-pink-500 font-mono text-xs">{order.shippingTrackingCode}</p>
@@ -228,7 +231,7 @@ export default function PedidoDetailPage() {
             <div className="card">
               <h3 className="font-semibold text-gray-900 mb-3">Pagamento</h3>
               <div className="text-sm space-y-1.5">
-                <p className="text-gray-600">{order.payment.method === "PIX" ? "💠 Pix" : order.payment.method === "CARTAO_CREDITO" ? "💳 Cartão" : "Boleto"}</p>
+                <p className="text-gray-600">{order.payment.method === "PIX" ? "Pix" : order.payment.method === "CARTAO_CREDITO" ? "Cartão" : "Boleto"}</p>
                 <span className={`badge-status ${
                   order.payment.status === "PAGO"
                     ? "bg-green-100 text-green-700"

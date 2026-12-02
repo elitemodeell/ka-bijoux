@@ -2,11 +2,12 @@ export const dynamic = "force-dynamic";
 
 import { prisma } from "@/lib/prisma";
 import Header from "@/components/admin/Header";
-import Link from "next/link";
+import Link from "@/components/admin/AdminLink";
+import AdminIcon from "@/components/admin/AdminIcon";
 import { adminPageSession } from "@/lib/admin-page-session";
 import { hasPermission } from "@/lib/admin-permissions";
 
-async function getCustomers(page: number, q?: string) {
+async function getCustomers(page: number, values: boolean, q?: string) {
   return prisma.customer.findMany({
     where: q ? { OR: [{ name: { contains: q, mode: "insensitive" } }, { email: { contains: q, mode: "insensitive" } }] } : undefined,
     take: 50, skip: (page - 1) * 50,
@@ -16,7 +17,7 @@ async function getCustomers(page: number, q?: string) {
       orders: {
         orderBy: { createdAt: "desc" },
         take: 1,
-        select: { createdAt: true, total: true, status: true },
+        select: { createdAt: true, total: values, status: true },
       },
     },
     orderBy: { createdAt: "desc" },
@@ -35,7 +36,7 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
   const params = await searchParams;
   const page = Math.min(100000, Math.max(1, Math.floor(Number(params.page) || 1)));
   const q = params.q?.trim().slice(0, 100);
-  const [customers, total, withOrders] = await Promise.all([getCustomers(page, q), prisma.customer.count({ where: q ? { OR: [{ name: { contains: q, mode: "insensitive" } }, { email: { contains: q, mode: "insensitive" } }] } : undefined }), prisma.customer.count({ where: { orders: { some: {} } } })]);
+  const [customers, total, withOrders] = await Promise.all([getCustomers(page, values, q), prisma.customer.count({ where: q ? { OR: [{ name: { contains: q, mode: "insensitive" } }, { email: { contains: q, mode: "insensitive" } }] } : undefined }), prisma.customer.count({ where: { orders: { some: {} } } })]);
   const pageUrl = (next: number) => `/admin/clientes?${new URLSearchParams({ page: String(next), ...(q ? { q } : {}) })}`;
 
   const totalRevenue = values ? await prisma.payment.aggregate({
@@ -104,7 +105,7 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
                       {c.phone && <p className="text-xs text-gray-400">{c.phone}</p>}
                     </td>
                     <td data-label="Pedidos" className="px-4 py-3">
-                      {c._count.orders > 0 ? (
+                      {c._count.orders > 0 && hasPermission(admin.role, admin.permissions, "orders.view") ? (
                         <Link
                           href={`/admin/pedidos?customer=${c.id}`}
                           className="inline-flex min-h-11 items-center rounded-full bg-pink-50 px-3 py-1 text-xs font-bold text-pink-600 hover:bg-pink-100"
@@ -112,7 +113,7 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
                           {c._count.orders} pedido{c._count.orders !== 1 ? "s" : ""}
                         </Link>
                       ) : (
-                        <span className="text-xs text-gray-400">Nenhum</span>
+                        <span className="text-xs text-gray-500">{c._count.orders || "Nenhum"}</span>
                       )}
                     </td>
                     <td data-label="Último pedido" className="px-4 py-3">
@@ -143,7 +144,7 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
 
           {customers.length === 0 && (
             <div className="flex flex-col items-center gap-2 py-16 text-gray-400">
-              <span className="text-4xl">👥</span>
+              <AdminIcon name="customers" className="h-8 w-8" />
               <p className="text-sm">Nenhum cliente cadastrado ainda.</p>
             </div>
           )}

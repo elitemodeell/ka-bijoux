@@ -2,19 +2,26 @@
 
 import { usePathname } from "next/navigation";
 import Sidebar from "./Sidebar";
-import { AdminNotificationProvider, NotificationBell, LiveOrderCounters } from "./AdminNotifications";
+import { AdminNotificationProvider, NotificationBell, useAdminNotifications } from "./AdminNotifications";
+import Link from "./AdminLink";
+import AdminIcon from "./AdminIcon";
+
+function DesktopHeader() {
+  const admin = useAdminNotifications()?.admin;
+  return <header className="admin-desktop-header hidden items-center justify-between border-b border-gray-100 bg-white px-7 py-3 lg:flex"><p className="text-sm font-medium text-gray-500">KA Bijoux <span className="mx-2 text-gray-300">/</span> Espaço de trabalho</p><div className="flex items-center gap-4"><NotificationBell /><Link href="/admin/minha-conta" className="flex items-center gap-2 text-sm font-semibold"><span className="admin-avatar"><AdminIcon name="account" /></span>{admin?.name || "Minha conta"}</Link></div></header>;
+}
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  if (pathname === "/admin/login" || pathname.startsWith("/admin/login/") || pathname === "/admin/minha-conta") {
+  if (pathname === "/admin/login" || pathname.startsWith("/admin/login/")) {
     return <main className="admin-shell">{children}</main>;
   }
   return (
     <AdminNotificationProvider><div className="admin-shell min-h-dvh bg-gray-50 lg:flex">
       <Sidebar />
       <main id="admin-content" className="min-w-0 flex-1">
-        <header className="hidden items-center justify-end border-b border-gray-100 bg-white px-8 py-2 lg:flex"><NotificationBell /></header>
-        <div className="admin-content-inner mx-auto max-w-7xl p-4 pb-8 sm:p-6 lg:p-8">{["/admin/dashboard", "/admin/pedidos"].includes(pathname) && <LiveOrderCounters />}{children}</div>
+        <DesktopHeader />
+        <div className="admin-content-inner mx-auto p-4 pb-8 sm:p-6 lg:p-7">{children}</div>
       </main>
     </div></AdminNotificationProvider>
   );

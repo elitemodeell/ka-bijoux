@@ -77,7 +77,7 @@ export function AdminNotificationProvider({ children }: { children: React.ReactN
 
   useEffect(() => {
     let disposed = false;
-    request("/api/admin/me").then(data => { if (!disposed) { if (data.mustChangePassword) { window.location.assign("/admin/minha-conta"); return; } setAdmin(data); } }).catch(() => { if (!disposed) setError("Não foi possível verificar sua sessão."); });
+    request("/api/admin/me").then(data => { if (!disposed) { if (data.mustChangePassword) { if (window.location.pathname !== "/admin/minha-conta") window.location.assign("/admin/minha-conta"); else setAdmin({ ...data, permissions: [] }); return; } setAdmin(data); } }).catch(() => { if (!disposed) setError("Não foi possível verificar sua sessão."); });
     return () => { disposed = true; activeRequest.current?.abort(); };
   }, []);
 
@@ -112,7 +112,7 @@ export function AdminNotificationProvider({ children }: { children: React.ReactN
   return <Context.Provider value={{ admin, items, unread, counters, preference, availableTypes, publicPushKey, connected, error, loading, nextCursor, refresh, loadHistory, read, savePreference }}>{children}</Context.Provider>;
 }
 
-export function NotificationBell() {
+export function NotificationBell({ inline = false }: { inline?: boolean } = {}) {
   const state = useAdminNotifications();
   const [open, setOpen] = useState(false), [type, setType] = useState(""), [busy, setBusy] = useState(false), [message, setMessage] = useState("");
   const dialog = useRef<HTMLDialogElement>(null), trigger = useRef<HTMLButtonElement>(null);
@@ -141,13 +141,8 @@ export function NotificationBell() {
     await request("/api/admin/notifications/push", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: json.endpoint, keys: json.keys }) });
     await state!.savePreference({ pushEnabled: true }); setMessage("Push ativado neste dispositivo.");
   }
-  return <>
-    <button ref={trigger} type="button" aria-label={`Notificações: ${state.unread} não lidas`} aria-haspopup="dialog" onClick={() => setOpen(true)} className="relative flex h-11 min-w-11 items-center justify-center rounded-xl border border-pink-100 bg-white text-[#FF4D6D]">
-      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
-      {state.unread > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-[#FF4D6D] px-1.5 text-xs font-bold text-white">{state.unread > 99 ? "99+" : state.unread}</span>}
-    </button>
-    <dialog ref={dialog} onCancel={() => setOpen(false)} onClose={() => { setOpen(false); trigger.current?.focus(); }} className="m-auto max-h-[90dvh] w-[min(95vw,480px)] rounded-2xl border-0 p-0 shadow-2xl backdrop:bg-black/40">
-      <div className="sticky top-0 z-10 border-b bg-white p-4"><div className="flex items-center justify-between gap-3"><h2 className="font-semibold">Notificações <span className="text-[#FF4D6D]">{state.unread}</span></h2><button className="min-h-11 px-3" onClick={() => setOpen(false)} aria-label="Fechar notificações">✕</button></div>
+  const content = <>
+      <div className="sticky top-0 z-10 border-b bg-white p-4"><div className="flex items-center justify-between gap-3"><h2 className="font-semibold">Notificações <span className="text-[#FF4D6D]">{state.unread}</span></h2>{!inline && <button className="min-h-11 px-3" onClick={() => setOpen(false)} aria-label="Fechar notificações">✕</button>}</div>
         <p className="text-xs text-gray-500">{state.connected ? "Conectado em tempo real" : "Reconectando ao tempo real…"}</p>
         <div className="mt-3 flex gap-2"><select aria-label="Filtrar notificações" className="input-field min-w-0 flex-1" value={type} onChange={e => { setType(e.target.value); void state.loadHistory(e.target.value); }}><option value="">Todos os tipos</option>{state.availableTypes.map(item => <option key={item} value={item}>{NOTIFICATION_LABELS[item]}</option>)}</select><button className="btn-secondary text-xs" disabled={busy} onClick={() => void perform(() => state.read())}>Ler todas</button></div>
       </div>
@@ -167,7 +162,14 @@ export function NotificationBell() {
           <details><summary className="min-h-11 cursor-pointer py-2 text-sm">Eventos que desejo receber</summary>{state.availableTypes.map(event => <label key={event} className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" disabled={busy} checked={state.preference.types.includes(event)} onChange={e => void perform(() => state.savePreference({ types: e.target.checked ? [...state.preference.types, event] : state.preference.types.filter(type => type !== event) }))} />{NOTIFICATION_LABELS[event]}</label>)}</details>
         </fieldset>
       </div>
-    </dialog>
+  </>;
+  if (inline) return <section className="card p-0 overflow-hidden">{content}</section>;
+  return <>
+    <button ref={trigger} type="button" aria-label={`Notificações: ${state.unread} não lidas`} aria-haspopup="dialog" onClick={() => setOpen(true)} className="relative flex h-11 min-w-11 items-center justify-center rounded-xl border border-pink-100 bg-white text-[#FF4D6D]">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+      {state.unread > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-[#FF4D6D] px-1.5 text-xs font-bold text-white">{state.unread > 99 ? "99+" : state.unread}</span>}
+    </button>
+    <dialog ref={dialog} onCancel={() => setOpen(false)} onClose={() => { setOpen(false); trigger.current?.focus(); }} className="admin-shell m-auto max-h-[90dvh] w-[min(95vw,480px)] rounded-2xl border-0 p-0 shadow-2xl backdrop:bg-black/40">{content}</dialog>
   </>;
 }
 

@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from "@/lib/prisma";
-import Link from "next/link";
+import Link from "@/components/admin/AdminLink";
+import AdminIcon from "@/components/admin/AdminIcon";
 import Header from "@/components/admin/Header";
 import Image from "next/image";
 import { visibleCatalogPhotos } from "@/lib/catalog-photo";
@@ -43,7 +44,7 @@ export default async function ProdutosPage({ searchParams }: { searchParams: Pro
   const photoWhere: Prisma.ProductWhereInput = { active: true, OR: [{ images: { none: visibleCatalogPhotos } }, { variations: { some: { active: true, imageUrl: null } } }] };
   const q = params.q?.trim().slice(0, 100);
   const where: Prisma.ProductWhereInput = { AND: [params.fotos === "pendentes" ? photoWhere : params.revisao === "true" ? pendingWhere : {}, ...(q ? [{ OR: [{ name: { contains: q, mode: "insensitive" as const } }, { sku: { contains: q, mode: "insensitive" as const } }] }] : [])] };
-  const [products, total, pending, pendingPhotos] = await Promise.all([getProducts(where, page), prisma.product.count({ where }), prisma.product.count({ where: pendingWhere }), prisma.product.count({ where: photoWhere })]);
+  const [products, total, pending, pendingPhotos] = await Promise.all([getProducts(where, page), prisma.product.count({ where }), canManage ? prisma.product.count({ where: pendingWhere }) : 0, canManage ? prisma.product.count({ where: photoWhere }) : 0]);
   const pageUrl = (next: number) => `/admin/produtos?${new URLSearchParams({ page: String(next), ...(q ? { q } : {}), ...(params.fotos ? { fotos: params.fotos } : {}), ...(params.revisao ? { revisao: params.revisao } : {}) })}`;
 
   return (
@@ -93,7 +94,7 @@ export default async function ProdutosPage({ searchParams }: { searchParams: Pro
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-pink-300 text-xs">📷</div>
+                          <div className="w-full h-full flex items-center justify-center text-pink-300 text-xs"><AdminIcon name="image" /></div>
                         )}
                       </div>
                       <div>
@@ -122,7 +123,7 @@ export default async function ProdutosPage({ searchParams }: { searchParams: Pro
                     <span className={`font-semibold ${product.stock <= product.minStock ? "text-red-500" : "text-gray-900"}`}>
                       {product.stock}
                       {product.stock <= product.minStock && (
-                        <span className="ml-1 text-xs text-red-400">⚠️ baixo</span>
+                        <span className="ml-1 text-xs text-red-500">baixo</span>
                       )}
                     </span>
                   </td>
@@ -156,7 +157,7 @@ export default async function ProdutosPage({ searchParams }: { searchParams: Pro
 
           {products.length === 0 && (
             <div className="py-16 text-center text-gray-400">
-              <p className="text-4xl mb-3">💎</p>
+              <AdminIcon name="product" className="mx-auto mb-3 h-8 w-8" />
               <p className="font-medium">Nenhum produto cadastrado.</p>
               {canManage && <Link href="/admin/produtos/novo" className="text-pink-500 text-sm mt-2 inline-block">
                 Cadastrar primeiro produto →

@@ -1,34 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "./AdminLink";
 import { usePathname } from "next/navigation";
 import { NotificationBell, useAdminNotifications } from "./AdminNotifications";
+import AdminIcon from "./AdminIcon";
+import { adminNavigation } from "./admin-navigation";
 
-const navItems = [
-  { label: "Dashboard", href: "/admin/dashboard", icon: "📊", permission: "dashboard.view" },
-  { label: "Produtos", href: "/admin/produtos", icon: "💎", permission: "products.view" },
-  { label: "Curadoria da vitrine", href: "/admin/curadoria", icon: "C", permission: "catalog.manage" },
-  { label: "Produtos Bling", href: "/admin/produtos/bling", icon: "B", permission: "products.manage" },
-  { label: "Categorias", href: "/admin/categorias", icon: "🏷️", permission: "catalog.manage" },
-  { label: "Stories", href: "/admin/stories", icon: "S", permission: "catalog.manage" },
-  { label: "Avaliações", href: "/admin/avaliacoes", icon: "★", permission: "catalog.manage" },
-  { label: "Distribuição Play", href: "/admin/distribuicao-play", icon: "P", permission: "settings.manage" },
-  { label: "Pedidos", href: "/admin/pedidos", icon: "📦", permission: "orders.view" },
-  { label: "Clientes", href: "/admin/clientes", icon: "👥", permission: "customers.view" },
-  { label: "Estoque", href: "/admin/estoque", icon: "📋", permission: "inventory.view" },
-  { label: "Relatórios", href: "/admin/relatorios", icon: "📈", permission: "reports.view" },
-  { label: "Equipe e Permissões", href: "/admin/equipe", icon: "👤", permission: "team.manage" },
-  { label: "Notificações por e-mail", href: "/admin/configuracoes/notificacoes", icon: "@", permission: "notifications.manage" },
-  { label: "Configurações", href: "/admin/configuracoes", icon: "⚙️", permission: "settings.manage" },
-];
+const navItems = adminNavigation;
 
 export default function Sidebar() {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const permissions = useAdminNotifications()?.admin?.permissions;
+  const admin = useAdminNotifications()?.admin;
+  const permissions = admin?.permissions;
 
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
@@ -52,10 +39,11 @@ export default function Sidebar() {
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
   const navigation = (mobile: boolean) => (
     <>
-      <div className="flex items-center justify-between gap-3 border-b border-pink-50 px-5 py-5">
+      <div className="admin-brand flex items-center justify-between gap-3 px-5 py-5">
+        <span className="admin-brand-mark" aria-hidden="true">KA</span>
         <div>
           <p className="font-bold text-gray-800">KA Bijoux</p>
-          <p className="text-xs text-gray-500">Painel administrativo</p>
+          <p className="text-xs text-gray-500">Gestão comercial</p>
         </div>
         {mobile && (
           <button type="button" onClick={() => setOpen(false)} aria-label="Fechar menu" className="flex h-11 w-11 items-center justify-center rounded-xl bg-pink-50 text-pink-600">
@@ -63,18 +51,19 @@ export default function Sidebar() {
           </button>
         )}
       </div>
-      <nav aria-label="Menu administrativo" className="flex-1 space-y-1 px-3 py-4">
+      <nav aria-label="Menu administrativo" className="admin-side-nav flex-1 space-y-1 px-3 py-4">
+        <p className="admin-nav-caption">SEU ESPAÇO DE TRABALHO</p>
         {visibleItems.map(item => (
           <Link key={item.href} href={item.href} onClick={() => setOpen(false)}
             aria-current={activeHref === item.href ? "page" : undefined}
             className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${activeHref === item.href ? "bg-pink-50 text-pink-600" : "text-gray-600 hover:bg-gray-50"}`}>
-            <span aria-hidden="true" className="w-5 shrink-0 text-center">{item.icon}</span>{item.label}
+            <AdminIcon name={item.icon} />{item.label}
           </Link>
         ))}
       </nav>
       <form action="/api/auth/admin/logout" method="POST" className="px-3 pb-5">
-        <Link href="/admin/minha-conta" prefetch={false} className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-gray-600 hover:bg-pink-50">Minha conta → Alterar senha</Link>
-        <button type="submit" className="min-h-11 w-full rounded-xl px-3 text-left text-sm font-medium text-gray-500 hover:bg-red-50 hover:text-red-600">Sair</button>
+        <Link href="/admin/minha-conta" prefetch={false} aria-current={pathname === "/admin/minha-conta" ? "page" : undefined} className="admin-profile flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-gray-600 hover:bg-pink-50"><span className="admin-avatar">{admin?.name?.charAt(0).toUpperCase() || <AdminIcon name="account" />}</span><span><span className="block font-semibold text-gray-900">{admin?.name || "Minha conta"}</span><span className="text-xs text-gray-500">Minha conta e segurança</span></span></Link>
+        <button type="submit" className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium text-gray-500 hover:bg-red-50 hover:text-red-600"><AdminIcon name="logout" />Sair do painel</button>
       </form>
     </>
   );
@@ -87,7 +76,11 @@ export default function Sidebar() {
         <div className="flex-1"><p className="text-sm font-bold text-gray-900">KA Bijoux</p><p className="text-xs text-gray-500">Painel administrativo</p></div>
         <NotificationBell />
       </header>
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto border-r border-gray-100 bg-white lg:flex">{navigation(false)}</aside>
+      <aside className="admin-sidebar sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto border-r border-gray-100 bg-white lg:flex">{navigation(false)}</aside>
+      <nav className="admin-bottom-nav lg:hidden" aria-label="Navegação principal">
+        {visibleItems.filter(item => item.bottom).map(item => <Link key={item.href} href={item.href} aria-current={activeHref === item.href ? "page" : undefined}><AdminIcon name={item.icon} /><span>{item.label}</span></Link>)}
+        <Link href="/admin/minha-conta" aria-current={pathname === "/admin/minha-conta" ? "page" : undefined}><AdminIcon name="account" /><span>Minha conta</span></Link>
+      </nav>
       <dialog ref={dialog} id="admin-mobile-menu" aria-label="Menu administrativo" className="admin-drawer w-[min(88vw,320px)] max-w-none border-0 bg-white p-0 text-gray-900 shadow-xl"
         onCancel={() => setOpen(false)} onClose={() => { setOpen(false); trigger.current?.focus(); }}
         onClick={event => { if (event.target === event.currentTarget) { const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) setOpen(false); } }}>

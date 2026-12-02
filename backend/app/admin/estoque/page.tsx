@@ -1,25 +1,28 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from "@/lib/prisma";
 import Header from "@/components/admin/Header";
-import Link from "next/link";
+import Link from "@/components/admin/AdminLink";
+import AdminIcon from "@/components/admin/AdminIcon";
+import type { Prisma } from "@prisma/client";
 import { adminPageSession } from "@/lib/admin-page-session";
 import { hasPermission } from "@/lib/admin-permissions";
 
-async function getProducts(page: number) {
+async function getProducts(page: number, where: Prisma.ProductWhereInput) {
   return prisma.product.findMany({
-    where: { active: true },
+    where,
     select: { id: true, name: true, stock: true, minStock: true, category: { select: { name: true } } },
     take: 50, skip: (page - 1) * 50,
     orderBy: [{ stock: "asc" }, { name: "asc" }],
   });
 }
 
-export default async function EstoquePage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+export default async function EstoquePage({ searchParams }: { searchParams: Promise<{ page?: string; stock?: string }> }) {
   const admin = await adminPageSession("inventory.view");
   const canManage = hasPermission(admin.role, admin.permissions, "products.manage");
   const params = await searchParams;
   const page = Math.min(100000, Math.max(1, Math.floor(Number(params.page) || 1)));
-  const [products, total] = await Promise.all([getProducts(page), prisma.product.count({ where: { active: true } })]);
+  const where: Prisma.ProductWhereInput = { active: true, ...(params.stock === "low" ? { stock: { lte: prisma.product.fields.minStock } } : params.stock === "out" ? { stock: { lte: 0 } } : {}) };
+  const [products, total] = await Promise.all([getProducts(page, where), prisma.product.count({ where })]);
   const lowStock = products.filter((p) => p.stock <= p.minStock);
   const outOfStock = products.filter((p) => p.stock === 0);
 
@@ -30,32 +33,17 @@ export default async function EstoquePage({ searchParams }: { searchParams: Prom
         subtitle={`${total} produtos ativos · página ${page} · ${lowStock.length} com estoque baixo nesta página`}
       />
 
-      {/* Alertas */}
+      <div className="mb-4 flex flex-wrap gap-2"><Link className="btn-secondary" href="/admin/estoque">Todos</Link><Link className="btn-secondary" href="/admin/estoque?stock=low">Estoque baixo</Link><Link className="btn-secondary" href="/admin/estoque?stock=out">Sem estoque</Link></div>
+      {/* Compact, page-scoped summaries; product edits remain permission-gated. */}
       {outOfStock.length > 0 && (
         <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mb-5">
-          <p className="font-semibold text-red-700 mb-2">🚫 Produtos Sem Estoque ({outOfStock.length})</p>
-          <div className="flex flex-wrap gap-2">
-            {outOfStock.map((p) => (
-              <Link key={p.id} href={canManage ? `/admin/produtos/${p.id}` : "/admin/produtos"}
-                className="text-xs bg-red-100 text-red-700 px-2.5 py-1 rounded-lg hover:bg-red-200 transition-colors">
-                {p.name}
-              </Link>
-            ))}
-          </div>
+          <p className="flex items-center gap-2 text-sm font-semibold text-red-700"><AdminIcon name="alert" />{outOfStock.length} produtos sem estoque nesta página</p>
         </div>
       )}
 
       {lowStock.length > 0 && outOfStock.length !== lowStock.length && (
         <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-4 mb-5">
-          <p className="font-semibold text-yellow-700 mb-2">⚠️ Estoque Baixo ({lowStock.filter(p => p.stock > 0).length})</p>
-          <div className="flex flex-wrap gap-2">
-            {lowStock.filter(p => p.stock > 0).map((p) => (
-              <Link key={p.id} href={canManage ? `/admin/produtos/${p.id}` : "/admin/produtos"}
-                className="text-xs bg-yellow-100 text-yellow-700 px-2.5 py-1 rounded-lg hover:bg-yellow-200 transition-colors">
-                {p.name} ({p.stock} un)
-              </Link>
-            ))}
-          </div>
+          <p className="flex items-center gap-2 text-sm font-semibold text-yellow-800"><AdminIcon name="inventory" />{lowStock.filter(p => p.stock > 0).length} produtos com estoque baixo nesta página</p>
         </div>
       )}
 
@@ -104,7 +92,8 @@ export default async function EstoquePage({ searchParams }: { searchParams: Prom
             })}
           </tbody>
         </table>
-        <nav aria-label="Paginação de estoque" className="flex justify-between p-4">{page > 1 ? <Link className="btn-secondary" href={`/admin/estoque?page=${page - 1}`}>Anterior</Link> : <span />}{page * 50 < total && <Link className="btn-secondary" href={`/admin/estoque?page=${page + 1}`}>Próxima</Link>}</nav>
+        {!products.length && <div className="admin-empty"><AdminIcon name="inventory" /><h3>Nenhum produto neste filtro</h3><p>Selecione outra situação de estoque.</p></div>}
+        <nav aria-label="Paginação de estoque" className="flex justify-between p-4">{page > 1 ? <Link className="btn-secondary" href={`/admin/estoque?page=${page - 1}&stock=${params.stock === "low" || params.stock === "out" ? params.stock : ""}`}>Anterior</Link> : <span />}{page * 50 < total && <Link className="btn-secondary" href={`/admin/estoque?page=${page + 1}&stock=${params.stock === "low" || params.stock === "out" ? params.stock : ""}`}>Próxima</Link>}</nav>
       </div>
     </div>
   );

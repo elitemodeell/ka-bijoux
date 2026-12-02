@@ -52,4 +52,5 @@ export const ADMIN_ROUTE_PERMISSIONS: Array<[string, AdminPermission]> = [
   ["/admin/produtos", "products.view"], ["/admin/curadoria", "catalog.manage"], ["/admin/categorias", "catalog.manage"],
   ["/admin/stories", "catalog.manage"], ["/admin/avaliacoes", "catalog.manage"], ["/admin/distribuicao-play", "settings.manage"],
   ["/admin/dashboard", "dashboard.view"],
+  ["/admin/notificacoes", "notifications.view"],
 ];
