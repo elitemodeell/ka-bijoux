@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
@@ -52,7 +53,7 @@ export default function AdminLoginPage() {
         return;
       }
       // Load the dashboard with the new session cookie, without a stale prefetched login redirect.
-      window.location.assign("/admin/dashboard");
+      window.location.assign(json.data.admin.mustChangePassword ? "/admin/minha-conta" : "/admin/dashboard");
     } catch {
       setError(controller.signal.aborted
         ? "O servidor demorou para responder. Tente novamente."
@@ -147,6 +148,7 @@ export default function AdminLoginPage() {
               )}
             </button>
           </form>
+          <Link href="/admin/login/recuperar" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#FF4D6D]">Esqueci minha senha</Link>
         </div>
 
         <p className="text-center text-gray-400 text-xs mt-6">

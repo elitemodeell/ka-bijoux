@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     const response = NextResponse.json({
       data: {
         token,
-        admin: { id: admin.id, name: admin.name, email: admin.email, role: admin.role },
+        admin: { id: admin.id, name: admin.name, email: admin.email, role: admin.role, mustChangePassword: admin.mustChangePassword },
       },
     });
 

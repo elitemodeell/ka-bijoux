@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
     const input = createSchema.parse(await request.json());
     const temporaryPassword = `Ka!${randomBytes(9).toString("base64url")}9a`;
     const member = await prisma.admin.create({ data: {
-      ...input, password: await bcrypt.hash(temporaryPassword, 12), invitedAt: new Date(), sessionVersion: 1,
+      ...input, password: await bcrypt.hash(temporaryPassword, 12), invitedAt: new Date(), sessionVersion: 1, mustChangePassword: true,
     }, select: { id: true, name: true, email: true, role: true, permissions: true, active: true, invitedAt: true } });
     await writeAdminAudit(request, actor, "team.member_created", "admin", member.id, { role: member.role, permissions: member.permissions });
     return apiSuccess({ member, temporaryPassword, warning: "Compartilhe a senha temporária por canal seguro. Ela é exibida somente agora." }, 201);

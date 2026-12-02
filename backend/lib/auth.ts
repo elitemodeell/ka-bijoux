@@ -102,10 +102,11 @@ export async function requireAdmin(req: NextRequest) {
 
   const dbAdmin = await prisma.admin.findUnique({
     where: { id: admin.id, active: true },
-    select: { id: true, name: true, email: true, role: true, permissions: true, active: true, sessionVersion: true },
+    select: { id: true, name: true, email: true, role: true, permissions: true, active: true, sessionVersion: true, mustChangePassword: true },
   });
   if (!dbAdmin) throw new Error("Admin não encontrado");
   if (admin.sessionVersion !== dbAdmin.sessionVersion) throw new Error("Sessão revogada");
+  if (dbAdmin.mustChangePassword && !["/api/admin/me", "/api/admin/account/password"].includes(req.nextUrl.pathname)) throw new Error("Troca de senha obrigatória");
   const required = apiAdminPermission(req.nextUrl.pathname, req.method);
   if (required && !hasPermission(dbAdmin.role, dbAdmin.permissions, required)) throw new Error("Acesso proibido");
   if (required === "reports.view" && !hasPermission(dbAdmin.role, dbAdmin.permissions, "financial.view")) throw new Error("Acesso proibido");

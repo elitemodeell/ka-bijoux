@@ -68,6 +68,7 @@ export async function middleware(request: NextRequest) {
       if (!check.ok) return new NextResponse("Não foi possível verificar sua sessão. Tente novamente.", { status: 503 });
       session = (await check.json()).data;
     } catch { return new NextResponse("Não foi possível verificar sua sessão. Tente novamente.", { status: 503 }); }
+    if (session?.mustChangePassword && pathname !== "/admin/minha-conta") return NextResponse.redirect(new URL("/admin/minha-conta", request.url));
     const required = pathname.startsWith("/admin/produtos/") ? "products.manage" : ADMIN_ROUTE_PERMISSIONS.find(([route]) => pathname === route || pathname.startsWith(`${route}/`))?.[1];
     if ((required && !session?.permissions?.includes(required)) || (required === "reports.view" && !session?.permissions?.includes("financial.view"))) return NextResponse.redirect(new URL("/admin/acesso-negado", request.url));
     const response = NextResponse.next();

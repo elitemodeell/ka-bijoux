@@ -19,6 +19,11 @@ model Admin {
   permissions    String[]           @default([])
   active         Boolean            @default(true)
   sessionVersion Int                @default(1)
+  mustChangePassword Boolean         @default(false)
+  passwordChangedAt DateTime?
+  passwordResetTokenHash String?     @unique
+  passwordResetExpiresAt DateTime?
+  passwordResetSessionVersion Int?
   lastLoginAt    DateTime?
   invitedAt      DateTime?
   createdAt      DateTime           @default(now())

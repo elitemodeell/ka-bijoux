@@ -25,6 +25,12 @@ beforeEach(() => {
 });
 
 describe("admin middleware session validation", () => {
+  it("redirects temporary-password sessions to My account even for direct URLs", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async () => new Response(JSON.stringify({ data: { mustChangePassword: true, permissions: [] } }), { status: 200 })));
+    const response = await middleware(request("/admin/dashboard", token()));
+    expect(response.headers.get("location")).toBe("https://admin.example.com/admin/minha-conta");
+    expect((await middleware(request("/admin/minha-conta", token()))).status).toBe(200);
+  });
   it("allows a correctly signed, unexpired admin session", async () => {
     const response = await middleware(request("/admin/dashboard", token()));
 

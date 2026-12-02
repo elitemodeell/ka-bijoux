@@ -77,7 +77,7 @@ export function AdminNotificationProvider({ children }: { children: React.ReactN
 
   useEffect(() => {
     let disposed = false;
-    request("/api/admin/me").then(data => { if (!disposed) setAdmin(data); }).catch(() => { if (!disposed) setError("Não foi possível verificar sua sessão."); });
+    request("/api/admin/me").then(data => { if (!disposed) { if (data.mustChangePassword) { window.location.assign("/admin/minha-conta"); return; } setAdmin(data); } }).catch(() => { if (!disposed) setError("Não foi possível verificar sua sessão."); });
     return () => { disposed = true; activeRequest.current?.abort(); };
   }, []);
 

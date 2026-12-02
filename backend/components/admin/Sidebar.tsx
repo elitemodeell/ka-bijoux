@@ -73,6 +73,7 @@ export default function Sidebar() {
         ))}
       </nav>
       <form action="/api/auth/admin/logout" method="POST" className="px-3 pb-5">
+        <Link href="/admin/minha-conta" prefetch={false} className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-gray-600 hover:bg-pink-50">Minha conta → Alterar senha</Link>
         <button type="submit" className="min-h-11 w-full rounded-xl px-3 text-left text-sm font-medium text-gray-500 hover:bg-red-50 hover:text-red-600">Sair</button>
       </form>
     </>

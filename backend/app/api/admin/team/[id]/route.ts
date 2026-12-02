@@ -26,7 +26,7 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
     const temporaryPassword = input.resetPassword ? `Ka!${randomBytes(9).toString("base64url")}9a` : undefined;
     const member = await prisma.admin.update({ where: { id }, data: {
       name: input.name, role: input.role, permissions: input.permissions, active: input.active,
-      ...(temporaryPassword ? { password: await bcrypt.hash(temporaryPassword, 12) } : {}),
+      ...(temporaryPassword ? { password: await bcrypt.hash(temporaryPassword, 12), mustChangePassword: true, passwordResetTokenHash: null, passwordResetExpiresAt: null, passwordResetSessionVersion: null } : {}),
       ...((input.revokeSessions || input.resetPassword || input.active === false || input.role || input.permissions) ? { sessionVersion: { increment: 1 } } : {}),
     }, select: { id: true, name: true, email: true, role: true, permissions: true, active: true, lastLoginAt: true } });
     await writeAdminAudit(request, actor, "team.member_updated", "admin", id, { before: current, after: member, passwordReset: Boolean(temporaryPassword) });

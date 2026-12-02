@@ -6,7 +6,7 @@ import { AdminNotificationProvider, NotificationBell, LiveOrderCounters } from "
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  if (pathname === "/admin/login") {
+  if (pathname === "/admin/login" || pathname.startsWith("/admin/login/") || pathname === "/admin/minha-conta") {
     return <main className="admin-shell">{children}</main>;
   }
   return (

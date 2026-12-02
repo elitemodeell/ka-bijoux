@@ -6,7 +6,7 @@ import { apiError, apiSuccess } from "@/lib/utils";
 export async function GET(request: NextRequest) {
   try {
     const admin = await requireAdmin(request);
-    const response = apiSuccess({ id: admin.id, name: admin.name, email: admin.email, role: admin.role, permissions: effectivePermissions(admin.role, admin.permissions) });
+    const response = apiSuccess({ id: admin.id, name: admin.name, email: admin.email, role: admin.role, mustChangePassword: admin.mustChangePassword, permissions: admin.mustChangePassword ? [] : effectivePermissions(admin.role, admin.permissions) });
     response.headers.set("Cache-Control", "private, no-store");
     return response;
   } catch {
