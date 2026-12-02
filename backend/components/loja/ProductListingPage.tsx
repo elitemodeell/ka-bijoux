@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { christmasCatalogWhere } from '@/lib/christmas-catalog';
 import Image from "next/image";
 import { Prisma } from "@prisma/client";
 import ListingScrollRestorer from "@/components/loja/ListingScrollRestorer";
@@ -938,6 +939,10 @@ function buildProductWhere(params: LiveProductParams): Prisma.ProductWhereInput 
       ...searchMatches.categorySlugs.map((slug) => ({ category: { slug } })),
       ...searchMatches.subcategorySlugs.map((slug) => ({ subcategory: { slug } })),
     ];
+    if (query.trim().toLowerCase() === 'natal') {
+      delete where.OR;
+      where.AND = [christmasCatalogWhere()];
+    }
   }
 
   return where;

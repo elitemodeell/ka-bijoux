@@ -294,7 +294,7 @@ export const instagramStoriesApi = {
 };
 
 export const homeApi = {
-  get: (signal?: AbortSignal) => api.get(`${MOBILE_API_PREFIX}/home`, { signal }),
+  get: (signal?: AbortSignal) => api.get(`${MOBILE_API_PREFIX}/home`, { signal, headers: { 'x-ka-home-editorial-order': 'v2' } }),
 };
 
 export const storeLikesApi = {

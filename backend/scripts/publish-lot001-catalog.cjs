@@ -43,7 +43,7 @@ function productData(item, publicUrl) {
     id: productId(item),
     name: title,
     slug: `capinha-silicone-${type}-${slugPart(model)}-${slugPart(color)}-${item.sku}`,
-    description: `${title}. Capinha compatível com ${model}, com acabamento em silicone conforme o cadastro do Bling e proteção de câmera do tipo ${type}. Produto compatível, não fabricado pela Apple. Confira o modelo do aparelho, a cor e o tipo de recorte da câmera antes da compra.`,
+    description: `${title}. Capinha compatível com ${model}, com acabamento em silicone e recorte de câmera do tipo ${type}. Produto compatível, não fabricado pela Apple. Confira o modelo do aparelho, a cor e o tipo de recorte da câmera antes da compra.`,
     brand: 'KA Bijoux',
     benefits: `Ajuda a proteger o aparelho no uso diário. Recorte de câmera ${type}. Cor ${color}.`,
     careInstructions: 'Limpe com pano macio levemente umedecido. Não use produtos abrasivos e mantenha longe de calor excessivo.',

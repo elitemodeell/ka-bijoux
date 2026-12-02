@@ -196,6 +196,7 @@ describe("correção completa da Home mobile", () => {
 
   it("retorna vitrines na ordem da loja", () => {
     const expected = [
+      "especial-de-natal",
       "ofertas-relampago",
       "achadinhos",
       "novidades",
@@ -204,7 +205,7 @@ describe("correção completa da Home mobile", () => {
       "beleza-autocuidado",
     ];
     expect(HOME_SECTION_DEFINITIONS.map((section) => section.id)).toEqual(expected);
-    expect(homeRoute).toContain("HOME_SECTION_DEFINITIONS.map");
+    expect(homeRoute).toContain("orderedHomeProductSections(HOME_SECTION_DEFINITIONS).map");
   });
 
   it("site e endpoint usam a mesma definição de títulos e selos", () => {
@@ -257,17 +258,19 @@ describe("correção completa da Home mobile", () => {
 
   it("carrega somente uma quantidade controlada por vitrine", () => {
     const helper = source("backend/lib/home-sections.ts");
-    expect(helper).toContain("ofertasRelampago: promo.slice(0, 8)");
+    expect(helper).toContain("ofertasRelampago: takeSection(promo, 8, false)");
+    expect(helper).toContain("const especialNatal = takeSection(prioritizeInitialChristmas(christmas), CHRISTMAS_HOME_SIZE, false)");
     expect(helper).toContain("const novidades = takeSection(newProducts, 8)");
-    expect(helper).toContain("const maisVendidos = takeSection(featured, 10)");
+    expect(helper).toContain("const maisVendidos = takeSection(featured, 10, false)");
     expect(helper).toContain("extra.soldCount = { gt: 0 }");
-    expect(helper).toContain("limit: 70");
+    expect(helper).toContain("limit: 150, christmas: false");
   });
 
   it("implementa cache controlado e atualização em segundo plano", () => {
     expect(mobileHome).toContain("AsyncStorage.getItem(CACHE_KEY)");
     expect(mobileHome).toContain("AsyncStorage.setItem(CACHE_KEY");
-    expect(homeRoute).toContain("stale-while-revalidate=120");
+    expect(homeRoute).toContain("private, no-store");
+    expect(homeRoute).toContain("x-ka-platform, x-ka-home-editorial-order");
   });
 
   it("cancela requisições ao desmontar e ao recarregar", () => {

@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { isKaCatalogAsset } = require("../lib/catalog-photo-origin.cjs");
+const { containsInternalText } = require("../lib/catalog-public-copy.cjs");
 
 const dataDir = path.join(__dirname, "../data");
 const quarantinedPhotos = new Set(JSON.parse(fs.readFileSync(path.join(dataDir, "catalog-photo-quarantine.json"), "utf8")));
@@ -74,7 +75,7 @@ function buildBlingImportWrite({ existing, price, stock, sku, blingActive, descr
     stock: policy.useParentBalance ? stock : 0,
     purchaseMode: policy.purchaseMode,
     sku,
-    description,
+    description: containsInternalText(description) ? "" : description,
     active: false,
     publicationStatus: "MISSING_IMAGE",
   });

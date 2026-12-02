@@ -194,6 +194,7 @@ function publicText(value?: string | null): string | null {
   if (!value) return null;
   const text = value.trim();
   if (text.length < 3) return null;
+  if (/\bsku\b|\bbling\b|vinculad[oa]|cadastro comercial|sincronizad[oa]|310400\d{7}|\b16\d{9}\b/i.test(text)) return null;
   const blocked = [
     "nao informado", "nao disponivel", "necessita revisao", "revisao",
     "informacoes tecnicas pendentes", "importado da bling",

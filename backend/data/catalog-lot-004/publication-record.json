@@ -1,0 +1,1197 @@
+{
+  "mode": "APPLY",
+  "files": 83,
+  "distinctSkus": 77,
+  "create": 73,
+  "update": 4,
+  "items": [
+    {
+      "sku": "3104000010950",
+      "blingId": "16719684453",
+      "name": "100 LEDS MULTIFUNÇÕES 127V",
+      "stock": 260,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "100 LEDs multifunções-1.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011017",
+      "blingId": "16720413183",
+      "name": "ADESIVO DECORATIVO NATALINO",
+      "stock": 8,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Adesivo decorativo natalino-3.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011083",
+      "blingId": "16721362613",
+      "name": "ADESIVO NATALINO PRESENTE",
+      "stock": 7,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Adesivos natalinos para presente-4.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011101",
+      "blingId": "16721949972",
+      "name": "ARAME PARA ENFEITES NATALINO",
+      "stock": 14,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Arame para enfeites natalinos-3.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011070",
+      "blingId": "16720801362",
+      "name": "BOLA DE NATAL LISA VINHO C/15",
+      "stock": 72,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Bolas de Natal cor vinho-3.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011049",
+      "blingId": "16720753041",
+      "name": "BOLA DE NATAL 6PÇS VERMELHAS DETALHADAS",
+      "stock": 51,
+      "price": 36,
+      "action": "CREATE",
+      "files": [
+        "Bolas de Natal vermelhas-5.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011084",
+      "blingId": "16721367607",
+      "name": "CALENDARIO NATALINO",
+      "stock": 15,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Calendário natalino vermelho sobre aparador creme-1.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011028",
+      "blingId": "16720456573",
+      "name": "CANECA NATAL",
+      "stock": 37,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Caneca de Natal-2.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011087",
+      "blingId": "16721398557",
+      "name": "PAINEL CORDÃO FELIZ NATAL",
+      "stock": 10,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Cordão Feliz Natal-5.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000010909",
+      "blingId": "16718911176",
+      "name": "ENFEITE DE NATAL PRESILHA",
+      "stock": 54,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Enfeite de Natal com presilha-1.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011052",
+      "blingId": "16720776365",
+      "name": "FAIXA FELIZ NATAL",
+      "stock": 9,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Faixa Feliz Natal-2.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000010963",
+      "blingId": "16719748135",
+      "name": "GALHO NATALINO",
+      "stock": 32,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Galho natalino-1.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011036",
+      "blingId": "16720490209",
+      "name": "GUARDANAPO NATAL",
+      "stock": 49,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Guardanapo de Natal-5.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011008",
+      "blingId": "16720385897",
+      "name": "MINI ARVORE DE NATAL DE GLITTER",
+      "stock": 64,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Mini árvore de Natal com glitter-5.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011688",
+      "blingId": "16740329347",
+      "name": "PAINEL NATALINO PARA PORTA",
+      "stock": 8,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Painel natalino para porta-1.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000010955",
+      "blingId": "16719695760",
+      "name": "PISCA ENCAPSULADO ARAME 100LEDS",
+      "stock": 64,
+      "price": 48,
+      "action": "CREATE",
+      "files": [
+        "Imagem do ChatGPT 2 de dez. de 2026, 09_25_23-5.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000010910",
+      "blingId": "16718914588",
+      "name": "PISCA PISCA NATAL LUZ BIVOLT",
+      "stock": 22,
+      "price": 120,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16718914588",
+      "action": "CREATE",
+      "files": [
+        "Pisca-pisca de Natal Bivolt-4.png",
+        "Pisca-pisca de Natal-3.png"
+      ],
+      "reason": "Mesmo pisca bivolt do arquivo já publicado, outra foto de galeria.",
+      "verifiedAt": "2026-12-02T21:07:21.118Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000011103",
+      "blingId": "16721956323",
+      "name": "PLACA DECORATIVA NATALINA",
+      "stock": 30,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Placa decorativa natalina-4.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011059",
+      "blingId": "16720788000",
+      "name": "PORTA COPO NATALINO",
+      "stock": 16,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Porta-copo natalino-3.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011138",
+      "blingId": "16723133595",
+      "name": "PORTA OBJETOS NATALINO",
+      "stock": 23,
+      "price": 17,
+      "action": "CREATE",
+      "files": [
+        "Porta-objetos natalino creme com azevinho-1.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000010971",
+      "blingId": "16719901751",
+      "name": "POTE PLASTICO ARVORE DE NATAL",
+      "stock": 474,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Pote plástico, árvore de Natal elegante-2.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000010976",
+      "blingId": "16720020148",
+      "name": "TAPETE NATALINO",
+      "stock": 11,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Tapete natalino-3.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011038",
+      "blingId": "16720501002",
+      "name": "TIGELA ONDULADA NATAL",
+      "stock": 26,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Tigela ondulada de Natal-3.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011112",
+      "blingId": "16722265495",
+      "name": "ENFEITE NATALINO RESINA TRENZINHO",
+      "stock": 4,
+      "price": 27,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16722265495",
+      "action": "CREATE",
+      "files": [
+        "Trenzinho natalino de resina-5.png",
+        "Trenzinho natalino de resina-5 (1).png"
+      ],
+      "reason": "Duplicata exata de foto já publicada; nenhuma nova imagem necessária.",
+      "verifiedAt": "2026-12-02T21:07:30.726Z",
+      "imagesAdded": 0
+    },
+    {
+      "sku": "3104000011490",
+      "blingId": "16734996590",
+      "name": "VASO DECORATIVO NATALINO DE MESA",
+      "stock": 11,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Vaso natalino de mesa-5.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011110",
+      "blingId": "16722248437",
+      "name": "VELA DECORATIVA NATALINA",
+      "stock": 72,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Vela decorativa natalina-2.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011071",
+      "blingId": "16720803914",
+      "name": "XICARA NATALINA",
+      "stock": 33,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Xícara natalina-3.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011078",
+      "blingId": "16721271679",
+      "name": "ARVORE COM PINGENTES NATAL",
+      "stock": 11,
+      "price": 60,
+      "action": "CREATE",
+      "files": [
+        "Árvore de Natal com pingentes-2.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011045",
+      "blingId": "16720558803",
+      "name": "ARVORE NATAL RGB",
+      "stock": 27,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Árvore de Natal RGB-5.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000011081",
+      "blingId": "16721355018",
+      "name": "ARVORE NATALINA COM LUZ",
+      "stock": 8,
+      "price": 84,
+      "action": "CREATE",
+      "files": [
+        "Árvore natalina com luz-2.png"
+      ],
+      "christmas": true
+    },
+    {
+      "sku": "3104000000849",
+      "blingId": "16516700130",
+      "name": "ADESIVO 3D INFANTIL",
+      "stock": 198,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-papelaria",
+      "productId": "ka-lot004-16516700130",
+      "action": "CREATE",
+      "files": [
+        "Adesivos 3D infantis-5.png"
+      ],
+      "reason": "Adesivo 3D infantil; título inequívoco e sem modelo concorrente na família infantil.",
+      "verifiedAt": "2026-12-02T21:06:33.939Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000011128",
+      "blingId": "16722754062",
+      "name": "ARVORE DE NATAL 90CM GALHO FINO VERDE",
+      "stock": 14,
+      "price": 60,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16722754062",
+      "action": "CREATE",
+      "files": [
+        "Árvore de Natal compacta com galhos finos-1.png"
+      ],
+      "reason": "90 cm, galhos finos, verde explícitos na arte.",
+      "verifiedAt": "2026-12-02T21:06:35.041Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000011134",
+      "blingId": "16722881421",
+      "name": "ARVORE DE NATAL 1,20M GALHO FINO VERDE",
+      "stock": 13,
+      "price": 72,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16722881421",
+      "action": "CREATE",
+      "files": [
+        "Árvore de Natal de 1,20 m-2.png"
+      ],
+      "reason": "1,20 m, galhos finos, verde explícitos na arte.",
+      "verifiedAt": "2026-12-02T21:06:36.011Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000011129",
+      "blingId": "16722763060",
+      "name": "ARVORE DE NATAL 90CM GALHO FINO NEVE",
+      "stock": 71,
+      "price": 60,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16722763060",
+      "action": "CREATE",
+      "files": [
+        "Árvore de Natal nevada-4.png"
+      ],
+      "reason": "90 cm, nevada, galhos finos.",
+      "verifiedAt": "2026-12-02T21:06:36.963Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000011513",
+      "blingId": "16735165461",
+      "name": "BANDEJA NATALINA REDONDA",
+      "stock": 25,
+      "price": 12,
+      "christmas": true,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16735165461",
+      "action": "CREATE",
+      "files": [
+        "Bandeja natalina redonda-5.png"
+      ],
+      "reason": "Bandeja natalina redonda.",
+      "verifiedAt": "2026-12-02T21:06:39.996Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010994",
+      "blingId": "16720308023",
+      "name": "BOLA DE NATAL PRATEADA BRILHANTE PEQUENA",
+      "stock": 14,
+      "price": 12,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16720308023",
+      "action": "CREATE",
+      "files": [
+        "Bola de Natal prateada brilhante-4.png"
+      ],
+      "reason": "Bola prateada brilhante pequena; unidade sem kit anunciado.",
+      "verifiedAt": "2026-12-02T21:06:41.121Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000011024",
+      "blingId": "16720432680",
+      "name": "BOLA DE NATAL DETALHADA GLITTER C/4",
+      "stock": 17,
+      "price": 48,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16720432680",
+      "action": "CREATE",
+      "files": [
+        "Bolas de Natal com glitter-2.png"
+      ],
+      "reason": "Texto conjunto de 4 e glitter detalhado.",
+      "verifiedAt": "2026-12-02T21:06:43.035Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010975",
+      "blingId": "16719980614",
+      "name": "BOLA DE NATAL C/ DETALHES C/5",
+      "stock": 14,
+      "price": 17,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16719980614",
+      "action": "CREATE",
+      "files": [
+        "Bolas de Natal decoradas-5.png"
+      ],
+      "reason": "Texto conjunto de 5; bolas com detalhes.",
+      "verifiedAt": "2026-12-02T21:06:44.954Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010986",
+      "blingId": "16720277542",
+      "name": "BOLA DE NATAL 6PÇS HOHO",
+      "stock": 94,
+      "price": 24,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16720277542",
+      "action": "CREATE",
+      "files": [
+        "Bolas de Natal Ho Ho Ho-1.png"
+      ],
+      "reason": "6 bolas Ho Ho Ho visíveis.",
+      "verifiedAt": "2026-12-02T21:06:45.931Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010988",
+      "blingId": "16720284162",
+      "name": "BOLA DE NATAL PRATEADA BRILHANTE 5PÇS",
+      "stock": 51,
+      "price": 24,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16720284162",
+      "action": "CREATE",
+      "files": [
+        "Bolas de Natal prateadas-3.png"
+      ],
+      "reason": "5 bolas prateadas brilhantes visíveis.",
+      "verifiedAt": "2026-12-02T21:06:47.910Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010993",
+      "blingId": "16720304064",
+      "name": "BOLA DE NATAL PRATEADA BRILHANTE PEQUENA 7PÇS",
+      "stock": 32,
+      "price": 12,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16720304064",
+      "action": "CREATE",
+      "files": [
+        "Bolas pequenas de Natal prateadas-5.png"
+      ],
+      "reason": "7 bolas prateadas pequenas visíveis.",
+      "verifiedAt": "2026-12-02T21:06:49.918Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010987",
+      "blingId": "16720280342",
+      "name": "BOLA DE NATAL PRATEADA BRILHANTE 4PÇS",
+      "stock": 38,
+      "price": 24,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16720280342",
+      "action": "CREATE",
+      "files": [
+        "Bolas prateadas brilhantes-1.png"
+      ],
+      "reason": "4 bolas prateadas brilhantes visíveis.",
+      "verifiedAt": "2026-12-02T21:06:50.891Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010991",
+      "blingId": "16720300049",
+      "name": "BOLA DE NATAL PRATEADA BRILHANTE MEDIA 15PÇS",
+      "stock": 11,
+      "price": 24,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16720300049",
+      "action": "CREATE",
+      "files": [
+        "Bolas prateadas de Natal em destaque-2 (1).png",
+        "Bolas prateadas de Natal em destaque-2.png"
+      ],
+      "reason": "Texto médias conjunto de 15; duplicata binária agrupada.",
+      "verifiedAt": "2026-12-02T21:06:51.842Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000011524",
+      "blingId": "16735218691",
+      "name": "BOLA DE NATAL 15PÇS PRATA",
+      "stock": 17,
+      "price": 12,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16735218691",
+      "action": "CREATE",
+      "files": [
+        "Bolas prateadas de Natal-1.png"
+      ],
+      "reason": "Texto conjunto de 15 prateadas; acabamento não espelhado.",
+      "verifiedAt": "2026-12-02T21:06:52.802Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010989",
+      "blingId": "16720292440",
+      "name": "BOLA DE NATAL PRATEADA BRILHANTE 9PÇS",
+      "stock": 23,
+      "price": 24,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16720292440",
+      "action": "CREATE",
+      "files": [
+        "Bolas prateadas de Natal-2.png"
+      ],
+      "reason": "9 bolas prateadas brilhantes visíveis.",
+      "verifiedAt": "2026-12-02T21:06:53.760Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000001112",
+      "blingId": "16519232511",
+      "name": "CARTELA DE BRILHO P/UNHA",
+      "stock": 372,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16519232511",
+      "action": "CREATE",
+      "files": [
+        "Brilhos para unhas-2.png"
+      ],
+      "reason": "Cartela de brilho para unha.",
+      "verifiedAt": "2026-12-02T21:06:54.723Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000007825",
+      "blingId": "16684433176",
+      "name": "CANECAS NATAL SORTIDAS 250ML",
+      "stock": 16,
+      "price": 12,
+      "christmas": true,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16684433176",
+      "action": "CREATE",
+      "files": [
+        "Caneca natalina-4.png"
+      ],
+      "reason": "250 ml e estampas sortidas explícitos.",
+      "verifiedAt": "2026-12-02T21:06:55.693Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000000488",
+      "blingId": "16440937582",
+      "name": "CANETA BOBBIE GOOD PONTA DUPLA",
+      "stock": 434,
+      "price": 2.4,
+      "christmas": false,
+      "categoryId": "cat-papelaria",
+      "productId": "ka-lot003-16440937582",
+      "action": "UPDATE",
+      "files": [
+        "Caneta de ponta dupla-2.png"
+      ],
+      "reason": "Caneta individual ponta dupla; não é kit de 6, 12 ou 24.",
+      "verifiedAt": "2026-12-02T21:06:57.600Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000001121",
+      "blingId": "16519240726",
+      "name": "CARTELA DE UNHA DECORADA",
+      "stock": 475,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16519240726",
+      "action": "CREATE",
+      "files": [
+        "Cartela de unhas decoradas-1.png"
+      ],
+      "reason": "Cartela de unhas decoradas.",
+      "verifiedAt": "2026-12-02T21:06:58.517Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010990",
+      "blingId": "16720296389",
+      "name": "BOLA DE NATAL PRATEADA BRILHANTE PEQUENA 15PÇS",
+      "stock": 14,
+      "price": 12,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16720296389",
+      "action": "CREATE",
+      "files": [
+        "Conjunto de 15 bolinhas prateadas de Natal-5.png"
+      ],
+      "reason": "Bolinhas prateadas pequenas, texto conjunto de 15.",
+      "verifiedAt": "2026-12-02T21:07:00.505Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000011699",
+      "blingId": "16740529369",
+      "name": "CORTADOR DE BISCOITO  3 PEÇAS NATALINO",
+      "stock": 8,
+      "price": 24,
+      "christmas": true,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16740529369",
+      "action": "CREATE",
+      "files": [
+        "Conjunto de 3 cortadores natalinos-4 (1).png",
+        "Conjunto de 3 cortadores natalinos-4.png"
+      ],
+      "reason": "Conjunto de 3 cortadores natalinos explícito.",
+      "verifiedAt": "2026-12-02T21:07:01.439Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000002905",
+      "blingId": "16576628233",
+      "name": "CORTA  BUCHINHA DE CABELO",
+      "stock": 169,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-acessorios-cabelo",
+      "productId": "ka-lot004-16576628233",
+      "action": "CREATE",
+      "files": [
+        "Cortador de elásticos de cabelo.png"
+      ],
+      "reason": "Cortador de elásticos de cabelo.",
+      "verifiedAt": "2026-12-02T21:07:02.557Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000000382",
+      "blingId": "16440937050",
+      "name": "OUT-FRIZZ P/ CABELO",
+      "stock": 162,
+      "price": 17,
+      "christmas": false,
+      "categoryId": "cat-acessorios-cabelo",
+      "productId": "ka-lot004-16440937050",
+      "action": "CREATE",
+      "files": [
+        "Delineador Capilar Out Frizz Isis Makeup.png"
+      ],
+      "reason": "Out Frizz Isis identificado na embalagem da arte.",
+      "verifiedAt": "2026-12-02T21:07:03.517Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000001774",
+      "blingId": "16550620533",
+      "name": "GALHO DE FLOR GOLD",
+      "stock": 509,
+      "price": 17,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16550620533",
+      "action": "CREATE",
+      "files": [
+        "exec-62c3ce4c-9e47-4ac5-8dd1-597287229c46.png"
+      ],
+      "reason": "Galho de flor gold explícito; sem confundir com galho natalino verde.",
+      "verifiedAt": "2026-12-02T21:07:06.405Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000000066",
+      "blingId": "16440935672",
+      "name": "BOOB TAPE",
+      "stock": 218,
+      "price": 24,
+      "christmas": false,
+      "categoryId": "cat-lingerie",
+      "productId": "cmr6i1s470034rhf850dp3t4e",
+      "action": "UPDATE",
+      "files": [
+        "Fita de sustentação para seios-3.png"
+      ],
+      "reason": "Fita de sustentação para seios (Boob Tape).",
+      "verifiedAt": "2026-12-02T21:07:07.500Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000001649",
+      "blingId": "16541082375",
+      "name": "LAÇO CABELO NATAL",
+      "stock": 31,
+      "price": 12,
+      "christmas": true,
+      "categoryId": "cat-acessorios-cabelo",
+      "productId": "ka-lot004-16541082375",
+      "action": "CREATE",
+      "files": [
+        "Laço de cabelo natalino-2.png"
+      ],
+      "reason": "Laço de cabelo natalino.",
+      "verifiedAt": "2026-12-02T21:07:09.388Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000011057",
+      "blingId": "16720787753",
+      "name": "LUGAR AMERICANO NATALINO",
+      "stock": 114,
+      "price": 12,
+      "christmas": true,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16720787753",
+      "action": "CREATE",
+      "files": [
+        "Lugar americano natalino verde escuro-5.png"
+      ],
+      "reason": "Lugar americano natalino.",
+      "verifiedAt": "2026-12-02T21:07:10.403Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000001278",
+      "blingId": "16521781429",
+      "name": "MASCARA PANO FACIAL",
+      "stock": 432,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16521781429",
+      "action": "CREATE",
+      "files": [
+        "Máscara de pano-4.png"
+      ],
+      "reason": "Máscara de pano facial.",
+      "verifiedAt": "2026-12-02T21:07:11.355Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000000392",
+      "blingId": "16440937075",
+      "name": "MEIA ARRASTAO INFANTIL",
+      "stock": 210,
+      "price": 24,
+      "christmas": false,
+      "categoryId": "cat-roupa-infantil",
+      "productId": "ka-lot004-16440937075",
+      "action": "CREATE",
+      "files": [
+        "Meia arrastão infantil-1.png"
+      ],
+      "reason": "Meia arrastão infantil.",
+      "verifiedAt": "2026-12-02T21:07:12.505Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000001156",
+      "blingId": "16521146502",
+      "name": "MEIA FESTA COLORIDA",
+      "stock": 197,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-acessorios-inverno",
+      "productId": "ka-lot004-16521146502",
+      "action": "CREATE",
+      "files": [
+        "Meia de festa colorida-1.png"
+      ],
+      "reason": "Meia de festa colorida.",
+      "verifiedAt": "2026-12-02T21:07:13.428Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000004768",
+      "blingId": "16666556232",
+      "name": "MEIA CALÇA INFANTIL FEMININO",
+      "stock": 198,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-roupa-infantil",
+      "productId": "ka-lot003-16666556232",
+      "action": "UPDATE",
+      "files": [
+        "Meia-calça infantil-2.png"
+      ],
+      "reason": "Meia calça infantil feminino.",
+      "verifiedAt": "2026-12-02T21:07:14.382Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000004780",
+      "blingId": "16666949952",
+      "name": "MEIA CALÇA FEMININA TRANSPARENTE PRETA",
+      "stock": 166,
+      "price": 36,
+      "christmas": false,
+      "categoryId": "cat-acessorios-inverno",
+      "productId": "ka-lot003-16666949952",
+      "action": "UPDATE",
+      "files": [
+        "Meia-calça preta transparente-5.png",
+        "Meia-calça transparente em destaque.png"
+      ],
+      "reason": "Meia calça feminina transparente preta; duas fotos complementares.",
+      "verifiedAt": "2026-12-02T21:07:15.352Z",
+      "imagesAdded": 2
+    },
+    {
+      "sku": "3104000010972",
+      "blingId": "16719905546",
+      "name": "MINI BOLA DE NATAL VERDE C/15",
+      "stock": 240,
+      "price": 12,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16719905546",
+      "action": "CREATE",
+      "files": [
+        "Mini bolas verdes de Natal.png"
+      ],
+      "reason": "Mini bolas verdes; 15 unidades visíveis.",
+      "verifiedAt": "2026-12-02T21:07:16.320Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000000457",
+      "blingId": "16440937416",
+      "name": "MOLDE DE DELINEADO",
+      "stock": 371,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16440937416",
+      "action": "CREATE",
+      "files": [
+        "Molde de delineado gatinho-4.png"
+      ],
+      "reason": "Molde de delineado.",
+      "verifiedAt": "2026-12-02T21:07:17.283Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000011026",
+      "blingId": "16720441222",
+      "name": "PELUCIA ANIMAIS NATALINOS",
+      "stock": 26,
+      "price": 12,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16720441222",
+      "action": "CREATE",
+      "files": [
+        "Pelúcia natalina-4.png"
+      ],
+      "reason": "Pelúcia animal natalino (rena); não Papai Noel.",
+      "verifiedAt": "2026-12-02T21:07:18.218Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000003868",
+      "blingId": "16618669998",
+      "name": "PINCEL P/ MAQUIAGEM PEQUENO",
+      "stock": 206,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16618669998",
+      "action": "CREATE",
+      "files": [
+        "Pincel pequeno para maquiagem-3.png"
+      ],
+      "reason": "Pincel pequeno para maquiagem, diferente do pincel maior.",
+      "verifiedAt": "2026-12-02T21:07:19.211Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010912",
+      "blingId": "16718943351",
+      "name": "PISCA PISCA NATAL 60M 8 MODOS",
+      "stock": 11,
+      "price": 120,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16718943351",
+      "action": "CREATE",
+      "files": [
+        "Pisca-pisca de Natal no pinheiro-4.png"
+      ],
+      "reason": "Texto 60 m e 8 modos.",
+      "verifiedAt": "2026-12-02T21:07:20.170Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000003066",
+      "blingId": "16584584975",
+      "name": "PORTA BALA DE NATAL",
+      "stock": 14,
+      "price": 12,
+      "christmas": true,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16584584975",
+      "action": "CREATE",
+      "files": [
+        "Porta-balas de Natal-1.png"
+      ],
+      "reason": "Porta bala de Natal.",
+      "verifiedAt": "2026-12-02T21:07:22.081Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010933",
+      "blingId": "16719349895",
+      "name": "POSTE NATALINO COM LUZ E SOM",
+      "stock": 21,
+      "price": 700,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16719349895",
+      "action": "CREATE",
+      "files": [
+        "Poste natalino iluminado em dourado-3.png"
+      ],
+      "reason": "Poste natalino com luz e som explícitos.",
+      "verifiedAt": "2026-12-02T21:07:23.040Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000001049",
+      "blingId": "16519112124",
+      "name": "REDE DE CABELO P/BALE",
+      "stock": 164,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-acessorios-cabelo",
+      "productId": "ka-lot004-16519112124",
+      "action": "CREATE",
+      "files": [
+        "Rede de coque para balé(1).png"
+      ],
+      "reason": "Rede de cabelo para balé; corresponde à referência pendente de rede.",
+      "verifiedAt": "2026-12-02T21:07:23.983Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000011522",
+      "blingId": "16735195884",
+      "name": "SACOLA PLASTICO 32X16CM CIRCO NATALINO",
+      "stock": 8,
+      "price": 12,
+      "christmas": true,
+      "categoryId": "cat-papelaria",
+      "productId": "ka-lot004-16735195884",
+      "action": "CREATE",
+      "files": [
+        "Sacola natalina de circo com detalhe ampliado-3 (1).png",
+        "Sacola natalina de circo com detalhe ampliado-3.png"
+      ],
+      "reason": "32 x 16 cm e estampa circo natalino explícitos.",
+      "verifiedAt": "2026-12-02T21:07:24.949Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010642",
+      "blingId": "16714829979",
+      "name": "CAMPAINHA SINO NATAL",
+      "stock": 50,
+      "price": 24,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16714829979",
+      "action": "CREATE",
+      "files": [
+        "Sino de Natal-4.png"
+      ],
+      "reason": "Campainha sino Natal.",
+      "verifiedAt": "2026-12-02T21:07:25.912Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000003457",
+      "blingId": "16596364059",
+      "name": "TIARA + COLAR CARNAVAL",
+      "stock": 200,
+      "price": 36,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16596364059",
+      "action": "CREATE",
+      "files": [
+        "Tiara e colar de Carnaval-4.png"
+      ],
+      "reason": "Conjunto tiara + colar Carnaval.",
+      "verifiedAt": "2026-12-02T21:07:27.867Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010941",
+      "blingId": "16719444754",
+      "name": "ENFEITE TREM DE NATAL C/LUZ",
+      "stock": 18,
+      "price": 27,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16719444754",
+      "action": "CREATE",
+      "files": [
+        "Trenzinho de Natal com luz-6.png"
+      ],
+      "reason": "Trem de Natal com luz.",
+      "verifiedAt": "2026-12-02T21:07:29.761Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000011041",
+      "blingId": "16720534100",
+      "name": "ENFEITE DECORATIVO NATALINO",
+      "stock": 22,
+      "price": 48,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16720534100",
+      "action": "CREATE",
+      "files": [
+        "Boneco de neve decorativo-2.png"
+      ],
+      "reason": "Boneco de neve em cúpula compatível com a referência física do Bling.",
+      "verifiedAt": "2026-12-02T21:07:57.603Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010924",
+      "blingId": "16719210498",
+      "name": "ENFEITE DE NATAL LAÇO",
+      "stock": 12,
+      "price": 36,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16719210498",
+      "action": "CREATE",
+      "files": [
+        "Laço natalino em destaque-5.png"
+      ],
+      "reason": "Laço vermelho curto, mesma forma e proporção da referência Bling 40 x 35 cm.",
+      "verifiedAt": "2026-12-02T21:08:58.832Z",
+      "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010925",
+      "blingId": "16719211971",
+      "name": "ENFEITE DE NATAL LAÇO 40\"120CM",
+      "stock": 3,
+      "price": 96,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16719211971",
+      "action": "CREATE",
+      "files": [
+        "WhatsApp Image 2026-12-02 at 15.40.18.jpeg"
+      ],
+      "reason": "Laço vermelho de pontas longas; referência Bling 40 x 120 cm confirma desenho.",
+      "verifiedAt": "2026-12-02T21:08:59.890Z",
+      "imagesAdded": 1
+    }
+  ],
+  "publishedAt": "2026-12-02T21:16:51.568Z",
+  "counts": {
+    "filesFound": 185,
+    "uniqueImages": 179,
+    "filesAssigned": 83,
+    "publishedSkus": 77,
+    "christmasProducts": 61,
+    "commonProducts": 16,
+    "created": 73,
+    "updated": 4,
+    "pendingFiles": 102,
+    "pendingUniqueImages": 100
+  }
+}

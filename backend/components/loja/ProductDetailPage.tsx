@@ -969,6 +969,7 @@ function publicText(value?: string | null) {
   if (!value) return null;
   const text = value.trim();
   if (text.length < 3) return null;
+  if (/\bsku\b|\bbling\b|vinculad[oa]|cadastro comercial|sincronizad[oa]|310400\d{7}|\b16\d{9}\b/i.test(text)) return null;
   const normalized = normalize(text);
   const blocked = [
     "nao informado", "nao informada", "nao informadas", "nao disponivel",

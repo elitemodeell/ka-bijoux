@@ -40,6 +40,7 @@ export type HomeQuickCategory = {
 };
 
 export type HomeSectionKey =
+  | "especialNatal"
   | "ofertasRelampago"
   | "achadinhos"
   | "novidades"
@@ -126,7 +127,7 @@ const CHRISTMAS_HERO_SLIDES: HomeHeroSlide[] = [
     title: "Presentes que encantam",
     subtitle: "Bijuterias e acessórios para surpreender",
     cta: "Conferir coleção",
-    href: "/produtos",
+    href: "/produtos?q=natal",
       image: "/banners/ka-natal-presentes-encantam-brand.webp",
       mobileImage: "/banners/ka-natal-presentes-encantam-brand.webp",
     objectPosition: "center",
@@ -136,7 +137,7 @@ const CHRISTMAS_HERO_SLIDES: HomeHeroSlide[] = [
     title: "Brilhe neste Natal",
     subtitle: "Bijuterias e acessórios para valorizar seu estilo",
     cta: "Comprar agora",
-    href: "/categoria/bijuterias",
+    href: "/produtos?q=natal",
       image: "/banners/ka-natal-brilhe-neste-natal-brand.webp",
       mobileImage: "/banners/ka-natal-brilhe-neste-natal-brand.webp",
     objectPosition: "center",
@@ -146,7 +147,7 @@ const CHRISTMAS_HERO_SLIDES: HomeHeroSlide[] = [
       title: "Brilhe neste Natal",
       subtitle: "Bijuterias e acessórios para valorizar seu estilo",
       cta: "Comprar agora",
-      href: "/categoria/bijuterias",
+      href: "/produtos?q=natal",
       image: "/banners/ka-natal-cheio-de-estilo-brand.webp",
       mobileImage: "/banners/ka-natal-cheio-de-estilo-brand.webp",
       objectPosition: "center",
@@ -212,7 +213,7 @@ const CHRISTMAS_CAMPAIGN = {
   title: "Natal KA Bijoux",
   subtitle: "Presentes que encantam",
   image: "/banners/ka-natal-presentes-encantam-brand.webp",
-  href: "/produtos",
+  href: "/produtos?q=natal",
   promoTitle: "Brilhe neste Natal",
   promoSubtitle: "Bijuterias e acessórios especiais para presentear",
   cta: "Conferir coleção",
@@ -291,6 +292,17 @@ export const HOME_BENEFITS = [
 ] as const;
 
 export const HOME_SECTION_DEFINITIONS: readonly HomeSectionDefinition[] = [
+  {
+    id: "especial-de-natal",
+    key: "especialNatal",
+    label: "Seleção natalina",
+    title: "Especial de Natal",
+    subtitle: "Presentes e decoração escolhidos para celebrar o Natal.",
+    route: "/produtos?q=natal",
+    moreLabel: "Ver o Especial de Natal",
+    badges: ["Natal", "Especial", "Presente", "Encanto"],
+    background: "white",
+  },
   {
     id: "ofertas-relampago",
     key: "ofertasRelampago",

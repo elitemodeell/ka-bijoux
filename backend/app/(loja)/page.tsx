@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { orderedHomeProductSections } from '@shared/home-section-order';
 import { Fragment } from "react";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
@@ -27,12 +28,13 @@ export const metadata: Metadata = {
     "Descubra bijuterias, óculos de sol, capinhas e acessórios com estilo. Retirada e opções de entrega disponíveis no checkout. KA Bijoux — elegância que combina com você.",
 };
 
-const [offersConfig, findsConfig, newConfig, bestConfig, giftsConfig, beautyConfig] =
+const [christmasConfig, offersConfig, findsConfig, newConfig, bestConfig, giftsConfig, beautyConfig] =
   HOME_SECTION_DEFINITIONS;
 
 export default async function HomePage() {
   await connection();
   const {
+    especialNatal,
     ofertasRelampago,
     achadinhos,
     novidades,
@@ -54,181 +56,23 @@ export default async function HomePage() {
 
       <QuickCategoryBar />
 
-      <section className="ka-deferred-section bg-white py-3 sm:py-10">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6">
-          <AnimatedSection className="mb-3 flex items-end justify-between sm:mb-8">
-            <div>
-              <h2 className="font-playfair text-[25px] font-bold text-gray-900 sm:text-4xl">{findsConfig.title}</h2>
-              <p className="mt-0.5 text-[12px] text-gray-500 sm:text-base">Seleção especial da KA Bijoux.</p>
-            </div>
-            <Link href={findsConfig.route} className="inline-flex shrink-0 items-center gap-1 pb-1 text-[13px] font-semibold text-pink-600 sm:text-sm">
-              Ver mais <span aria-hidden="true">→</span>
-            </Link>
-          </AnimatedSection>
-          <SectionGrid
-            products={achadinhos}
-            keyPrefix="ach"
-            revealStep={55}
-            moreHref={findsConfig.route}
-            moreLabel={findsConfig.moreLabel}
-            compact
-            campaign={{ ...presentation.campaign, tone: "wine" }}
-          />
-        </div>
-      </section>
-
-      {/* ── Ofertas Relâmpago ─────────────────────────────── */}
-      <section className="ka-deferred-section py-10 bg-ka-subtle sm:py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <AnimatedSection className="flex items-end justify-between mb-6 sm:mb-10">
-            <div>
-              <span className="text-pink-500 text-sm font-semibold tracking-widest uppercase mb-2 block">
-                {offersConfig.label}
-              </span>
-              <h2 className="font-playfair text-3xl font-bold text-gray-900 sm:text-4xl">
-                {offersConfig.title}
-              </h2>
-            </div>
-            <Link
-              href={offersConfig.route}
-              className="inline-flex items-center gap-1 text-pink-500 font-semibold text-sm hover:gap-2 transition-all duration-200 flex-shrink-0"
-            >
-              Ver mais →
-            </Link>
-          </AnimatedSection>
-
-          <SectionGrid
-            products={ofertasRelampago}
-            keyPrefix="offer"
-            badgeSeal
-            moreHref={offersConfig.route}
-            moreLabel={offersConfig.moreLabel}
-            campaign={{ title: "Ofertas da KA", subtitle: "Produtos que possuem preço promocional cadastrado.", href: offersConfig.route, cta: "Ver ofertas", tone: "rose" }}
-          />
-        </div>
-      </section>
-
-      {/* ── Novidades ─────────────────────────────────────── */}
-      <section className="ka-deferred-section py-14 bg-ka-subtle sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <AnimatedSection className="flex items-end justify-between mb-8 sm:mb-12">
-            <div>
-              <span className="text-pink-500 text-sm font-semibold tracking-widest uppercase mb-2 block">
-                {newConfig.label}
-              </span>
-              <h2 className="font-playfair text-3xl font-bold text-gray-900 sm:text-4xl">
-                {newConfig.title}
-              </h2>
-            </div>
-            <Link
-              href={newConfig.route}
-              className="inline-flex items-center gap-1 text-pink-500 font-semibold text-sm hover:gap-2 transition-all duration-200 flex-shrink-0"
-            >
-              Ver todas →
-            </Link>
-          </AnimatedSection>
-
-          <SectionGrid
-            products={novidades}
-            keyPrefix="new"
-            revealStep={60}
-            showProductBadge
-            moreHref={newConfig.route}
-            moreLabel={newConfig.moreLabel}
-            campaign={{ title: "Novidades da loja", subtitle: "Produtos adicionados recentemente ao catálogo.", href: newConfig.route, cta: "Ver novidades", tone: "wine" }}
-          />
-        </div>
-      </section>
-
-      {/* ── Mais Vendidos ─────────────────────────────────── */}
-      {maisVendidos.length > 0 ? <section className="ka-deferred-section py-14 bg-white sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <AnimatedSection className="flex items-end justify-between mb-8 sm:mb-12">
-            <div>
-              <span className="text-pink-500 text-sm font-semibold tracking-widest uppercase mb-2 block">
-                {bestConfig.label}
-              </span>
-              <h2 className="font-playfair text-3xl font-bold text-gray-900 sm:text-4xl">
-                {bestConfig.title}
-              </h2>
-            </div>
-            <Link
-              href={bestConfig.route}
-              className="inline-flex items-center gap-1 text-pink-500 font-semibold text-sm hover:gap-2 transition-all duration-200 flex-shrink-0"
-            >
-              Ver todos →
-            </Link>
-          </AnimatedSection>
-
-          <SectionGrid
-            products={maisVendidos}
-            keyPrefix="mv"
-            revealStep={45}
-            moreHref={bestConfig.route}
-            moreLabel={bestConfig.moreLabel}
-          />
-        </div>
-      </section> : null}
-
-      {/* ── Para Presentear ───────────────────────────────── */}
-      <section className="ka-deferred-section py-14 bg-ka-subtle sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <AnimatedSection className="flex items-end justify-between mb-8 sm:mb-12">
-            <div>
-              <span className="text-pink-500 text-sm font-semibold tracking-widest uppercase mb-2 block">
-                {giftsConfig.label}
-              </span>
-              <h2 className="font-playfair text-3xl font-bold text-gray-900 sm:text-4xl">
-                {giftsConfig.title}
-              </h2>
-            </div>
-            <Link
-              href={giftsConfig.route}
-              className="inline-flex items-center gap-1 text-pink-500 font-semibold text-sm hover:gap-2 transition-all duration-200 flex-shrink-0"
-            >
-              Ver mais →
-            </Link>
-          </AnimatedSection>
-
-          <SectionGrid
-            products={paraPresentes}
-            keyPrefix="gft"
-            revealStep={60}
-            moreHref={giftsConfig.route}
-            moreLabel={giftsConfig.moreLabel}
-          />
-        </div>
-      </section>
-
-      {/* ── Beleza e Autocuidado ──────────────────────────── */}
-      <section className="ka-deferred-section py-14 bg-white sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <AnimatedSection className="flex items-end justify-between mb-8 sm:mb-12">
-            <div>
-              <span className="text-pink-500 text-sm font-semibold tracking-widest uppercase mb-2 block">
-                {beautyConfig.label}
-              </span>
-              <h2 className="font-playfair text-3xl font-bold text-gray-900 sm:text-4xl">
-                {beautyConfig.title}
-              </h2>
-            </div>
-            <Link
-              href={beautyConfig.route}
-              className="inline-flex items-center gap-1 text-pink-500 font-semibold text-sm hover:gap-2 transition-all duration-200 flex-shrink-0"
-            >
-              Ver mais →
-            </Link>
-          </AnimatedSection>
-
-          <SectionGrid
-            products={belezaAutocuidado}
-            keyPrefix="bel"
-            revealStep={60}
-            moreHref={beautyConfig.route}
-            moreLabel={beautyConfig.moreLabel}
-          />
-        </div>
-      </section>
+      {orderedHomeProductSections(HOME_SECTION_DEFINITIONS).map((config) => {
+        const products = ({ especialNatal, novidades, maisVendidos, achadinhos } as Partial<Record<string, ProductCardProduct[]>>)[config.key] ?? [];
+        if (!products.length) return null;
+        return <section key={config.id} data-home-shelf={config.id} className="ka-deferred-section bg-white py-3 sm:py-10">
+          <div className="mx-auto max-w-7xl px-2 sm:px-6">
+            <AnimatedSection className="mb-3 flex items-end justify-between sm:mb-8">
+              <div>
+                <span className="mb-1 block text-xs font-semibold uppercase tracking-widest text-[#8b1538] sm:text-sm">{config.label}</span>
+                <h2 className="font-playfair text-[25px] font-bold text-gray-900 sm:text-4xl">{config.title}</h2>
+                {config.subtitle ? <p className="mt-0.5 text-[12px] text-gray-500 sm:text-base">{config.subtitle}</p> : null}
+              </div>
+              <Link href={config.route} className="inline-flex shrink-0 items-center gap-1 pb-1 text-[13px] font-semibold text-[#8b1538] sm:text-sm">Ver mais →</Link>
+            </AnimatedSection>
+            <SectionGrid products={products} keyPrefix={config.id} revealStep={35} moreHref={config.route} moreLabel={config.moreLabel} compact showProductBadge={config.key === "novidades"} />
+          </div>
+        </section>;
+      })}
 
       {/* ── CTA Final ─────────────────────────────────────── */}
       <section className="ka-deferred-section py-24 bg-gradient-to-br from-[#1A0A0F] via-[#2D0A18] to-[#1A0A0F] relative overflow-hidden">

@@ -14,10 +14,11 @@ export default async function ProdutosPage(
   }
 ) {
   const searchParams = await props.searchParams;
+  const christmas = String(searchParams?.q ?? '').trim().toLowerCase() === 'natal';
   return (
     <ProductListingPage
-      title="Produtos KA Bijoux"
-      description="Veja os produtos da loja, escolha uma categoria e navegue por promocoes e novidades com poucos toques."
+      title={christmas ? "Especial de Natal" : "Produtos KA Bijoux"}
+      description={christmas ? "Decoração e acessórios natalinos com imagem conferida e estoque disponível." : "Veja os produtos da loja, escolha uma categoria e navegue por promoções e novidades."}
       basePath="/produtos"
       searchParams={searchParams}
       catalogLine="normal"

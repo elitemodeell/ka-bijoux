@@ -5,6 +5,7 @@ import {
 } from "@/lib/catalog";
 import { STATIC_SEX_SHOP_CATALOG } from "@/lib/static-sex-shop-catalog";
 import blingRows from "@/data/produtos-bling.json";
+import lot004Publication from "@/data/catalog-lot-004/publication-record.json";
 import imageMapping from "@/data/mapeamento-imagens-produtos.json";
 import uploadImageFiles from "@/data/bling-image-files.json";
 import productContentOverrides from "@/data/product-content-overrides.json";
@@ -104,6 +105,26 @@ export type CatalogFilters = {
 
 type CsvRow = Record<string, string>;
 
+const verifiedLot004Rows: CsvRow[] = lot004Publication.items.map((item) => ({
+  id: String(item.blingId),
+  nome: item.name,
+  codigo: item.sku,
+  preco: String(item.price),
+  situacao: "A",
+  estoque: String(item.stock),
+  categoria: "",
+}));
+
+function authoritativeBlingRows(): CsvRow[] {
+  const base = Array.isArray(blingRows) ? (blingRows as CsvRow[]) : [];
+  const verifiedIds = new Set(verifiedLot004Rows.map((row) => row.id));
+  const verifiedSkus = new Set(verifiedLot004Rows.map((row) => row.codigo));
+  return [
+    ...base.filter((row) => !verifiedIds.has(String(row.id ?? "")) && !verifiedSkus.has(String(row.codigo ?? row.sku ?? ""))),
+    ...verifiedLot004Rows,
+  ];
+}
+
 type ImageIndexEntry = {
   src?: string | null;
   nome?: string | null;
@@ -124,7 +145,7 @@ type ImageMatch = {
 function buildAdultFilenames(): Set<string> {
   const set = new Set<string>();
   const imageIdx = buildImageIndex();
-  const rows = Array.isArray(blingRows) ? (blingRows as CsvRow[]) : [];
+  const rows = authoritativeBlingRows();
 
   for (const rawRow of rows) {
     const row = normalizeBlingRow(rawRow);
@@ -215,7 +236,7 @@ type ProductContentVariation = {
 };
 
 const TECHNICAL_PENDING_DESCRIPTION =
-  "Produto KA Bijoux com nome, preco e estoque sincronizados pela Bling. Informacoes tecnicas pendentes de revisao manual.";
+  "";
 
 let catalogCache: CatalogCache | null = null;
 const contentOverrides = Array.isArray(productContentOverrides)
@@ -356,7 +377,7 @@ export function dedupeProductCards(products: ProductCardProduct[]) {
 function getCatalogCache(): CatalogCache {
   if (catalogCache) return catalogCache;
 
-  const rows = Array.isArray(blingRows) ? (blingRows as CsvRow[]) : [];
+  const rows = authoritativeBlingRows();
   const imageIndex = buildImageIndex();
   const usedSlugs = new Set<string>();
 

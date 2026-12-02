@@ -121,6 +121,11 @@ export async function enrichBlingProductsByIds(productIds: string[]) {
 }
 
 export async function enrichProductFromTrustedSources(product: ProductForResearch) {
+  // Pesquisa automática nunca substitui o texto comercial aprovado manualmente.
+  const current = await prisma.product.findUnique({ where: { id: product.id }, select: { enrichmentStatus: true } });
+  if (current?.enrichmentStatus === ProductEnrichmentStatus.MANUAL_REVIEWED) {
+    return { productId: product.id, name: product.name, status: current.enrichmentStatus, fields: [], sourceCount: 0, notes: ["Conteúdo comercial revisado preservado."] };
+  }
   const result = await researchProduct(product);
   const now = new Date();
 

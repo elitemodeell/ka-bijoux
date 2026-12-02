@@ -46,7 +46,7 @@ function commercialContent(item) {
     const title = titleCase(item.name.replace(/\bIP\b/gi, 'iPhone').replace(/\bPELIC\.?\b/gi, 'Película'));
     return {
       title,
-      description: `${title}. Compatibilidade conforme o modelo indicado no cadastro. Confira o modelo do aparelho antes da compra.`,
+      description: require('../lib/catalog-public-copy.cjs').requireReviewedCopy(item.sku).description,
       fixedColor: null,
       tags: ['película', item.compatibleModel.toLowerCase()],
     };
@@ -54,7 +54,7 @@ function commercialContent(item) {
   const title = titleCase(item.name.replace(/\bP\/\b/gi, 'para').replace(/\bD\/\b/gi, 'de'));
   return {
     title,
-    description: `${title}. Produto identificado conforme o cadastro comercial existente. Confira conectores, formato e compatibilidade mostrados na imagem antes da compra.`,
+    description: require('../lib/catalog-public-copy.cjs').requireReviewedCopy(item.sku).description,
     fixedColor: null,
     tags: [item.category.toLowerCase(), item.compatibleModel.toLowerCase()],
   };

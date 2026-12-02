@@ -11,8 +11,10 @@ import {
 import { getProductCatalogLine, matchesCatalogLine } from "@/lib/product-line";
 import { googlePlayProductWhere } from "@/lib/google-play-distribution";
 import { saleReadyProduct, variationsShareSkuInventory } from "@/lib/catalog-storefront-eligibility";
+import { christmasCatalogWhere, CHRISTMAS_HOME_SIZE, prioritizeInitialChristmas } from "@/lib/christmas-catalog";
 
 export interface HomeSections {
+  especialNatal: ProductCardProduct[];
   ofertasRelampago: ProductCardProduct[];
   achadinhos: ProductCardProduct[];
   novidades: ProductCardProduct[];
@@ -67,12 +69,14 @@ type FetchPoolOptions = {
   promo?: boolean;
   sort?: "createdAt" | "best_sellers" | "home_order";
   googlePlay?: boolean;
+  christmas?: boolean;
 };
 
 function mergeUniqueProducts(...pools: ProductCardProduct[][]): ProductCardProduct[] {
   const products = new Map<string, ProductCardProduct>();
   for (const product of pools.flat()) {
-    if (!products.has(product.id)) products.set(product.id, product);
+    const identity = product.blingId || product.sku || product.id;
+    if (!products.has(identity)) products.set(identity, product);
   }
   return Array.from(products.values());
 }
@@ -84,6 +88,11 @@ async function fetchPool(filters: FetchPoolOptions): Promise<ProductCardProduct[
   if (filters.isNew) extra.isNew = true;
   if (filters.promo) extra.promotionalPrice = { gt: 0, lt: prisma.product.fields.price };
   if (filters.sort === "home_order") extra.homeSortOrder = { not: null };
+  if (filters.christmas !== undefined) {
+    const seasonal = christmasCatalogWhere();
+    if (filters.christmas) extra.AND = [seasonal];
+    else extra.NOT = seasonal;
+  }
 
   const where = filters.googlePlay
     ? googlePlayProductWhere(extra)
@@ -218,45 +227,59 @@ export async function getHomeSections(
   options: { googlePlay?: boolean } = {}
 ): Promise<HomeSections> {
   const googlePlay = options.googlePlay === true;
-  const [main, featured, newProducts, promo, curated] = await Promise.all([
-    fetchPool({ limit: 70, googlePlay }),
-    fetchPool({ limit: 24, hasSales: true, sort: "best_sellers", googlePlay }),
-    fetchPool({ limit: 24, isNew: true, googlePlay }),
-    fetchPool({ limit: 24, promo: true, googlePlay }),
-    fetchPool({ limit: 30, sort: "home_order", googlePlay }),
+  const [main, featured, newProducts, promo, curated, christmas] = await Promise.all([
+    fetchPool({ limit: 150, christmas: false, googlePlay }),
+    fetchPool({ limit: 24, hasSales: true, sort: "best_sellers", christmas: false, googlePlay }),
+    fetchPool({ limit: 40, isNew: true, christmas: false, googlePlay }),
+    fetchPool({ limit: 24, promo: true, christmas: false, googlePlay }),
+    fetchPool({ limit: 40, sort: "home_order", christmas: false, googlePlay }),
+    fetchPool({ limit: 500, christmas: true, googlePlay }),
   ]);
 
   const productPool = mergeUniqueProducts(curated, main, featured, newProducts, promo);
   const usedIds = new Set<string>();
 
-  function takeSection(priority: ProductCardProduct[], amount: number) {
+  function takeSection(priority: ProductCardProduct[], amount: number, useGeneralFallback = true) {
     const result: ProductCardProduct[] = [];
-    for (const product of mergeUniqueProducts(priority, productPool)) {
-      if (usedIds.has(product.id)) continue;
+    const candidates = useGeneralFallback ? mergeUniqueProducts(priority, productPool) : mergeUniqueProducts(priority);
+    for (const product of candidates) {
+      const identity = product.blingId || product.sku || product.id;
+      if (usedIds.has(identity)) continue;
       result.push(product);
-      usedIds.add(product.id);
+      usedIds.add(identity);
       if (result.length >= amount) break;
     }
     return result;
   }
 
+  const especialNatal = takeSection(prioritizeInitialChristmas(christmas), CHRISTMAS_HOME_SIZE, false);
+
   // Reserve each editorial shelf independently so the same leading products do
   // not open Novidades and Mais Vendidos. Best sellers contain real sales only.
-  const maisVendidos = takeSection(featured, 10);
+  const maisVendidos = takeSection(featured, 10, false);
   const novidades = takeSection(newProducts, 8);
+  const belezaAutocuidado = takeSection(main.filter((product) =>
+    /maquiagem|perfumaria|acessorios-cabelo/.test(product.category?.slug ?? "")), 8, false);
   const achadinhos = takeSection(prioritizePhoneProducts(curated, main), 24);
 
   return {
-    ofertasRelampago: promo.slice(0, 8),
+    especialNatal,
+    ofertasRelampago: takeSection(promo, 8, false),
     achadinhos,
     novidades,
     maisVendidos,
     paraPresentes: takeSection(main, 8),
-    belezaAutocuidado: takeSection(main, 8),
+    belezaAutocuidado,
   };
 }
 
 /** Products that can be safely placed in the admin-managed storefront curation. */
+export async function getLegacyIosChristmasFinds(excludedIds: readonly string[]) {
+  const excluded = new Set(excludedIds);
+  const products = prioritizeInitialChristmas(await fetchPool({ limit: 500, christmas: true, googlePlay: true }));
+  return mergeUniqueProducts(products).filter(p => !excluded.has(p.id)).slice(0, 8);
+}
+
 export async function getHomeCurationCandidates(googlePlay = false) {
   const products = await fetchPool({ limit: 1000, sort: "best_sellers", googlePlay });
   return products.map((product) => ({

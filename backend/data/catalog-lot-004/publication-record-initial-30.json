@@ -1,0 +1,340 @@
+{
+  "mode": "APPLY",
+  "files": 30,
+  "distinctSkus": 30,
+  "create": 30,
+  "update": 0,
+  "items": [
+    {
+      "sku": "3104000010950",
+      "blingId": "16719684453",
+      "name": "100 LEDS MULTIFUNÇÕES 127V",
+      "stock": 260,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "100 LEDs multifunções-1.png"
+      ]
+    },
+    {
+      "sku": "3104000011017",
+      "blingId": "16720413183",
+      "name": "ADESIVO DECORATIVO NATALINO",
+      "stock": 8,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Adesivo decorativo natalino-3.png"
+      ]
+    },
+    {
+      "sku": "3104000011083",
+      "blingId": "16721362613",
+      "name": "ADESIVO NATALINO PRESENTE",
+      "stock": 7,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Adesivos natalinos para presente-4.png"
+      ]
+    },
+    {
+      "sku": "3104000011101",
+      "blingId": "16721949972",
+      "name": "ARAME PARA ENFEITES NATALINO",
+      "stock": 14,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Arame para enfeites natalinos-3.png"
+      ]
+    },
+    {
+      "sku": "3104000011070",
+      "blingId": "16720801362",
+      "name": "BOLA DE NATAL LISA VINHO C/15",
+      "stock": 72,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Bolas de Natal cor vinho-3.png"
+      ]
+    },
+    {
+      "sku": "3104000011049",
+      "blingId": "16720753041",
+      "name": "BOLA DE NATAL 6PÇS VERMELHAS DETALHADAS",
+      "stock": 51,
+      "price": 36,
+      "action": "CREATE",
+      "files": [
+        "Bolas de Natal vermelhas-5.png"
+      ]
+    },
+    {
+      "sku": "3104000011084",
+      "blingId": "16721367607",
+      "name": "CALENDARIO NATALINO",
+      "stock": 15,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Calendário natalino vermelho sobre aparador creme-1.png"
+      ]
+    },
+    {
+      "sku": "3104000011028",
+      "blingId": "16720456573",
+      "name": "CANECA NATAL",
+      "stock": 37,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Caneca de Natal-2.png"
+      ]
+    },
+    {
+      "sku": "3104000011087",
+      "blingId": "16721398557",
+      "name": "PAINEL CORDÃO FELIZ NATAL",
+      "stock": 10,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Cordão Feliz Natal-5.png"
+      ]
+    },
+    {
+      "sku": "3104000010909",
+      "blingId": "16718911176",
+      "name": "ENFEITE DE NATAL PRESILHA",
+      "stock": 54,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Enfeite de Natal com presilha-1.png"
+      ]
+    },
+    {
+      "sku": "3104000011052",
+      "blingId": "16720776365",
+      "name": "FAIXA FELIZ NATAL",
+      "stock": 9,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Faixa Feliz Natal-2.png"
+      ]
+    },
+    {
+      "sku": "3104000010963",
+      "blingId": "16719748135",
+      "name": "GALHO NATALINO",
+      "stock": 32,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Galho natalino-1.png"
+      ]
+    },
+    {
+      "sku": "3104000011036",
+      "blingId": "16720490209",
+      "name": "GUARDANAPO NATAL",
+      "stock": 49,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Guardanapo de Natal-5.png"
+      ]
+    },
+    {
+      "sku": "3104000011008",
+      "blingId": "16720385897",
+      "name": "MINI ARVORE DE NATAL DE GLITTER",
+      "stock": 64,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Mini árvore de Natal com glitter-5.png"
+      ]
+    },
+    {
+      "sku": "3104000011688",
+      "blingId": "16740329347",
+      "name": "PAINEL NATALINO PARA PORTA",
+      "stock": 8,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Painel natalino para porta-1.png"
+      ]
+    },
+    {
+      "sku": "3104000010955",
+      "blingId": "16719695760",
+      "name": "PISCA ENCAPSULADO ARAME 100LEDS",
+      "stock": 64,
+      "price": 48,
+      "action": "CREATE",
+      "files": [
+        "Imagem do ChatGPT 2 de dez. de 2026, 09_25_23-5.png"
+      ]
+    },
+    {
+      "sku": "3104000010910",
+      "blingId": "16718914588",
+      "name": "PISCA PISCA NATAL LUZ BIVOLT",
+      "stock": 22,
+      "price": 120,
+      "action": "CREATE",
+      "files": [
+        "Pisca-pisca de Natal Bivolt-4.png"
+      ]
+    },
+    {
+      "sku": "3104000011103",
+      "blingId": "16721956323",
+      "name": "PLACA DECORATIVA NATALINA",
+      "stock": 30,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Placa decorativa natalina-4.png"
+      ]
+    },
+    {
+      "sku": "3104000011059",
+      "blingId": "16720788000",
+      "name": "PORTA COPO NATALINO",
+      "stock": 16,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Porta-copo natalino-3.png"
+      ]
+    },
+    {
+      "sku": "3104000011138",
+      "blingId": "16723133595",
+      "name": "PORTA OBJETOS NATALINO",
+      "stock": 23,
+      "price": 17,
+      "action": "CREATE",
+      "files": [
+        "Porta-objetos natalino creme com azevinho-1.png"
+      ]
+    },
+    {
+      "sku": "3104000010971",
+      "blingId": "16719901751",
+      "name": "POTE PLASTICO ARVORE DE NATAL",
+      "stock": 474,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Pote plástico, árvore de Natal elegante-2.png"
+      ]
+    },
+    {
+      "sku": "3104000010976",
+      "blingId": "16720020148",
+      "name": "TAPETE NATALINO",
+      "stock": 11,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Tapete natalino-3.png"
+      ]
+    },
+    {
+      "sku": "3104000011038",
+      "blingId": "16720501002",
+      "name": "TIGELA ONDULADA NATAL",
+      "stock": 26,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Tigela ondulada de Natal-3.png"
+      ]
+    },
+    {
+      "sku": "3104000011112",
+      "blingId": "16722265495",
+      "name": "ENFEITE NATALINO RESINA TRENZINHO",
+      "stock": 4,
+      "price": 27,
+      "action": "CREATE",
+      "files": [
+        "Trenzinho natalino de resina-5.png"
+      ]
+    },
+    {
+      "sku": "3104000011490",
+      "blingId": "16734996590",
+      "name": "VASO DECORATIVO NATALINO DE MESA",
+      "stock": 11,
+      "price": 24,
+      "action": "CREATE",
+      "files": [
+        "Vaso natalino de mesa-5.png"
+      ]
+    },
+    {
+      "sku": "3104000011110",
+      "blingId": "16722248437",
+      "name": "VELA DECORATIVA NATALINA",
+      "stock": 72,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Vela decorativa natalina-2.png"
+      ]
+    },
+    {
+      "sku": "3104000011071",
+      "blingId": "16720803914",
+      "name": "XICARA NATALINA",
+      "stock": 33,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Xícara natalina-3.png"
+      ]
+    },
+    {
+      "sku": "3104000011078",
+      "blingId": "16721271679",
+      "name": "ARVORE COM PINGENTES NATAL",
+      "stock": 11,
+      "price": 60,
+      "action": "CREATE",
+      "files": [
+        "Árvore de Natal com pingentes-2.png"
+      ]
+    },
+    {
+      "sku": "3104000011045",
+      "blingId": "16720558803",
+      "name": "ARVORE NATAL RGB",
+      "stock": 27,
+      "price": 12,
+      "action": "CREATE",
+      "files": [
+        "Árvore de Natal RGB-5.png"
+      ]
+    },
+    {
+      "sku": "3104000011081",
+      "blingId": "16721355018",
+      "name": "ARVORE NATALINA COM LUZ",
+      "stock": 8,
+      "price": 84,
+      "action": "CREATE",
+      "files": [
+        "Árvore natalina com luz-2.png"
+      ]
+    }
+  ],
+  "publishedAt": "2026-12-02T20:28:30.051Z"
+}

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { orderedHomeProductSections } from '@shared/home-section-order';
 import {
   googlePlayCategoryWhere,
   googlePlayProductWhere,
@@ -14,14 +15,15 @@ import {
   HOME_SECTION_DEFINITIONS,
   getHomePresentation,
 } from "@/lib/home-content";
-import { getHomeSections } from "@/lib/home-sections";
+import { getHomeSections, getLegacyIosChristmasFinds } from "@/lib/home-sections";
+import { needsLegacyIosChristmasShelf } from '@/lib/home-legacy-ios';
 import { parseHomePresentationSettings } from "@/lib/home-presentation-settings";
 import { HIDDEN_HOME_SHORTCUT_STORY_IDS, publicStoryGroupWhere, serializeStoryGroup } from "@/lib/stories";
 import { apiError, apiSuccess } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const itemPolicy = googlePlayStoryItemWhere();
     const [sections, categories, categoryCounts, stories, reviews, storeSettings] = await Promise.all([
@@ -76,7 +78,9 @@ export async function GET() {
 
     const counts = new Map(categoryCounts.map((entry) => [entry.categoryId, entry._count._all]));
     const presentation = getHomePresentation(new Date(), parseHomePresentationSettings(storeSettings?.homePresentation));
-    const productSections = HOME_SECTION_DEFINITIONS.map((definition) => ({
+    const legacyIos = needsLegacyIosChristmasShelf(request.headers);
+    if (legacyIos) sections.achadinhos = await getLegacyIosChristmasFinds(sections.especialNatal.map(p => p.id));
+    const productSections = orderedHomeProductSections(HOME_SECTION_DEFINITIONS).map((definition) => ({
       id: definition.id,
       label: definition.label,
       title: definition.title,
@@ -100,6 +104,7 @@ export async function GET() {
 
     const payload = {
       schemaVersion: 2,
+      homeCompatibility: { legacyIosChristmasFinds: legacyIos, editorialOrder: 'v2' },
       generatedAt: new Date().toISOString(),
       theme: {
         name: presentation.theme,
@@ -132,7 +137,8 @@ export async function GET() {
     };
 
     const response = apiSuccess(toGooglePlayPublicData(payload));
-    response.headers.set("Cache-Control", "public, s-maxage=30, stale-while-revalidate=120");
+    response.headers.set("Cache-Control", "private, no-store");
+    response.headers.set("Vary", "x-ka-platform, x-ka-home-editorial-order");
     return response;
   } catch (error) {
     console.error("[mobile-home] Failed to load Google Play home", error);

@@ -115,4 +115,18 @@ describe("barra inteira da Home", () => {
     expect(source).toContain("SUGGESTION_CACHE_TTL = 30_000");
     expect(source).toContain("searchHistoryKey(customer?.id)");
   });
+
+  it("preserva o contrato de ida ao produto e volta à busca (não é teste em aparelho)", () => {
+    const source = readFileSync(new URL("../../mobile/app/(tabs)/busca.tsx", import.meta.url), "utf8");
+    const card = readFileSync(new URL("../../mobile/components/product/ProductCard.tsx", import.meta.url), "utf8");
+    const openProduct = card.slice(card.indexOf("function openProduct()"), card.indexOf("async function handleCartAction()"));
+    expect(openProduct).toContain("router.push({");
+    expect(openProduct).toContain('pathname: "/produto/[id]"');
+    expect(openProduct).not.toContain("router.replace");
+    expect(source).toContain("<ProductCard product={item}");
+    const focus = source.slice(source.indexOf("useFocusEffect(useCallback"), source.indexOf("const matchingCategories"));
+    for (const state of ["setResults(", "setQuery(", "setApplied(", "setCategory(", "setSort(", "setPrice("]) {
+      expect(focus).not.toContain(state);
+    }
+  });
 });

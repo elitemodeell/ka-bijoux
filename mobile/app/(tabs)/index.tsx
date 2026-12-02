@@ -17,6 +17,7 @@ import {
   View,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { orderedHomeProductSections } from '@ka-bijoux/shared';
 import { useFonts } from "expo-font";
 import * as WebBrowser from "expo-web-browser";
 import { categoryArtwork, instagramProfile, instagramStoriesUrl, thumbnail } from "@/components/home/brand";
@@ -47,7 +48,7 @@ import type {
 } from "@/types/home";
 
 const SITE = process.env.EXPO_PUBLIC_API_URL ?? "https://kabijoux.com.br";
-const CACHE_KEY = "ka-mobile-home-v3";
+const CACHE_KEY = "ka-mobile-home-v4-editorial";
 const HIDDEN_HOME_STORY_SHORTCUTS = new Set([
   "story-novidades",
   "story-promocoes",
@@ -914,7 +915,9 @@ export default function HomeScreen() {
       { key: "quick", type: "quick", categories: home.quickCategories },
     ];
     const blocks: HomeBlock[] = Platform.OS === "ios" ? [...featured, special] : [special, ...featured];
-    const sections = [...home.sections].sort((a, b) => Number(b.id === "achadinhos") - Number(a.id === "achadinhos"));
+    // A ordem editorial vem do backend para permitir campanhas sazonais sem
+    // nova versão do app (por exemplo, Especial de Natal antes de Achadinhos).
+    const sections = orderedHomeProductSections(home.sections);
     sections.forEach((section) => {
       blocks.push({ key: `products-${section.id}`, type: "products", section });
     });

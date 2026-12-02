@@ -1,5 +1,5 @@
 workflows:
-  ka-bijoux-ios-release:
+  ka-bijoux-ios-release: &ka_bijoux_ios_release
     name: KA Bijoux iOS 1.1.2 - App Store público
     triggering:
       events:
@@ -179,6 +179,14 @@ workflows:
           xcrun agvtool new-version -all "$BUILD_NUMBER"
           pod install --repo-update
 
+      - name: Configure and verify native production OTA routing
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/mobile"
+          expo_plist="$(find ios -name Expo.plist -type f -print -quit)"
+          test -n "$expo_plist"
+          node scripts/configure-ios-production-updates.cjs "$expo_plist"
+
       - name: Validate generated iOS capability, version and App Icon
         script: |
           set -euo pipefail
@@ -270,6 +278,8 @@ workflows:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$info")" = "$BUNDLE_ID"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$info")" = "$MARKETING_VERSION"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$info")" = "$BUILD_NUMBER"
+          node scripts/configure-ios-production-updates.cjs "$app/Expo.plist" --verify
+          cp "$app/Expo.plist" "build/ios/ipa/KA-Bijoux-build-$BUILD_NUMBER-Expo.plist"
           codesign --verify --deep --strict --verbose=2 "$app"
           codesign -d --entitlements :- "$app" > /tmp/ka-bijoux-entitlements.plist
           /usr/libexec/PlistBuddy -c 'Print :com.apple.developer.applesignin' /tmp/ka-bijoux-entitlements.plist | grep -q 'Default'
@@ -295,6 +305,15 @@ workflows:
         submit_to_app_store: true
         release_type: AFTER_APPROVAL
         phased_release: false
+
+  # Started explicitly through the API with an immutable Git tag. Produces the
+  # signed IPA only: do not upload, submit, cancel or replace a store review.
+  ka-bijoux-ios-next-release:
+    <<: *ka_bijoux_ios_release
+    name: KA Bijoux - consolidated next iOS release (artifact only)
+    triggering:
+      events: []
+    publishing: {}
 
   ka-bijoux-ios-testflight:
     name: KA Bijoux iOS 1.1.2 - TestFlight interno

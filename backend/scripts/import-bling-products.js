@@ -52,7 +52,7 @@ const SUBCATEGORY_DEFS = [
 ];
 
 const TECH_PLACEHOLDER =
-  "Produto KA Bijoux importado da Bling. Nome, preco, estoque e codigo seguem o cadastro da loja. Informacoes tecnicas aguardam revisao manual no admin.";
+  "";
 
 async function main() {
   if (!fs.existsSync(CSV_PATH)) {
@@ -510,7 +510,7 @@ function extractPhoneSearchAliases(normalizedName) {
 function hasTrustedDescription(value) {
   if (!value) return false;
   const normalized = normalizeSearch(value);
-  if (normalized.includes(normalizeSearch(TECH_PLACEHOLDER).slice(0, 40))) return false;
+  if (/\bsku\b|\bbling\b|sincronizad|cadastro comercial|310400\d{7}/i.test(value)) return false;
   if (normalized.includes("informacoes tecnicas aguardam revisao")) return false;
   return value.trim().length >= 80;
 }

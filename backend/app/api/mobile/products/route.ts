@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { christmasCatalogWhere } from '@/lib/christmas-catalog';
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { catalogCardMetrics } from "@/lib/catalog-card-metrics";
@@ -131,6 +132,10 @@ export async function GET(req: NextRequest) {
     if (params.get("withImage") === "true") filters.images = { some: visibleCatalogPhotos };
     const searchAlternatives = search ? catalogSearchAlternatives(search) : [];
     if (searchAlternatives.length) filters.OR = searchAlternatives;
+    if (search?.toLowerCase() === 'natal') {
+      delete filters.OR;
+      filters.AND = [...(Array.isArray(filters.AND) ? filters.AND : filters.AND ? [filters.AND] : []), christmasCatalogWhere()];
+    }
 
     const where = googlePlayProductWhere(filters);
     const orderBy: Prisma.ProductOrderByWithRelationInput =
