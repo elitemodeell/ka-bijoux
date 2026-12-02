@@ -65,8 +65,13 @@ const output = path.join(__dirname, '../data');
       async function capture(label) {
         const filename = `admin-ux-${baseline ? 'before' : 'after'}-${name}-${label}.png`;
         const mask = page.locator('td[data-label="Cliente"],td[data-label="Contato"],.card').filter({ has: page.locator('h3').filter({ hasText: /^(Cliente|Entrega)$/ }) });
-        await page.screenshot({ path: path.join(output, filename), fullPage: true, mask: [page.locator('td[data-label="Cliente"],td[data-label="Contato"]'), mask] });
+        await page.screenshot({ path: path.join(output, filename), fullPage: true, maskColor: '#e6e8ed', mask: [page.locator('td[data-label="Cliente"],td[data-label="Contato"]'), mask] });
         screenshots.push(filename);
+        if (!baseline && label === 'dashboard' && name !== 'desktop') {
+          const viewportFile = filename.replace('.png', '-viewport.png');
+          await page.screenshot({ path: path.join(output, viewportFile), fullPage: false });
+          screenshots.push(viewportFile);
+        }
       }
       await capture('dashboard');
       if (!baseline) {
@@ -83,7 +88,7 @@ const output = path.join(__dirname, '../data');
           await page.goto(`${base}${route}`, { waitUntil: 'domcontentloaded' });
           await page.locator('h1').waitFor();
           if (label === 'pedido-detalhe') await page.getByRole('heading', { name: 'Itens do Pedido', exact: true }).waitFor();
-          if (label === 'notificacoes') await page.getByText('Minhas prefer\u00eancias', { exact: true }).waitFor();
+          if (label === 'notificacoes') await page.locator('#admin-content section.card').getByText('Minhas prefer\u00eancias', { exact: true }).waitFor();
           await page.waitForTimeout(400);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${name} ${label} overflow`);
           if (label === 'pedidos') assert.equal(await page.locator('td[data-label="Total"]').filter({ hasText: /R\$/ }).count(), 0);
