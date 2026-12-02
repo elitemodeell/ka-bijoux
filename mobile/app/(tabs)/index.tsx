@@ -12,7 +12,7 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  TextInput,
+  Pressable,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -170,12 +170,21 @@ function Header({ itemCount, favoriteCount, theme, onNavigate }: {
         </TouchableOpacity>
         </View>
       </View>
-      <View style={styles.searchShell}>
-        <Ionicons name="search-outline" size={19} color="#6f5962" />
-        <TextInput editable={false} onPressIn={openSearch} returnKeyType="search"
-          placeholder="Buscar produtos, categorias e mais..." placeholderTextColor="#806d75" style={styles.searchInput}
-          accessibilityLabel="Buscar produtos, categorias e mais" />
-      </View>
+      <Pressable
+        testID="home-search-bar"
+        onPress={openSearch}
+        style={({ pressed }) => [styles.searchShell, pressed && styles.searchShellPressed]}
+        android_ripple={{ color: "#ffe0e8" }}
+        accessible
+        accessibilityRole="button"
+        accessibilityLabel="Buscar produtos, categorias e mais"
+        accessibilityHint="Abre a pesquisa para digitar o que você procura"
+      >
+        <View pointerEvents="none" style={styles.searchContent}>
+          <Ionicons name="search-outline" size={19} color="#6f5962" />
+          <Text numberOfLines={1} style={styles.searchPlaceholder}>Buscar produtos, categorias e mais...</Text>
+        </View>
+      </Pressable>
     </LinearGradient>
   );
 }
@@ -985,8 +994,10 @@ const styles = StyleSheet.create({
   headerButton: { width: 30, height: 36, alignItems: "center", justifyContent: "center", zIndex: 2 },
   headerBadge: { position: "absolute", right: 0, top: 1, minWidth: 15, height: 15, borderRadius: 8, backgroundColor: "#ed145b", borderWidth: 1, borderColor: "#fff", alignItems: "center", justifyContent: "center", paddingHorizontal: 3 },
   headerBadgeText: { color: "#fff", fontSize: 8, fontWeight: "800" },
-  searchShell: { minHeight: 37, maxHeight: 40, borderRadius: 22, backgroundColor: "#fff", paddingHorizontal: 13, flexDirection: "row", alignItems: "center", gap: 9, ...Shadows.sm },
-  searchInput: { flex: 1, minWidth: 0, height: 38, color: "#34232a", fontFamily: "Inter", fontSize: 12, paddingVertical: 0 },
+  searchShell: { minHeight: 44, borderRadius: 22, backgroundColor: "#fff", paddingHorizontal: 13, justifyContent: "center", overflow: "hidden", ...Shadows.sm },
+  searchShellPressed: { backgroundColor: "#fff0f4", opacity: 0.85 },
+  searchContent: { flexDirection: "row", alignItems: "center", gap: 9 },
+  searchPlaceholder: { flex: 1, minWidth: 0, color: "#806d75", fontFamily: "Inter", fontSize: 12, paddingVertical: 10 },
   offlineBanner: { minHeight: 38, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: "#fee2e2", flexDirection: "row", gap: 7, alignItems: "center" },
   offlineText: { flex: 1, color: "#7f1d1d", fontSize: 11, fontWeight: "600" },
   heroWrap: { width: "100%", paddingTop: 8, paddingBottom: 24, overflow: "visible" },

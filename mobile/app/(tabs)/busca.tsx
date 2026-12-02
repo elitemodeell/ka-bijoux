@@ -1,11 +1,11 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import {
   View, Text, TextInput, StyleSheet,
-  TouchableOpacity, ActivityIndicator, ScrollView,
+  TouchableOpacity, ActivityIndicator, ScrollView, InteractionManager, Pressable,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Image } from "expo-image";
@@ -17,6 +17,7 @@ import { useProductFavorites } from "@/hooks/useProductFavorites";
 import { categoriesApi, productsApi } from "@/services/api";
 import { getVisibleMobileCategories, type CatalogCategoryForVisibility } from "@/lib/catalogVisibility";
 import { useAuthStore } from "@/stores/authStore";
+import { scheduleSearchInputFocus } from "@/lib/search-input-focus";
 
 type Product = {
   id: string; name: string; price: number; promotionalPrice?: number | null;
@@ -109,6 +110,38 @@ export default function BuscaScreen() {
   const activeSearch = useRef<AbortController | null>(null);
   const activeSuggestionSearch = useRef<AbortController | null>(null);
   const initialQueryHandled = useRef<string | null>(null);
+  const searchInputRef = useRef<TextInput>(null);
+  const searchScreenFocused = useRef(false);
+  const pendingBlur = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelPendingBlur = useCallback(() => {
+    if (pendingBlur.current !== null) clearTimeout(pendingBlur.current);
+    pendingBlur.current = null;
+  }, []);
+  const focusSearchInput = useCallback(() => {
+    if (!searchScreenFocused.current) return;
+    cancelPendingBlur();
+    searchInputRef.current?.focus();
+    setSuggestionsVisible(true);
+  }, [cancelPendingBlur]);
+
+  useFocusEffect(useCallback(() => {
+    searchScreenFocused.current = true;
+    const cancelFocus = scheduleSearchInputFocus(
+      () => searchInputRef.current,
+      () => { cancelPendingBlur(); setSuggestionsVisible(true); },
+      {
+        afterInteractions: (callback) => InteractionManager.runAfterInteractions(callback),
+        requestFrame: requestAnimationFrame,
+        cancelFrame: cancelAnimationFrame,
+      },
+    );
+    return () => {
+      searchScreenFocused.current = false;
+      cancelPendingBlur();
+      cancelFocus();
+      setSuggestionsVisible(false);
+    };
+  }, [cancelPendingBlur]));
   const matchingCategories = categories.filter((item) => {
     const key = normalizeSearch(query);
     return key.length >= 2 && (normalizeSearch(item.name).includes(key) || normalizeSearch(item.slug).includes(key));
@@ -241,19 +274,28 @@ export default function BuscaScreen() {
       {/* Campo de busca */}
       <View style={styles.searchArea}>
         <View style={styles.searchContainer}>
-          <View style={styles.searchBox}>
+          <Pressable style={styles.searchBox} onPress={focusSearchInput} accessible={false} testID="search-input-shell">
             <Ionicons name="search" size={18} color={Colors.textMuted} />
             <TextInput
+              ref={searchInputRef}
+              testID="search-input"
               value={query}
               onChangeText={(value) => { setQuery(value); setSuggestionsVisible(true); }}
-              onFocus={() => setSuggestionsVisible(true)}
-              onBlur={() => setTimeout(() => setSuggestionsVisible(false), 180)}
+              onFocus={() => { if (searchScreenFocused.current) { cancelPendingBlur(); setSuggestionsVisible(true); } }}
+              onBlur={() => {
+                cancelPendingBlur();
+                if (!searchScreenFocused.current) return;
+                pendingBlur.current = setTimeout(() => {
+                  pendingBlur.current = null;
+                  if (!searchInputRef.current?.isFocused()) setSuggestionsVisible(false);
+                }, 180);
+              }}
               onSubmitEditing={() => { void handleSearch(); }}
               placeholder="Buscar bijuterias, perfumes..."
               placeholderTextColor={Colors.textMuted}
               style={styles.searchInput}
               returnKeyType="search"
-              autoFocus
+              showSoftInputOnFocus
               autoCorrect={false}
               accessibilityLabel="Buscar produtos, categorias, marcas e códigos"
             />
@@ -268,11 +310,12 @@ export default function BuscaScreen() {
                 setLoading(false);
                 setFailed(false);
                 setSuggestionsVisible(true);
+                focusSearchInput();
               }} accessibilityLabel="Limpar busca">
                 <Ionicons name="close-circle" size={18} color={Colors.textMuted} />
               </TouchableOpacity>
             )}
-          </View>
+          </Pressable>
           <TouchableOpacity style={styles.searchBtn} onPress={() => { void handleSearch(); }} accessibilityRole="button">
             <Text style={styles.searchBtnText}>Buscar</Text>
           </TouchableOpacity>

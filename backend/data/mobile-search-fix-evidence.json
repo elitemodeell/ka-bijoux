@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "status": "IMPLEMENTED_AND_AUTOMATED_TESTED_NOT_PUBLISHED",
+  "baseCommit": "f310c4caa61d0f0f9801daba315ce4226b3b3d93",
+  "changes": [
+    "Home: one accessible Pressable covers the search text, icon, borders and empty space",
+    "Home: disabled TextInput removed; pressed-state feedback and Android ripple; minimum 44-point target",
+    "Search: focus requested after navigation interactions and layout frame, on every screen entry",
+    "Search: retained focus explicitly released before refocusing; native soft keyboard requested via showSoftInputOnFocus",
+    "Pending interaction/frame/blur callbacks canceled when leaving the screen",
+    "Query, filters, suggestions, account-scoped history, results and pagination behavior preserved"
+  ],
+  "automatedTests": {
+    "searchAndHome": { "passed": 42, "command": "npm test -- --reporter=dot --maxWorkers=1 tests/mobile-search-focus.test.ts tests/mobile-home-correction.test.ts" },
+    "fullBackendSuite": { "passed": 601, "skipped": 1, "failed": 0, "durationSeconds": 77.32 },
+    "mobileTypecheck": "PASSED",
+    "mobileTargetedLint": { "errors": 0, "preExistingWarnings": 4 },
+    "commerceChecks": { "passed": 32 },
+    "privacyPermissionChecks": { "passed": 27 },
+    "masonryChecks": "PASSED",
+    "focusCoverage": [
+      "Waits for interactions and frame before blur/focus",
+      "Requests focus again on return, including simulated Android retained-focus behavior",
+      "Does not focus another screen after early navigation away",
+      "Cancels pending frame on blur (shared Android/iOS logic)",
+      "Handles an unmounted/missing input",
+      "Executes actual Home Header render and verifies one Pressable handler and child pointerEvents=none",
+      "Keeps existing search state and account-scoped history contracts"
+    ],
+    "important": "Native input commands were simulated in unit tests. These are NOT evidence of native Android/iOS touch delivery or keyboard behavior."
+  },
+  "nativeValidation": {
+    "android": { "tested": false, "adbDevices": [], "reason": "No connected device; user said USB testing is not possible" },
+    "ios": { "tested": false, "reason": "No native iOS device/simulator validation available" }
+  },
+  "publication": {
+    "searchFixPublished": false,
+    "reason": "User requires Android test evidence before publication; this acceptance condition has not been met",
+    "plannedAndroidChannel": "production",
+    "plannedRuntime": "1.0.0",
+    "existingRedesignUpdate": {
+      "id": "01a23804-99c4-7d88-a698-64aaef260c28",
+      "group": "7577ce9b-902c-4ee1-b6b9-0022206ce3b1",
+      "sourceCommit": "7df9e2e6f2c4742c984dca63af12622ffb182f01",
+      "containsSearchFix": false
+    },
+    "iosOtaPublished": false
+  },
+  "preservation": { "nativeBuildsStarted": 0, "versionsChanged": false, "nativeDependenciesAdded": false, "temporaryWorktreesCreated": 0 }
+}
