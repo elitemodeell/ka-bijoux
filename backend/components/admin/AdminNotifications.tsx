@@ -175,5 +175,5 @@ export function LiveOrderCounters() {
   const state = useAdminNotifications();
   if (!state?.admin?.permissions.includes("orders.view")) return null;
   const statuses = [["CRIADO", "Novos"], ["AGUARDANDO_PAGAMENTO", "Aguardando pagamento"], ["PAGAMENTO_APROVADO", "Aguardando separação"], ["EM_SEPARACAO", "Em separação"], ["SAIU_PARA_ENTREGA", "Em entrega"], ["ENTREGUE", "Concluídos"]];
-  return <section aria-label="Pedidos em tempo real" aria-live="polite" className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">{statuses.map(([status, label]) => <Link key={status} href={`/admin/pedidos?status=${status}`} className="rounded-xl border border-pink-100 bg-white p-3"><span className="block text-xs text-gray-500">{label}</span><strong className="text-xl text-[#FF4D6D]">{state.counters[status] ?? "—"}</strong></Link>)}</section>;
+  return <section aria-label="Pedidos em tempo real" aria-live="polite" className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">{statuses.map(([status, label]) => <Link key={status} href={`/admin/pedidos?status=${status}`} className="rounded-xl border border-pink-100 bg-white p-3"><span className="block text-xs text-gray-500">{label}</span><strong className="text-xl text-[#FF4D6D]">{state.counters[status] ?? 0}</strong></Link>)}</section>;
 }
