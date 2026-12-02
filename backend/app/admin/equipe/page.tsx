@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Header from "@/components/admin/Header";
 import { defaultPermissions } from "@/lib/admin-permissions";
 
-type Member = { id: string; name: string; email: string; role: string; permissions: string[]; active: boolean; lastLoginAt?: string; invitedAt?: string };
+type Member = { id: string; name: string; email: string; role: string; permissions: string[]; active: boolean; lastLoginAt?: string; invitedAt?: string; emailVerifiedAt?: string; emailVerificationRequired: boolean };
 const labels: Record<string, string> = {
   "notifications.view": "Central de notificações e push",
   "dashboard.view": "Dashboard", "orders.view": "Consultar pedidos", "orders.update_status": "Atualizar etapas dos pedidos",
@@ -35,7 +35,7 @@ export default function TeamPage() {
     const response = await fetch("/api/admin/team", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
     const body = await response.json(); setBusy(false);
     if (!response.ok) return setMessage(body.error);
-    setMessage(`Conta criada. Senha temporária (copie agora): ${body.data.temporaryPassword}`);
+    setMessage(body.data.warning);
     setForm({ name: "", email: "", role: "EMPLOYEE", permissions: defaultPermissions("EMPLOYEE") }); await load();
   }
 
@@ -44,7 +44,7 @@ export default function TeamPage() {
     const response = await fetch(`/api/admin/team/${member.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(changes) });
     const body = await response.json(); setBusy(false);
     if (!response.ok) return setMessage(body.error);
-    setMessage(body.data.temporaryPassword ? `Nova senha temporária (copie agora): ${body.data.temporaryPassword}` : "Acesso atualizado e sessões anteriores revogadas.");
+    setMessage(body.data.warning);
     setSelected(null); await load();
   }
 
@@ -71,10 +71,10 @@ export default function TeamPage() {
       <button className="btn-primary" disabled={busy}>{busy ? "Salvando..." : "Criar conta individual"}</button>
     </form>
     <div className="grid gap-4 lg:grid-cols-2">{members.map((member) => <article key={member.id} className="card">
-      <div className="flex items-start justify-between gap-3"><div><h2 className="font-semibold">{member.name}</h2><p className="text-sm text-gray-500">{member.email}</p></div><span className={`rounded-full px-2 py-1 text-xs ${member.active ? "bg-green-50 text-green-700" : "bg-gray-100 text-gray-600"}`}>{member.active ? "Ativo" : "Desativado"}</span></div>
+      <div className="flex items-start justify-between gap-3"><div><h2 className="font-semibold">{member.name}</h2><p className="text-sm text-gray-500">{member.email}</p></div><span className="rounded-full bg-gray-100 px-2 py-1 text-xs">{!member.active ? "Desativado" : member.emailVerifiedAt ? "Ativo" : !member.emailVerificationRequired ? "Principal · confirmação pendente" : "Aguardando confirmação"}</span></div>
       <p className="mt-3 text-xs text-gray-500">{member.role === "SUPER_ADMIN" || member.role === "ADMIN" ? "Superadministrador" : member.role === "MANAGER" ? "Gestor" : "Funcionário"} · Último acesso: {member.lastLoginAt ? new Date(member.lastLoginAt).toLocaleString("pt-BR") : "Nunca"}</p>
-      {!(["SUPER_ADMIN", "ADMIN"].includes(member.role)) && <div className="mt-4 flex flex-wrap gap-2"><button className="btn-secondary" onClick={() => setSelected(member)}>Permissões</button><button className="btn-secondary" disabled={busy} onClick={() => void update(member, { active: !member.active })}>{member.active ? "Desativar" : "Ativar"}</button><button className="btn-secondary" disabled={busy} onClick={() => void update(member, { revokeSessions: true })}>Revogar sessões</button><button className="btn-secondary" disabled={busy} onClick={() => void update(member, { resetPassword: true })}>Redefinir senha</button></div>}
+      {!(["SUPER_ADMIN", "ADMIN"].includes(member.role)) && <div className="mt-4 flex flex-wrap gap-2"><button className="btn-secondary" onClick={() => setSelected(member)}>Permissões / e-mail</button><button className="btn-secondary" disabled={busy} onClick={() => void update(member, { active: !member.active })}>{member.active ? "Desativar" : "Ativar"}</button><button className="btn-secondary" disabled={busy} onClick={() => void update(member, { revokeSessions: true })}>Revogar sessões</button>{member.emailVerifiedAt ? <button className="btn-secondary" disabled={busy} onClick={() => void update(member, { resetPassword: true })}>Enviar recuperação de senha</button> : <><button className="btn-secondary" disabled={busy || !member.active} onClick={() => void update(member, { resendInvite: true })}>Reenviar convite</button><button className="btn-secondary" disabled={busy} onClick={() => void update(member, { revokeInvite: true })}>Revogar convite</button></>}</div>}
     </article>)}</div>
-    {selected && <dialog open className="fixed inset-0 z-50 m-auto max-h-[90dvh] w-[min(94vw,700px)] overflow-auto rounded-2xl border-0 p-5 shadow-2xl"><h2 className="mb-4 text-lg font-semibold">Permissões de {selected.name}</h2>{permissionGrid(selected.permissions, (permissions) => setSelected({ ...selected, permissions }))}<div className="mt-5 flex gap-2"><button className="btn-primary" disabled={busy} onClick={() => void update(selected, { role: selected.role, permissions: selected.permissions })}>Salvar e revogar sessões</button><button className="btn-secondary" onClick={() => setSelected(null)}>Cancelar</button></div></dialog>}
+    {selected && <dialog open className="fixed inset-0 z-50 m-auto max-h-[90dvh] w-[min(94vw,700px)] overflow-auto rounded-2xl border-0 p-5 shadow-2xl"><h2 className="mb-4 text-lg font-semibold">Permissões de {selected.name}</h2><label className="block mb-4 text-sm">E-mail individual<input className="input-field mt-1" type="email" value={selected.email} onChange={e => setSelected({ ...selected, email: e.target.value })} /><span className="text-xs text-gray-500">Alterar o endereço bloqueia o acesso até nova confirmação.</span></label>{permissionGrid(selected.permissions, (permissions) => setSelected({ ...selected, permissions }))}<div className="mt-5 flex gap-2"><button className="btn-primary" disabled={busy} onClick={() => void update(selected, { email: selected.email, role: selected.role, permissions: selected.permissions })}>Salvar e revogar sessões</button><button className="btn-secondary" onClick={() => setSelected(null)}>Cancelar</button></div></dialog>}
   </div>;
 }

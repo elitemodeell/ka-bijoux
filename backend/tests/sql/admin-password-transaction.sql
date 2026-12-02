@@ -4,7 +4,7 @@ BEGIN
   INSERT INTO public.admins(id,name,email,password,role,permissions,active,"sessionVersion","mustChangePassword","updatedAt")
   VALUES('ka-password-transaction-proof','TESTE rollback','ka-password-transaction-proof@example.invalid','not-a-real-password','EMPLOYEE',ARRAY['orders.view'],true,1,true,now());
   IF ka_admin_private.ka_admin_can((SELECT a FROM public.admins a WHERE id='ka-password-transaction-proof'),'orders.view') THEN RAISE EXCEPTION 'temporary password capability leak'; END IF;
-  UPDATE public.admins SET "mustChangePassword"=false,"passwordResetTokenHash"=repeat('a',64),"passwordResetExpiresAt"=now()+interval '30 minutes',"passwordResetSessionVersion"=1 WHERE id='ka-password-transaction-proof';
+  UPDATE public.admins SET "emailVerifiedAt"=now(),"mustChangePassword"=false,"passwordResetTokenHash"=repeat('a',64),"passwordResetExpiresAt"=now()+interval '30 minutes',"passwordResetSessionVersion"=1 WHERE id='ka-password-transaction-proof';
   IF NOT ka_admin_private.ka_admin_can((SELECT a FROM public.admins a WHERE id='ka-password-transaction-proof'),'orders.view') THEN RAISE EXCEPTION 'permission unexpectedly removed'; END IF;
   UPDATE public.admins SET password='new-test-hash',"sessionVersion"=2,"passwordResetTokenHash"=NULL
     WHERE id='ka-password-transaction-proof' AND "sessionVersion"=1 AND "passwordResetTokenHash"=repeat('a',64) AND "passwordResetExpiresAt">now();

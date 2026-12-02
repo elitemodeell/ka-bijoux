@@ -37,6 +37,7 @@ export async function replaceAdminPassword(account: { id: string; password: stri
   await prisma.$transaction(async tx => {
     const updated = await tx.admin.updateMany({ where: {
       id: account.id, active: true, password: account.password, sessionVersion: account.sessionVersion,
+      OR: [{ emailVerifiedAt: { not: null } }, { emailVerificationRequired: false }],
       ...(recoveryHash ? { passwordResetTokenHash: recoveryHash, passwordResetExpiresAt: { gt: new Date() }, passwordResetSessionVersion: account.sessionVersion } : {}),
     }, data: { password: hash, mustChangePassword: false, passwordChangedAt: new Date(), sessionVersion: { increment: 1 }, ...clearAdminRecovery } });
     if (updated.count !== 1) throw new AdminPasswordError("A solicitação expirou ou o acesso foi alterado. Entre novamente ou solicite outro link.", 400);
@@ -46,7 +47,7 @@ export async function replaceAdminPassword(account: { id: string; password: stri
 }
 
 export async function sendAdminPasswordRecovery(email: string) {
-  const account = await prisma.admin.findFirst({ where: { email: { equals: email, mode: "insensitive" }, active: true }, select: { id: true, email: true, sessionVersion: true } });
+  const account = await prisma.admin.findFirst({ where: { email: { equals: email, mode: "insensitive" }, active: true, OR: [{ emailVerifiedAt: { not: null } }, { emailVerificationRequired: false }] }, select: { id: true, email: true, sessionVersion: true } });
   if (!account) return;
   const token = randomBytes(32).toString("base64url");
   const tokenHash = hashAdminResetToken(token);

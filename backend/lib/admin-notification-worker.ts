@@ -35,7 +35,7 @@ export async function processAdminNotificationQueue(limit = 4) {
       if (!test && setting?.enabled === false) { status = "CANCELLED"; lastError = "event_disabled"; }
       else if (job.channel === "EMAIL") {
         const recipient = await prisma.adminEmailRecipient.findUnique({ where: { id: job.targetId } });
-        if (!recipient?.active || (!test && !recipient.types.includes(type))) { status = "CANCELLED"; lastError = "recipient_disabled_or_removed"; }
+        if (!recipient?.active || !recipient.emailVerifiedAt || (!test && !recipient.types.includes(type))) { status = "CANCELLED"; lastError = "recipient_unverified_disabled_or_removed"; }
         else {
           const template = buildAdminNotificationEmail(type, event.payload as NotificationSummary, event.orderId, test);
           const delivery = await sendTransactionalEmail({ to: recipient.email, ...template, idempotencyKey: `admin-notification/${job.id}`, tags: [{ name: "flow", value: "admin-notification" }] });
@@ -45,10 +45,10 @@ export async function processAdminNotificationQueue(limit = 4) {
       } else if (job.channel === "PUSH") {
         const subscription = await prisma.adminPushSubscription.findUnique({ where: { id: job.targetId } });
         const [admin, preference] = subscription ? await Promise.all([
-          prisma.admin.findUnique({ where: { id: subscription.adminId }, select: { id: true, role: true, permissions: true, active: true, sessionVersion: true, mustChangePassword: true } }),
+          prisma.admin.findUnique({ where: { id: subscription.adminId }, select: { id: true, role: true, permissions: true, active: true, sessionVersion: true, mustChangePassword: true, emailVerifiedAt: true, emailVerificationRequired: true } }),
           prisma.adminNotificationPreference.findUnique({ where: { adminId: subscription.adminId } }),
         ]) : [null, null];
-        if (!subscription?.active || !admin?.active || admin.mustChangePassword || admin.sessionVersion !== subscription.sessionVersion || !preference?.pushEnabled || !preference.types.includes(type) || !hasPermission(admin.role, admin.permissions, "notifications.view") || !hasPermission(admin.role, admin.permissions, notificationPermission(type))) {
+        if (!subscription?.active || !admin?.active || (!admin.emailVerifiedAt && admin.emailVerificationRequired) || admin.mustChangePassword || admin.sessionVersion !== subscription.sessionVersion || !preference?.pushEnabled || !preference.types.includes(type) || !hasPermission(admin.role, admin.permissions, "notifications.view") || !hasPermission(admin.role, admin.permissions, notificationPermission(type))) {
           status = "CANCELLED"; lastError = "staff_access_revoked";
         } else {
           const notification = await prisma.adminNotification.findUnique({ where: { adminId_eventId: { adminId: admin.id, eventId: event.id } }, select: { id: true } });

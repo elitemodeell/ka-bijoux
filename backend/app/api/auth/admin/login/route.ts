@@ -1,52 +1,43 @@
 export const dynamic = 'force-dynamic';
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { signAdminToken } from "@/lib/auth";
 import { apiError } from "@/lib/utils";
-import { effectivePermissions } from "@/lib/admin-permissions";
+import { emailAccessAllowed } from "@/lib/admin-verification";
+import { createMfaChallenge, adminLoginResponse } from "@/lib/admin-mfa";
+import { checkAdminPasswordOrigin, passwordError } from "@/lib/admin-password";
+import { rateLimit } from "@/lib/ratelimit";
 
 const schema = z.object({
   email: z.string().trim().toLowerCase().email("Informe um e-mail válido."),
-  password: z.string().min(1, "Informe sua senha."),
-});
+  password: z.string().min(1, "Informe sua senha.").max(200),
+}).strict();
+// Public dummy bcrypt value equalizes unknown/inactive mailbox comparisons.
+const DUMMY_PASSWORD_HASH = "$2a$12$e.jetEWO6vzM6ke19ri8/..RhrzvJv84ADuHHiIWAknS5mh0O5E4q";
 
 export async function POST(req: NextRequest) {
   try {
+    checkAdminPasswordOrigin(req);
     const body = await req.json();
     const { email, password } = schema.parse(body);
+    for (const [keyPrefix, identifier, limit] of [["admin-login-ip", undefined, 30], ["admin-login-email", email, 10]] as const) {
+      const limited = await rateLimit(req, { limit, windowMs: 15 * 60_000, keyPrefix, failClosed: true }, identifier);
+      if (limited) return limited;
+    }
 
     const admin = await prisma.admin.findFirst({
       where: { email: { equals: email, mode: "insensitive" }, active: true },
     });
-    if (!admin) return apiError("Credenciais inválidas.", 401);
+    const valid = await bcrypt.compare(password, admin?.password || DUMMY_PASSWORD_HASH);
+    if (!admin || !valid || !emailAccessAllowed(admin)) return apiError("Credenciais inválidas.", 401);
 
-    const valid = await bcrypt.compare(password, admin.password);
-    if (!valid) return apiError("Credenciais inválidas.", 401);
-
-    const token = signAdminToken({ id: admin.id, email: admin.email, role: admin.role, sessionVersion: admin.sessionVersion, permissions: effectivePermissions(admin.role, admin.permissions) });
+    if (admin.mfaEnabledAt) return createMfaChallenge(admin);
     await prisma.admin.update({ where: { id: admin.id }, data: { lastLoginAt: new Date() } });
 
-    const response = NextResponse.json({
-      data: {
-        token,
-        admin: { id: admin.id, name: admin.name, email: admin.email, role: admin.role, mustChangePassword: admin.mustChangePassword },
-      },
-    });
-
-    // Cookie httpOnly para o painel web
-    response.cookies.set("ka-admin-token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 60 * 24, // 24h
-    });
-
-    return response;
+    return adminLoginResponse(admin);
   } catch (e) {
     if (e instanceof z.ZodError) return apiError(e.issues[0].message, 422);
-    return apiError("O servidor não conseguiu concluir o acesso. Tente novamente em instantes.", 500);
+    return passwordError(e);
   }
 }

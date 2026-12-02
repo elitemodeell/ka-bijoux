@@ -14,10 +14,15 @@ beforeEach(() => {
   vi.resetAllMocks(); vi.stubEnv("ADMIN_NOTIFICATIONS_DELIVERY_ENABLED", "true");
   mocks.query.mockResolvedValueOnce([]).mockResolvedValueOnce([job]);
   mocks.event.mockResolvedValue({ id: "event-1", type: "PAYMENT_CONFIRMED", orderId: "order-1", payload: { orderNumber: "1048", total: "189.90", quantity: 3, paymentStatus: "PAGO", occurredAt: "2026-12-02T12:00:00Z" } });
-  mocks.setting.mockResolvedValue(null); mocks.recipient.mockResolvedValue({ active: true, email: "delivered@resend.dev", types: ["PAYMENT_CONFIRMED"] });
+  mocks.setting.mockResolvedValue(null); mocks.recipient.mockResolvedValue({ active: true, emailVerifiedAt: new Date(), email: "delivered@resend.dev", types: ["PAYMENT_CONFIRMED"] });
   mocks.email.mockResolvedValue({ ok: true, providerId: "resend-1" });
 });
 describe("administrative notification worker", () => {
+  it("never sends commercial information to an unverified mailbox", async () => {
+    mocks.recipient.mockResolvedValue({ active: true, emailVerifiedAt: null, email: "delivered@resend.dev", types: ["PAYMENT_CONFIRMED"] });
+    await processAdminNotificationQueue(); expect(mocks.email).not.toHaveBeenCalled();
+    expect(mocks.update).toHaveBeenLastCalledWith(expect.objectContaining({ data: expect.objectContaining({ status: "CANCELLED" }) }));
+  });
   it("sends an independent email recipient with a stable provider idempotency key", async () => {
     expect(await processAdminNotificationQueue()).toEqual({ enabled: true, processed: 1 });
     expect(mocks.email).toHaveBeenCalledWith(expect.objectContaining({ to: "delivered@resend.dev", idempotencyKey: "admin-notification/delivery-1", subject: "KA Bijoux — Nova venda confirmada!" }));

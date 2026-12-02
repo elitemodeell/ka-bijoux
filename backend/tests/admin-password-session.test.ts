@@ -9,6 +9,16 @@ const account = { id: "staff", name: "TESTE", email: "staff@example.invalid", ro
 function request(path: string) { return new NextRequest(`https://kabijoux.com.br${path}`, { headers: { cookie: `ka-admin-token=${signAdminToken(account)}` } }); }
 beforeEach(() => { mocks.admin.mockResolvedValue(account); });
 describe("mandatory first password change backend gate", () => {
+  it("blocks direct API and self-service access by unverified accounts", async () => {
+    mocks.admin.mockResolvedValue({ ...account, mustChangePassword: false, emailVerificationRequired: true, emailVerifiedAt: null });
+    for (const path of ["/api/admin/me", "/api/admin/orders", "/api/admin/account/password", "/api/admin/account/security"]) await expect(requireAdmin(request(path))).rejects.toThrow("não autorizado");
+  });
+  it("blocks a password-only token after authenticator enrollment", async () => {
+    mocks.admin.mockResolvedValue({ ...account, mustChangePassword: false, mfaEnabledAt: new Date() });
+    await expect(requireAdmin(request("/api/admin/me"))).rejects.toThrow("não autorizado");
+    const token = signAdminToken({ ...account, mfaVerified: true });
+    await expect(requireAdmin(new NextRequest("https://kabijoux.com.br/api/admin/me", { headers: { cookie: `ka-admin-token=${token}` } }))).resolves.toMatchObject({ id: "staff" });
+  });
   it("blocks a direct business API even with a valid role and session", async () => {
     await expect(requireAdmin(request("/api/admin/orders/123"))).rejects.toThrow("Troca de senha obrigatória");
   });

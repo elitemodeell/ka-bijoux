@@ -24,13 +24,40 @@ model Admin {
   passwordResetTokenHash String?     @unique
   passwordResetExpiresAt DateTime?
   passwordResetSessionVersion Int?
+  emailVerifiedAt DateTime?
+  emailVerificationRequired Boolean @default(true)
+  inviteTokenHash String? @unique
+  inviteExpiresAt DateTime?
+  inviteSessionVersion Int?
+  invitePurpose String?
+  inviteSentAt DateTime?
+  mfaSecretEncrypted String?
+  mfaEnabledAt DateTime?
+  mfaLastCounter Int @default(-1)
+  mfaRecoveryCodeHashes String[] @default([])
+  mfaPendingSecretEncrypted String?
+  mfaPendingExpiresAt DateTime?
+  mfaPendingSessionVersion Int?
   lastLoginAt    DateTime?
   invitedAt      DateTime?
   createdAt      DateTime           @default(now())
   updatedAt      DateTime           @updatedAt
   auditLogs      AdminAuditLog[]     @relation("AdminAuditActor")
+  mfaChallenges AdminMfaChallenge[]
 
   @@map("admins")
+}
+
+model AdminMfaChallenge {
+  id String @id
+  adminId String
+  sessionVersion Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  admin Admin @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  @@index([adminId])
+  @@index([expiresAt])
+  @@map("admin_mfa_challenges")
 }
 
 enum AdminRole {
@@ -67,6 +94,10 @@ model AdminEmailRecipient {
   email     String   @unique
   active    Boolean  @default(true)
   types     String[] @default(["PAYMENT_CONFIRMED"])
+  emailVerifiedAt DateTime?
+  confirmationTokenHash String? @unique
+  confirmationExpiresAt DateTime?
+  confirmationSentAt DateTime?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@map("admin_email_recipients")

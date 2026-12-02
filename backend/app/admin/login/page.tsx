@@ -8,17 +8,19 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [mfaRequired, setMfaRequired] = useState(false);
+  const [code, setCode] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const submitting = useRef(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (submitting.current) return;
-    if (!email.trim() || !password) {
+    if (!mfaRequired && (!email.trim() || !password)) {
       setError("Preencha o e-mail e a senha para entrar.");
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!mfaRequired && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError("Informe um e-mail válido, como admin@kabijoux.com.br.");
       return;
     }
@@ -29,10 +31,10 @@ export default function AdminLoginPage() {
     const timeout = window.setTimeout(() => controller.abort(), 20000);
 
     try {
-      const res = await fetch("/api/auth/admin/login", {
+      const res = await fetch(mfaRequired ? "/api/auth/admin/mfa" : "/api/auth/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
+        body: JSON.stringify(mfaRequired ? { code } : { email: email.trim().toLowerCase(), password }),
         signal: controller.signal,
       });
 
@@ -48,6 +50,7 @@ export default function AdminLoginPage() {
           : typeof json?.error === "string" ? json.error : `Não foi possível entrar (erro ${res.status}). Tente novamente.`);
         return;
       }
+      if (json?.data?.mfaRequired) { setMfaRequired(true); setPassword(""); return; }
       if (!json?.data?.admin) {
         setError("O servidor retornou uma resposta inesperada. Atualize a página e tente novamente.");
         return;
@@ -88,7 +91,7 @@ export default function AdminLoginPage() {
           )}
 
           <form onSubmit={handleSubmit} noValidate aria-busy={loading} aria-describedby={error ? "admin-login-error" : undefined} className="space-y-4">
-            <div>
+            <div hidden={mfaRequired}>
               <label htmlFor="admin-email" className="block text-sm font-medium text-gray-700 mb-1.5">E-mail</label>
               <input
                 id="admin-email"
@@ -107,7 +110,7 @@ export default function AdminLoginPage() {
               />
             </div>
 
-            <div>
+            <div hidden={mfaRequired}>
               <label htmlFor="admin-password" className="block text-sm font-medium text-gray-700 mb-1.5">Senha</label>
               <div className="relative">
                 <input
@@ -132,6 +135,7 @@ export default function AdminLoginPage() {
               </div>
             </div>
 
+            {mfaRequired && <div><label htmlFor="admin-mfa-code" className="block text-sm font-medium mb-2">Código do autenticador ou de recuperação</label><input id="admin-mfa-code" className="input-field" autoComplete="one-time-code" autoCapitalize="none" value={code} onChange={e => setCode(e.target.value)} maxLength={36} required autoFocus /><p className="mt-2 text-xs text-gray-500">Digite os 6 números do aplicativo ou um código de recuperação não utilizado.</p><button type="button" className="mt-3 text-sm text-pink-600" onClick={() => { setMfaRequired(false); setCode(""); }}>Voltar ao login</button></div>}
             <button
               type="submit"
               disabled={loading}

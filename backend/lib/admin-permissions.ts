@@ -25,7 +25,7 @@ export function defaultPermissions(role: string): AdminPermission[] { return [..
 
 export function apiAdminPermission(path: string, method: string): AdminPermission | null {
   const read = ["GET", "HEAD"].includes(method);
-  if (path === "/api/admin/me" || path === "/api/admin/account/password") return null;
+  if (["/api/admin/me", "/api/admin/account/password", "/api/admin/account/security"].includes(path)) return null;
   if (path.startsWith("/api/admin/notification-settings")) return "notifications.manage";
   if (path.startsWith("/api/admin/notifications")) return "notifications.view";
   if (path.startsWith("/api/admin/team")) return "team.manage";

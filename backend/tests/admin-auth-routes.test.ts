@@ -44,6 +44,7 @@ beforeEach(() => {
     permissions: [],
     sessionVersion: 1,
     active: true,
+    emailVerificationRequired: false,
   });
   mocks.update.mockResolvedValue({});
 });
