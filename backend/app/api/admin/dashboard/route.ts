@@ -4,11 +4,17 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { apiSuccess, apiError } from "@/lib/utils";
 import { OrderStatus, PaymentStatus } from "@prisma/client";
+import { hasPermission } from "@/lib/admin-permissions";
 
 // GET /api/admin/dashboard
 export async function GET(req: NextRequest) {
   try {
-    await requireAdmin(req);
+    const admin = await requireAdmin(req);
+    if (!["SUPER_ADMIN", "ADMIN"].includes(admin.role)) {
+      if (!hasPermission(admin.role, admin.permissions, "orders.view")) return apiSuccess({ operational: true });
+      const groups = await prisma.order.groupBy({ by: ["status"], _count: { _all: true } });
+      return apiSuccess({ operational: true, counters: Object.fromEntries(groups.map(row => [row.status, row._count._all])) });
+    }
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);

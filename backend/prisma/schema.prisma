@@ -11,21 +11,142 @@ datasource db {
 // ─── Admin ────────────────────────────────────────────────────────────────────
 
 model Admin {
-  id        String    @id @default(cuid())
-  name      String
-  email     String    @unique
-  password  String
-  role      AdminRole @default(ADMIN)
-  active    Boolean   @default(true)
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  id             String             @id @default(cuid())
+  name           String
+  email          String             @unique
+  password       String
+  role           AdminRole          @default(EMPLOYEE)
+  permissions    String[]           @default([])
+  active         Boolean            @default(true)
+  sessionVersion Int                @default(1)
+  lastLoginAt    DateTime?
+  invitedAt      DateTime?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  auditLogs      AdminAuditLog[]     @relation("AdminAuditActor")
 
   @@map("admins")
 }
 
 enum AdminRole {
   SUPER_ADMIN
+  MANAGER
+  EMPLOYEE
+  // Compatibilidade com contas administrativas criadas antes do RBAC granular.
   ADMIN
+}
+
+model AdminAuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorEmail String?
+  action     String
+  resource   String
+  resourceId String?
+  metadata   Json?
+  ipHash     String?
+  userAgent  String?  @db.VarChar(300)
+  createdAt  DateTime @default(now())
+  actor      Admin?   @relation("AdminAuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt(sort: Desc)])
+  @@index([resource, resourceId, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+  @@map("admin_audit_logs")
+}
+
+// Administrative recipients are independent of customers AND staff accounts.
+model AdminEmailRecipient {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  active    Boolean  @default(true)
+  types     String[] @default(["PAYMENT_CONFIRMED"])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@map("admin_email_recipients")
+}
+
+model AdminNotificationEvent {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  type        String
+  orderId     String?
+  resourceId  String?
+  payload     Json
+  createdAt   DateTime @default(now())
+  @@index([createdAt(sort: Desc)])
+  @@map("admin_notification_events")
+}
+
+model AdminNotification {
+  id        String   @id @default(cuid())
+  adminId   String
+  eventId   String
+  type      String
+  orderId   String?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  @@unique([adminId, eventId])
+  @@index([adminId, readAt, createdAt(sort: Desc)])
+  @@map("admin_notifications")
+}
+
+model AdminNotificationPreference {
+  adminId      String   @id
+  soundEnabled Boolean  @default(false)
+  pushEnabled  Boolean  @default(false)
+  types        String[] @default(["ORDER_CREATED", "PAYMENT_CONFIRMED", "AWAITING_PICKING"])
+  updatedAt    DateTime @updatedAt
+  @@map("admin_notification_preferences")
+}
+
+model AdminPushSubscription {
+  id             String   @id @default(cuid())
+  adminId        String
+  sessionVersion Int
+  endpoint       String   @unique @db.Text
+  p256dh         String
+  auth           String
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  @@index([adminId, active])
+  @@map("admin_push_subscriptions")
+}
+
+model AdminNotificationDelivery {
+  id            String   @id @default(cuid())
+  eventId       String
+  channel       String
+  targetId      String
+  status        String   @default("PENDING")
+  attempts      Int      @default(0)
+  nextAttemptAt DateTime @default(now())
+  lockedAt      DateTime?
+  lockId        String?
+  providerId    String?
+  lastError     String?
+  createdAt     DateTime @default(now())
+  sentAt        DateTime?
+  @@unique([eventId, channel, targetId])
+  @@index([status, nextAttemptAt])
+  @@map("admin_notification_deliveries")
+}
+
+model AdminRealtimeTicket {
+  topic          String   @id
+  adminId        String
+  sessionVersion Int
+  expiresAt      DateTime
+  @@index([adminId, expiresAt])
+  @@map("admin_realtime_tickets")
+}
+
+model AdminNotificationSetting {
+  type    String  @id
+  enabled Boolean @default(true)
+  @@map("admin_notification_settings")
 }
 
 // ─── Customer ─────────────────────────────────────────────────────────────────
@@ -481,6 +602,7 @@ model Payment {
   @@unique([provider, externalCheckoutId])
   @@unique([provider, idempotencyKey])
   @@index([provider, providerAccountId])
+  @@index([status, paidAt])
   @@map("payments")
 }
 

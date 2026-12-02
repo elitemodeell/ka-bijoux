@@ -4,6 +4,7 @@ import { NextRequest } from "next/server";
 const mocks = vi.hoisted(() => ({
   bcryptCompare: vi.fn(),
   findFirst: vi.fn(),
+  update: vi.fn(),
   signAdminToken: vi.fn(),
 }));
 
@@ -12,7 +13,7 @@ vi.mock("bcryptjs", () => ({
 }));
 
 vi.mock("@/lib/prisma", () => ({
-  prisma: { admin: { findFirst: mocks.findFirst } },
+  prisma: { admin: { findFirst: mocks.findFirst, update: mocks.update } },
 }));
 
 vi.mock("@/lib/auth", () => ({
@@ -40,8 +41,11 @@ beforeEach(() => {
     email: "admin@kabijoux.com.br",
     password: "password-hash",
     role: "SUPER_ADMIN",
+    permissions: [],
+    sessionVersion: 1,
     active: true,
   });
+  mocks.update.mockResolvedValue({});
 });
 
 describe("admin authentication routes", () => {

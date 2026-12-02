@@ -2,6 +2,8 @@ import { NextRequest } from "next/server";
 import jwt from "jsonwebtoken";
 import { prisma } from "./prisma";
 import { getSupabaseUser, isSupabaseAuthTransitionEnabled } from "./supabase-auth";
+import type { AdminPermission } from "./admin-permissions";
+import { hasPermission, apiAdminPermission } from "./admin-permissions";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 if (!JWT_SECRET) throw new Error("JWT_SECRET não configurado nas variáveis de ambiente");
@@ -16,6 +18,8 @@ export interface AdminPayload {
   id: string;
   email: string;
   role: string;
+  sessionVersion: number;
+  permissions: string[];
 }
 
 // Legado temporário. Remover após a janela SUPABASE_AUTH_LEGACY_JWT_ACCEPT_UNTIL.
@@ -96,7 +100,21 @@ export async function requireAdmin(req: NextRequest) {
   const admin = await getAdminFromRequest(req);
   if (!admin) throw new Error("Acesso não autorizado");
 
-  const dbAdmin = await prisma.admin.findUnique({ where: { id: admin.id, active: true } });
+  const dbAdmin = await prisma.admin.findUnique({
+    where: { id: admin.id, active: true },
+    select: { id: true, name: true, email: true, role: true, permissions: true, active: true, sessionVersion: true },
+  });
   if (!dbAdmin) throw new Error("Admin não encontrado");
+  if (admin.sessionVersion !== dbAdmin.sessionVersion) throw new Error("Sessão revogada");
+  const required = apiAdminPermission(req.nextUrl.pathname, req.method);
+  if (required && !hasPermission(dbAdmin.role, dbAdmin.permissions, required)) throw new Error("Acesso proibido");
+  if (required === "reports.view" && !hasPermission(dbAdmin.role, dbAdmin.permissions, "financial.view")) throw new Error("Acesso proibido");
+  return dbAdmin;
+}
+
+export async function requireAdminPermission(req: NextRequest, permission: AdminPermission) {
+  const admin = await requireAdmin(req);
+  if (["team.manage", "notifications.manage"].includes(permission) && !["SUPER_ADMIN", "ADMIN"].includes(admin.role)) throw new Error("Acesso proibido");
+  if (!hasPermission(admin.role, admin.permissions, permission)) throw new Error("Acesso proibido");
   return admin;
 }

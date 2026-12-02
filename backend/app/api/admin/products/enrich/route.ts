@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
 import { enrichBlingProductsByIds, enrichRecentBlingProducts } from "@/lib/product-enrichment";
 import { apiError, apiSuccess } from "@/lib/utils";
 
@@ -13,7 +13,7 @@ const enrichSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    await requireAdmin(req);
+    await requireAdminPermission(req, "products.manage");
     const body = await req.json().catch(() => ({}));
     const data = enrichSchema.parse(body);
     const result = data.productIds?.length

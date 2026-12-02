@@ -1,4 +1,5 @@
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 import { NextRequest } from "next/server";
 import { OrderStatus, Prisma, ShippingType } from "@prisma/client";
@@ -24,6 +25,8 @@ import { rateLimit, RATE_LIMITS } from "@/lib/ratelimit";
 import { apiError, apiSuccess } from "@/lib/utils";
 
 import { directSelectionSchema } from "@/lib/checkout/direct-selection";
+import { scheduleAdminNotificationDispatch } from "@/lib/admin-notification-dispatch";
+import { projectAdminOrder } from "@/lib/admin-order-projection";
 
 const checkoutSchema = z
   .object({
@@ -98,6 +101,7 @@ export async function POST(req: NextRequest) {
       paymentService,
       { distribution: googlePlay ? "GOOGLE_PLAY" : "WEB_FULL" }
     );
+    scheduleAdminNotificationDispatch();
     return apiSuccess(
       googlePlay ? toGooglePlayPublicOrder(order) : toPublicOrder(order),
       201
@@ -129,7 +133,7 @@ export async function GET(req: NextRequest) {
     const googlePlay = isGooglePlayMobileRequest(req);
 
     if (!googlePlay && adminHeader === "true") {
-      await requireAdmin(req);
+      const admin = await requireAdmin(req);
       const status = searchParams.get("status");
       const page = Math.max(1, Number(searchParams.get("page") ?? 1));
       const pageSize = 20;
@@ -151,7 +155,7 @@ export async function GET(req: NextRequest) {
       ]);
 
       return apiSuccess({
-        orders: orders.map(toPublicOrder),
+        orders: orders.map(order => projectAdminOrder(toPublicOrder(order), admin)),
         total,
         page,
         totalPages: Math.ceil(total / pageSize),

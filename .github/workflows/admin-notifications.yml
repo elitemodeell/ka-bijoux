@@ -1,0 +1,33 @@
+name: Administrative notification queue
+on:
+  schedule:
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: administrative-notification-queue
+  cancel-in-progress: false
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Drain bounded batches with authentication
+        env:
+          QUEUE_SECRET: ${{ secrets.KA_ADMIN_NOTIFICATIONS_CRON_SECRET }}
+        run: |
+          node <<'JS'
+          const secret = process.env.QUEUE_SECRET;
+          if (!secret) { console.error('Queue secret is not configured'); process.exit(1); }
+          (async () => {
+            for (let batch = 0; batch < 4; batch++) {
+              const response = await fetch('https://kabijoux.com.br/api/cron/admin-notifications', {
+                headers: { authorization: `Bearer ${secret}` }, signal: AbortSignal.timeout(65000),
+              });
+              if (!response.ok) throw new Error(`Queue returned HTTP ${response.status}`);
+              const result = (await response.json()).data;
+              console.log(JSON.stringify(result));
+              if (!result.enabled || result.processed < 4) break;
+            }
+          })().catch(error => { console.error(error.message); process.exit(1); });
+          JS

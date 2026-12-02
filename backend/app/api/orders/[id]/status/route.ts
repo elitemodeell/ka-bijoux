@@ -2,7 +2,9 @@ import { NextRequest } from "next/server";
 import { z } from "zod";
 import { OrderStatus, PaymentStatus, ShippingType } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
+import { writeAdminAudit } from "@/lib/admin-audit";
+import { projectAdminOrder } from "@/lib/admin-order-projection";
 import { apiSuccess, apiError } from "@/lib/utils";
 import { sendPushNotification, orderStatusMessage } from "@/lib/notifications";
 
@@ -46,7 +48,7 @@ function isAllowedManualOrderTransition(
 export async function PATCH(req: NextRequest, props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
   try {
-    await requireAdmin(req);
+    const actor = await requireAdminPermission(req, "orders.update_status");
     const { status, note, trackingCode } = schema.parse(await req.json());
 
     const order = await prisma.order.findUnique({
@@ -80,7 +82,7 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
           customer: { select: { id: true, name: true, email: true } },
         },
       });
-      return apiSuccess(unchanged);
+      return apiSuccess(unchanged ? projectAdminOrder(unchanged, actor) : null);
     }
 
     const updated = await prisma.$transaction(async (tx) => {
@@ -133,10 +135,13 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
       });
     }
 
-    return apiSuccess(updated);
+    await writeAdminAudit(req, actor, "order.status_updated", "order", order.id, { from: order.status, to: status });
+
+    return apiSuccess(projectAdminOrder(updated, actor));
   } catch (error) {
     if (error instanceof z.ZodError) return apiError(error.issues[0].message, 422);
-    if (error instanceof Error && error.message === "Não autorizado") {
+    if (error instanceof Error && error.message === "Acesso proibido") return apiError("Acesso proibido.", 403);
+    if (error instanceof Error && ["Não autorizado", "Acesso não autorizado", "Sessão revogada"].includes(error.message)) {
       return apiError("Não autorizado.", 401);
     }
     console.error("Erro ao atualizar etapa logística:", error);

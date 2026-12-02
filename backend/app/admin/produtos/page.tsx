@@ -4,13 +4,19 @@ import Link from "next/link";
 import Header from "@/components/admin/Header";
 import Image from "next/image";
 import { visibleCatalogPhotos } from "@/lib/catalog-photo";
+import type { Prisma } from "@prisma/client";
+import { adminPageSession } from "@/lib/admin-page-session";
+import { hasPermission } from "@/lib/admin-permissions";
 
-async function getProducts() {
+async function getProducts(where: Prisma.ProductWhereInput, page: number) {
   return prisma.product.findMany({
-    include: {
-      category: true,
-      subcategory: true,
-      images: { where: visibleCatalogPhotos, orderBy: { order: "asc" }, take: 1 },
+    where, take: 50, skip: (page - 1) * 50,
+    select: {
+      id: true, name: true, sku: true, slug: true, promotionalPrice: true, price: true, stock: true, minStock: true,
+      active: true, purchaseMode: true, enrichmentStatus: true, importSource: true,
+      category: { select: { name: true } },
+      subcategory: { select: { name: true } },
+      images: { where: visibleCatalogPhotos, select: { url: true }, orderBy: { order: "asc" }, take: 1 },
       _count: { select: { variations: { where: { active: true, imageUrl: null } } } },
     },
     orderBy: { createdAt: "desc" },
@@ -28,20 +34,25 @@ const enrichmentLabels: Record<string, { label: string; className: string }> = {
   MANUAL_REVIEWED: { label: "Revisado", className: "bg-pink-100 text-pink-700" },
 };
 
-export default async function ProdutosPage({ searchParams }: { searchParams: Promise<{ revisao?: string; fotos?: string }> }) {
+export default async function ProdutosPage({ searchParams }: { searchParams: Promise<{ revisao?: string; fotos?: string; page?: string; q?: string }> }) {
   const params = await searchParams;
-  const allProducts = await getProducts();
-  const pending = allProducts.filter((product) => product.active && (!product.purchaseMode || product.purchaseMode === "REVIEW"));
-  const pendingPhotos = allProducts.filter((product) => product.active && (!product.images.length || product._count.variations > 0));
-  const products = params.fotos === "pendentes" ? pendingPhotos : params.revisao === "true" ? pending : allProducts;
+  const admin = await adminPageSession("products.view");
+  const canManage = hasPermission(admin.role, admin.permissions, "products.manage");
+  const page = Math.min(100000, Math.max(1, Math.floor(Number(params.page) || 1)));
+  const pendingWhere: Prisma.ProductWhereInput = { active: true, OR: [{ purchaseMode: null }, { purchaseMode: "REVIEW" }] };
+  const photoWhere: Prisma.ProductWhereInput = { active: true, OR: [{ images: { none: visibleCatalogPhotos } }, { variations: { some: { active: true, imageUrl: null } } }] };
+  const q = params.q?.trim().slice(0, 100);
+  const where: Prisma.ProductWhereInput = { AND: [params.fotos === "pendentes" ? photoWhere : params.revisao === "true" ? pendingWhere : {}, ...(q ? [{ OR: [{ name: { contains: q, mode: "insensitive" as const } }, { sku: { contains: q, mode: "insensitive" as const } }] }] : [])] };
+  const [products, total, pending, pendingPhotos] = await Promise.all([getProducts(where, page), prisma.product.count({ where }), prisma.product.count({ where: pendingWhere }), prisma.product.count({ where: photoWhere })]);
+  const pageUrl = (next: number) => `/admin/produtos?${new URLSearchParams({ page: String(next), ...(q ? { q } : {}), ...(params.fotos ? { fotos: params.fotos } : {}), ...(params.revisao ? { revisao: params.revisao } : {}) })}`;
 
   return (
     <div>
       <Header
         title="Produtos"
-        subtitle={`${products.length} produtos cadastrados`}
+        subtitle={`${total} produtos encontrados · página ${page}`}
         action={
-          <Link href="/admin/produtos/novo" className="btn-primary">
+          canManage && <Link href="/admin/produtos/novo" className="btn-primary">
             + Novo Produto
           </Link>
         }
@@ -49,9 +60,10 @@ export default async function ProdutosPage({ searchParams }: { searchParams: Pro
 
       <div className="mb-4 flex flex-wrap gap-3">
         <Link href="/admin/produtos" className="btn-ghost">Todos os produtos</Link>
-        <Link href="/admin/produtos?revisao=true" className="btn-ghost">Revisão comercial ({pending.length})</Link>
-        <Link href="/admin/produtos?fotos=pendentes" className="btn-ghost">Fotos oficiais pendentes ({pendingPhotos.length})</Link>
+        {canManage && <Link href="/admin/produtos?revisao=true" className="btn-ghost">Revisão comercial ({pending})</Link>}
+        {canManage && <Link href="/admin/produtos?fotos=pendentes" className="btn-ghost">Fotos oficiais pendentes ({pendingPhotos})</Link>}
       </div>
+      <form action="/admin/produtos" className="mb-4 flex gap-2"><input name="q" aria-label="Pesquisar produtos" className="input-field" defaultValue={q} placeholder="Nome ou SKU" /><button className="btn-secondary">Pesquisar</button></form>
 
       <div className="card overflow-hidden p-0">
         <div className="overflow-x-auto">
@@ -133,9 +145,9 @@ export default async function ProdutosPage({ searchParams }: { searchParams: Pro
                     )}
                   </td>
                   <td data-label="Ações" className="py-3 px-4">
-                    <Link href={`/admin/produtos/${product.id}`} className="inline-flex min-h-11 items-center text-xs font-medium text-pink-500 hover:text-pink-600">
+                    {canManage && <Link href={`/admin/produtos/${product.id}`} className="inline-flex min-h-11 items-center text-xs font-medium text-pink-500 hover:text-pink-600">
                       Editar →
-                    </Link>
+                    </Link>}
                   </td>
                 </tr>
               ))}
@@ -146,11 +158,12 @@ export default async function ProdutosPage({ searchParams }: { searchParams: Pro
             <div className="py-16 text-center text-gray-400">
               <p className="text-4xl mb-3">💎</p>
               <p className="font-medium">Nenhum produto cadastrado.</p>
-              <Link href="/admin/produtos/novo" className="text-pink-500 text-sm mt-2 inline-block">
+              {canManage && <Link href="/admin/produtos/novo" className="text-pink-500 text-sm mt-2 inline-block">
                 Cadastrar primeiro produto →
-              </Link>
+              </Link>}
             </div>
           )}
+          <nav aria-label="Paginação de produtos" className="flex justify-between p-4">{page > 1 ? <Link className="btn-secondary" href={pageUrl(page - 1)}>Anterior</Link> : <span />}{page * 50 < total && <Link className="btn-secondary" href={pageUrl(page + 1)}>Próxima</Link>}</nav>
         </div>
       </div>
     </div>

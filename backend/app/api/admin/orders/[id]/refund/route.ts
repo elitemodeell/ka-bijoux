@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import { NextRequest } from "next/server";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { apiError, apiSuccess } from "@/lib/utils";
 import { createPaymentService } from "@/lib/payments/payment-service";
@@ -16,7 +16,7 @@ import {
 export async function POST(request: NextRequest, props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
   try {
-    await requireAdmin(request);
+    await requireAdminPermission(request, "refunds.manage");
 
     const order = await prisma.order.findUnique({
       where: { id: params.id },

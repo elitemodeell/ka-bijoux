@@ -4,6 +4,8 @@ import Link from "next/link";
 import Header from "@/components/admin/Header";
 import OrderStatusBadge from "@/components/admin/OrderStatusBadge";
 import { OrderStatus, ShippingType } from "@prisma/client";
+import { adminPageSession } from "@/lib/admin-page-session";
+import { hasPermission } from "@/lib/admin-permissions";
 
 const shippingLabel: Record<ShippingType, string> = {
   CORREIOS: "📦 Correios",
@@ -11,16 +13,16 @@ const shippingLabel: Record<ShippingType, string> = {
   RETIRADA: "🏪 Retirada",
 };
 
-async function getOrders(customerId?: string) {
+async function getOrders(page: number, status?: OrderStatus, customerId?: string) {
   return prisma.order.findMany({
-    where: customerId ? { customerId } : undefined,
-    include: {
+    where: { ...(customerId ? { customerId } : {}), ...(status ? { status } : {}) },
+    select: {
+      id: true, orderNumber: true, total: true, shippingType: true, status: true, createdAt: true,
       customer: { select: { id: true, name: true, email: true } },
-      payment: true,
       _count: { select: { items: true } },
     },
     orderBy: { createdAt: "desc" },
-    take: 100,
+    take: 25, skip: (page - 1) * 25,
   });
 }
 
@@ -30,21 +32,28 @@ const formatCurrency = (v: unknown) =>
 export default async function PedidosPage({
   searchParams,
 }: {
-  searchParams: Promise<{ customer?: string }>;
+  searchParams: Promise<{ customer?: string; page?: string; status?: string }>;
 }) {
   const params = await searchParams;
-  const orders = await getOrders(params.customer?.trim() || undefined);
-
-  const statusCounts = Object.values(OrderStatus).reduce((acc, s) => {
-    acc[s] = orders.filter((o) => o.status === s).length;
-    return acc;
-  }, {} as Record<OrderStatus, number>);
+  const admin = await adminPageSession("orders.view");
+  const page = Math.min(100000, Math.max(1, Math.floor(Number(params.page) || 1)));
+  const customer = params.customer?.trim() || undefined;
+  const status = Object.values(OrderStatus).includes(params.status as OrderStatus) ? params.status as OrderStatus : undefined;
+  const [orders, total, groups] = await Promise.all([
+    getOrders(page, status, customer),
+    prisma.order.count({ where: { ...(customer ? { customerId: customer } : {}), ...(status ? { status } : {}) } }),
+    prisma.order.groupBy({ by: ["status"], where: customer ? { customerId: customer } : undefined, _count: { _all: true } }),
+  ]);
+  const statusCounts = Object.fromEntries(groups.map(row => [row.status, row._count._all]));
+  const values = hasPermission(admin.role, admin.permissions, "financial.view");
+  const contact = hasPermission(admin.role, admin.permissions, "customers.view");
+  const pageUrl = (next: number) => `/admin/pedidos?${new URLSearchParams({ page: String(next), ...(customer ? { customer } : {}), ...(status ? { status } : {}) })}`;
 
   return (
     <div>
       <Header
         title="Pedidos"
-        subtitle={`${orders.length} pedidos encontrados`}
+        subtitle={`${total} pedidos encontrados · página ${page}`}
       />
 
       {/* Status summary pills */}
@@ -66,6 +75,7 @@ export default async function PedidosPage({
       </div>
 
       <div className="card overflow-hidden p-0">
+        <form className="flex flex-wrap gap-2 p-4" action="/admin/pedidos"><select className="input-field w-auto" name="status" aria-label="Filtrar pedidos" defaultValue={status ?? ""}><option value="">Todos os status</option>{Object.values(OrderStatus).map(value => <option key={value} value={value}>{value.replaceAll("_", " ")}</option>)}</select>{customer && <input type="hidden" name="customer" value={customer} />}<button className="btn-secondary">Filtrar</button></form>
         <div className="overflow-x-auto">
           <table className="admin-table w-full text-sm">
             <thead className="bg-gray-50 border-b border-gray-100">
@@ -88,9 +98,9 @@ export default async function PedidosPage({
                   </td>
                   <td data-label="Cliente" className="py-3 px-4">
                     <p className="font-medium text-gray-800">{order.customer.name}</p>
-                    <p className="text-xs text-gray-400">{order.customer.email}</p>
+                    {contact && <p className="text-xs text-gray-400">{order.customer.email}</p>}
                   </td>
-                  <td data-label="Total" className="py-3 px-4 font-semibold">{formatCurrency(order.total)}</td>
+                  <td data-label="Total" className="py-3 px-4 font-semibold">{values ? formatCurrency(order.total) : "Restrito"}</td>
                   <td data-label="Entrega" className="py-3 px-4 text-xs text-gray-600">{shippingLabel[order.shippingType]}</td>
                   <td data-label="Status" className="py-3 px-4"><OrderStatusBadge status={order.status} /></td>
                   <td data-label="Data" className="py-3 px-4 text-gray-400 text-xs">
@@ -112,6 +122,7 @@ export default async function PedidosPage({
               <p className="font-medium">Nenhum pedido ainda.</p>
             </div>
           )}
+          <nav aria-label="Paginação de pedidos" className="flex justify-between p-4">{page > 1 ? <Link className="btn-secondary" href={pageUrl(page - 1)}>Anterior</Link> : <span />}{page * 25 < total && <Link className="btn-secondary" href={pageUrl(page + 1)}>Próxima</Link>}</nav>
         </div>
       </div>
     </div>

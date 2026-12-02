@@ -41,10 +41,6 @@ const nextConfig = {
   typescript: {
     tsconfigPath: "./tsconfig.build.json",
   },
-  // Fallback para build sem DATABASE_URL (Vercel build-time)
-  env: {
-    DATABASE_URL: process.env.DATABASE_URL ?? "postgresql://placeholder:placeholder@localhost:5432/placeholder",
-  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
@@ -65,6 +61,14 @@ const nextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        source: "/api/admin/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }, { key: "Vary", value: "Cookie, Authorization" }],
+      },
+      {
+        source: "/api/orders/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
       },
       {
         // Imagens de produto (uploads locais) — imutáveis: só mudam quando o nome muda

@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 import { NextRequest } from "next/server";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase";
 import { prisma } from "@/lib/prisma";
 import { CatalogPhotoError, catalogPhotoPath, normalizeCatalogPhoto } from "@/lib/catalog-photo";
@@ -12,7 +12,7 @@ const maxSize = 8 * 1024 * 1024;
 
 export async function POST(req: NextRequest) {
   try {
-    await requireAdmin(req);
+    await requireAdminPermission(req, "products.manage");
 
     const formData = await req.formData();
     const file = formData.get("file");

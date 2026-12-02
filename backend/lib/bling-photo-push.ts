@@ -158,7 +158,11 @@ export async function sendPreparedPhotoPush(plan: PhotoPushPlan, options: {
       }
       if (attempt < maxAttempts) await sleep(attempt * 400);
     }
-    if (!deliveredTarget) break;
+    if (!deliveredTarget) {
+      const { reportBlingFailure } = await import("@/lib/admin-integration-notifications");
+      await reportBlingFailure(`photo-push:${item.blingId}:${plan.fingerprint}`);
+      break;
+    }
   }
   if (sent.length === plan.targets.length) delivered.set(key, plan.fingerprint);
   return { sent, skipped: sent.length === plan.targets.length ? null : "envio-incompleto", attempts };

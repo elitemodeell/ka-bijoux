@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
 import { apiSuccess, apiError } from "@/lib/utils";
 import { homePresentationSettingsSchema } from "@/lib/home-presentation-settings";
 
@@ -13,7 +13,7 @@ async function getOrCreateSettings() {
 // GET /api/admin/settings
 export async function GET(req: NextRequest) {
   try {
-    await requireAdmin(req);
+    await requireAdminPermission(req, "settings.manage");
     const settings = await getOrCreateSettings();
     return apiSuccess(settings);
   } catch (e) {
@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
 // PATCH /api/admin/settings
 export async function PATCH(req: NextRequest) {
   try {
-    await requireAdmin(req);
+    await requireAdminPermission(req, "settings.manage");
     const body = await req.json();
 
     const settings = await getOrCreateSettings();

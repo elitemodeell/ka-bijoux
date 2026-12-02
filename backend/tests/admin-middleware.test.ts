@@ -13,7 +13,7 @@ function request(path: string, token?: string) {
 
 function token(options: jwt.SignOptions = {}) {
   return jwt.sign(
-    { id: "admin-1", email: "admin@kabijoux.com.br", role: "SUPER_ADMIN" },
+    { id: "admin-1", email: "admin@kabijoux.com.br", role: "SUPER_ADMIN", sessionVersion: 1, permissions: ["dashboard.view"] },
     `${SECRET}-admin`,
     { algorithm: "HS256", expiresIn: "1h", ...options }
   );
@@ -21,6 +21,7 @@ function token(options: jwt.SignOptions = {}) {
 
 beforeEach(() => {
   vi.stubEnv("JWT_SECRET", SECRET);
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ data: { permissions: ["dashboard.view"] } }), { status: 200, headers: { "Content-Type": "application/json" } })));
 });
 
 describe("admin middleware session validation", () => {
@@ -33,7 +34,7 @@ describe("admin middleware session validation", () => {
 
   it("rejects a token signed with another secret", async () => {
     const forged = jwt.sign(
-      { id: "admin-1", email: "admin@kabijoux.com.br", role: "SUPER_ADMIN" },
+      { id: "admin-1", email: "admin@kabijoux.com.br", role: "SUPER_ADMIN", sessionVersion: 1, permissions: ["dashboard.view"] },
       "wrong-secret",
       { algorithm: "HS256", expiresIn: "1h" }
     );

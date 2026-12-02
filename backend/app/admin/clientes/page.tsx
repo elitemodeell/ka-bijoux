@@ -3,10 +3,15 @@ export const dynamic = "force-dynamic";
 import { prisma } from "@/lib/prisma";
 import Header from "@/components/admin/Header";
 import Link from "next/link";
+import { adminPageSession } from "@/lib/admin-page-session";
+import { hasPermission } from "@/lib/admin-permissions";
 
-async function getCustomers() {
+async function getCustomers(page: number, q?: string) {
   return prisma.customer.findMany({
-    include: {
+    where: q ? { OR: [{ name: { contains: q, mode: "insensitive" } }, { email: { contains: q, mode: "insensitive" } }] } : undefined,
+    take: 50, skip: (page - 1) * 50,
+    select: {
+      id: true, name: true, email: true, phone: true, active: true, createdAt: true,
       _count: { select: { orders: true } },
       orders: {
         orderBy: { createdAt: "desc" },
@@ -24,41 +29,48 @@ const fmt = (v: unknown) =>
 const fmtDate = (d: Date) =>
   new Intl.DateTimeFormat("pt-BR", { dateStyle: "short" }).format(d);
 
-export default async function ClientesPage() {
-  const customers = await getCustomers();
+export default async function ClientesPage({ searchParams }: { searchParams: Promise<{ page?: string; q?: string }> }) {
+  const admin = await adminPageSession("customers.view");
+  const values = hasPermission(admin.role, admin.permissions, "financial.view");
+  const params = await searchParams;
+  const page = Math.min(100000, Math.max(1, Math.floor(Number(params.page) || 1)));
+  const q = params.q?.trim().slice(0, 100);
+  const [customers, total, withOrders] = await Promise.all([getCustomers(page, q), prisma.customer.count({ where: q ? { OR: [{ name: { contains: q, mode: "insensitive" } }, { email: { contains: q, mode: "insensitive" } }] } : undefined }), prisma.customer.count({ where: { orders: { some: {} } } })]);
+  const pageUrl = (next: number) => `/admin/clientes?${new URLSearchParams({ page: String(next), ...(q ? { q } : {}) })}`;
 
-  const totalRevenue = await prisma.payment.aggregate({
+  const totalRevenue = values ? await prisma.payment.aggregate({
     _sum: { amount: true },
     where: { status: "PAGO" },
-  });
+  }) : null;
 
   return (
     <div>
       <Header
         title="Clientes"
-        subtitle={`${customers.length} clientes cadastrados`}
+        subtitle={`${total} clientes encontrados · página ${page}`}
       />
 
       {/* Resumo */}
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="card">
           <p className="text-sm text-gray-500">Total de clientes</p>
-          <p className="mt-1 text-2xl font-black text-gray-900">{customers.length}</p>
+          <p className="mt-1 text-2xl font-black text-gray-900">{total}</p>
         </div>
         <div className="card">
           <p className="text-sm text-gray-500">Clientes com pedido</p>
           <p className="mt-1 text-2xl font-black text-pink-500">
-            {customers.filter((c) => c._count.orders > 0).length}
+            {withOrders}
           </p>
         </div>
         <div className="card">
           <p className="text-sm text-gray-500">Receita total (pagos)</p>
           <p className="mt-1 text-2xl font-black text-green-600">
-            {fmt(totalRevenue._sum.amount ?? 0)}
+            {values ? fmt(totalRevenue?._sum.amount ?? 0) : "Restrito"}
           </p>
         </div>
       </div>
 
+      <form action="/admin/clientes" className="mb-4 flex gap-2"><input className="input-field" name="q" aria-label="Pesquisar clientes" defaultValue={q} placeholder="Nome ou e-mail" /><button className="btn-secondary">Pesquisar</button></form>
       <div className="card overflow-hidden p-0">
         <div className="overflow-x-auto">
           <table className="admin-table w-full text-sm">
@@ -84,7 +96,6 @@ export default async function ClientesPage() {
                         </div>
                         <div>
                           <p className="font-medium text-gray-900">{c.name}</p>
-                          {c.cpf && <p className="text-xs text-gray-400">CPF: {c.cpf}</p>}
                         </div>
                       </div>
                     </td>
@@ -107,7 +118,7 @@ export default async function ClientesPage() {
                     <td data-label="Último pedido" className="px-4 py-3">
                       {last ? (
                         <div>
-                          <p className="font-medium text-gray-700">{fmt(last.total)}</p>
+                          {values && <p className="font-medium text-gray-700">{fmt(last.total)}</p>}
                           <p className="text-xs text-gray-400">{fmtDate(last.createdAt)}</p>
                         </div>
                       ) : (
@@ -136,6 +147,7 @@ export default async function ClientesPage() {
               <p className="text-sm">Nenhum cliente cadastrado ainda.</p>
             </div>
           )}
+          <nav aria-label="Paginação de clientes" className="flex justify-between p-4">{page > 1 ? <Link className="btn-secondary" href={pageUrl(page - 1)}>Anterior</Link> : <span />}{page * 50 < total && <Link className="btn-secondary" href={pageUrl(page + 1)}>Próxima</Link>}</nav>
         </div>
       </div>
     </div>

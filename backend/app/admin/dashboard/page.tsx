@@ -5,6 +5,8 @@ import Header from "@/components/admin/Header";
 import { prisma } from "@/lib/prisma";
 import { OrderStatus, PaymentStatus } from "@prisma/client";
 import Link from "next/link";
+import { adminPageSession } from "@/lib/admin-page-session";
+import { hasPermission } from "@/lib/admin-permissions";
 
 async function getDashboardData() {
   const today = new Date();
@@ -55,6 +57,10 @@ async function getDashboardData() {
 }
 
 export default async function DashboardPage() {
+  const admin = await adminPageSession("dashboard.view");
+  if (!["SUPER_ADMIN", "ADMIN"].includes(admin.role)) {
+    return <div><Header title="Operação KA Bijoux" subtitle="Pedidos e notificações atualizados automaticamente" /><div className="grid gap-4 sm:grid-cols-2">{hasPermission(admin.role, admin.permissions, "orders.view") && <Link className="card font-semibold text-pink-600" href="/admin/pedidos">Consultar e acompanhar pedidos</Link>}{hasPermission(admin.role, admin.permissions, "customers.view") && <Link className="card font-semibold text-pink-600" href="/admin/clientes">Atendimento aos clientes</Link>}{hasPermission(admin.role, admin.permissions, "products.view") && <Link className="card font-semibold text-pink-600" href="/admin/produtos">Consultar produtos e disponibilidade</Link>}</div></div>;
+  }
   const data = await getDashboardData();
 
   const formatCurrency = (v: unknown) =>

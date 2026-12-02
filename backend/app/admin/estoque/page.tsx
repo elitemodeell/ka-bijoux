@@ -2,17 +2,24 @@ export const dynamic = 'force-dynamic';
 import { prisma } from "@/lib/prisma";
 import Header from "@/components/admin/Header";
 import Link from "next/link";
+import { adminPageSession } from "@/lib/admin-page-session";
+import { hasPermission } from "@/lib/admin-permissions";
 
-async function getProducts() {
+async function getProducts(page: number) {
   return prisma.product.findMany({
     where: { active: true },
-    include: { category: true, images: { take: 1, orderBy: { order: "asc" } } },
+    select: { id: true, name: true, stock: true, minStock: true, category: { select: { name: true } } },
+    take: 50, skip: (page - 1) * 50,
     orderBy: [{ stock: "asc" }, { name: "asc" }],
   });
 }
 
-export default async function EstoquePage() {
-  const products = await getProducts();
+export default async function EstoquePage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+  const admin = await adminPageSession("inventory.view");
+  const canManage = hasPermission(admin.role, admin.permissions, "products.manage");
+  const params = await searchParams;
+  const page = Math.min(100000, Math.max(1, Math.floor(Number(params.page) || 1)));
+  const [products, total] = await Promise.all([getProducts(page), prisma.product.count({ where: { active: true } })]);
   const lowStock = products.filter((p) => p.stock <= p.minStock);
   const outOfStock = products.filter((p) => p.stock === 0);
 
@@ -20,7 +27,7 @@ export default async function EstoquePage() {
     <div>
       <Header
         title="Controle de Estoque"
-        subtitle={`${products.length} produtos ativos · ${lowStock.length} com estoque baixo · ${outOfStock.length} sem estoque`}
+        subtitle={`${total} produtos ativos · página ${page} · ${lowStock.length} com estoque baixo nesta página`}
       />
 
       {/* Alertas */}
@@ -29,7 +36,7 @@ export default async function EstoquePage() {
           <p className="font-semibold text-red-700 mb-2">🚫 Produtos Sem Estoque ({outOfStock.length})</p>
           <div className="flex flex-wrap gap-2">
             {outOfStock.map((p) => (
-              <Link key={p.id} href={`/admin/produtos/${p.id}`}
+              <Link key={p.id} href={canManage ? `/admin/produtos/${p.id}` : "/admin/produtos"}
                 className="text-xs bg-red-100 text-red-700 px-2.5 py-1 rounded-lg hover:bg-red-200 transition-colors">
                 {p.name}
               </Link>
@@ -43,7 +50,7 @@ export default async function EstoquePage() {
           <p className="font-semibold text-yellow-700 mb-2">⚠️ Estoque Baixo ({lowStock.filter(p => p.stock > 0).length})</p>
           <div className="flex flex-wrap gap-2">
             {lowStock.filter(p => p.stock > 0).map((p) => (
-              <Link key={p.id} href={`/admin/produtos/${p.id}`}
+              <Link key={p.id} href={canManage ? `/admin/produtos/${p.id}` : "/admin/produtos"}
                 className="text-xs bg-yellow-100 text-yellow-700 px-2.5 py-1 rounded-lg hover:bg-yellow-200 transition-colors">
                 {p.name} ({p.stock} un)
               </Link>
@@ -88,15 +95,16 @@ export default async function EstoquePage() {
                     )}
                   </td>
                   <td data-label="Ações" className="py-3 px-4">
-                    <Link href={`/admin/produtos/${product.id}`} className="inline-flex min-h-11 items-center text-xs font-medium text-pink-500 hover:text-pink-600">
+                    {canManage && <Link href={`/admin/produtos/${product.id}`} className="inline-flex min-h-11 items-center text-xs font-medium text-pink-500 hover:text-pink-600">
                       Editar →
-                    </Link>
+                    </Link>}
                   </td>
                 </tr>
               );
             })}
           </tbody>
         </table>
+        <nav aria-label="Paginação de estoque" className="flex justify-between p-4">{page > 1 ? <Link className="btn-secondary" href={`/admin/estoque?page=${page - 1}`}>Anterior</Link> : <span />}{page * 50 < total && <Link className="btn-secondary" href={`/admin/estoque?page=${page + 1}`}>Próxima</Link>}</nav>
       </div>
     </div>
   );

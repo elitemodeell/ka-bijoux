@@ -3,7 +3,7 @@ import { isKaCatalogAsset, isOfficialCatalogPhoto } from "@/lib/catalog-photo";
 import { planKaPhotoPush } from "@/lib/bling-photo-push";
 import { z } from "zod";
 import { ProductPublicationStatus } from "@prisma/client";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { apiError, apiSuccess } from "@/lib/utils";
 
@@ -15,7 +15,7 @@ const replaceImageSchema = z.object({
 export async function POST(req: NextRequest, props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
   try {
-    await requireAdmin(req);
+    await requireAdminPermission(req, "products.manage");
     const body = await req.json();
     const data = replaceImageSchema.parse(body);
     const product = await prisma.product.findUnique({ where: { id: params.id } });

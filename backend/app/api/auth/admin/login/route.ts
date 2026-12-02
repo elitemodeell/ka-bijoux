@@ -5,6 +5,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { signAdminToken } from "@/lib/auth";
 import { apiError } from "@/lib/utils";
+import { effectivePermissions } from "@/lib/admin-permissions";
 
 const schema = z.object({
   email: z.string().trim().toLowerCase().email("Informe um e-mail válido."),
@@ -24,7 +25,8 @@ export async function POST(req: NextRequest) {
     const valid = await bcrypt.compare(password, admin.password);
     if (!valid) return apiError("Credenciais inválidas.", 401);
 
-    const token = signAdminToken({ id: admin.id, email: admin.email, role: admin.role });
+    const token = signAdminToken({ id: admin.id, email: admin.email, role: admin.role, sessionVersion: admin.sessionVersion, permissions: effectivePermissions(admin.role, admin.permissions) });
+    await prisma.admin.update({ where: { id: admin.id }, data: { lastLoginAt: new Date() } });
 
     const response = NextResponse.json({
       data: {

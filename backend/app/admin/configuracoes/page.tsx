@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Header from "@/components/admin/Header";
+import Link from "next/link";
 
 interface Settings {
   id: string;
@@ -146,6 +147,7 @@ export default function ConfiguracoesPage() {
   return (
     <div>
       <Header title="Configuracoes da Loja" subtitle="Gerencie os dados e opcoes de entrega" />
+      <Link className="btn-secondary mb-5 inline-flex" href="/admin/configuracoes/notificacoes">Notificações — destinatários administrativos</Link>
 
       {saved && (
         <div className="mb-5 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">

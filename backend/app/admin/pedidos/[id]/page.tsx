@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import Header from "@/components/admin/Header";
 import OrderStatusBadge from "@/components/admin/OrderStatusBadge";
 import { OrderStatus, ShippingType } from "@prisma/client";
 
 type Order = {
+  canViewValues?: boolean; canUpdateStatus?: boolean;
   id: string; orderNumber: string; status: OrderStatus;
   subtotal: number; shippingPrice: number; total: number;
   shippingType: ShippingType; shippingTrackingCode?: string;
@@ -37,35 +38,55 @@ const formatCurrency = (v: unknown) =>
 
 export default function PedidoDetailPage() {
   const { id } = useParams();
-  const router = useRouter();
   const [order, setOrder] = useState<Order | null>(null);
   const [trackingCode, setTrackingCode] = useState("");
   const [updating, setUpdating] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`/api/admin/orders/${id}`, { headers: { "x-admin-request": "true" } })
-      .then((r) => r.json())
-      .then((d) => { if (d.data) setOrder(d.data); });
+    const controller = new AbortController();
+    fetch(`/api/admin/orders/${id}`, { signal: controller.signal, cache: "no-store" })
+      .then(async r => { const data = await r.json(); if (!r.ok) throw new Error(data.error); return data; })
+      .then(d => { if (d.data) setOrder(d.data); })
+      .catch(e => { if (!controller.signal.aborted) setError(e.message || "Não foi possível carregar o pedido."); });
+    return () => controller.abort();
   }, [id]);
 
   async function updateStatus(status: OrderStatus) {
+    if (updating) return;
     setUpdating(true);
+    setError("");
+    try {
     const res = await fetch(`/api/orders/${id}/status`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status, trackingCode: trackingCode || undefined }),
     });
     const json = await res.json();
+    if (!res.ok) throw new Error(json.error || "Não foi possível atualizar.");
     if (json.data) setOrder(json.data);
-    setUpdating(false);
+    } catch (e) { setError(e instanceof Error ? e.message : "Não foi possível atualizar."); }
+    finally { setUpdating(false); }
   }
 
-  if (!order) return <div className="py-20 text-center text-gray-400">Carregando...</div>;
+  async function registerRequest(type: "CANCELLATION_REQUESTED" | "RETURN_REQUESTED") {
+    if (updating || !window.confirm("Registrar a solicitação recebida no atendimento? Este registro não cancela o pedido nem gera estorno.")) return;
+    setUpdating(true); setError("");
+    try {
+      const response = await fetch(`/api/admin/orders/${id}/requests`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type }) });
+      const result = await response.json(); if (!response.ok) throw new Error(result.error ?? result.data?.error ?? "Não foi possível registrar.");
+      setError("Solicitação registrada para acompanhamento. Nenhuma movimentação financeira foi realizada.");
+    } catch (e) { setError(e instanceof Error ? e.message : "Não foi possível registrar."); }
+    finally { setUpdating(false); }
+  }
 
-  const nextActions = nextStatusOptions[order.status] ?? [];
+  if (!order) return <div role="status" className="py-20 text-center text-gray-500">{error || "Carregando…"}</div>;
+
+  const nextActions = order.canUpdateStatus ? nextStatusOptions[order.status] ?? [] : [];
 
   return (
     <div>
+      {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       <Header
         title={`Pedido ${order.orderNumber}`}
         subtitle={new Date(order.createdAt).toLocaleString("pt-BR")}
@@ -90,13 +111,13 @@ export default function PedidoDetailPage() {
                     <p className="font-medium text-gray-800">{item.productName}</p>
                     {item.variationName && <p className="text-xs text-gray-400">{item.variationName}</p>}
                     {item.sku && <p className="text-xs text-gray-500">SKU {item.sku}</p>}
-                    <p className="text-sm text-gray-500">Qtd: {item.quantity} × {formatCurrency(item.unitPrice)}</p>
+                    <p className="text-sm text-gray-500">Qtd: {item.quantity}{order.canViewValues ? ` × ${formatCurrency(item.unitPrice)}` : ""}</p>
                   </div>
-                  <p className="font-semibold text-gray-900">{formatCurrency(item.totalPrice)}</p>
+                  {order.canViewValues && <p className="font-semibold text-gray-900">{formatCurrency(item.totalPrice)}</p>}
                 </div>
               ))}
             </div>
-            <div className="mt-4 pt-4 border-t border-gray-100 space-y-1.5">
+            {order.canViewValues && <div className="mt-4 pt-4 border-t border-gray-100 space-y-1.5">
               <div className="flex justify-between text-sm text-gray-500">
                 <span>Subtotal</span><span>{formatCurrency(order.subtotal)}</span>
               </div>
@@ -107,7 +128,7 @@ export default function PedidoDetailPage() {
               <div className="flex justify-between font-bold text-gray-900 text-base">
                 <span>Total</span><span className="text-pink-500">{formatCurrency(order.total)}</span>
               </div>
-            </div>
+            </div>}
           </div>
 
           {/* Status history */}
@@ -132,6 +153,7 @@ export default function PedidoDetailPage() {
 
         {/* Sidebar info */}
         <div className="space-y-5">
+          {order.canUpdateStatus && <section className="card"><h3 className="mb-3 font-semibold">Solicitações do atendimento</h3><p className="mb-3 text-xs text-gray-500">Registre uma solicitação recebida do cliente para acompanhamento pela equipe.</p><div className="flex flex-col gap-2"><button className="btn-secondary text-sm" disabled={updating} onClick={() => void registerRequest("CANCELLATION_REQUESTED")}>Registrar pedido de cancelamento</button><button className="btn-secondary text-sm" disabled={updating} onClick={() => void registerRequest("RETURN_REQUESTED")}>Registrar pedido de devolução</button></div></section>}
           {/* Actions */}
           {nextActions.length > 0 && (
             <div className="card">

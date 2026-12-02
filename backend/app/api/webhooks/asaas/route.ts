@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { scheduleAdminNotificationDispatch } from "@/lib/admin-notification-dispatch";
 import { loadAsaasWebhookToken } from "@/lib/payments/config";
 import { getPaymentService } from "@/lib/payments/payment-service";
 import {
@@ -13,6 +14,7 @@ import {
 } from "@/lib/payments/types";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const MAX_WEBHOOK_BODY_BYTES = 1024 * 1024;
 
@@ -80,6 +82,7 @@ export async function POST(request: NextRequest) {
       rawBody,
       payloadHash: hashAsaasWebhookPayload(rawBody),
     });
+    scheduleAdminNotificationDispatch();
     return NextResponse.json(
       {
         ok: processing.outcome !== "retry",

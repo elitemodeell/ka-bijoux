@@ -3,14 +3,14 @@ import { NextRequest } from "next/server";
 import { PaymentConfigurationError } from "@/lib/payments/types";
 
 const refundRouteMocks = vi.hoisted(() => ({
-  requireAdmin: vi.fn(),
+  requireAdminPermission: vi.fn(),
   findOrder: vi.fn(),
   createPaymentService: vi.fn(),
   requestOrderRefund: vi.fn(),
 }));
 
 vi.mock("@/lib/auth", () => ({
-  requireAdmin: refundRouteMocks.requireAdmin,
+  requireAdminPermission: refundRouteMocks.requireAdminPermission,
 }));
 
 vi.mock("@/lib/prisma", () => ({
@@ -39,7 +39,7 @@ function request() {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  refundRouteMocks.requireAdmin.mockResolvedValue({ id: "admin-1" });
+  refundRouteMocks.requireAdminPermission.mockResolvedValue({ id: "admin-1" });
   refundRouteMocks.findOrder.mockResolvedValue({
     id: "order-1",
     payment: { id: "payment-1" },
@@ -56,7 +56,7 @@ beforeEach(() => {
 
 describe("POST /api/admin/orders/[id]/refund", () => {
   it("returns 401 for a non-admin before reading the order or touching payment", async () => {
-    refundRouteMocks.requireAdmin.mockRejectedValueOnce(
+    refundRouteMocks.requireAdminPermission.mockRejectedValueOnce(
       new Error("Acesso não autorizado")
     );
 
