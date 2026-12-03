@@ -1,15 +1,18 @@
 import { goBackOr } from "@/lib/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import { getOrderDeliveryEstimate, getOrderProgress } from "@/lib/order-progress";
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
-  ActivityIndicator, Linking,
+  ActivityIndicator, Alert, AppState, Linking, RefreshControl,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { ordersApi } from "@/services/api";
+import { useAuthStore } from "@/stores/authStore";
 import { ResilientProductImage } from "@/components/product/ResilientProductImage";
+import { OrderPushActivation } from "@/components/orders/OrderPushActivation";
 
 type OrderDetail = {
   id: string;
@@ -21,6 +24,8 @@ type OrderDetail = {
   total: number;
   shippingType: string;
   shippingTrackingCode?: string;
+  shippingEstimatedDays?: number | null;
+  shippingServiceName?: string | null;
   createdAt: string;
   items: Array<{
     id: string;
@@ -67,6 +72,8 @@ const statusConfig: Record<string, { label: string; color: string; bg: string; i
   REEMBOLSADO:          { label: "Reembolsado",             color: Colors.info,        bg: Colors.infoLight,    icon: "return-down-back-outline" },
   PAGAMENTO_APROVADO:   { label: "Pagamento Aprovado",      color: Colors.success,     bg: Colors.successLight, icon: "checkmark-circle-outline" },
   EM_SEPARACAO:         { label: "Em Separação",            color: Colors.info,        bg: Colors.infoLight,    icon: "cube-outline" },
+  EMBALADO:             { label: "Pedido embalado",          color: Colors.primary,     bg: Colors.pinkSoft,     icon: "cube-outline" },
+  DESPACHADO:           { label: "Pedido despachado",        color: Colors.info,        bg: Colors.infoLight,    icon: "car-outline" },
   PRONTO_PARA_RETIRADA: { label: "Pronto para Retirada",   color: Colors.primary,     bg: Colors.pinkSoft,     icon: "storefront-outline" },
   SAIU_PARA_ENTREGA:    { label: "Saiu para Entrega",       color: Colors.primaryDark, bg: Colors.pinkSoft,     icon: "bicycle-outline" },
   ENVIADO_CORREIOS:     { label: "Enviado pelos Correios",  color: Colors.info,        bg: Colors.infoLight,    icon: "mail-outline" },
@@ -102,19 +109,73 @@ const fmt = (v: number) =>
 export default function PedidoDetalheScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router  = useRouter();
+  const customerId = useAuthStore((state) => state.customer?.id);
   const [order, setOrder]   = useState<OrderDetail | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedId, setLoadedId] = useState<string>();
   const [error, setError]   = useState("");
 
-  useEffect(() => {
-    if (!id) return;
-    ordersApi.getById(id)
-      .then((res) => setOrder(res.data.data))
-      .catch(() => setError("Não foi possível carregar o pedido."))
-      .finally(() => setLoading(false));
-  }, [id]);
+  const [refreshing, setRefreshing] = useState(false);
+  const refreshOrder = useRef<(manual?: boolean) => void>(() => {});
 
-  if (loading) {
+  useFocusEffect(useCallback(() => {
+    if (!id || !customerId) return;
+
+    let active = true;
+    let inFlight = false;
+    let hasLoaded = false;
+    let unavailable = false;
+
+    const load = async (manual = false) => {
+      if (inFlight) return;
+      inFlight = true;
+      if (manual) setRefreshing(true);
+
+      try {
+        const response = await ordersApi.getById(id);
+        if (!active) return;
+        hasLoaded = true;
+        setOrder(response.data.data);
+        setError("");
+      } catch (requestError) {
+        if (!active) return;
+        const status = (requestError as { response?: { status?: number } }).response?.status;
+        if (status === 401 || status === 403 || status === 404) {
+          unavailable = true;
+          setOrder(null);
+          setError("Pedido indisponível.");
+        } else if (!hasLoaded) {
+          setError("Não foi possível carregar o pedido.");
+        } else if (manual) {
+          Alert.alert("Falha na atualização", "Confira sua conexão e tente novamente.");
+        }
+      } finally {
+        inFlight = false;
+        if (active) {
+          setLoadedId(`${customerId}:${id}`);
+          setRefreshing(false);
+        }
+      }
+    };
+
+    refreshOrder.current = (manual) => void load(manual);
+    setRefreshing(false);
+    void load();
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active" && !unavailable) void load();
+    });
+    const timer = setInterval(() => {
+      if (AppState.currentState === "active" && !unavailable) void load();
+    }, 30_000);
+
+    return () => {
+      active = false;
+      clearInterval(timer);
+      subscription.remove();
+      refreshOrder.current = () => {};
+    };
+  }, [id, customerId]));
+
+  if (customerId && id && loadedId !== `${customerId}:${id}`) {
     return (
       <View style={styles.center}>
         <ActivityIndicator color={Colors.primary} size="large" />
@@ -122,7 +183,7 @@ export default function PedidoDetalheScreen() {
     );
   }
 
-  if (error || !order) {
+  if (!customerId || error || !order || order.id !== id) {
     return (
       <SafeAreaView style={styles.safe} edges={["top"]}>
         <View style={styles.header}>
@@ -143,6 +204,11 @@ export default function PedidoDetalheScreen() {
   }
 
   const status  = statusConfig[order.status] ?? { label: order.status, color: Colors.textMuted, bg: Colors.surfaceAlt, icon: "help-outline" as const };
+  const progress = getOrderProgress(order);
+  const estimate = getOrderDeliveryEstimate(order);
+  const statusHistory = order.statusHistory ?? [];
+  const earliestEvents = [...statusHistory].reverse();
+  const trackingCode = order.shippingTrackingCode?.trim();
   const payment = order.payment;
   const pixExpired =
     payment?.status === "EXPIRADO" ||
@@ -169,7 +235,11 @@ export default function PedidoDetalheScreen() {
         <View style={{ width: 40 }} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => refreshOrder.current(true)} tintColor={Colors.primary} />}
+      >
 
         {/* Banner de status */}
         <View style={[styles.statusBanner, { backgroundColor: status.bg }]}>
@@ -182,6 +252,47 @@ export default function PedidoDetalheScreen() {
               })}
             </Text>
           </View>
+        </View>
+
+        <View style={styles.card}>
+          <Text accessibilityRole="header" style={styles.cardTitle}>Acompanhe seu pedido</Text>
+          <Text style={styles.deliveryMethod}>
+            {order.shippingServiceName || shippingLabel[order.shippingType] || "Entrega"}
+          </Text>
+          {estimate && <Text style={styles.deliveryEstimate}>Prazo informado na compra de {estimate}</Text>}
+          <OrderPushActivation customerId={customerId} />
+          {progress.map((phase, index) => {
+            const event = earliestEvents.find((entry) => phase.statuses.includes(entry.status));
+            const color = phase.state === "pending" || phase.state === "unrecorded" ? Colors.textSecondary : Colors.primaryDark;
+            const icon = phase.state === "complete" ? "checkmark-circle" : phase.state === "current" ? "radio-button-on" : "ellipse-outline";
+            return (
+              <View key={phase.label} style={styles.progressRow}>
+                <View style={styles.progressRail}>
+                  <Ionicons name={icon} size={20} color={color} />
+                  {index < progress.length - 1 && <View style={styles.progressLine} />}
+                </View>
+                <View style={styles.progressText}>
+                  <Text style={[styles.historyStatus, { color }]}>{phase.label}</Text>
+                  {event ? <Text style={styles.historyDate}>{new Date(event.createdAt).toLocaleString("pt-BR")}</Text>
+                    : index === 0 ? <Text style={styles.historyDate}>{new Date(order.createdAt).toLocaleString("pt-BR")}</Text>
+                    : phase.state === "unrecorded" ? <Text style={styles.historyDate}>Sem registro desta etapa</Text> : null}
+                </View>
+              </View>
+            );
+          })}
+          {trackingCode ? (
+            <View style={styles.tracking}>
+              <Text selectable style={styles.addrText}>{trackingCode}</Text>
+              {order.shippingType === "CORREIOS" && <TouchableOpacity
+                accessibilityRole="link"
+                onPress={() => void Linking.openURL("https://rastreamento.correios.com.br/app/").catch(() => {
+                  Alert.alert("Rastreamento indisponível", "Tente abrir o rastreamento novamente.");
+                })}
+              >
+                <Text style={styles.trackingLink}>Rastrear nos Correios</Text>
+              </TouchableOpacity>}
+            </View>
+          ) : null}
         </View>
 
         {/* Código Pix somente enquanto a cobrança está realmente aguardando. */}
@@ -337,17 +448,11 @@ export default function PedidoDetalheScreen() {
             <Text style={styles.cardTitle}>Retirada na Loja</Text>
             <Text style={styles.addrText}>
               KA Bijoux — Itaúna/MG{"\n"}
-              Compareça após a confirmação do pagamento.
-            </Text>
-          </View>
-        )}
-
-        {/* Rastreio */}
-        {order.shippingTrackingCode && (
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>Código de Rastreio</Text>
-            <Text style={[styles.addrText, { fontFamily: "monospace", color: Colors.primary, letterSpacing: 1 }]}>
-              {order.shippingTrackingCode}
+              {order.status === "PRONTO_PARA_RETIRADA"
+                ? "Seu pedido já está disponível na loja."
+                : order.status === "ENTREGUE"
+                  ? "Retirada concluída."
+                  : "Aguarde o status Pronto para retirada antes de ir à loja."}
             </Text>
           </View>
         )}
@@ -377,10 +482,10 @@ export default function PedidoDetalheScreen() {
         )}
 
         {/* Histórico */}
-        {order.statusHistory.length > 0 && (
+        {statusHistory.length > 0 && (
           <View style={styles.card}>
             <Text style={styles.cardTitle}>Histórico</Text>
-            {order.statusHistory.map((h) => {
+            {statusHistory.map((h) => {
               const sc = statusConfig[h.status];
               return (
                 <View key={h.id} style={styles.historyRow}>
@@ -468,6 +573,15 @@ const styles = StyleSheet.create({
   totalValue:   { fontSize: FontSizes.lg, fontWeight: "900", color: Colors.primary },
 
   addrText: { fontSize: FontSizes.sm, color: Colors.textSecondary, lineHeight: 22 },
+
+  deliveryMethod: { color: Colors.textSecondary, fontSize: FontSizes.sm },
+  deliveryEstimate: { color: Colors.textPrimary, fontSize: FontSizes.sm, fontWeight: "700", marginTop: 4 },
+  progressRow: { flexDirection: "row", gap: 10, marginTop: 8 },
+  progressRail: { width: 20, alignItems: "center" },
+  progressLine: { flex: 1, width: 2, backgroundColor: Colors.border, marginTop: 3 },
+  progressText: { flex: 1, paddingBottom: 7 },
+  tracking: { marginTop: 12, gap: 6 },
+  trackingLink: { color: Colors.primaryDark, fontWeight: "700", paddingVertical: 8 },
 
   historyRow:    { flexDirection: "row", gap: 12, marginBottom: 12 },
   historyDot:    { width: 10, height: 10, borderRadius: 5, marginTop: 4 },

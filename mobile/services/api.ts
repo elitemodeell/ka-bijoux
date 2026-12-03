@@ -204,6 +204,8 @@ export const cartApi = {
 // ─── Shipping ─────────────────────────────────────────────────────────────────
 
 export const shippingApi = {
+  estimate: (zipCode: string, selection: DirectSelection) =>
+    api.post(`${MOBILE_API_PREFIX}/shipping/estimate`, { zipCode, selection }),
   calculate: (zipCode: string, addressId?: string, directSelection?: DirectSelection) =>
     api.post(`${MOBILE_API_PREFIX}/shipping/calculate`, { zipCode, addressId, directSelection }),
 };
@@ -231,7 +233,7 @@ export interface CreateOrderInput {
 export const ordersApi = {
   create: (data: CreateOrderInput) => api.post(`${MOBILE_API_PREFIX}/orders`, data),
 
-  list: () => api.get(`${MOBILE_API_PREFIX}/orders`),
+  list: (signal?: AbortSignal) => api.get(`${MOBILE_API_PREFIX}/orders`, { signal, headers: { "Cache-Control": "no-cache" } }),
 
   getById: (id: string) => api.get(`${MOBILE_API_PREFIX}/orders/${id}`),
 };
@@ -270,6 +272,10 @@ export const customerApi = {
 // ─── Notifications ────────────────────────────────────────────────────────────
 
 export const notificationsApi = {
+  savePushToken: (token: string) =>
+    api.post("/api/customers/me/push-token", { token }, { timeout: 5000 }),
+  removePushToken: (token: string) =>
+    api.delete("/api/customers/me/push-token", { data: { token }, timeout: 5000 }),
   list: () => api.get(`${MOBILE_API_PREFIX}/notifications`),
   markRead: (id: string) => api.patch(`${MOBILE_API_PREFIX}/notifications/${id}`),
   markAllRead: () => api.patch(`${MOBILE_API_PREFIX}/notifications`),
@@ -294,7 +300,7 @@ export const instagramStoriesApi = {
 };
 
 export const homeApi = {
-  get: (signal?: AbortSignal) => api.get(`${MOBILE_API_PREFIX}/home`, { signal }),
+  get: (signal?: AbortSignal) => api.get(`${MOBILE_API_PREFIX}/home`, { signal, headers: { 'x-ka-home-editorial-order': 'v2' } }),
 };
 
 export const storeLikesApi = {

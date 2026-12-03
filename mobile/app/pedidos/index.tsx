@@ -1,5 +1,5 @@
 import { goBackOr } from "@/lib/navigation";
-import { useEffect, useState } from "react";
+import { getOrderDeliveryEstimate } from "@/lib/order-progress";
 import {
   View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator,
 } from "react-native";
@@ -7,12 +7,13 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/theme";
-import { ordersApi } from "@/services/api";
 import { useAuthStore } from "@/stores/authStore";
+import { useCustomerOrders } from "@/hooks/useCustomerOrders";
 
 type Order = {
   id: string; orderNumber: string; status: string;
   total: number; shippingType: string; createdAt: string;
+  shippingEstimatedDays?: number | null;
   items: Array<{ productName: string }>;
   payment?: { status: string };
 };
@@ -27,6 +28,8 @@ const statusConfig: Record<string, { label: string; color: string; bg: string }>
   REEMBOLSADO:          { label: "Reembolsado",         color: Colors.info,        bg: Colors.infoLight },
   PAGAMENTO_APROVADO:   { label: "Pago",                color: Colors.success,     bg: Colors.successLight },
   EM_SEPARACAO:         { label: "Em Separação",        color: Colors.info,        bg: Colors.infoLight },
+  EMBALADO:             { label: "Embalado",             color: Colors.primary,     bg: Colors.pinkSoft },
+  DESPACHADO:           { label: "Despachado",           color: Colors.info,        bg: Colors.infoLight },
   PRONTO_PARA_RETIRADA: { label: "Pronto p/ Retirada",  color: Colors.primary,     bg: Colors.pinkSoft },
   SAIU_PARA_ENTREGA:    { label: "Saiu p/ Entrega",     color: Colors.primaryDark, bg: Colors.pinkSoft },
   ENVIADO_CORREIOS:     { label: "Correios",            color: Colors.info,        bg: Colors.infoLight },
@@ -39,18 +42,10 @@ const formatCurrency = (v: number) =>
 
 export default function PedidosScreen() {
   const router = useRouter();
-  const { customer } = useAuthStore();
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [loading, setLoading] = useState(true);
+  const customerId = useAuthStore((state) => state.customer?.id);
+  const { orders, loading, error: loadError, refreshing, refresh } = useCustomerOrders();
 
-  useEffect(() => {
-    if (!customer) { setLoading(false); return; }
-    ordersApi.list()
-      .then((res) => setOrders(res.data.data ?? []))
-      .finally(() => setLoading(false));
-  }, [customer]);
-
-  if (!customer) {
+  if (!customerId) {
     return (
       <SafeAreaView style={styles.safe} edges={["top"]}>
         <View style={styles.header}>
@@ -88,9 +83,13 @@ export default function PedidosScreen() {
 
       <FlatList
         data={orders}
+        refreshing={refreshing}
+        onRefresh={refresh}
+        ListHeaderComponent={loadError && orders.length > 0 ? <Text style={styles.emptyText}>Não foi possível atualizar. Exibindo a última informação recebida.</Text> : null}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
         renderItem={({ item }) => {
+          const estimate = getOrderDeliveryEstimate(item);
           const status = statusConfig[item.status] ?? { label: item.status, color: Colors.textMuted, bg: Colors.surfaceAlt };
           return (
             <TouchableOpacity
@@ -107,6 +106,7 @@ export default function PedidosScreen() {
               <Text style={styles.itemsList} numberOfLines={1}>
                 {item.items.map((i) => i.productName).join(", ")}
               </Text>
+              {estimate && <Text style={styles.estimate}>Prazo informado na compra de {estimate}</Text>}
               <View style={styles.cardFooter}>
                 <Text style={styles.date}>{new Date(item.createdAt).toLocaleDateString("pt-BR")}</Text>
                 <Text style={styles.total}>{formatCurrency(item.total)}</Text>
@@ -117,8 +117,9 @@ export default function PedidosScreen() {
         ListEmptyComponent={
           <View style={styles.center}>
             <Text style={styles.emptyIcon}>📦</Text>
-            <Text style={styles.emptyTitle}>Nenhum pedido ainda</Text>
-            <Text style={styles.emptyText}>Seus pedidos aparecerão aqui</Text>
+            <Text style={styles.emptyTitle}>{loadError ? "Não foi possível carregar os pedidos" : "Nenhum pedido ainda"}</Text>
+            <Text style={styles.emptyText}>{loadError ? "Confira a conexão e tente novamente." : "Seus pedidos aparecerão aqui, inclusive antes da confirmação do pagamento."}</Text>
+            {loadError && <TouchableOpacity accessibilityRole="button" onPress={refresh} style={{ padding: 16 }}><Text style={{ color: Colors.primary, fontWeight: "700" }}>Tentar novamente</Text></TouchableOpacity>}
           </View>
         }
       />
@@ -145,6 +146,7 @@ const styles = StyleSheet.create({
   },
   cardHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   orderNumber: { fontSize: FontSizes.sm, fontWeight: "800", color: Colors.primary, fontFamily: "monospace" },
+  estimate: { color: Colors.textSecondary, fontSize: FontSizes.xs },
   statusBadge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: BorderRadius.full },
   statusText: { fontSize: FontSizes.xs, fontWeight: "700" },
   itemsList: { fontSize: FontSizes.sm, color: Colors.textMuted },

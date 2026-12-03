@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import * as SecureStore from "expo-secure-store";
-import { AUTH_MODE_KEY, authApi, setAuthSessionInvalidatedHandler } from "@/services/api";
-import { registerPushToken, unregisterPushToken } from "@/lib/pushNotifications";
+import { AUTH_MODE_KEY, authApi, customerApi, setAuthSessionInvalidatedHandler } from "@/services/api";
+import { registerPushToken, resetPushRegistration, resumePushRegistration, unregisterPushToken } from "@/lib/pushNotifications";
 import { useCheckoutStore } from "@/stores/checkoutStore";
 import { useCartStore } from "@/stores/cartStore";
 import { getSupabaseClientIfConfigured } from "@/lib/supabase";
@@ -61,9 +61,22 @@ export const useAuthStore = create<AuthState>((set) => ({
       }
       const customerJson = await SecureStore.getItemAsync("ka-customer");
       if (token && customerJson) {
-        set({ token, customer: JSON.parse(customerJson), isLoading: false });
-        // Registrar push token em background (não bloqueia a sessão)
-        registerPushToken().catch(() => {});
+        const customer: Customer = JSON.parse(customerJson);
+        set({ token, customer, isLoading: false });
+        resumePushRegistration();
+        registerPushToken(customer.id).catch(() => {});
+        // Reconcile a cached profile with the owner of the current authenticated session.
+        void customerApi.getMe().then(async response => {
+          const current = useAuthStore.getState();
+          const verified = response.data.data as Customer;
+          if (current.token !== token || !verified?.id || !verified.email || !verified.name) return;
+          const refreshed = { ...(current.customer?.id === verified.id ? current.customer : {}), ...verified };
+          await SecureStore.setItemAsync("ka-customer", JSON.stringify(refreshed));
+          if (useAuthStore.getState().token !== token) return;
+          if (customer.id !== verified.id) resetPushRegistration();
+          set({ customer: refreshed });
+          void registerPushToken(verified.id).catch(() => {});
+        }).catch(error => logAuthFailure("session", "profile_refresh", error));
       } else {
         set({ isLoading: false });
       }
@@ -96,7 +109,8 @@ export const useAuthStore = create<AuthState>((set) => ({
     await SecureStore.setItemAsync(AUTH_MODE_KEY, "backend");
     await SecureStore.setItemAsync("ka-customer", JSON.stringify(customer));
     set({ token, customer });
-    registerPushToken().catch(() => {});
+    resumePushRegistration();
+    registerPushToken(customer.id).catch(() => {});
   },
 
   register: async (data) => {
@@ -122,7 +136,8 @@ export const useAuthStore = create<AuthState>((set) => ({
     await SecureStore.setItemAsync(AUTH_MODE_KEY, "backend");
     await SecureStore.setItemAsync("ka-customer", JSON.stringify(customer));
     set({ token, customer });
-    registerPushToken().catch(() => {});
+    resumePushRegistration();
+    registerPushToken(customer.id).catch(() => {});
   },
 
   logout: async () => {
@@ -151,11 +166,13 @@ export const useAuthStore = create<AuthState>((set) => ({
     await SecureStore.setItemAsync("ka-customer", JSON.stringify(customer));
     await SecureStore.setItemAsync(AUTH_MODE_KEY, "supabase");
     set({ token: accessToken, customer, isLoading: false });
-    registerPushToken().catch(() => {});
+    resumePushRegistration();
+    registerPushToken(customer.id).catch(() => {});
   },
 }));
 
 setAuthSessionInvalidatedHandler(() => {
+  resetPushRegistration();
   useCheckoutStore.getState().reset({ preserveAddress: true });
   useCartStore.getState().resetLocal();
   useAuthStore.setState({ token: null, customer: null, isLoading: false });

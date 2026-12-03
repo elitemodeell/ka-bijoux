@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { api, customerApi } from "@/services/api";
 import { Image } from "expo-image";
 import { LuxuryBackground } from "@/components/ios/LuxuryBackground";
+import { ActiveOrderCard } from "@/components/orders/ActiveOrderCard";
 
 const SITE_URL = process.env.EXPO_PUBLIC_SITE_URL ?? "https://kabijoux.com.br";
 
@@ -102,6 +103,7 @@ export default function PerfilScreen() {
             </TouchableOpacity>
           </View>
 
+          <ActiveOrderCard />
           <TouchableOpacity accessibilityRole="button" onPress={() => router.push("/pedidos")} style={iosStyles.communityCard}>
             <View style={iosStyles.communityIcon}><Ionicons name="diamond-outline" size={30} color="#e06482" /></View>
             <View style={{ flex: 1 }}><Text style={iosStyles.communityTitle}>Você faz parte da nossa comunidade! 💖</Text><Text style={iosStyles.communityText}>Acompanhe seus pedidos, salve seus favoritos e fique por dentro das novidades.</Text></View>
@@ -155,6 +157,7 @@ export default function PerfilScreen() {
           </View>
         </View>
 
+        <ActiveOrderCard />
         {/* Menu */}
         <View style={styles.menuContainer}>
           {menuItems.map((item) => (
