@@ -1179,6 +1179,1249 @@
       "reason": "Laço vermelho de pontas longas; referência Bling 40 x 120 cm confirma desenho.",
       "verifiedAt": "2026-12-02T21:08:59.890Z",
       "imagesAdded": 1
+    },
+    {
+      "sku": "3104000010252",
+      "blingId": "16707205771",
+      "name": "KIT 8 ESPONJAS PARA MAQUIAGEM - CORES SORTIDAS",
+      "stock": 49,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16707205771",
+      "action": "CREATE",
+      "files": [
+        "01__3104000010252__16707205771.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "069f8a94eb00d2a1b48abe0f88c83f27656bd73d4b1bf428f6c95f01e52788b6",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "696dcdfbdeb79b9ad78e6885dd357e77ed705f43a6f60173d6a3f8b7cf5b90df"
+    },
+    {
+      "sku": "3104000011003",
+      "blingId": "16720369405",
+      "name": "DECORAÇÃO PAPAI NOEL CARRINHO COM LED",
+      "stock": 22,
+      "price": 48,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16720369405",
+      "action": "CREATE",
+      "files": [
+        "01__3104000011003__16720369405.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "13d3a3b6cccc1a9b4b05f43587e3983e551aeb696e8fefa0ce14253e74c14d86",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "04ebe9442fed971ac7a613ec62cea6ee41393946dac9669a8710a81a3f9a1ee1"
+    },
+    {
+      "sku": "3104000010251",
+      "blingId": "16707196637",
+      "name": "KIT 5 ESPONJAS PARA MAQUIAGEM - CORES SORTIDAS",
+      "stock": 5,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16707196637",
+      "action": "CREATE",
+      "files": [
+        "02__3104000010251__16707196637.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "d2a01983bb4ebf36be2cbfa1c8be8c2dbe34284e247b868367075ca502f54b60",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "740df92cc27e586168c2e97b19c80e998b4cc5b5a13981ed0b273cb85e63c3ff"
+    },
+    {
+      "sku": "3104000010967",
+      "blingId": "16719855307",
+      "name": "PAPAI NOEL PEQUENO DECORAÇÃO",
+      "stock": 15,
+      "price": 260,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16719855307",
+      "action": "CREATE",
+      "files": [
+        "02__3104000010967__16719855307.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "dc6cc9444101537b792e4079311be7d9afc2e26412fe297b9b9c8d7c29b6a9df",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "e6ec190d1813ac61e251313e80ad17d2a4353d36493f689a1c017bf19cbc1c26"
+    },
+    {
+      "sku": "3104000010247",
+      "blingId": "16707186617",
+      "name": "KIT 3 ESPONJAS PUFF PARA MAQUIAGEM - LUEVE COR:BEGE",
+      "stock": 6,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16707186617",
+      "action": "CREATE",
+      "files": [
+        "03__3104000010247__16707186617.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "f03a905f9fe04f5cd775e2922eff2d29030bd736f0c66259fe86a9c433610ffb",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "b13c8e18679a0b97367b39f436f581487021669a25128304aa19fc252cb03f4c"
+    },
+    {
+      "sku": "3104000011678",
+      "blingId": "16739949551",
+      "name": "LATA QUADRADA GRANDE ESTAMPA:PAPAI NOEL",
+      "stock": 7,
+      "price": 17,
+      "christmas": true,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16739949551",
+      "action": "CREATE",
+      "files": [
+        "03__3104000011678__16739949551.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "aa37d4aa95f7e17e0d98393f05eef2b8ba312ad5c7891b55858d1a8a3692ef18",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "e5b37ee617e3c31af10d4632b1b62cc2709c1541a04a2f6a5fdaefdf5672c737"
+    },
+    {
+      "sku": "3104000010036",
+      "blingId": "16700580478",
+      "name": "KIT PINCEL PARA MAQUIAGEM COM ESPELHO GRANDE - COR:MARROM",
+      "stock": 4,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16700580478",
+      "action": "CREATE",
+      "files": [
+        "04__3104000010036__16700580478.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "f5aedafe123ac8159a4ed48f5de690533741553887d4d49350f188b16402598a",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "b291c8a00bd4d14adf23144f0d5b8a8fa9f3fcc8b1c0b41860a7388ce486e708"
+    },
+    {
+      "sku": "3104000011187",
+      "blingId": "16725341885",
+      "name": "DECORAÇÃO PAPAI NOEL MÉDIO",
+      "stock": 6,
+      "price": 400,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16725341885",
+      "action": "CREATE",
+      "files": [
+        "04__3104000011187__16725341885.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "c8e58addd3e0d7f982ed5c0eacfe21071c367308159a02eba4ef3a311cc7e71e",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "9d32f5df709e8dd85d710dd2a1fc867588d98c476a1d8a8c69468f8210310065"
+    },
+    {
+      "sku": "3104000010037",
+      "blingId": "16700593657",
+      "name": "KIT PINCEL PARA MAQUIAGEM COM ESPELHO MÉDIO - COR:MARROM",
+      "stock": 3,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16700593657",
+      "action": "CREATE",
+      "files": [
+        "05__3104000010037__16700593657.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "2b993433bfae57133665562f6c8ef40f23d12c9c37b2621aa733cbfa44973f97",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "89462f18244ada5919ffaaaa9b8fde7f23b3d66757b32390b0bcf096799bab71"
+    },
+    {
+      "sku": "3104000011673",
+      "blingId": "16739926498",
+      "name": "LATA QUADRADA PEQUENA ESTAMPA:GUIRLANDA",
+      "stock": 1,
+      "price": 8,
+      "christmas": true,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16739926498",
+      "action": "CREATE",
+      "files": [
+        "05__3104000011673__16739926498.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "c50ee3387aa0727dcae7b99815f07cfb102e421ca2ef565c07fd529366ecffcc",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "e89b2326b0dfe6dde109c45d9a8e0ed3dd167dba0dae59d2492ceb9ff57c156e"
+    },
+    {
+      "sku": "3104000010030",
+      "blingId": "16700563776",
+      "name": "KIT PINCEL PARA MAQUIAGEM 5PÇS - ROSA",
+      "stock": 10,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16700563776",
+      "action": "CREATE",
+      "files": [
+        "06__3104000010030__16700563776.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "3448925897fe70b881b0c40273f0439bd139bda8ea4ba35801c47f65e5c00646",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "aebef6be47707b4089d289ff5a32b680f7b5620731418542567b3ed8709accba"
+    },
+    {
+      "sku": "3104000010031",
+      "blingId": "16700563778",
+      "name": "KIT PINCEL PARA MAQUIAGEM 5PÇS - ROSA CLARO",
+      "stock": 7,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16700563778",
+      "action": "CREATE",
+      "files": [
+        "07__3104000010031__16700563778.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "48d617054fda4247cbe9ac1806258274ad92c4cb058a689816bdf04f3f118e7a",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "bc432d54abedce0c54a3c66fd40640077c20ae609138eddfadb1dbd4ab001460"
+    },
+    {
+      "sku": "3104000006083",
+      "blingId": "16675216649",
+      "name": "FORMA SILICONE BOLO FURACÃO 23X4,5CM PRETA",
+      "stock": 8,
+      "price": 24,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16675216649",
+      "action": "CREATE",
+      "files": [
+        "08__3104000006083__16675216649.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "f09797e0b36452e62f0fed4e33a8bcba3aa3b9620346f01372c1875ff3958c1d",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "1dc837b77ef00676bd58967294281053d35a59c5c9c619a1216dbd594fd81798"
+    },
+    {
+      "sku": "3104000011436",
+      "blingId": "16732710429",
+      "name": "GLOSS UP INCOLOR  - ISIS",
+      "stock": 42,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16732710429",
+      "action": "CREATE",
+      "files": [
+        "08__3104000011436__16732710429.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "ef284b8689fe8e82fe9e480c19e79391daa39479d41a930334d11f8d8bdfecff",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "ab428bb73f073c886131fa4d3dd6c24f4833e0d28af11342c6b052cede38fd59"
+    },
+    {
+      "sku": "3104000008920",
+      "blingId": "16691485676",
+      "name": "PORTA SABONETE LIQUIDO DE VIDRO 500ML RELEVO",
+      "stock": 4,
+      "price": 24,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16691485676",
+      "action": "CREATE",
+      "files": [
+        "09__3104000008920__16691485676.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "424eb25c1e4ab4048feffe96b26a343df67341923b824d6c8c89b3c61bb0a636",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "f335b352f59711609f76b674c215d1c3cfcc787e15752aa767d76c3524df24ed"
+    },
+    {
+      "sku": "3104000010233",
+      "blingId": "16707039476",
+      "name": "DELINEADOR CANETA - TANGO",
+      "stock": 2,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16707039476",
+      "action": "CREATE",
+      "files": [
+        "09__3104000010233__16707039476.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "cc9999747f8dce76052e1aa72d11b33105f3c42ee19268b36499307c6c1ae28d",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "171263635fba65733118156e3ef0f3b17cc694dbee7761c0ea6a831b5717e64c"
+    },
+    {
+      "sku": "3104000005964",
+      "blingId": "16675152570",
+      "name": "PORTA TALHER DE BAMBU",
+      "stock": 1,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16675152570",
+      "action": "CREATE",
+      "files": [
+        "10__3104000005964__16675152570.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "5e674cf2c658a46f91b9113605a5226732ce9ffb876286b99a04bf81016e4a2d",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "344670658495d8f8a879f480082c24e25c7c955994cd49fbe9f7adf027891994"
+    },
+    {
+      "sku": "3104000007759",
+      "blingId": "16684241820",
+      "name": "BRINCO ARGOLA DOURADA",
+      "stock": 4,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-bijuterias",
+      "productId": "ka-lot004-16684241820",
+      "action": "CREATE",
+      "files": [
+        "Argola dourada-2.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "a09dd48c23830624092dd03d3e7703bba2e265fb38c5d21f4cb8a2c018b187d1",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "31cf583b2f677980a3fa5a850e5966fd03c46c1cfb220de3f7b852a249bf7411"
+    },
+    {
+      "sku": "3104000004886",
+      "blingId": "16667736422",
+      "name": "BLUSH + ILUMINADOR - 2 EM 1",
+      "stock": 2,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16667736422",
+      "action": "CREATE",
+      "files": [
+        "Blush e iluminador 2 em 1-1 (1).png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "8e4a05501126ad0182fa3f3a7b9da1b96bd07c84ce120d711ccca953b151cc6c",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "0d87bada45428ece1ee7fdcb59087e5985130c8888e089d0f15c3584b354bdb6"
+    },
+    {
+      "sku": "3104000010946",
+      "blingId": "16719538149",
+      "name": "BOLA DE NATAL BRANCA GRANDE C/4",
+      "stock": 2,
+      "price": 60,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16719538149",
+      "action": "CREATE",
+      "files": [
+        "Bolas natalinas brancas em destaque-3.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "343ff87431c5edeaa2e1ec94ed804d7780fd6cdacd31d12b00198d47e4405ebc",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "ae21dd1c23632454e977692942bcf69b541b1b1be98b5060ccc08bd199ea31d1"
+    },
+    {
+      "sku": "3104000010944",
+      "blingId": "16719533813",
+      "name": "BOLA DE NATAL AVELUDADA C/3",
+      "stock": 11,
+      "price": 48,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16719533813",
+      "action": "CREATE",
+      "files": [
+        "Bolas natalinas rosa aveludadas-2.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "2266e770ea1ab167f4a94b10a9a7d7730fd671165a02c8c2495d369f5ddf29ca",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "83c19eb86f69489804358ac64f110b35ae87fe3a3f8795a4823aff67d687872c"
+    },
+    {
+      "sku": "3104000010970",
+      "blingId": "16719886012",
+      "name": "BOLA DE NATAL 6PÇS DOURADA",
+      "stock": 31,
+      "price": 36,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16719886012",
+      "action": "CREATE",
+      "files": [
+        "Brilho dourado de Natal-1.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "4a9172b4bdedf050ba6982523143d9977e53a284640b83bc94aa4b575b9bc28e",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "a6c6586b73be6c078e940b276b000cff71655175d42d4b63bfd9755749f479c3"
+    },
+    {
+      "sku": "3104000009772",
+      "blingId": "16697289955",
+      "name": "BRINCO FLUIDO DOURADO",
+      "stock": 4,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-bijuterias",
+      "productId": "ka-lot004-16697289955",
+      "action": "CREATE",
+      "files": [
+        "Brinco fluido-4.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "18f9c44b4edde3afd7514b2f6362f2e84d7c6ffb06c996fab59518601f4a20ba",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "48f6c2df8edac210fc96a3c49ccca3791dc7004c31d5235ca3020d839ac50732"
+    },
+    {
+      "sku": "3104000007803",
+      "blingId": "16684418606",
+      "name": "BRINCO TRIANGULO CRAVEJADO PRATA",
+      "stock": 6,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-bijuterias",
+      "productId": "ka-lot004-16684418606",
+      "action": "CREATE",
+      "files": [
+        "Brincos triangulares prateados cravejados-2.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "612a8a8571cbc9b13279332e5ad67352a38690bd70425f1a797094bfab77d723",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "cf88be023c3b4030148b89db00e11585f391980862f4650e61c34352dba26c43"
+    },
+    {
+      "sku": "3104000010226",
+      "blingId": "16707005159",
+      "name": "BRUMA FIXADORA ILUMINADORA GOLD - FEBELLA",
+      "stock": 2,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16707005159",
+      "action": "CREATE",
+      "files": [
+        "Bruma fixadora Gold em fundo marfim-5.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "e3f0c746b07b99eecc72c20f7ca2c027361f4968fd02ddc36e376e441e0153dc",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "0bcff6edee4fba98d4e42485540442b59fbfb83302afe5965e28f614d6bd6967"
+    },
+    {
+      "sku": "3104000005959",
+      "blingId": "16674544079",
+      "name": "CABIDE MULTIUSO P/ 5 PEÇAS PRETO",
+      "stock": 31,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16674544079",
+      "action": "CREATE",
+      "files": [
+        "Cabide multiuso preto sobre fundo branco-3.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "b47201ef7889ecd150644512f13d0c125fdbab076008403e2712379808309533",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "194e7e6234821b821bc243e035c414b296018ff6934568f01642e96e7ed6251f"
+    },
+    {
+      "sku": "3104000009115",
+      "blingId": "16693267666",
+      "name": "CABIDE DE METAL PARA TOALHAS",
+      "stock": 20,
+      "price": 17,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16693267666",
+      "action": "CREATE",
+      "files": [
+        "Cabide para toalhas e lençóis-2.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "cb2f6cd2f501c106487039f85c050bcf1f071a9a8adc56f17c3824acba1453cb",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "53e38df7afb65caa56fda92fc756f9591897f06da0ba548521f47f0896d396fa"
+    },
+    {
+      "sku": "3104000009014",
+      "blingId": "16692131859",
+      "name": "CABIDEIRO ADES WOOD C/5 GANCHO",
+      "stock": 5,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16692131859",
+      "action": "CREATE",
+      "files": [
+        "Cabideiro adesivo marrom com cinco ganchos-4.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "1f0e8efd9173a460c2fefdd9f1b84c008169cd2595fea6479e42395247542b28",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "308b091a9b872f3632a6a55838de5ea0aedc7be5d56c80207c50f031e1ec7899"
+    },
+    {
+      "sku": "3104000006973",
+      "blingId": "16678027600",
+      "name": "CARREGADOR FONTE+CABO V8 / 2 USB",
+      "stock": 3,
+      "price": 27,
+      "christmas": false,
+      "categoryId": "cat-capinhas",
+      "productId": "ka-lot004-16678027600",
+      "action": "CREATE",
+      "files": [
+        "Carregador branco com cabo V8-1.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "9cd6c680a52269660238ba53117b75d7c915fa3faf5e62330e3ee0235264fae1",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "27afa1a6c44de56a991ea56a61c0981349d25b35f73f96c6482710d821cceaac"
+    },
+    {
+      "sku": "3104000010513",
+      "blingId": "16710789453",
+      "name": "COLAR FEMININO LONGO PINGENTE GOTA TRANSLUCIDA - COR:AZUL",
+      "stock": 2,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-bijuterias",
+      "productId": "ka-lot004-16710789453",
+      "action": "CREATE",
+      "files": [
+        "Colar azul-marinho com pingente de gota-2.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "7887a54105648dbf0f19f6d84b1ce14879b2b3e9e4aa79961e032de870198b27",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "1d46d9ca7992c3466dc2549486aa20a2dfae6de01fcb7b88057ec208dbfc8e1a"
+    },
+    {
+      "sku": "3104000004260",
+      "blingId": "16681103673",
+      "name": "COPO TÉRMICO C/ CORDINHA PRETO",
+      "stock": 5,
+      "price": 47,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16681103673",
+      "action": "CREATE",
+      "files": [
+        "Copo térmico com alça-3.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "b8f84d104590626b613cc0e73e2ed7a153e9ec605f5c201333391ef8d721aa07",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "7653147de43d1ed4249fc67b6f7d4c20c2a469edb5810a5a7b93fb469d0c044a"
+    },
+    {
+      "sku": "3104000007350",
+      "blingId": "16681066958",
+      "name": "COPO TÉRMICO FUNNY 1200ML OFF-WHITE + CIANO",
+      "stock": 6,
+      "price": 47,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16681066958",
+      "action": "CREATE",
+      "files": [
+        "Copo térmico Funny em estúdio-2.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "6380b7996fa333e16c1d3ee77fc39b3eda4e3899ac18d3c05d4053c253997f07",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "bfea0af7c840869e6de4da56272c184d74f06c7b7110ffd73cb042290e5311de"
+    },
+    {
+      "sku": "3104000010416",
+      "blingId": "16709698353",
+      "name": "ESCOVA DE CABELO - COCONUT",
+      "stock": 12,
+      "price": 17,
+      "christmas": false,
+      "categoryId": "cat-acessorios-cabelo",
+      "productId": "ka-lot004-16709698353",
+      "action": "CREATE",
+      "files": [
+        "Escova de cabelo redonda-4.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "53a66f8adb89397df5e581bccdc4d4c1e64766cb421ef25bd3640dc7d47063e9",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "c461f3f1c365addad1c33e007241e4a55915565e0c28240cfb1d86fb06defeb0"
+    },
+    {
+      "sku": "3104000005460",
+      "blingId": "16669884252",
+      "name": "FONE BLUETOOTH P9 VERMELHO",
+      "stock": 20,
+      "price": 36,
+      "christmas": false,
+      "categoryId": "cat-capinhas",
+      "productId": "ka-lot004-16669884252",
+      "action": "CREATE",
+      "files": [
+        "Fone Bluetooth em campanha gráfica premium.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "0ca0c47a438b46710adc61ffd4dc43dd0fc3f94f310214b26ccaa84313a7fa83",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "dacb068e4aa507ea3c6584c9bad7de1e72df459f20d9427a532801553d0e88ba"
+    },
+    {
+      "sku": "3104000005461",
+      "blingId": "16669884253",
+      "name": "FONE BLUETOOTH P9 AZUL",
+      "stock": 8,
+      "price": 36,
+      "christmas": false,
+      "categoryId": "cat-capinhas",
+      "productId": "ka-lot004-16669884253",
+      "action": "CREATE",
+      "files": [
+        "Fone Bluetooth P9 em estúdio-1.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "183f2820d9c513e0bb3c507b9cd2d351315d89673bb7c8b69cf95e1dc716bf46",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "969a594678dc336e916a096534e89dea6b6c424da189350a9e20ccf1b4265752"
+    },
+    {
+      "sku": "3104000005458",
+      "blingId": "16669884251",
+      "name": "FONE BLUETOOTH P9 PRATA",
+      "stock": 3,
+      "price": 36,
+      "christmas": false,
+      "categoryId": "cat-capinhas",
+      "productId": "ka-lot004-16669884251",
+      "action": "CREATE",
+      "files": [
+        "Fone Bluetooth P9 prata-1.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "8ef74d6ffdf96cd5ff049f4f257992026ce72ab52d6bb1becb30275cbbcafe60",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "06cea76dc5e08380d1c95ca7f5d8e3be6d241d340262422e5616896cb81ffb19"
+    },
+    {
+      "sku": "3104000008945",
+      "blingId": "16691568168",
+      "name": "FORMA DE PÃO DE SILICONE 25X13CM",
+      "stock": 1,
+      "price": 24,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16691568168",
+      "action": "CREATE",
+      "files": [
+        "Forma de pão vermelha em destaque-4.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "d7f9e52bd73cd4d314f1957ec4b00551745ed1168a411bb550f3155ecde00fb4",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "f79a18c032ad44e3e7d2cf5221932b93d373b15c08b59d1598cdcd1cb275c04d"
+    },
+    {
+      "sku": "3104000007384",
+      "blingId": "16681516565",
+      "name": "GARRAFA TÉRMICA SKY 800ML DOURADO + PRETO",
+      "stock": 13,
+      "price": 47,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16681516565",
+      "action": "CREATE",
+      "files": [
+        "Garrafa térmica Sky minimalista-1.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "d742c038a154160b8ded44b87922a349d1347d88e0048943ebaa59fdcff80238",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "e6ae8df32240fc5af72fefe60de8c4fc5a5d82d97e416d2360fecf41aed107b7"
+    },
+    {
+      "sku": "3104000011437",
+      "blingId": "16732755969",
+      "name": "FRUIT GLOSS - MENTA",
+      "stock": 7,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16732755969",
+      "action": "CREATE",
+      "files": [
+        "Gloss labial Menta em caixa original-4.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "dc0346a51fea3dce34ee49f4082de68d46b9fdeb244b518c7b38954bb710171f",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "8a8deda00269dd3c300afa32df92b87ac2140efb3f93fef57b48875b005b7c5c"
+    },
+    {
+      "sku": "3104000009967",
+      "blingId": "16700488053",
+      "name": "LIP GLOSS SWEET",
+      "stock": 6,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16700488053",
+      "action": "CREATE",
+      "files": [
+        "Gloss labial Sweet em azul metálico-5 (1).png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "d49ec57629ff0178713a0e19d175dd85c9fa026a2100b9a82c055d6cfada00a8",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "2776e6427f97ab5d09072822460528ff8d717fc9f7c2edc54a7bff2dc9c2f2f3"
+    },
+    {
+      "sku": "3104000009993",
+      "blingId": "16700507960",
+      "name": "LIP GLOSS VITAMINA C LOVÉ RAIN",
+      "stock": 7,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16700507960",
+      "action": "CREATE",
+      "files": [
+        "Gloss labial vitamina C-2.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "28421f888ae6d34c08b16b25b08c3ca95b7c43d402078dea70bba6393838ee4e",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "1c579d37425656b3224be6fbe96ee4cf9459bd1668293d4e99f9c5cda439d01b"
+    },
+    {
+      "sku": "3104000011418",
+      "blingId": "16732051845",
+      "name": "HIDRATANTE CORPORAL - J'AMORE",
+      "stock": 12,
+      "price": 17,
+      "christmas": false,
+      "categoryId": "cat-perfumaria",
+      "productId": "ka-lot004-16732051845",
+      "action": "CREATE",
+      "files": [
+        "Hidratante corporal J’Amore 200 ml-2 (1).png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "a87af609edf8184e9c4cb4a5f4c2c02817830c8d787817385da1f3e3cb7bb2c5",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "66a0c943b23380c2ca49f0742c683d1c2534f9cbc108c4a13c5bdcbff7163f3b"
+    },
+    {
+      "sku": "3104000010248",
+      "blingId": "16707186620",
+      "name": "KIT 3 ESPONJAS PUFF PARA MAQUIAGEM - LUEVE COR:ROSA",
+      "stock": 6,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16707186620",
+      "action": "CREATE",
+      "files": [
+        "Kit com 3 esponjas triangulares pink-1.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "52e7bffe1546a698d1e55fe7e452244a17d78a8e8ded21c2eac9ec1bc10973d3",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "c71ef55b4c8e898733f371c809d4c2658a0fc800bfdd181fd859027c963d2d13"
+    },
+    {
+      "sku": "3104000007841",
+      "blingId": "16684675595",
+      "name": "NECESSAIRE MASCULINO PRETO",
+      "stock": 33,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-bolsas",
+      "productId": "ka-lot004-16684675595",
+      "action": "CREATE",
+      "files": [
+        "Nécessaire preta com listras brancas-3.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "cc4bfe3fbc82316e429c4ef2af7dc977a47831f62813eba0557b7dbafd9dbf27",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "c431257e7753b635544f38fb8cab69c38b14af5e0e07a3e0d56f821418043895"
+    },
+    {
+      "sku": "3104000010115",
+      "blingId": "16701933250",
+      "name": "ORGANIZADOR DE ACESSÓRIOS COR:BEGE",
+      "stock": 2,
+      "price": 36,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16701933250",
+      "action": "CREATE",
+      "files": [
+        "Organizador bege com bolsos transparentes-5.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "19935059fa455b82bb5548ecef94a2749be6f1d1ab2f001940e5d49833b02b64",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "b9edb899e8c9d5cc7de38f3b63cf0bea3484f338c2eabe6e112f595c9a8debee"
+    },
+    {
+      "sku": "3104000009088",
+      "blingId": "16692318546",
+      "name": "ORGANIZADOR DE PEÇAS INTIMAS TRANSPARENTE 11 DIV. BRANCO",
+      "stock": 4,
+      "price": 17,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16692318546",
+      "action": "CREATE",
+      "files": [
+        "Organizador de peças íntimas com 11 divisórias-2.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "255d021224e413798a91a9a05d9cf9fb5e893d2b7151cacb219f49736a5b6221",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "9829ea294e0e059cfa8a730b145ad8cc676a64c213214691343f97a1a234b963"
+    },
+    {
+      "sku": "3104000011018",
+      "blingId": "16720414842",
+      "name": "PAINEL FAIXA FELIZ NATAL",
+      "stock": 11,
+      "price": 24,
+      "christmas": true,
+      "categoryId": "cat-decoracao",
+      "productId": "ka-lot004-16720414842",
+      "action": "CREATE",
+      "files": [
+        "Painel natalino dourado com Papai Noel.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "81a6528134f5153eebbca10ca46df21c82ce9f50463ab0de4b2cb06c3601b35c",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "5785a0b3a24c8f728acc46e9329a6ebf259db592d32a347f44d6643af71d4958"
+    },
+    {
+      "sku": "3104000004890",
+      "blingId": "16667767578",
+      "name": "PALETA DE SOMBRAS - BLOOM!",
+      "stock": 9,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16667767578",
+      "action": "CREATE",
+      "files": [
+        "Paleta de sombras Bloom! Bobbi Rara-5.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "04a4b91b456ec7289a6cf34ce30fb93631c4c9590db07d2725b6775bbc8f0f02",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "670139a248b9a7f1b9fe12cb3f07c72b782777b3da8b596fac3e5a6c13628eb3"
+    },
+    {
+      "sku": "3104000004888",
+      "blingId": "16667749661",
+      "name": "PALETA DE SOMBRAS E BLUSH - YOYO",
+      "stock": 7,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16667749661",
+      "action": "CREATE",
+      "files": [
+        "Paleta de sombras e blush-5.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "c0914f13a0929e9a9801170334f8f74a76565f3209745e75b19af0a4970847f3",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "d2b7440e8af67f3056027238df173393a167c207babb98b267befad08177373a"
+    },
+    {
+      "sku": "3104000004885",
+      "blingId": "16667731076",
+      "name": "PALETA DE SOMBRAS - URSINHO YOYO",
+      "stock": 8,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16667731076",
+      "action": "CREATE",
+      "files": [
+        "Paleta de sombras Ursinho Yoyo-4.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "6503f91c71645d97cb622985736c4fc97e726ca78af0d5e6f1bfe094abc159fd",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "c2352d07c9f933d808997d3d93aaa05f966bba50940be427cef694134f11f807"
+    },
+    {
+      "sku": "3104000009768",
+      "blingId": "16697283336",
+      "name": "BRINCO LAÇO CRAVEJADO DOURADO",
+      "stock": 3,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-bijuterias",
+      "productId": "ka-lot004-16697283336",
+      "action": "CREATE",
+      "files": [
+        "Par de brincos laço dourados-3.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "1423dda716728829dc4b3d2a3809d5b06231ce1986fabff72e438b3ba44b7acd",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "aef5f8ec00d4e591ba9f7cdf720143ca2309054c63499fe1986fbe0714f59b8e"
+    },
+    {
+      "sku": "3104000007429",
+      "blingId": "16683821224",
+      "name": "CONJUNTO C/4 PETISQUEIRA CORAÇÃO",
+      "stock": 8,
+      "price": 24,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16683821224",
+      "action": "CREATE",
+      "files": [
+        "Petisqueira coração de bambu-3.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "1ac0ed0dff2c37688e4c434bcc2a22c8568696e5bca65e640d2355eca20ebe19",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "6c7400f86322047f493ce9adccb5e458191f6b1fcd8cbc725b86e046979aa542"
+    },
+    {
+      "sku": "3104000007863",
+      "blingId": "16684738084",
+      "name": "PETISQUEIRA FOOD TRAY",
+      "stock": 9,
+      "price": 24,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16684738084",
+      "action": "CREATE",
+      "files": [
+        "Petisqueira de bambu com rebaixo circular-1.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "850c49ca9a7d33e4dceffe0902384a615fe540ce4ee062a60aad4d1937a6980a",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "0a6135f75b14ec110c31033159580bc2888bf46e535c60b68a105f406c14a1b2"
+    },
+    {
+      "sku": "3104000009679",
+      "blingId": "16696316379",
+      "name": "PINCEL ANGULAR PARA BLUSH A07 - MACRILAN",
+      "stock": 8,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-maquiagem",
+      "productId": "ka-lot004-16696316379",
+      "action": "CREATE",
+      "files": [
+        "Pincel angular para blush-2.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "7eb096cbe01685d3a9f99c7b8f86430cf8e70897bedd3af696c4c841c7b03c7f",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "5e9c2842f44e7ee24ad655d2ecf551f16584e43f701eca6c61049cec6ba0183d"
+    },
+    {
+      "sku": "3104000008903",
+      "blingId": "16691370660",
+      "name": "PORTA ESCOVA DE DENTE PLÁSTICO COM TAMPA ROSA",
+      "stock": 4,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16691370660",
+      "action": "CREATE",
+      "files": [
+        "Porta-escova coral com toque de cor-2.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "9e2a54c8ea904d7001165aaab9e7330fe74c24332b41de8b2a89be0d702ecf85",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "0d6efb58307dfd0e7e1a228638dace3543d3d384b3d8c6ced3c3806aa41eb8be"
+    },
+    {
+      "sku": "3104000008888",
+      "blingId": "16691327351",
+      "name": "PORTA ESCOVA INFANTIL URSO NORMAL - MARROM ESCURO",
+      "stock": 4,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16691327351",
+      "action": "CREATE",
+      "files": [
+        "Porta-escova infantil urso marrom-5.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "206331deafd5aa762dd265856b6326f42037248a3aeffb1e4275f41e58361c10",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "70bd29b0e2fadb892f65f4ed91fb813256520ebe6bf1fb62de54748aa876c1ae"
+    },
+    {
+      "sku": "3104000008901",
+      "blingId": "16691367511",
+      "name": "PORTA ESCOVA DE DENTE COM TAMPA ACRILICA PRETO",
+      "stock": 2,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16691367511",
+      "action": "CREATE",
+      "files": [
+        "Porta-escova transparente com detalhe preto-3.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "3c5ea4c37e49c305af611f276cbf3df6616b86cd00fdaebef093f0b00ab9fec4",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "fb7286c9b57fe0adbf3b8e1818493f5f883c6862b6111987d5d72f288a873842"
+    },
+    {
+      "sku": "3104000007402",
+      "blingId": "16683479420",
+      "name": "POTE VIDRO TAMPA ACACIA TRANÇADO 750ML",
+      "stock": 2,
+      "price": 24,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16683479420",
+      "action": "CREATE",
+      "files": [
+        "Pote de vidro com tampa de acácia-2.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "f09e7bf2fae66225d1d31f93ec881554b61a2b915a884bb901808da2b455aca6",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "ef7a2faccdc9e17056537bba9cecb3cd01a577df6f5333641fbce877424a3c12"
+    },
+    {
+      "sku": "3104000007995",
+      "blingId": "16684948276",
+      "name": "POTE HERMETICO DE VIDRO QUALITY",
+      "stock": 10,
+      "price": 17,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16684948276",
+      "action": "CREATE",
+      "files": [
+        "Pote hermético de vidro-4 (1).png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "1ee2913207510217baec89952d214a2ec51d4495d00c91b32add4905454e686c",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "c5a31e2fd615b224f4820e2c3f25099e8cddda40a3866ac26c23352933ebcf13"
+    },
+    {
+      "sku": "3104000009733",
+      "blingId": "16696683104",
+      "name": "PRESILHA CAPIVARA CABELO MALUCO C/1",
+      "stock": 8,
+      "price": 6,
+      "christmas": false,
+      "categoryId": "cat-acessorios-cabelo",
+      "productId": "ka-lot004-16696683104",
+      "action": "CREATE",
+      "files": [
+        "Presilha de capivara-4.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "9857c66740a37604fd8e4d88abe555144a784c8e810f0c999580467dc84eadfb",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "d5fb597896ca4eeedf4a1174683f6955c691f74e13fbd364b7fa0ee4b8f250f4"
+    },
+    {
+      "sku": "3104000007907",
+      "blingId": "16684733530",
+      "name": "PULSEIRA PANDORA DOURADA",
+      "stock": 9,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-bijuterias",
+      "productId": "ka-lot004-16684733530",
+      "action": "CREATE",
+      "files": [
+        "Pulseira dourada com pingentes-4.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "2e650349d7095071b8c621ab39cacfd8701d8f4955b328e179428b0da0f7b7c9",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "494caae4de365b74b1aa321ec18eaf8b3a37c089fb5ffcbf736df162be2e0754"
+    },
+    {
+      "sku": "3104000008868",
+      "blingId": "16691117987",
+      "name": "ROLO TIRA PELO 20 FOLHAS - AZUL ESCURO",
+      "stock": 12,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16691117987",
+      "action": "CREATE",
+      "files": [
+        "Rolo tira-pelos azul com 20 folhas-3.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "98225d005633286eaeb4ace19643bdfafd3e2c83e99eb0475732713245820b78",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "0b2b00ad5331308af5d8b95c720e6dcac0b6198e7bf2457d24bab1a7154d6632"
+    },
+    {
+      "sku": "3104000011429",
+      "blingId": "16732221962",
+      "name": "SABONETE FACIAL 100ML - ANTI OLEOSIDADE",
+      "stock": 37,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-perfumaria",
+      "productId": "ka-lot004-16732221962",
+      "action": "CREATE",
+      "files": [
+        "Sabonete facial anti oleosidade-2.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "76a80f2fadd65d0a9e31b05d65cb566f0b5ad3109d5331772669745917bb4581",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "9ec0941c1d834b5f061dfa4da27b1d5d85eb2198133edfc27c010892873cc3df"
+    },
+    {
+      "sku": "3104000006611",
+      "blingId": "16677493130",
+      "name": "SUPORTE CELULAR CADEIRA AMARELA",
+      "stock": 6,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-capinhas",
+      "productId": "ka-lot004-16677493130",
+      "action": "CREATE",
+      "files": [
+        "Suporte para celular modelo cadeira-5.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "b1d0afadbbfe3acb4c58bbf01d2f7c45a63f513cd5b5e313aefbdc319403e608",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "227a60a17aca3043e7825584fb39e70149f859d419b14fdeaed38fc95b98fbcf"
+    },
+    {
+      "sku": "3104000006251",
+      "blingId": "16676606322",
+      "name": "FONE BLUETOOTH P47 VERMELHO",
+      "stock": 7,
+      "price": 24,
+      "christmas": false,
+      "categoryId": "cat-capinhas",
+      "productId": "cmr6i1pu5001drhf8cvq4gl22",
+      "action": "UPDATE",
+      "files": [
+        "Fone P47 com embalagem original-3.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "d36a8f02939e14b703ab14a85bad88cb0acfef0f52988219366df17d2b3ae831",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "b208433fceb3b579a06b4ab0569490d5fbf6da60b6da01db84436177e287a785"
+    },
+    {
+      "sku": "3104000006249",
+      "blingId": "16676606317",
+      "name": "FONE BLUETOOTH P47 BRANCO",
+      "stock": 20,
+      "price": 24,
+      "christmas": false,
+      "categoryId": "cat-capinhas",
+      "productId": "cmr6i1pu5001drhf8cvq4gl22",
+      "action": "UPDATE",
+      "files": [
+        "Fone Bluetooth com estilo editorial-1.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "d4da238879f51dfb8559212424465d9daeb920fa47a590bb06e1ea5ff7e772e5",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "1067620463e9892e4326a383035074edd2735e1c8d52b86a8802bd604d8468af"
+    },
+    {
+      "sku": "3104000004296",
+      "blingId": "16648691520",
+      "name": "Fone de ouvido Bluetooth P47",
+      "price": 24,
+      "stock": 0,
+      "christmas": false,
+      "productId": "cmr6i1pu5001drhf8cvq4gl22",
+      "action": "UPDATE",
+      "files": [
+        "Fone P47 com embalagem original-3.png",
+        "Fone Bluetooth com estilo editorial-1.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "variationSkus": [
+        "3104000006251",
+        "3104000006249"
+      ]
+    },
+    {
+      "sku": "3104000008880",
+      "blingId": "16691144717",
+      "name": "PORTA SABONETE LIQUIDO DE PLÁSTICO 300ML",
+      "stock": 4,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-utilidades",
+      "productId": "ka-lot004-16691144717",
+      "action": "CREATE",
+      "files": [
+        "Cuidado nos detalhes do dosador.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "f121773e605d6e6f8b8df2df824d8c3e3a17b565434fa105c73d4a08d47671fd",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "cbbba3f08d97b513bbba233af2b7dff98415f2180a8fd69544d7b720abe40715"
+    },
+    {
+      "sku": "3104000006636",
+      "blingId": "16677524882",
+      "name": "SUPORTE CELULAR E TABLET BRANCO",
+      "stock": 2,
+      "price": 12,
+      "christmas": false,
+      "categoryId": "cat-capinhas",
+      "productId": "ka-lot004-16677524882",
+      "action": "CREATE",
+      "files": [
+        "Suporte branco dobrável para celular e tablet-3.png"
+      ],
+      "verifiedAt": "2026-12-03T21:57:52.253Z",
+      "artSha256": "4e1eb3988014b4d751ab28a1e6e737e1fbe5d05c4d7867c858e29a26b9eda8be",
+      "source": "Downloads/lote 04; conferência individual contra fotografia original e API Bling",
+      "originalPhotoSha256": "aaccf014627ecff8a367a357731643a6a0d84316bbb739c02e48b4a13ed38c54"
     }
   ],
   "publishedAt": "2026-12-02T21:16:51.568Z",
@@ -1193,5 +2436,13 @@
     "updated": 4,
     "pendingFiles": 102,
     "pendingUniqueImages": 100
+  },
+  "downloadReview20261203": {
+    "preparedAt": "2026-12-03T21:57:52.253Z",
+    "evidence": "download-prepared-record-20261203.json",
+    "newRecords": 66,
+    "updatedRecords": 1,
+    "confirmedChildSkus": 68,
+    "noMobileBuildOrOta": true
   }
 }
