@@ -592,6 +592,8 @@ enum OrderStatus {
   REEMBOLSO_PENDENTE
   REEMBOLSADO
   EM_SEPARACAO
+  EMBALADO
+  DESPACHADO
   PRONTO_PARA_RETIRADA
   SAIU_PARA_ENTREGA
   ENVIADO_CORREIOS
@@ -787,6 +789,8 @@ model Notification {
   data                  Json?
   read                  Boolean               @default(false)
   sentAt                DateTime?
+  orderEventKey         String?               @unique
+  pushDeliveries        CustomerOrderPushDelivery[]
   distributionChannels  DistributionChannel[] @default([WEB_FULL, ADMIN])
   playStoreStatus       PlayStoreStatus       @default(PLAY_REVIEW_REQUIRED)
   playStoreReviewedAt   DateTime?
@@ -803,6 +807,37 @@ model Notification {
   customerId String
 
   @@map("notifications")
+}
+
+model CustomerOrderPushConfig {
+  id      String  @id
+  enabled Boolean @default(false)
+
+  @@map("customer_order_push_config")
+}
+
+model CustomerOrderPushDelivery {
+  id               String   @id @default(cuid())
+  notificationId   String
+  notification     Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  token            String
+  customerId       String
+  orderId          String
+  orderStatus      String
+  state            String   @default("PENDING")
+  ticketId         String?
+  lastError        String?
+  attempts         Int      @default(0)
+  createdAt        DateTime @default(now())
+  nextAttemptAt    DateTime @default(now())
+  lockedAt         DateTime?
+  lockId           String?
+  receiptCheckedAt DateTime?
+
+  @@unique([notificationId, token])
+  @@index([state, nextAttemptAt])
+  @@index([orderId])
+  @@map("customer_order_push_deliveries")
 }
 
 enum NotificationType {

@@ -7,6 +7,7 @@ import {
   toGooglePlayPublicOrder,
 } from "@/lib/google-play-distribution";
 import { apiSuccess, apiError } from "@/lib/utils";
+import { scheduleCustomerOrderPushDispatch } from "@/lib/customer-order-push-dispatch";
 
 // GET /api/orders/:id
 export async function GET(req: NextRequest, props: { params: Promise<{ id: string }> }) {
@@ -46,6 +47,7 @@ export async function GET(req: NextRequest, props: { params: Promise<{ id: strin
     });
 
     if (!order) return apiError("Pedido não encontrado.", 404);
+    scheduleCustomerOrderPushDispatch();
     return apiSuccess(
       isGooglePlayMobileRequest(req)
         ? toGooglePlayPublicOrder(order)

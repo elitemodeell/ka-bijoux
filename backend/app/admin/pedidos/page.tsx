@@ -67,6 +67,9 @@ export default async function PedidosPage({
           { status: OrderStatus.PAGAMENTO_EXPIRADO,   label: "Expirado",      color: "bg-orange-50 text-orange-700 border border-orange-200" },
           { status: OrderStatus.REEMBOLSO_PENDENTE,   label: "Reembolso",     color: "bg-violet-50 text-violet-700 border border-violet-200" },
           { status: OrderStatus.EM_SEPARACAO,         label: "Em Separação",  color: "bg-blue-50 text-blue-700 border border-blue-200" },
+          { status: OrderStatus.EMBALADO,             label: "Embalado",       color: "bg-pink-50 text-pink-700 border border-pink-200" },
+          { status: OrderStatus.DESPACHADO,           label: "Despachado",     color: "bg-cyan-50 text-cyan-700 border border-cyan-200" },
+          { status: OrderStatus.ENVIADO_CORREIOS,     label: "Correios",       color: "bg-cyan-50 text-cyan-700 border border-cyan-200" },
           { status: OrderStatus.SAIU_PARA_ENTREGA,    label: "Saiu Entrega",  color: "bg-purple-50 text-purple-700 border border-purple-200" },
           { status: OrderStatus.ENTREGUE,             label: "Entregue",      color: "bg-emerald-50 text-emerald-700 border border-emerald-200" },
         ].map(({ status, label, color }) => (

@@ -41,6 +41,7 @@ export async function GET(req: NextRequest) {
               OrderStatus.AGUARDANDO_PAGAMENTO,
               OrderStatus.PAGAMENTO_APROVADO,
               OrderStatus.EM_SEPARACAO,
+              OrderStatus.EMBALADO,
             ],
           },
         },

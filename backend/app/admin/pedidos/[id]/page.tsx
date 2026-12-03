@@ -8,6 +8,7 @@ import Link from "@/components/admin/AdminLink";
 import AdminLoading from "../../loading";
 import OrderStatusBadge from "@/components/admin/OrderStatusBadge";
 import { OrderStatus, ShippingType } from "@prisma/client";
+import { nextOrderLogisticsActions } from "@/lib/order-logistics";
 
 type Order = {
   canViewValues?: boolean; canUpdateStatus?: boolean;
@@ -21,19 +22,6 @@ type Order = {
   items: Array<{ id: string; productName: string; productImage?: string; variationName?: string; sku?: string | null; quantity: number; unitPrice: number; totalPrice: number }>;
   payment?: { method: string; status: string; pixCode?: string };
   statusHistory: Array<{ id: string; status: OrderStatus; note?: string; createdAt: string }>;
-};
-
-const nextStatusOptions: Partial<Record<OrderStatus, { status: OrderStatus; label: string }[]>> = {
-
-  [OrderStatus.PAGAMENTO_APROVADO]: [{ status: OrderStatus.EM_SEPARACAO, label: "Iniciar Separação" }],
-  [OrderStatus.EM_SEPARACAO]: [
-    { status: OrderStatus.PRONTO_PARA_RETIRADA, label: "Pronto para Retirada" },
-    { status: OrderStatus.SAIU_PARA_ENTREGA, label: "Saiu para Entrega" },
-    { status: OrderStatus.ENVIADO_CORREIOS, label: "Enviado pelos Correios" },
-  ],
-  [OrderStatus.SAIU_PARA_ENTREGA]: [{ status: OrderStatus.ENTREGUE, label: "Marcar como Entregue" }],
-  [OrderStatus.ENVIADO_CORREIOS]: [{ status: OrderStatus.ENTREGUE, label: "Marcar como Entregue" }],
-  [OrderStatus.PRONTO_PARA_RETIRADA]: [{ status: OrderStatus.ENTREGUE, label: "Retirado pelo Cliente" }],
 };
 
 const formatCurrency = (v: unknown) =>
@@ -85,7 +73,7 @@ export default function PedidoDetailPage() {
 
   if (!order) return error ? <div role="alert" className="card text-red-700">{error}</div> : <AdminLoading />;
 
-  const nextActions = order.canUpdateStatus ? nextStatusOptions[order.status] ?? [] : [];
+  const nextActions = order.canUpdateStatus ? nextOrderLogisticsActions(order.status, order.shippingType) : [];
 
   return (
     <div>
@@ -161,7 +149,8 @@ export default function PedidoDetailPage() {
           {nextActions.length > 0 && (
             <div className="card">
               <h3 className="font-semibold text-gray-900 mb-4">Ações</h3>
-              {order.shippingType === ShippingType.CORREIOS && (
+              <p className="mb-3 text-xs text-gray-500">Confirme cada etapa somente após sua realização. O comprador recebe a atualização no aplicativo.</p>
+              {nextActions.some(action => action.status === OrderStatus.ENVIADO_CORREIOS) && (
                 <div className="mb-3">
                   <label className="block text-xs font-medium text-gray-600 mb-1.5">Código de rastreio</label>
                   <input

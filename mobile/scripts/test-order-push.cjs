@@ -40,7 +40,7 @@ function client(os = 'ios') {
   };
   const exports = load('lib/pushNotifications.ts', {
     'expo-constants': { default: { expoConfig: { extra: { eas: { projectId: 'official-project' } } } } },
-    'expo-notifications': notifications,
+    '@/lib/native-notifications': { nativeNotifications: notifications },
     'expo-secure-store': {
       getItemAsync: async (key) => stored.get(key),
       setItemAsync: async (key, value) => stored.set(key, value),
@@ -120,11 +120,11 @@ async function run() {
         react: { useEffect: (effect) => effects.push(effect), useRef: (current) => ({ current }) },
         'react-native': { AppState: { addEventListener: () => ({ remove() {} }) } },
         'expo-router': { useRootNavigationState: () => ({ key: 'navigation-ready' }), useRouter: () => ({ push: (route) => navigations.push(route) }) },
-        'expo-notifications': {
+        '@/lib/native-notifications': { nativeNotifications: {
           useLastNotificationResponse: () => ({ notification: { request: { identifier: 'tap-1', content: { data: { customerId: intendedCustomer, orderId: 'order-123' } } } } }),
           clearLastNotificationResponseAsync: async () => { cleared += 1; },
           addPushTokenListener: () => ({ remove() {} }),
-        },
+        } },
         '@/lib/pushNotifications': { registerPushToken: async () => {} },
         '@/stores/authStore': { useAuthStore: (select) => select({ customer: { id: 'customer-1' } }) },
       });

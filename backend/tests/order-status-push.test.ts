@@ -7,10 +7,13 @@ const mocks = vi.hoisted(() => ({
   history: { create: vi.fn() }, notification: { create: vi.fn() },
   devices: { findMany: vi.fn(), deleteMany: vi.fn(), upsert: vi.fn() },
   transaction: vi.fn(),
+  durable: vi.fn(), dispatch: vi.fn(),
 }));
 vi.mock("@/lib/auth", () => ({ requireAdminPermission: mocks.requireAdminPermission, requireCustomer: mocks.requireCustomer }));
 vi.mock("@/lib/prisma", () => ({ prisma: { order: mocks.order, customerPushDevice: mocks.devices, $transaction: mocks.transaction } }));
 vi.mock("@/lib/admin-audit", () => ({ writeAdminAudit: mocks.audit }));
+vi.mock("@/lib/customer-order-push-worker", () => ({ customerOrderPushEnabled: mocks.durable }));
+vi.mock("@/lib/customer-order-push-dispatch", () => ({ scheduleCustomerOrderPushDispatch: mocks.dispatch }));
 vi.mock("@/lib/admin-order-projection", () => ({ projectAdminOrder: (value: unknown) => value }));
 vi.mock("@/lib/notifications", async (original) => ({ ...await original<typeof import("@/lib/notifications")>(), sendPushNotification: mocks.send }));
 import { PATCH } from "@/app/api/orders/[id]/status/route";
@@ -38,6 +41,7 @@ beforeEach(() => {
   mocks.transaction.mockImplementation((fn) => fn({ order: mocks.order, orderStatusHistory: mocks.history, notification: mocks.notification }));
   mocks.devices.findMany.mockResolvedValue([{ token: "ExpoPushToken[device_one]" }, { token: "ExponentPushToken[device_two]" }]);
   mocks.send.mockResolvedValue("accepted");
+  mocks.durable.mockResolvedValue(false);
 });
 
 describe("order logistics and device push", () => {
@@ -45,13 +49,14 @@ describe("order logistics and device push", () => {
     ["RETIRADA", "PRONTO_PARA_RETIRADA"], ["MOTOTAXI", "SAIU_PARA_ENTREGA"], ["CORREIOS", "ENVIADO_CORREIOS"],
   ])("follows the complete %s flow and ignores repeated updates", async (shippingType, dispatch) => {
     order.shippingType = shippingType;
-    for (const status of ["EM_SEPARACAO", dispatch, "ENTREGUE"]) {
+    const stages = ["EM_SEPARACAO", "EMBALADO", ...(shippingType === "MOTOTAXI" ? ["DESPACHADO"] : []), dispatch, ...(shippingType === "CORREIOS" ? ["SAIU_PARA_ENTREGA"] : []), "ENTREGUE"];
+    for (const status of stages) {
       expect((await update(status, status === "ENVIADO_CORREIOS" ? { trackingCode: "AB123456789BR" } : {})).status).toBe(200);
       expect((await update(status)).status).toBe(200);
     }
-    expect(mocks.history.create).toHaveBeenCalledTimes(3);
-    expect(mocks.notification.create).toHaveBeenCalledTimes(3);
-    expect(mocks.send).toHaveBeenCalledTimes(6);
+    expect(mocks.history.create).toHaveBeenCalledTimes(stages.length);
+    expect(mocks.notification.create).toHaveBeenCalledTimes(stages.length);
+    expect(mocks.send).toHaveBeenCalledTimes(stages.length * 2);
     expect(mocks.devices.findMany).toHaveBeenCalledWith({ where: { customerId: "customer-1" }, select: { token: true } });
     expect(mocks.send).toHaveBeenCalledWith(expect.objectContaining({ body: "Abra a KA Bijoux para ver a atualização.", data: { orderId: "order-1", customerId: "customer-1" } }));
     if (shippingType === "CORREIOS") expect(order).toHaveProperty("shippingTrackingCode", "AB123456789BR");
@@ -62,7 +67,7 @@ describe("order logistics and device push", () => {
     expect(mocks.transaction).not.toHaveBeenCalled(); expect(mocks.send).not.toHaveBeenCalled();
   });
   it("requires tracking before dispatching through Correios", async () => {
-    order.shippingType = "CORREIOS"; order.status = "EM_SEPARACAO";
+    order.shippingType = "CORREIOS"; order.status = "EMBALADO";
     expect((await update("ENVIADO_CORREIOS")).status).toBe(422);
     expect(mocks.transaction).not.toHaveBeenCalled();
   });
@@ -88,6 +93,19 @@ describe("order logistics and device push", () => {
     mocks.requireAdminPermission.mockRejectedValue(new Error("Acesso proibido"));
     expect((await update("EM_SEPARACAO")).status).toBe(403);
     expect(mocks.order.findUnique).not.toHaveBeenCalled();
+  });
+  it("uses only the durable queue when the transactional trigger is active", async () => {
+    mocks.durable.mockResolvedValue(true);
+    expect((await update("EM_SEPARACAO")).status).toBe(200);
+    expect(mocks.notification.create).not.toHaveBeenCalled();
+    expect(mocks.send).not.toHaveBeenCalled();
+    expect(mocks.dispatch).toHaveBeenCalledOnce();
+  });
+  it("requires packaging before dispatch and dispatch before local delivery", async () => {
+    order.status = "EM_SEPARACAO";
+    expect((await update("DESPACHADO")).status).toBe(409);
+    expect((await update("SAIU_PARA_ENTREGA")).status).toBe(409);
+    expect(mocks.send).not.toHaveBeenCalled();
   });
 });
 

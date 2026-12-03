@@ -12,6 +12,7 @@ import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/t
 import { ordersApi } from "@/services/api";
 import { useAuthStore } from "@/stores/authStore";
 import { ResilientProductImage } from "@/components/product/ResilientProductImage";
+import { OrderPushActivation } from "@/components/orders/OrderPushActivation";
 
 type OrderDetail = {
   id: string;
@@ -71,6 +72,8 @@ const statusConfig: Record<string, { label: string; color: string; bg: string; i
   REEMBOLSADO:          { label: "Reembolsado",             color: Colors.info,        bg: Colors.infoLight,    icon: "return-down-back-outline" },
   PAGAMENTO_APROVADO:   { label: "Pagamento Aprovado",      color: Colors.success,     bg: Colors.successLight, icon: "checkmark-circle-outline" },
   EM_SEPARACAO:         { label: "Em Separação",            color: Colors.info,        bg: Colors.infoLight,    icon: "cube-outline" },
+  EMBALADO:             { label: "Pedido embalado",          color: Colors.primary,     bg: Colors.pinkSoft,     icon: "cube-outline" },
+  DESPACHADO:           { label: "Pedido despachado",        color: Colors.info,        bg: Colors.infoLight,    icon: "car-outline" },
   PRONTO_PARA_RETIRADA: { label: "Pronto para Retirada",   color: Colors.primary,     bg: Colors.pinkSoft,     icon: "storefront-outline" },
   SAIU_PARA_ENTREGA:    { label: "Saiu para Entrega",       color: Colors.primaryDark, bg: Colors.pinkSoft,     icon: "bicycle-outline" },
   ENVIADO_CORREIOS:     { label: "Enviado pelos Correios",  color: Colors.info,        bg: Colors.infoLight,    icon: "mail-outline" },
@@ -257,9 +260,10 @@ export default function PedidoDetalheScreen() {
             {order.shippingServiceName || shippingLabel[order.shippingType] || "Entrega"}
           </Text>
           {estimate && <Text style={styles.deliveryEstimate}>Prazo informado na compra de {estimate}</Text>}
+          <OrderPushActivation customerId={customerId} />
           {progress.map((phase, index) => {
             const event = earliestEvents.find((entry) => phase.statuses.includes(entry.status));
-            const color = phase.state === "pending" ? Colors.textSecondary : Colors.primaryDark;
+            const color = phase.state === "pending" || phase.state === "unrecorded" ? Colors.textSecondary : Colors.primaryDark;
             const icon = phase.state === "complete" ? "checkmark-circle" : phase.state === "current" ? "radio-button-on" : "ellipse-outline";
             return (
               <View key={phase.label} style={styles.progressRow}>
@@ -269,7 +273,9 @@ export default function PedidoDetalheScreen() {
                 </View>
                 <View style={styles.progressText}>
                   <Text style={[styles.historyStatus, { color }]}>{phase.label}</Text>
-                  {event && <Text style={styles.historyDate}>{new Date(event.createdAt).toLocaleString("pt-BR")}</Text>}
+                  {event ? <Text style={styles.historyDate}>{new Date(event.createdAt).toLocaleString("pt-BR")}</Text>
+                    : index === 0 ? <Text style={styles.historyDate}>{new Date(order.createdAt).toLocaleString("pt-BR")}</Text>
+                    : phase.state === "unrecorded" ? <Text style={styles.historyDate}>Sem registro desta etapa</Text> : null}
                 </View>
               </View>
             );

@@ -1,5 +1,6 @@
 import Constants from "expo-constants";
-import * as Notifications from "expo-notifications";
+import type { DevicePushToken } from "expo-notifications";
+import { nativeNotifications } from "@/lib/native-notifications";
 import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 import { notificationsApi } from "@/services/api";
@@ -12,8 +13,8 @@ let synced: { customerId: string; token: string } | undefined;
 
 const isNative = Platform.OS === "android" || Platform.OS === "ios";
 
-if (isNative) {
-  Notifications.setNotificationHandler({
+if (isNative && nativeNotifications) {
+  nativeNotifications.setNotificationHandler({
     handleNotification: async () => ({
       shouldShowBanner: true,
       shouldShowList: true,
@@ -26,9 +27,10 @@ if (isNative) {
 export async function registerPushToken(
   customerId: string,
   requestPermission = false,
-  devicePushToken?: Notifications.DevicePushToken,
+  devicePushToken?: DevicePushToken,
 ): Promise<"enabled" | "denied" | "unavailable"> {
-  if (!isNative || loggingOut) return "unavailable";
+  const Notifications = nativeNotifications;
+  if (!isNative || !Notifications || loggingOut) return "unavailable";
   const currentGeneration = generation;
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync("orders", {

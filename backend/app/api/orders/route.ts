@@ -26,6 +26,7 @@ import { apiError, apiSuccess } from "@/lib/utils";
 
 import { directSelectionSchema } from "@/lib/checkout/direct-selection";
 import { scheduleAdminNotificationDispatch } from "@/lib/admin-notification-dispatch";
+import { scheduleCustomerOrderPushDispatch } from "@/lib/customer-order-push-dispatch";
 import { projectAdminOrder } from "@/lib/admin-order-projection";
 
 const checkoutSchema = z
@@ -102,6 +103,7 @@ export async function POST(req: NextRequest) {
       { distribution: googlePlay ? "GOOGLE_PLAY" : "WEB_FULL" }
     );
     scheduleAdminNotificationDispatch();
+    scheduleCustomerOrderPushDispatch();
     return apiSuccess(
       googlePlay ? toGooglePlayPublicOrder(order) : toPublicOrder(order),
       201

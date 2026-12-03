@@ -71,6 +71,14 @@ const nextConfig = {
         headers: [{ key: "Cache-Control", value: "private, no-store" }],
       },
       {
+        source: "/api/mobile/orders/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }, { key: "Vary", value: "Authorization" }],
+      },
+      {
+        source: "/api/customers/me/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }, { key: "Vary", value: "Authorization" }],
+      },
+      {
         // Imagens de produto (uploads locais) — imutáveis: só mudam quando o nome muda
         source: "/uploads/:path*",
         headers: [

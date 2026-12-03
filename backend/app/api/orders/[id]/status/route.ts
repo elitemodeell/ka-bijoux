@@ -16,9 +16,16 @@ import { writeAdminAudit } from "@/lib/admin-audit";
 import { projectAdminOrder } from "@/lib/admin-order-projection";
 import { apiSuccess, apiError } from "@/lib/utils";
 import { sendPushNotification, orderStatusMessage } from "@/lib/notifications";
+import { nextOrderLogisticsActions } from "@/lib/order-logistics";
+import { customerOrderPushEnabled } from "@/lib/customer-order-push-worker";
+import { scheduleCustomerOrderPushDispatch } from "@/lib/customer-order-push-dispatch";
+
+export const maxDuration = 60;
 
 const logisticsStatuses = [
   OrderStatus.EM_SEPARACAO,
+  OrderStatus.EMBALADO,
+  OrderStatus.DESPACHADO,
   OrderStatus.PRONTO_PARA_RETIRADA,
   OrderStatus.SAIU_PARA_ENTREGA,
   OrderStatus.ENVIADO_CORREIOS,
@@ -27,6 +34,8 @@ const logisticsStatuses = [
 
 const orderNotificationTypes = {
   [OrderStatus.EM_SEPARACAO]: NotificationType.EM_SEPARACAO,
+  [OrderStatus.EMBALADO]: NotificationType.SISTEMA,
+  [OrderStatus.DESPACHADO]: NotificationType.SISTEMA,
   [OrderStatus.PRONTO_PARA_RETIRADA]: NotificationType.PRONTO_RETIRADA,
   [OrderStatus.SAIU_PARA_ENTREGA]: NotificationType.SAIU_ENTREGA,
   [OrderStatus.ENVIADO_CORREIOS]: NotificationType.SISTEMA,
@@ -40,25 +49,6 @@ const schema = z
     trackingCode: z.string().trim().max(100).optional(),
   })
   .strict();
-
-const allowedTransitions: Readonly<Partial<Record<OrderStatus, ReadonlySet<OrderStatus>>>> = {
-  [OrderStatus.PAGAMENTO_APROVADO]: new Set([OrderStatus.EM_SEPARACAO]),
-  [OrderStatus.EM_SEPARACAO]: new Set([
-    OrderStatus.PRONTO_PARA_RETIRADA,
-    OrderStatus.SAIU_PARA_ENTREGA,
-    OrderStatus.ENVIADO_CORREIOS,
-  ]),
-  [OrderStatus.PRONTO_PARA_RETIRADA]: new Set([OrderStatus.ENTREGUE]),
-  [OrderStatus.SAIU_PARA_ENTREGA]: new Set([OrderStatus.ENTREGUE]),
-  [OrderStatus.ENVIADO_CORREIOS]: new Set([OrderStatus.ENTREGUE]),
-};
-
-function isAllowedManualOrderTransition(
-  current: OrderStatus,
-  attempted: OrderStatus
-): boolean {
-  return current === attempted || allowedTransitions[current]?.has(attempted) === true;
-}
 
 // PATCH /api/orders/:id/status — somente etapas logísticas.
 // Estados financeiros são controlados exclusivamente pelo Asaas/webhook.
@@ -79,12 +69,12 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
         409
       );
     }
-    if (!isAllowedManualOrderTransition(order.status, status)) {
+    if (order.status !== status && !nextOrderLogisticsActions(order.status, order.shippingType).some(action => action.status === status)) {
       return apiError("Transição de status não permitida.", 409);
     }
     const dispatchShipping = {
       [OrderStatus.PRONTO_PARA_RETIRADA]: ShippingType.RETIRADA,
-      [OrderStatus.SAIU_PARA_ENTREGA]: ShippingType.MOTOTAXI,
+      [OrderStatus.DESPACHADO]: ShippingType.MOTOTAXI,
       [OrderStatus.ENVIADO_CORREIOS]: ShippingType.CORREIOS,
     };
     if (status in dispatchShipping &&
@@ -113,6 +103,7 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
 
     const message = orderStatusMessage(status, order.orderNumber, order.shippingType, trackingCode);
     const notificationData = { orderId: order.id, orderNumber: order.orderNumber };
+    const durablePush = await customerOrderPushEnabled();
 
     const updated = await prisma.$transaction(async (tx) => {
       const changed = await tx.order.updateMany({
@@ -134,7 +125,7 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
         },
       });
 
-      await tx.notification.create({
+      if (!durablePush) await tx.notification.create({
         data: {
           customerId: order.customerId,
           type: orderNotificationTypes[status],
@@ -162,7 +153,8 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
       return apiError("O pedido foi atualizado simultaneamente. Recarregue e tente novamente.", 409);
     }
 
-    try {
+    if (durablePush) scheduleCustomerOrderPushDispatch();
+    else try {
       const devices = await prisma.customerPushDevice.findMany({
         where: { customerId: order.customerId },
         select: { token: true },
@@ -199,6 +191,8 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
 function statusNote(status: OrderStatus, shippingType: ShippingType): string {
   const notes: Partial<Record<OrderStatus, string>> = {
     [OrderStatus.EM_SEPARACAO]: "Pedido em separação no estoque",
+    [OrderStatus.EMBALADO]: "Pedido embalado pela equipe",
+    [OrderStatus.DESPACHADO]: "Pedido entregue ao responsável pelo transporte",
     [OrderStatus.PRONTO_PARA_RETIRADA]: "Pedido pronto para retirada na loja",
     [OrderStatus.SAIU_PARA_ENTREGA]:
       shippingType === ShippingType.MOTOTAXI

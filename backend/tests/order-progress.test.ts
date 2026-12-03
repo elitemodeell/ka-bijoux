@@ -8,9 +8,11 @@ describe("customer order tracking", () => {
     ["CORREIOS", "ENVIADO_CORREIOS", "Enviado pelos Correios", "Entregue"],
   ])("shows the correct stages for %s", (shippingType, status, dispatch, delivered) => {
     const progress = getOrderProgress({ shippingType, status });
-    expect(progress.map((p) => p.state)).toEqual(["complete", "complete", "complete", "current", "pending"]);
-    expect(progress[3].label).toBe(dispatch);
-    expect(progress[4].label).toBe(delivered);
+    const current = progress.findIndex(p => p.state === "current");
+    expect(progress[current].label).toBe(dispatch);
+    expect(progress.at(-1)?.label).toBe(delivered);
+    expect(progress.filter(p => p.state === "current")).toHaveLength(1);
+    expect(progress.at(-1)?.state).toBe("pending");
   });
   it.each(["CANCELADO", "REEMBOLSADO", "FALHA_NO_PAGAMENTO"])("does not present %s as a normal delivery phase", (status) => {
     expect(getOrderProgress({ shippingType: "CORREIOS", status })).toEqual([]);
@@ -24,5 +26,11 @@ describe("customer order tracking", () => {
   });
   it("does not call pickup a shipping deadline", () => {
     expect(getOrderDeliveryEstimate({ shippingType: "RETIRADA", status: "PRONTO_PARA_RETIRADA", shippingEstimatedDays: 0 })).toBeNull();
+  });
+  it("shows unrecorded legacy phases without pretending they happened", () => {
+    const progress = getOrderProgress({ shippingType: "CORREIOS", status: "ENTREGUE", statusHistory: [{ status: "PAGAMENTO_APROVADO" }, { status: "ENVIADO_CORREIOS" }, { status: "ENTREGUE" }] });
+    expect(progress.find(p => p.statuses.includes("EMBALADO"))?.state).toBe("unrecorded");
+    expect(progress.find(p => p.statuses.includes("SAIU_PARA_ENTREGA"))?.state).toBe("unrecorded");
+    expect(progress.find(p => p.statuses.includes("ENVIADO_CORREIOS"))?.state).toBe("complete");
   });
 });

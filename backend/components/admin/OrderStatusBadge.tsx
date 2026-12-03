@@ -10,6 +10,8 @@ const statusConfig: Record<OrderStatus, { label: string; color: string }> = {
   REEMBOLSADO:          { label: "Reembolsado",        color: "bg-slate-100 text-slate-700" },
   PAGAMENTO_APROVADO:   { label: "Pago",                color: "bg-green-100 text-green-700" },
   EM_SEPARACAO:         { label: "Em Separação",        color: "bg-blue-100 text-blue-700" },
+  EMBALADO:             { label: "Embalado",             color: "bg-pink-100 text-pink-700" },
+  DESPACHADO:           { label: "Despachado",           color: "bg-cyan-100 text-cyan-700" },
   PRONTO_PARA_RETIRADA: { label: "Pronto p/ Retirada",  color: "bg-indigo-100 text-indigo-700" },
   SAIU_PARA_ENTREGA:    { label: "Saiu p/ Entrega",     color: "bg-purple-100 text-purple-700" },
   ENVIADO_CORREIOS:     { label: "Enviado Correios",    color: "bg-cyan-100 text-cyan-700" },

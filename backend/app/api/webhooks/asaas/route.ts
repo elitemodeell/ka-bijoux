@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { scheduleAdminNotificationDispatch } from "@/lib/admin-notification-dispatch";
+import { scheduleCustomerOrderPushDispatch } from "@/lib/customer-order-push-dispatch";
 import { loadAsaasWebhookToken } from "@/lib/payments/config";
 import { getPaymentService } from "@/lib/payments/payment-service";
 import {
@@ -83,6 +84,7 @@ export async function POST(request: NextRequest) {
       payloadHash: hashAsaasWebhookPayload(rawBody),
     });
     scheduleAdminNotificationDispatch();
+    scheduleCustomerOrderPushDispatch();
     return NextResponse.json(
       {
         ok: processing.outcome !== "retry",

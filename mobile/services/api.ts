@@ -204,6 +204,8 @@ export const cartApi = {
 // ─── Shipping ─────────────────────────────────────────────────────────────────
 
 export const shippingApi = {
+  estimate: (zipCode: string, selection: DirectSelection) =>
+    api.post(`${MOBILE_API_PREFIX}/shipping/estimate`, { zipCode, selection }),
   calculate: (zipCode: string, addressId?: string, directSelection?: DirectSelection) =>
     api.post(`${MOBILE_API_PREFIX}/shipping/calculate`, { zipCode, addressId, directSelection }),
 };
@@ -231,7 +233,7 @@ export interface CreateOrderInput {
 export const ordersApi = {
   create: (data: CreateOrderInput) => api.post(`${MOBILE_API_PREFIX}/orders`, data),
 
-  list: () => api.get(`${MOBILE_API_PREFIX}/orders`),
+  list: (signal?: AbortSignal) => api.get(`${MOBILE_API_PREFIX}/orders`, { signal, headers: { "Cache-Control": "no-cache" } }),
 
   getById: (id: string) => api.get(`${MOBILE_API_PREFIX}/orders/${id}`),
 };

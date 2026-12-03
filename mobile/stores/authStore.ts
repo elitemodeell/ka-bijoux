@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import * as SecureStore from "expo-secure-store";
-import { AUTH_MODE_KEY, authApi, setAuthSessionInvalidatedHandler } from "@/services/api";
+import { AUTH_MODE_KEY, authApi, customerApi, setAuthSessionInvalidatedHandler } from "@/services/api";
 import { registerPushToken, resetPushRegistration, resumePushRegistration, unregisterPushToken } from "@/lib/pushNotifications";
 import { useCheckoutStore } from "@/stores/checkoutStore";
 import { useCartStore } from "@/stores/cartStore";
@@ -65,6 +65,18 @@ export const useAuthStore = create<AuthState>((set) => ({
         set({ token, customer, isLoading: false });
         resumePushRegistration();
         registerPushToken(customer.id).catch(() => {});
+        // Reconcile a cached profile with the owner of the current authenticated session.
+        void customerApi.getMe().then(async response => {
+          const current = useAuthStore.getState();
+          const verified = response.data.data as Customer;
+          if (current.token !== token || !verified?.id || !verified.email || !verified.name) return;
+          const refreshed = { ...(current.customer?.id === verified.id ? current.customer : {}), ...verified };
+          await SecureStore.setItemAsync("ka-customer", JSON.stringify(refreshed));
+          if (useAuthStore.getState().token !== token) return;
+          if (customer.id !== verified.id) resetPushRegistration();
+          set({ customer: refreshed });
+          void registerPushToken(verified.id).catch(() => {});
+        }).catch(error => logAuthFailure("session", "profile_refresh", error));
       } else {
         set({ isLoading: false });
       }
