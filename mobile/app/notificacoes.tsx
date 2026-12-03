@@ -1,12 +1,12 @@
 import { goBackOr } from "@/lib/navigation";
-import { useEffect, useState, useCallback } from "react";
+import { useState, useCallback } from "react";
 import {
   View, Text, StyleSheet, FlatList,
   TouchableOpacity, ActivityIndicator, RefreshControl,
   Platform, ScrollView,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { notificationsApi } from "@/services/api";
@@ -20,6 +20,7 @@ type Notification = {
   title: string;
   body: string;
   read: boolean;
+  data?: { orderId?: unknown } | null;
   createdAt: string;
 };
 
@@ -58,7 +59,15 @@ export default function NotificacoesScreen() {
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useFocusEffect(useCallback(() => { void load(true); }, [load]));
+
+  function openNotification(item: Notification) {
+    void handleMarkRead(item.id);
+    const orderId = item.data?.orderId;
+    if (typeof orderId === "string" && orderId) {
+      router.push({ pathname: "/pedidos/[id]", params: { id: orderId } });
+    }
+  }
 
   async function handleMarkRead(id: string) {
     setNotifications((prev) =>
@@ -122,7 +131,7 @@ export default function NotificacoesScreen() {
           ) : (
             <View style={iosStyles.notificationList}>
               {notifications.map((item) => (
-                <TouchableOpacity key={item.id} style={[iosStyles.notificationCard, !item.read && iosStyles.notificationUnread]} onPress={() => handleMarkRead(item.id)}>
+                <TouchableOpacity key={item.id} style={[iosStyles.notificationCard, !item.read && iosStyles.notificationUnread]} onPress={() => openNotification(item)}>
                   <View style={iosStyles.benefitIcon}><Ionicons name={TYPE_ICON[item.type] ?? "notifications"} size={23} color="#e70058" /></View>
                   <View style={{ flex: 1 }}><Text style={iosStyles.notificationTitle}>{item.title}</Text><Text style={iosStyles.notificationBody}>{item.body}</Text><Text style={iosStyles.notificationDate}>{formatDate(item.createdAt)}</Text></View>
                   {!item.read ? <View style={iosStyles.unreadDot} /> : null}
@@ -187,7 +196,7 @@ export default function NotificacoesScreen() {
         renderItem={({ item }) => (
           <TouchableOpacity
             style={[styles.card, !item.read && styles.cardUnread]}
-            onPress={() => handleMarkRead(item.id)}
+            onPress={() => openNotification(item)}
             activeOpacity={0.8}
           >
             <View style={[styles.iconBox, !item.read && styles.iconBoxUnread]}>

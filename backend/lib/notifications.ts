@@ -42,7 +42,7 @@ export function orderStatusMessage(
     },
     [OrderStatus.EM_SEPARACAO]: {
       title: "Pedido em separação 📦",
-      body: `Pedido #${orderNumber} está sendo preparado para envio.`,
+      body: `Pedido #${orderNumber} está sendo preparado.`,
     },
     [OrderStatus.PRONTO_PARA_RETIRADA]: {
       title: "Pronto para retirada! 🏪",
@@ -50,7 +50,7 @@ export function orderStatusMessage(
     },
     [OrderStatus.SAIU_PARA_ENTREGA]: {
       title: shippingType === ShippingType.MOTOTAXI ? "Saiu para entrega! 🏍️" : "Saiu para entrega! 🚚",
-      body: `Pedido #${orderNumber} está a caminho. Fique em casa!`,
+      body: `Pedido #${orderNumber} está a caminho.`,
     },
     [OrderStatus.ENVIADO_CORREIOS]: {
       title: "Enviado pelos Correios! 📫",
@@ -59,8 +59,10 @@ export function orderStatusMessage(
         : `Pedido #${orderNumber} foi enviado pelos Correios.`,
     },
     [OrderStatus.ENTREGUE]: {
-      title: "Pedido entregue! 🎉",
-      body: `Pedido #${orderNumber} foi entregue. Esperamos que você adore!`,
+      title: shippingType === ShippingType.RETIRADA ? "Pedido retirado na loja" : "Pedido entregue!",
+      body: shippingType === ShippingType.RETIRADA
+        ? `A retirada do pedido #${orderNumber} foi concluída.`
+        : `Pedido #${orderNumber} foi entregue.`,
     },
     [OrderStatus.CANCELADO]: {
       title: "Pedido cancelado",

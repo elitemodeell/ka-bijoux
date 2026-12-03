@@ -1,6 +1,15 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { OrderStatus, PaymentStatus, ShippingType } from "@prisma/client";
+import {
+  ContentClassification,
+  DistributionChannel,
+  NotificationType,
+  OrderStatus,
+  PaymentStatus,
+  PlayStoreStatus,
+  PolicyReviewStatus,
+  ShippingType,
+} from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAdminPermission } from "@/lib/auth";
 import { writeAdminAudit } from "@/lib/admin-audit";
@@ -15,6 +24,14 @@ const logisticsStatuses = [
   OrderStatus.ENVIADO_CORREIOS,
   OrderStatus.ENTREGUE,
 ] as const;
+
+const orderNotificationTypes = {
+  [OrderStatus.EM_SEPARACAO]: NotificationType.EM_SEPARACAO,
+  [OrderStatus.PRONTO_PARA_RETIRADA]: NotificationType.PRONTO_RETIRADA,
+  [OrderStatus.SAIU_PARA_ENTREGA]: NotificationType.SAIU_ENTREGA,
+  [OrderStatus.ENVIADO_CORREIOS]: NotificationType.SISTEMA,
+  [OrderStatus.ENTREGUE]: NotificationType.ENTREGUE,
+};
 
 const schema = z
   .object({
@@ -85,6 +102,9 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
       return apiSuccess(unchanged ? projectAdminOrder(unchanged, actor) : null);
     }
 
+    const message = orderStatusMessage(status, order.orderNumber, order.shippingType, trackingCode);
+    const notificationData = { orderId: order.id, orderNumber: order.orderNumber };
+
     const updated = await prisma.$transaction(async (tx) => {
       const changed = await tx.order.updateMany({
         where: { id: order.id, status: order.status },
@@ -105,6 +125,19 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
         },
       });
 
+      await tx.notification.create({
+        data: {
+          customerId: order.customerId,
+          type: orderNotificationTypes[status],
+          ...message,
+          data: notificationData,
+          distributionChannels: [DistributionChannel.WEB_FULL, DistributionChannel.GOOGLE_PLAY],
+          playStoreStatus: PlayStoreStatus.PLAY_ALLOWED,
+          contentClassification: ContentClassification.GENERAL,
+          policyReviewStatus: PolicyReviewStatus.APPROVED,
+        },
+      });
+
       return tx.order.findUnique({
         where: { id: order.id },
         include: {
@@ -121,17 +154,10 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
     }
 
     if (order.customer.pushToken) {
-      const message = orderStatusMessage(
-        status,
-        order.orderNumber,
-        order.shippingType,
-        trackingCode
-      );
       void sendPushNotification({
         to: order.customer.pushToken,
-        title: message.title,
-        body: message.body,
-        data: { orderId: order.id, orderNumber: order.orderNumber },
+        ...message,
+        data: notificationData,
       });
     }
 
