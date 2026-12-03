@@ -24,7 +24,7 @@ let browser;
     await page.screenshot({ path: path.join('data', `admin-security-account-${label}-proof.png`), fullPage: true });
     checks.push(`real own-account ${label} rendered without horizontal overflow`);
     await page.goto(`https://kabijoux.com.br/admin/login/confirmar#token=${'x'.repeat(43)}&kind=INVITE`, { waitUntil: 'domcontentloaded' });
-    await page.getByText('Criar senha (12 a 72 caracteres)', { exact: false }).waitFor();
+    await page.getByLabel('Criar senha', { exact: true }).waitFor();
     if (await page.evaluate(() => location.hash !== '')) throw Error('Fragment not cleared');
     if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw Error('Confirmation horizontal overflow');
     await page.screenshot({ path: path.join('data', `admin-security-confirm-${label}-proof.png`), fullPage: true });

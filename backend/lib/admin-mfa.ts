@@ -60,21 +60,22 @@ export function mfaProof(a: Pick<Admin, "id" | "mfaSecretEncrypted" | "mfaLastCo
   if (/^[a-fA-F0-9-]{32,36}$/.test(code) && a.mfaRecoveryCodeHashes.includes(hash)) return { where: { mfaRecoveryCodeHashes: { equals: a.mfaRecoveryCodeHashes } }, data: { mfaRecoveryCodeHashes: a.mfaRecoveryCodeHashes.filter(item => item !== hash) } };
   throw new AdminPasswordError("Código inválido ou já utilizado.", 401);
 }
-export const adminCookie = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, path: "/", maxAge: 86400 };
-export function adminLoginResponse(a: Pick<Admin, "id" | "name" | "email" | "role" | "sessionVersion" | "permissions" | "mustChangePassword">, mfaVerified = false) {
+export const adminCookie = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, path: "/" };
+export function adminLoginResponse(a: Pick<Admin, "id" | "name" | "email" | "role" | "sessionVersion" | "permissions" | "mustChangePassword">, mfaVerified = false, rememberMe = false) {
   const token = signAdminToken({ id: a.id, email: a.email, role: a.role, sessionVersion: a.sessionVersion, permissions: effectivePermissions(a.role, a.permissions), mfaVerified });
   const response = NextResponse.json({ data: { token, admin: { id: a.id, name: a.name, email: a.email, role: a.role, mustChangePassword: a.mustChangePassword } } }, { headers: { "Cache-Control": "private, no-store" } });
-  response.cookies.set("ka-admin-token", token, adminCookie);
+  // Keep the existing 24-hour JWT limit. Without opt-in, no persistent expiry.
+  response.cookies.set("ka-admin-token", token, { ...adminCookie, ...(rememberMe ? { maxAge: 86400 } : {}) });
   response.cookies.set("ka-admin-mfa", "", { ...adminCookie, maxAge: 0 });
   return response;
 }
-export async function createMfaChallenge(a: Admin) {
+export async function createMfaChallenge(a: Admin, rememberMe = false) {
   const nonce = randomBytes(32).toString("base64url");
   await prisma.$transaction(async tx => {
     await tx.adminMfaChallenge.deleteMany({ where: { OR: [{ adminId: a.id }, { expiresAt: { lt: new Date() } }] } });
     await tx.adminMfaChallenge.create({ data: { id: tokenHash(nonce), adminId: a.id, sessionVersion: a.sessionVersion, expiresAt: new Date(Date.now() + 5 * 60_000) } });
   });
-  const token = jwt.sign({ purpose: "admin-mfa", nonce }, process.env.JWT_SECRET! + "-admin-mfa", { algorithm: "HS256", expiresIn: "5m" });
+  const token = jwt.sign({ purpose: "admin-mfa", nonce, rememberMe }, process.env.JWT_SECRET! + "-admin-mfa", { algorithm: "HS256", expiresIn: "5m" });
   const response = NextResponse.json({ data: { mfaRequired: true } }, { headers: { "Cache-Control": "private, no-store" } });
   response.cookies.set("ka-admin-mfa", token, { ...adminCookie, maxAge: 300 });
   response.cookies.set("ka-admin-token", "", { ...adminCookie, maxAge: 0 });
@@ -82,7 +83,8 @@ export async function createMfaChallenge(a: Admin) {
 }
 export async function completeMfaChallenge(token: string, code: string) {
   let nonce: string;
-  try { const p = jwt.verify(token, process.env.JWT_SECRET! + "-admin-mfa", { algorithms: ["HS256"] }) as { purpose: string; nonce: string }; if (p.purpose !== "admin-mfa" || !p.nonce) throw Error(); nonce = p.nonce; }
+  let rememberMe = false;
+  try { const p = jwt.verify(token, process.env.JWT_SECRET! + "-admin-mfa", { algorithms: ["HS256"] }) as { purpose: string; nonce: string; rememberMe?: boolean }; if (p.purpose !== "admin-mfa" || !p.nonce) throw Error(); nonce = p.nonce; rememberMe = p.rememberMe === true; }
   catch { throw new AdminPasswordError("Entre novamente. A confirmação expirou.", 401); }
   const challenge = await prisma.adminMfaChallenge.findUnique({ where: { id: tokenHash(nonce) }, include: { admin: true } });
   const a = challenge?.admin;
@@ -94,5 +96,5 @@ export async function completeMfaChallenge(token: string, code: string) {
     const updated = await tx.admin.updateMany({ where: { id: a.id, active: true, sessionVersion: a.sessionVersion, mfaEnabledAt: a.mfaEnabledAt, ...proof.where }, data: { ...proof.data, lastLoginAt: new Date() } });
     if (updated.count !== 1) throw new AdminPasswordError("Entre novamente para continuar.", 401);
   });
-  return a;
+  return { admin: a, rememberMe };
 }

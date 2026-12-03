@@ -5,9 +5,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sendTransactionalEmail } from "@/lib/email/resend";
 import { writeAdminAudit } from "@/lib/admin-audit";
+import { adminPasswordIssue } from "@/lib/admin-password-policy";
 
-export const adminNewPassword = z.string().min(12, "Use pelo menos 12 caracteres.").max(72, "Use no máximo 72 caracteres.")
-  .refine(value => Buffer.byteLength(value, "utf8") <= 72, "A senha ultrapassa o limite de 72 bytes. Use menos caracteres.");
+export const adminNewPassword = z.string().superRefine((value, context) => {
+  const message = adminPasswordIssue(value);
+  if (message) context.addIssue({ code: "custom", message });
+});
 export const newPasswordFields = { newPassword: adminNewPassword, confirmPassword: z.string().max(72) };
 export const passwordsMatch = (input: { newPassword: string; confirmPassword: string }) => input.newPassword === input.confirmPassword;
 export const hashAdminResetToken = (token: string) => createHash("sha256").update(token).digest("hex");

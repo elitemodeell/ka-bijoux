@@ -30,8 +30,12 @@ beforeEach(() => {
 });
 
 describe("administrative password self service", () => {
-  it("requires at least 12 characters and rejects bcrypt UTF-8 truncation", () => {
+  it("requires at least 8 characters and rejects bcrypt UTF-8 truncation", () => {
     expect(adminNewPassword.safeParse("short").success).toBe(false);
+    expect(adminNewPassword.safeParse("1234567").success).toBe(false);
+    for (const value of ["12345678", "abcdefgh", "!!!!!!!!", "ação2026", "a b c d "]) expect(adminNewPassword.safeParse(value).success).toBe(true);
+    expect(adminNewPassword.safeParse("a".repeat(72)).success).toBe(true);
+    expect(adminNewPassword.safeParse("a".repeat(73)).success).toBe(false);
     expect(adminNewPassword.safeParse("á".repeat(37)).success).toBe(false);
     expect(adminNewPassword.safeParse(password).success).toBe(true);
   });
