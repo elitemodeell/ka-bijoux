@@ -18,6 +18,7 @@
     "test:masonry": "node ./scripts/validate-masonry.cjs",
     "test:privacy-permissions": "node ./scripts/validate-privacy-permissions.cjs",
     "test:cpf-profile": "node ./scripts/validate-cpf-profile.cjs",
+    "test:push": "node ./scripts/test-order-push.cjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "android:release:aab:local": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/build-android-release-local.ps1 -Task bundle",

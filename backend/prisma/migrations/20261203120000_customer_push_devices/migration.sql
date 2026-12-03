@@ -11,3 +11,6 @@ CREATE TABLE "customer_push_devices" (
 CREATE INDEX "customer_push_devices_customerId_idx" ON "customer_push_devices"("customerId");
 
 ALTER TABLE "customer_push_devices" ENABLE ROW LEVEL SECURITY;
+
+-- Only the server-side database role manages device registrations.
+REVOKE ALL ON TABLE "customer_push_devices" FROM PUBLIC, anon, authenticated;

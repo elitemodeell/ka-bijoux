@@ -1,5 +1,5 @@
 import { goBackOr } from "@/lib/navigation";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import {
   View, Text, StyleSheet, FlatList,
   TouchableOpacity, ActivityIndicator, RefreshControl,
@@ -47,24 +47,40 @@ export default function NotificacoesScreen() {
   const customerId = useAuthStore((state) => state.customer?.id);
   const [enablingPush, setEnablingPush] = useState(false);
   const [enabledForCustomer, setEnabledForCustomer] = useState<string>();
-  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [loaded, setLoaded] = useState<{ customerId: string; notifications: Notification[] }>();
+  const requestGeneration = useRef(0);
+  const notifications = loaded && loaded.customerId === customerId ? loaded.notifications : [];
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
   const load = useCallback(async (silent = false) => {
+    const generation = ++requestGeneration.current;
+    if (!customerId) {
+      setLoaded(undefined);
+      setLoading(false);
+      setRefreshing(false);
+      return;
+    }
     if (!silent) setLoading(true);
     try {
       const res = await notificationsApi.list();
-      setNotifications(res.data.data ?? []);
+      if (generation === requestGeneration.current && useAuthStore.getState().customer?.id === customerId) {
+        setLoaded({ customerId, notifications: res.data.data ?? [] });
+      }
     } catch {
       // silently fail
     } finally {
-      setLoading(false);
-      setRefreshing(false);
+      if (generation === requestGeneration.current) {
+        setLoading(false);
+        setRefreshing(false);
+      }
     }
-  }, []);
+  }, [customerId]);
 
-  useFocusEffect(useCallback(() => { void load(true); }, [load]));
+  useFocusEffect(useCallback(() => {
+    void load(true);
+    return () => { requestGeneration.current += 1; };
+  }, [load]));
 
   function openNotification(item: Notification) {
     void handleMarkRead(item.id);
@@ -75,14 +91,17 @@ export default function NotificacoesScreen() {
   }
 
   async function handleMarkRead(id: string) {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+    setLoaded((prev) => prev && prev.customerId === customerId ? { ...prev,
+      notifications: prev.notifications.map((n) => (n.id === id ? { ...n, read: true } : n)),
+    } : prev
     );
     await notificationsApi.markRead(id).catch(() => {});
   }
 
   async function handleMarkAllRead() {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    setLoaded((prev) => prev && prev.customerId === customerId ? { ...prev,
+      notifications: prev.notifications.map((n) => ({ ...n, read: true })),
+    } : prev);
     await notificationsApi.markAllRead().catch(() => {});
   }
 

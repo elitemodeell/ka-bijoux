@@ -82,9 +82,18 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
     if (!isAllowedManualOrderTransition(order.status, status)) {
       return apiError("Transição de status não permitida.", 409);
     }
+    const dispatchShipping = {
+      [OrderStatus.PRONTO_PARA_RETIRADA]: ShippingType.RETIRADA,
+      [OrderStatus.SAIU_PARA_ENTREGA]: ShippingType.MOTOTAXI,
+      [OrderStatus.ENVIADO_CORREIOS]: ShippingType.CORREIOS,
+    };
+    if (status in dispatchShipping &&
+        dispatchShipping[status as keyof typeof dispatchShipping] !== order.shippingType) {
+      return apiError("A etapa deve corresponder à forma de entrega escolhida na compra.", 409);
+    }
     if (
       status === OrderStatus.ENVIADO_CORREIOS &&
-      (!trackingCode || trackingCode.length < 3)
+      order.status !== status && (!trackingCode || trackingCode.length < 3)
     ) {
       return apiError("Informe o código de rastreio dos Correios.", 422);
     }
@@ -182,7 +191,7 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
     if (error instanceof Error && ["Não autorizado", "Acesso não autorizado", "Sessão revogada"].includes(error.message)) {
       return apiError("Não autorizado.", 401);
     }
-    console.error("Erro ao atualizar etapa logística:", error);
+    console.error("Erro ao atualizar etapa logística.");
     return apiError("Erro ao atualizar status.", 500);
   }
 }

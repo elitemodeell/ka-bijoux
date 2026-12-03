@@ -10,6 +10,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { ordersApi } from "@/services/api";
+import { useAuthStore } from "@/stores/authStore";
 import { ResilientProductImage } from "@/components/product/ResilientProductImage";
 
 type OrderDetail = {
@@ -105,6 +106,7 @@ const fmt = (v: number) =>
 export default function PedidoDetalheScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router  = useRouter();
+  const customerId = useAuthStore((state) => state.customer?.id);
   const [order, setOrder]   = useState<OrderDetail | null>(null);
   const [loadedId, setLoadedId] = useState<string>();
   const [error, setError]   = useState("");
@@ -113,7 +115,7 @@ export default function PedidoDetalheScreen() {
   const refreshOrder = useRef<(manual?: boolean) => void>(() => {});
 
   useFocusEffect(useCallback(() => {
-    if (!id) return;
+    if (!id || !customerId) return;
 
     let active = true;
     let inFlight = false;
@@ -146,7 +148,7 @@ export default function PedidoDetalheScreen() {
       } finally {
         inFlight = false;
         if (active) {
-          setLoadedId(id);
+          setLoadedId(`${customerId}:${id}`);
           setRefreshing(false);
         }
       }
@@ -168,9 +170,9 @@ export default function PedidoDetalheScreen() {
       subscription.remove();
       refreshOrder.current = () => {};
     };
-  }, [id]));
+  }, [id, customerId]));
 
-  if (id && loadedId !== id) {
+  if (customerId && id && loadedId !== `${customerId}:${id}`) {
     return (
       <View style={styles.center}>
         <ActivityIndicator color={Colors.primary} size="large" />
@@ -178,7 +180,7 @@ export default function PedidoDetalheScreen() {
     );
   }
 
-  if (error || !order || order.id !== id) {
+  if (!customerId || error || !order || order.id !== id) {
     return (
       <SafeAreaView style={styles.safe} edges={["top"]}>
         <View style={styles.header}>

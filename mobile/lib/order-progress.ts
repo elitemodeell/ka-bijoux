@@ -36,8 +36,7 @@ export function getOrderProgress(order: DeliveryOrder) {
 }
 
 export function getOrderDeliveryEstimate(order: DeliveryOrder): string | null {
-  const phase = phaseByStatus[order.status];
-  if (phase === undefined || phase === 4 || order.shippingType === "RETIRADA") return null;
+  if (order.shippingType === "RETIRADA") return null;
   const days = order.shippingEstimatedDays;
   if (days == null || !Number.isInteger(days) || days < 1) return null;
   return days === 1 ? "1 dia útil" : `${days} dias úteis`;

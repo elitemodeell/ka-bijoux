@@ -1,6 +1,6 @@
 workflows:
   ka-bijoux-ios-release: &ka_bijoux_ios_release
-    name: KA Bijoux iOS 1.1.2 - App Store público
+    name: KA Bijoux iOS 1.1.3 - App Store público
     triggering:
       events:
         - tag
@@ -18,8 +18,8 @@ workflows:
         - ka_bijoux_apple
       vars:
         BUNDLE_ID: com.kabijoux.app
-        MARKETING_VERSION: "1.1.2"
-        BUILD_NUMBER: "48"
+        MARKETING_VERSION: "1.1.3"
+        BUILD_NUMBER: "49"
         APP_STORE_APPLE_ID: "6798015933"
         XCODE_WORKSPACE: KABijoux.xcworkspace
         XCODE_SCHEME: KABijoux
@@ -99,6 +99,7 @@ workflows:
           npm --prefix mobile run test:google-auth
           npm --prefix mobile run test:commerce
           npm --prefix mobile run test:privacy-permissions
+          npm --prefix mobile run test:push
           npm --prefix mobile run test:cpf-profile
           node ./mobile/scripts/test-seasonal-audio-controller.cjs
 
@@ -319,7 +320,7 @@ workflows:
     publishing: {}
 
   ka-bijoux-ios-testflight:
-    name: KA Bijoux iOS 1.1.2 - TestFlight interno
+    name: KA Bijoux iOS 1.1.3 - TestFlight interno
     triggering:
       events:
         - tag
@@ -337,8 +338,8 @@ workflows:
         - ka_bijoux_apple
       vars:
         BUNDLE_ID: com.kabijoux.app
-        MARKETING_VERSION: "1.1.2"
-        BUILD_NUMBER: "48"
+        MARKETING_VERSION: "1.1.3"
+        BUILD_NUMBER: "49"
         APP_STORE_APPLE_ID: "6798015933"
         XCODE_WORKSPACE: KABijoux.xcworkspace
         XCODE_SCHEME: KABijoux
@@ -418,6 +419,7 @@ workflows:
           npm --prefix mobile run test:google-auth
           npm --prefix mobile run test:commerce
           npm --prefix mobile run test:privacy-permissions
+          npm --prefix mobile run test:push
           npm --prefix mobile run test:cpf-profile
           npm --prefix mobile run test:masonry
 

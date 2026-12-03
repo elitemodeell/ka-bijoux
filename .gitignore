@@ -83,3 +83,6 @@ artifacts/database-backups/*.backup
 
 # Configuração do Firebase usada na compilação Android
 mobile/android/app/google-services.json
+
+# Local platform credentials must never be committed
+backend/.secrets/
