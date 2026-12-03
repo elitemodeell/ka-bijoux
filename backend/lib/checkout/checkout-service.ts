@@ -29,6 +29,7 @@ import {
 import { isGooglePlayEligibleRecord } from "@/lib/google-play-distribution";
 import { readDirectSelection, type DirectSelection } from "./direct-selection";
 import { linkedCatalogOptionLabel } from "@/lib/linked-catalog-options";
+import { allowedInstallments, INSTALLMENT_MINIMUM_MESSAGE } from "@shared/installment-rules";
 
 export interface CheckoutInput {
   directSelection?: DirectSelection;
@@ -907,7 +908,7 @@ async function ensureCreditCardCheckout(
       orderNumber: order.orderNumber,
       amount: Number(order.total),
       installmentCount: installments,
-      maxInstallmentCount: features.maxInstallments,
+      maxInstallmentCount: Math.min(features.maxInstallments, Math.max(...allowedInstallments(Number(order.total)))),
       minutesToExpire: features.checkoutMinutesToExpire,
       callback: {
         successUrl: `${base}/pagamento/retorno?status=success&orderId=${encodeURIComponent(order.id)}`,
@@ -1396,6 +1397,9 @@ export async function createOrResumeCheckout(
         );
         const shippingCents = Math.round(selectedShipping.price * 100);
         const totalCents = currentSubtotalCents + shippingCents - discountCents;
+        if (requestedMethod === "CREDIT_CARD" && !allowedInstallments(totalCents / 100).includes(requestedInstallments)) {
+          throw new CheckoutError(INSTALLMENT_MINIMUM_MESSAGE, 422, "INSTALLMENT_MINIMUM_NOT_MET");
+        }
         if (totalCents <= 0) {
           throw new CheckoutError(
             "O total do pedido deve ser positivo para gerar o Pix.",

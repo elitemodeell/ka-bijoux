@@ -204,6 +204,8 @@ export const cartApi = {
 // ─── Shipping ─────────────────────────────────────────────────────────────────
 
 export const shippingApi = {
+  estimate: (zipCode: string, selection: DirectSelection) =>
+    api.post(`${MOBILE_API_PREFIX}/shipping/estimate`, { zipCode, selection }),
   calculate: (zipCode: string, addressId?: string, directSelection?: DirectSelection) =>
     api.post(`${MOBILE_API_PREFIX}/shipping/calculate`, { zipCode, addressId, directSelection }),
 };

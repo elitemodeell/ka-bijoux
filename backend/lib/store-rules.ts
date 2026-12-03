@@ -1,5 +1,5 @@
-export const INTEREST_FREE_MIN_AMOUNT = 150;
-export const MAX_INTEREST_FREE_INSTALLMENTS = 3;
+import { INTEREST_FREE_MIN_AMOUNT, MAX_INTEREST_FREE_INSTALLMENTS } from "@shared/installment-rules";
+export { INTEREST_FREE_MIN_AMOUNT, MAX_INTEREST_FREE_INSTALLMENTS } from "@shared/installment-rules";
 
 export type InstallmentInfo = {
   eligible: boolean;

@@ -24,6 +24,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { useAuthStore } from "@/stores/authStore";
 import { isValidCpf } from "@/lib/cpf";
+import { allowedInstallments, INSTALLMENT_MINIMUM_MESSAGE } from "@shared/installment-rules";
 
 const formatCurrency = (value: number) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
@@ -55,6 +56,8 @@ export default function PagamentoScreen() {
   const [methodsLoading, setMethodsLoading] = useState(true);
 
   const estimatedTotal = subtotal + (selectedShipping?.price ?? 0);
+  const installmentOptions = allowedInstallments(estimatedTotal, methods.find(item => item.method === "CREDIT_CARD")?.installments ?? [1]);
+  const effectiveInstallmentCount = installmentOptions.includes(installmentCount) ? installmentCount : 1;
 
   useFocusEffect(
     useCallback(() => {
@@ -140,7 +143,7 @@ export default function PagamentoScreen() {
         shippingOptionId: selectedShipping.id,
         idempotencyKey: ensureIdempotencyKey(),
         paymentMethod,
-        installmentCount: paymentMethod === "CREDIT_CARD" ? installmentCount : 1,
+        installmentCount: paymentMethod === "CREDIT_CARD" ? effectiveInstallmentCount : 1,
       });
       const order = response.data.data;
 
@@ -165,6 +168,9 @@ export default function PagamentoScreen() {
       const status = response?.status;
       if (status === 401) {
         setError("Sua sessão expirou. Entre novamente para continuar com o mesmo carrinho.");
+      } else if (code === "INSTALLMENT_MINIMUM_NOT_MET") {
+        setInstallmentCount(1);
+        setError(INSTALLMENT_MINIMUM_MESSAGE);
       } else if (code === "CPF_REQUIRED") {
         setCpfReady(false);
         setError("Cadastre um CPF válido no perfil antes de pagar.");
@@ -273,20 +279,19 @@ export default function PagamentoScreen() {
           <View style={styles.card}>
             <Text style={styles.cardTitle}>Parcelamento sem juros</Text>
             <View style={styles.installmentRow}>
-              {(methods.find((item) => item.method === "CREDIT_CARD")
-                ?.installments ?? [1]).map((count) => (
+              {installmentOptions.map((count) => (
                 <TouchableOpacity
                   key={count}
                   style={[
                     styles.installmentButton,
-                    installmentCount === count && styles.installmentButtonSelected,
+                    effectiveInstallmentCount === count && styles.installmentButtonSelected,
                   ]}
                   onPress={() => setInstallmentCount(count)}
                 >
                   <Text
                     style={[
                       styles.installmentText,
-                      installmentCount === count && styles.installmentTextSelected,
+                      effectiveInstallmentCount === count && styles.installmentTextSelected,
                     ]}
                   >
                     {count}x
@@ -298,6 +303,7 @@ export default function PagamentoScreen() {
               ))}
             </View>
             <Text style={styles.serverNotice}>
+              {INSTALLMENT_MINIMUM_MESSAGE}{"\n"}
               O valor exato da parcela será calculado e devolvido pelo servidor
               após a criação do pedido. Os dados do cartão serão informados somente
               no ambiente seguro do provedor.

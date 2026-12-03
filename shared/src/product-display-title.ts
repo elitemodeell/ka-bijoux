@@ -39,9 +39,11 @@ function titleCaseToken(token: string, index: number) {
 }
 
 /** Uses only information present in the official product name. */
-export function formatCatalogDisplayTitle(value: string): string {
+export function formatCatalogDisplayTitle(value: string, productId?: string): string {
   const original = value.trim().replace(/\s+/g, " ");
   if (!original) return value;
+  // Approved commercial title for this exact catalog identity, not for arbitrary LED products.
+  if ((productId === "ka-lot004-16719684453" || productId === "3104000010950") && /^100 leds multifunções 127\s*v$/i.test(original)) return "Luzes de Natal multifunções";
 
   // Presentation only: never replace the ERP name, SKU or option identity.
   const parts = original.split(/\s*\|\s*/).filter(Boolean);
@@ -51,9 +53,9 @@ export function formatCatalogDisplayTitle(value: string): string {
     if (phone && silicone) {
       const extras = parts.filter((part) => part !== phone && part !== silicone);
       const color = extras.filter((part) => !/^(?:fechada|aberta)$/i.test(part));
-      return `Capa de Silicone para ${formatCatalogDisplayTitle(phone)}${color.length ? ` – ${color.map(formatCatalogDisplayTitle).join(" · ")}` : ""}`;
+      return `Capa de Silicone para ${formatCatalogDisplayTitle(phone)}${color.length ? ` – ${color.map((part) => formatCatalogDisplayTitle(part)).join(" · ")}` : ""}`;
     }
-    return parts.map(formatCatalogDisplayTitle).join(" · ");
+    return parts.map((part) => formatCatalogDisplayTitle(part)).join(" · ");
   }
 
   const sourceLetters = original.match(/\p{L}/gu) ?? [];

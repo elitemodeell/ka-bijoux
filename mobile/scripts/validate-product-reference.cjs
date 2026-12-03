@@ -1,0 +1,23 @@
+// Source contracts only: not a substitute for screenshots or interaction on a device.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const read = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
+const card = read('components/product/ProductCard.tsx');
+const detail = read('app/produto/[id].tsx');
+const home = read('app/(tabs)/index.tsx');
+const delivery = read('app/entrega.tsx');
+assert.match(card, /testID="product-card-payment-row"[\s\S]*?<PixMark[\s\S]*?styles\.floatingCart/);
+assert.match(card, /contentFit="contain"/);
+assert.doesNotMatch(card, /minHeight: 34,.*compactName/);
+assert.match(card, /favoriteButton: \{ position: "absolute", right: 7, top: 7/);
+assert.match(detail, /label="Sobre o produto"/);
+assert.match(detail, /Pagamento via Pix/);
+assert.match(detail, /ka-bijoux-logo-natal\.png/);
+assert.doesNotMatch(detail, />SKU \{/);
+assert.match(detail, /styles\.qtyControls[\s\S]*?styles\.footerActions[\s\S]*?styles\.primaryCart/);
+assert.match(home, /pathname === "\/entrega"/);
+assert.match(home, /section\.id === "especial-de-natal"[\s\S]*?Calcular entrega pelo CEP[\s\S]*?<MasonryColumns/);
+assert.match(delivery, /shippingApi\.estimate\(zip, \{ productId, variationId, quantity \}\)/);
+assert.match(delivery, /pedido completo será confirmado no checkout/);
+console.log('Referência comercial: 13 contratos de código aprovados. Validação visual/CEP em aparelho: pendente.');

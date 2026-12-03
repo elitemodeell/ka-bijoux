@@ -88,6 +88,7 @@ function isSafeStoreHref(value: string | null | undefined, allowedCategorySlugs:
     const parsed = new URL(value, SITE);
     const pathname = parsed.pathname;
     if (pathname.startsWith("/(tabs)/")) return true;
+    if (pathname === "/entrega") return parsed.origin === SITE && Boolean(parsed.searchParams.get("productId"));
     if (pathname === "/produtos") {
       const category = parsed.searchParams.get("category") ?? parsed.searchParams.get("cat");
       return !category || allowedCategorySlugs.has(category);
@@ -611,12 +612,19 @@ function ProductSection({ section, onNavigate, favoriteIds, onFavoriteToggle }: 
     <View style={[styles.productSection, section.background === "subtle" && styles.productSectionSubtle]}>
       <View style={styles.sectionHeader}>
         <View style={styles.sectionHeaderCopy}>
-          {section.label && section.id !== "achadinhos" ? <Text style={styles.eyebrow}>{section.label.toUpperCase()}</Text> : null}
-          <Text style={styles.productSectionTitle}>{section.title}</Text>
-          {section.subtitle ? <Text style={styles.productSectionSubtitle}>{section.subtitle}</Text> : null}
+          {section.label && section.id !== "achadinhos" && section.id !== "especial-de-natal" ? <Text style={styles.eyebrow}>{section.label.toUpperCase()}</Text> : null}
+          <Text style={[styles.productSectionTitle, section.id === "especial-de-natal" && { fontSize: 26, lineHeight: 33, color: "#72001D" }]}>{section.title}</Text>
+          {section.subtitle && section.id !== "especial-de-natal" ? <Text style={styles.productSectionSubtitle}>{section.subtitle}</Text> : null}
         </View>
         <TouchableOpacity onPress={() => onNavigate(section.route)}><Text style={styles.more}>Ver mais →</Text></TouchableOpacity>
       </View>
+      {section.id === "especial-de-natal" && (
+        <TouchableOpacity style={{ flexDirection: "row", alignItems: "center", gap: 9, borderWidth: 1, borderColor: "#dedde3", borderRadius: 12, padding: 13, marginBottom: 12 }} onPress={() => onNavigate(`/entrega?productId=${encodeURIComponent(section.products[0].id)}`)} accessibilityRole="button">
+          <Ionicons name="location-outline" size={23} color={Colors.primary} />
+          <Text style={{ flex: 1, fontSize: 15 }}>Calcular entrega pelo CEP</Text>
+          <Ionicons name="chevron-forward" size={20} color={Colors.textPrimary} />
+        </TouchableOpacity>
+      )}
       <MasonryColumns
         data={section.products}
         keyExtractor={(product) => product.id}

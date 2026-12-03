@@ -6,6 +6,7 @@ import { getCartItemKey, getCartItems, saveCartItems } from "@/lib/client-cart";
 import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
 import type { ShippingOption } from "@/lib/shipping";
 import { catalogOptionLabel } from "@shared/catalog-options";
+import { allowedInstallments, INSTALLMENT_MINIMUM_MESSAGE } from "@shared/installment-rules";
 
 type Profile = { id: string; cpf: string | null };
 type Address = { id: string; street: string; number: string; city: string; state: string; zipCode: string };
@@ -182,13 +183,15 @@ export default function WebCheckout() {
 
   const shipping = options.find(({ id }) => id === optionId);
   const selectedMethod = methods.find((entry) => entry.method === method);
+  const installmentOptions = allowedInstallments((cart?.subtotal ?? 0) + (shipping?.price ?? 0), selectedMethod?.installments ?? [1]);
+  const effectiveInstallments = installmentOptions.includes(installments) ? installments : 1;
 
   function submit() {
     if (!profile || (!attempt && (!shipping || !method))) return;
     const next: Attempt = attempt ?? {
       addressId: shipping!.type === "RETIRADA" ? undefined : addressId || undefined,
       shippingType: shipping!.type, shippingOptionId: shipping!.id,
-      paymentMethod: method, installmentCount: installments, idempotencyKey: crypto.randomUUID(),
+      paymentMethod: method, installmentCount: method === "CREDIT_CARD" ? effectiveInstallments : 1, idempotencyKey: crypto.randomUUID(),
       couponCode: coupon.trim() || undefined,
     };
     const key = `ka:checkout:${profile.id}`;
@@ -319,9 +322,10 @@ export default function WebCheckout() {
               {methods.map((entry) => <option key={entry.method} value={entry.method}>{entry.label}</option>)}
             </select>
           </label>
-          {selectedMethod && selectedMethod.installments.length > 1 && <label className="block">Parcelas
-            <select className={inputStyle} value={installments} disabled={busy} onChange={(event) => setInstallments(Number(event.target.value))}>
-              {selectedMethod.installments.map((count) => <option key={count} value={count}>{count}×</option>)}
+          {method === "CREDIT_CARD" && <p className="text-sm text-gray-600">{INSTALLMENT_MINIMUM_MESSAGE}</p>}
+          {method === "CREDIT_CARD" && installmentOptions.length > 1 && <label className="block">Parcelas
+            <select className={inputStyle} value={effectiveInstallments} disabled={busy} onChange={(event) => setInstallments(Number(event.target.value))}>
+              {installmentOptions.map((count) => <option key={count} value={count}>{count}× sem juros</option>)}
             </select>
           </label>}
           <label className="block">Cupom (opcional)

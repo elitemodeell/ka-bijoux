@@ -7,8 +7,9 @@ import { useCartStore } from "@/stores/cartStore";
 import { useAuthStore } from "@/stores/authStore";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ResilientProductImage } from "@/components/product/ResilientProductImage";
+import { PixMark } from "@/components/product/PixMark";
 import { formatCatalogDisplayTitle } from "@shared/product-display-title";
-import { catalogCardFacts, catalogPriceParts } from "@shared/product-presentation";
+import { catalogFeatureItems, catalogPriceParts } from "@shared/product-presentation";
 
 type Variation = {
   id: string;
@@ -71,7 +72,6 @@ function ProductCardComponent({
   isFavorite = false,
   onFavoriteToggle,
   imageAspectRatio: imageAspectRatioOverride,
-  preserveEntireImage = false,
 }: ProductCardProps) {
   const router = useRouter();
   const addItem = useCartStore((state) => state.addItem);
@@ -116,7 +116,7 @@ function ProductCardComponent({
   const hasPromo = !!product.promotionalPrice && product.promotionalPrice < product.price;
   const displayPrice = hasPromo ? product.promotionalPrice! : product.price;
   const priceParts = catalogPriceParts(displayPrice);
-  const facts = catalogCardFacts(product.name, product.brand);
+  const facts = catalogFeatureItems(product.name, product.brand);
   const discount = hasPromo
     ? Math.round(((product.price - product.promotionalPrice!) / product.price) * 100)
     : 0;
@@ -173,7 +173,7 @@ function ProductCardComponent({
         <ResilientProductImage
           sources={[mainImageUrl ? thumbnail(mainImageUrl, PRODUCT_THUMBNAIL_WIDTH) : null, mainImageUrl]}
           style={styles.image}
-          contentFit={preserveEntireImage ? "contain" : "cover"}
+          contentFit="contain"
           accessibilityLabel={`Imagem de ${product.name}`}
           onImageDimensions={updateImageDimensions}
         />
@@ -209,7 +209,21 @@ function ProductCardComponent({
             <Ionicons name={isFavorite ? "heart" : "heart-outline"} size={19} color={Colors.primary} />
           </TouchableOpacity>
         ) : null}
-        <TouchableOpacity
+      </View>
+
+      {/* Informações compactas: fotografia inteira e preço/Pix/carrinho alinhados. */}
+      <View style={[styles.info, compact && styles.compactInfo]}>
+        <Text style={[styles.name, compact && styles.compactName, styles.homeText]} numberOfLines={2}>{formatCatalogDisplayTitle(product.name, product.id)}</Text>
+        {facts.length ? <View style={styles.factsRow}>{facts.map(fact => <Text key={fact} style={styles.featureChip} numberOfLines={1}>{fact}</Text>)}</View> : null}
+        {product.cardMetrics && product.cardMetrics.reviewCount > 0 ? <View style={styles.socialProof}><Ionicons name="star" size={12} color="#b77900" /><Text style={styles.featureText}>{product.cardMetrics.rating.toFixed(1)} ({product.cardMetrics.reviewCount})</Text></View> : product.cardMetrics && product.cardMetrics.sold > 0 ? <Text style={styles.featureText}>{product.cardMetrics.sold} {product.cardMetrics.sold === 1 ? "vendido" : "vendidos"}</Text> : null}
+        {variations.length > 1 ? <Text style={styles.optionText} numberOfLines={1}>{variations.length} opções · escolha ao comprar</Text> : null}
+        {hasPromo ? <Text style={styles.originalPrice}>{formatCurrency(product.price)}</Text> : null}
+        <View style={styles.priceRow} testID="product-card-payment-row">
+          <Text style={[styles.price, compact && styles.compactPrice]} accessibilityLabel={priceParts.full} adjustsFontSizeToFit numberOfLines={1}>
+            <Text style={styles.currency}>R$ </Text>{priceParts.integer}<Text style={styles.cents}>,{priceParts.fraction}</Text>
+          </Text>
+          <PixMark size={19} />
+          <TouchableOpacity
           style={[styles.floatingCart, !isAvailable && styles.addButtonDisabled]}
           onPress={(event) => { event.stopPropagation(); void handleCartAction(); }}
           disabled={!isAvailable || cartAction !== null}
@@ -219,24 +233,6 @@ function ProductCardComponent({
         >
           {cartAction === "add" ? <ActivityIndicator size="small" color="#fff" /> : <Ionicons name="cart-outline" size={20} color="#fff" />}
         </TouchableOpacity>
-      </View>
-
-      {/* Informações */}
-      <View style={[styles.info, compact && styles.compactInfo]}>
-        <Text style={[styles.name, compact && styles.compactName, styles.homeText]} numberOfLines={2}>{formatCatalogDisplayTitle(product.name)}</Text>
-        {facts ? <Text style={styles.featureText} numberOfLines={1}>{facts}</Text> : null}
-        {product.cardMetrics && product.cardMetrics.reviewCount > 0 ? <View style={styles.socialProof}><Ionicons name="star" size={12} color="#b77900" /><Text style={styles.featureText}>{product.cardMetrics.rating.toFixed(1)} ({product.cardMetrics.reviewCount})</Text></View> : product.cardMetrics && product.cardMetrics.sold > 0 ? <Text style={styles.featureText}>{product.cardMetrics.sold} {product.cardMetrics.sold === 1 ? "vendido" : "vendidos"}</Text> : null}
-        {variations.length > 1 ? <Text style={styles.optionText} numberOfLines={1}>{variations.length} opções · escolha ao comprar</Text> : null}
-
-        <View style={styles.priceRow}>
-          <View style={styles.priceCopy}>
-            {hasPromo && (
-              <Text style={styles.originalPrice}>{formatCurrency(product.price)}</Text>
-            )}
-            <Text style={[styles.price, compact && styles.compactPrice]} accessibilityLabel={priceParts.full}>
-              <Text style={styles.currency}>R$ </Text>{priceParts.integer}<Text style={styles.cents}>,{priceParts.fraction}</Text>
-            </Text>
-          </View>
         </View>
       </View>
     </TouchableOpacity>
@@ -282,7 +278,9 @@ const styles = StyleSheet.create({
   badgeText: { color: "#fff", fontSize: 9, fontWeight: "700" },
   badgeSeal: { minHeight: 34, maxWidth: 64, borderRadius: 17, justifyContent: "center" },
   badgeSealText: { textAlign: "center", fontSize: 8, fontWeight: "900", textTransform: "uppercase" },
-  floatingCart: { position: "absolute", right: 8, bottom: 8, width: 44, height: 44, borderRadius: 22, backgroundColor: "#FF4D6D", alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "#fff", ...Shadows.sm },
+  floatingCart: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#FF4D6D", alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "#fff" },
+  factsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
+  featureChip: { fontSize: 10, lineHeight: 15, color: '#27272a', backgroundColor: '#f0f0f2', paddingHorizontal: 5, paddingVertical: 2, borderRadius: 5, maxWidth: '100%' },
   favoriteButton: { position: "absolute", right: 7, top: 7, width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: "rgba(255,255,255,0.85)", backgroundColor: "rgba(255,255,255,0.96)", alignItems: "center", justifyContent: "center", ...Shadows.sm },
   unavailableOverlay: {
     ...StyleSheet.absoluteFillObject,
@@ -331,7 +329,6 @@ const styles = StyleSheet.create({
   info: {
     padding: 10,
     gap: 6,
-    flex: 1,
   },
   compactInfo: { padding: 9, gap: 5 },
   name: {
@@ -339,9 +336,8 @@ const styles = StyleSheet.create({
     color: "#171717",
     fontWeight: "700",
     lineHeight: 18,
-    minHeight: 34,
   },
-  compactName: { fontSize: 12, lineHeight: 16, minHeight: 32, fontWeight: "700" },
+  compactName: { fontSize: 13, lineHeight: 17, fontWeight: "700" },
   homeText: { fontFamily: "Inter" },
   featureText: { fontSize: 11, lineHeight: 16, color: "#52525b" },
   socialProof: { flexDirection: "row", alignItems: "center", gap: 4 },
@@ -357,8 +353,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 8,
-    marginTop: "auto",
+    gap: 5,
+    marginTop: 2,
   },
   priceCopy: { flex: 1, minWidth: 0 },
   originalPrice: {
@@ -368,10 +364,11 @@ const styles = StyleSheet.create({
   },
   price: {
     fontSize: 24,
+    flexShrink: 1,
     fontWeight: "800",
     color: "#171717",
   },
-  compactPrice: { fontSize: 23, fontWeight: "800" },
+  compactPrice: { fontSize: 20, fontWeight: "800", flexShrink: 1 },
   homePrice: { color: Colors.primary, fontFamily: "Inter", fontWeight: "700" },
   pricePromo: { color: Colors.primary },
   addButtonDisabled: { backgroundColor: Colors.textLight },

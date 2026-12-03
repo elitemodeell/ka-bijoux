@@ -9,18 +9,23 @@ export function catalogPriceParts(value: number) {
   };
 }
 
-export function catalogCardFacts(name: string, brand?: string | null) {
+export function catalogFeatureItems(name: string, brand?: string | null) {
   const facts: string[] = [];
   // These phrases are already explicitly present in the source name.
-  const patterns = [/\baço\s+inox(?:idável)?\b/i, /\bbanho\s+(?:dourado|prateado)\b/i,
-    /\b(?:usb-c|bluetooth|127\s*v|220\s*v|uv400)\b/i, /\biphone\s+\d+(?:\s+pro)?(?:\s+max|\s+plus)?\b/i,
+  const patterns = [/\b\d+\s*leds?\b/i, /\b(?:127|220)\s*v\b/i,
+    /\baço\s+inox(?:idável)?\b/i, /\bbanho\s+(?:dourado|prateado)\b/i,
+    /\b(?:usb-c|bluetooth|uv400)\b/i, /\biphone\s+\d+(?:\s+pro)?(?:\s+max|\s+plus)?\b/i,
     /\b\d+(?:[.,]\d+)?\s*(?:ml|cm|mm|kg)\b/i, /\b(?:fechada|aberta)\b/i];
   for (const pattern of patterns) {
     const match = name.match(pattern)?.[0];
-    if (match) facts.push(match);
+    if (match) facts.push(match.replace(/(\d)\s*(leds?)/i, '$1 LEDs').replace(/(127|220)\s*v/i, '$1 V'));
   }
-  if (brand?.trim() && !/^(?:gen[eé]rica?|n[aã]o informad[ao]|sem marca)$/i.test(brand.trim())) facts.push(brand.trim());
-  return Array.from(new Set(facts)).slice(0, 2).join(" · ");
+  if (brand?.trim() && !/\b(?:bling|sku)\b|^(?:ka bijoux|gen[eé]rica?|n[aã]o informad[ao].*|sem marca)$/i.test(brand.trim())) facts.push(brand.trim());
+  return Array.from(new Set(facts)).slice(0, 2);
+}
+
+export function catalogCardFacts(name: string, brand?: string | null) {
+  return catalogFeatureItems(name, brand).join(' · ');
 }
 
 /** Split existing copy into readable paragraphs/bullets; never generate specifications. */

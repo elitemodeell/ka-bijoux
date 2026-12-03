@@ -9,19 +9,20 @@ import {
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { Image } from "expo-image";
+import { PixMark } from "@/components/product/PixMark";
 import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { productsApi, reviewsApi, favoritesApi } from "@/services/api";
 import { useCartStore } from "@/stores/cartStore";
 import { useCheckoutStore } from "@/stores/checkoutStore";
 import { useAuthStore } from "@/stores/authStore";
-import { Button } from "@/components/ui/Button";
 import { ProductCard } from "@/components/product/ProductCard";
 import { MasonryColumns, masonryImageAspectRatio } from "@/components/product/MasonryColumns";
 import { useProductFavorites } from "@/hooks/useProductFavorites";
 import { ProductImageGallery } from "@/components/product/ProductImageGallery";
 import { ResilientProductImage } from "@/components/product/ResilientProductImage";
 import { formatCatalogDisplayTitle } from "@shared/product-display-title";
-import { catalogDescriptionBlocks, catalogPriceParts } from "@shared/product-presentation";
+import { catalogDescriptionBlocks, catalogPriceParts, catalogFeatureItems } from "@shared/product-presentation";
 
 const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? "https://kabijoux.com.br";
 function resolveUrl(url?: string | null, version?: string | null): string | null {
@@ -557,8 +558,6 @@ export default function ProdutoScreen() {
   const discount = hasPromo ? Math.round(((Number(product.price) - Number(product.promotionalPrice!)) / Number(product.price)) * 100) : 0;
   const variationNames = new Set(product.variations.map((variation) => variation.name));
   const variationGroupName = variationNames.size === 1 ? product.variations[0].name : "Opção";
-  const hasCommercialSelector = linkedOptions.length > 1 || Boolean(matrix) || product.variations.length > 1;
-  const selectedOptionSku = activeVariation?.sku ?? (selectedLinked ? product.sku : null);
 
   const optionSelector = (
     <>
@@ -656,11 +655,6 @@ export default function ProdutoScreen() {
           </View>
         </View>
       )}
-      {hasCommercialSelector && selectedOptionSku && (activeVariation || selectedLinked) && !product.purchaseReviewRequired && (
-        <View style={styles.selectedOptionSummary} accessibilityLiveRegion="polite">
-          {selectedOptionSku && <Text style={styles.selectedOptionSku}>SKU {selectedOptionSku}</Text>}
-        </View>
-      )}
     </>
   );
 
@@ -693,15 +687,19 @@ export default function ProdutoScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
+      <View style={styles.brandHeader}>
+        <TouchableOpacity onPress={() => goBackOr(router, "/produtos")} accessibilityLabel="Voltar" style={styles.headerAction}>
+          <Ionicons name="arrow-back" size={25} color="#fff" />
+        </TouchableOpacity>
+        <Image source={require("../../assets/brand/ka-bijoux-logo-natal.png")} style={styles.headerLogo} contentFit="contain" accessibilityLabel="KA Bijoux" />
+        <TouchableOpacity onPress={() => router.push("/(tabs)/carrinho")} accessibilityLabel="Abrir carrinho" style={styles.headerAction}>
+          <Ionicons name="bag-outline" size={26} color="#fff" />
+        </TouchableOpacity>
+      </View>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
 
         {/* Botões flutuantes */}
         <View style={styles.floatingBtns}>
-          <TouchableOpacity onPress={() => goBackOr(router, "/produtos")}>
-            <View style={styles.floatingBtnInner}>
-              <Ionicons name="arrow-back" size={20} color={Colors.textPrimary} />
-            </View>
-          </TouchableOpacity>
           <View style={styles.floatingRightActions}>
             <TouchableOpacity onPress={shareProduct} accessibilityLabel="Compartilhar produto">
               <View style={styles.floatingBtnInner}>
@@ -761,16 +759,14 @@ export default function ProdutoScreen() {
 
         {/* Purchase panel */}
         <View style={styles.purchasePanel}>
-          {/* Badges */}
-          <View style={styles.badgesRow}>
-            <View style={styles.badgeKA}><Text style={styles.badgeKAText}>KA Bijoux</Text></View>
+          <Text style={styles.category}>{product.category.name}</Text>
+          <Text style={styles.name}>{formatCatalogDisplayTitle(product.name, product.id)}</Text>
+          <View style={styles.featureRow}>
+            {catalogFeatureItems(product.name, product.brand).map((fact) => <Text key={fact} style={styles.featureChip}>{fact}</Text>)}
           </View>
 
-          <Text style={styles.category}>{product.category.name}</Text>
-          <Text style={styles.name}>{formatCatalogDisplayTitle(product.name)}</Text>
-
           {/* Rating summary */}
-          <View style={styles.ratingRow}>
+          {reviewsTotal > 0 && <View style={styles.ratingRow}>
             <View style={{ flexDirection: "row", gap: 2 }}>
               {[1, 2, 3, 4, 5].map((s) => (
                 <Ionicons key={s} name={s <= Math.round(avgRating) ? "star" : "star-outline"} size={14} color="#f59e0b" />
@@ -784,11 +780,10 @@ export default function ProdutoScreen() {
             ) : (
               <Text style={styles.ratingCount}>Sem avaliações</Text>
             )}
-          </View>
+          </View>}
 
           {/* Preço */}
           <View style={styles.priceBox}>
-            <Text style={styles.priceBoxLabel}>Preço KA Bijoux</Text>
             {hasPromo && (
               <View style={styles.priceBoxPromoRow}>
                 <Text style={styles.originalPrice}>{formatCurrency(Number(product.price))}</Text>
@@ -797,37 +792,26 @@ export default function ProdutoScreen() {
                 </View>
               </View>
             )}
+            <View style={styles.productPaymentRow}>
             <Text style={styles.price} accessibilityLabel={priceParts.full}>
               <Text style={styles.priceCurrency}>R$ </Text>{priceParts.integer}<Text style={styles.priceCents}>,{priceParts.fraction}</Text>
             </Text>
-            <Text style={styles.installmentText}>Pagamento seguro via Pix</Text>
+            <View style={styles.pixPayment}><PixMark size={23} /><Text style={styles.installmentText}>Pagamento via Pix</Text></View>
+            </View>
             <Text style={styles.availabilityText}>
               {(matrix || product.variations.length > 1) && !activeVariation ? "Selecione uma opção para consultar a disponibilidade" : activeStock > 0 && isAvailable ? "Em estoque" : "Indisponível"}
             </Text>
           </View>
 
-          {/* Quantidade */}
-          <View style={styles.qtyBox}>
-            <View>
-              <Text style={styles.qtyBoxLabel}>Quantidade</Text>
-              <Text style={styles.qtyBoxSub}>Escolha quantos itens adicionar.</Text>
-            </View>
-            <View style={styles.qtyControls}>
-              <TouchableOpacity style={styles.qtyBtn} onPress={() => setQuantity(Math.max(1, quantity - 1))}>
-                <Text style={styles.qtyBtnText}>-</Text>
-              </TouchableOpacity>
-              <Text style={styles.qtyText}>{quantity}</Text>
-              <TouchableOpacity style={styles.qtyBtn} onPress={() => setQuantity(Math.min(activeStock, quantity + 1))} disabled={quantity >= activeStock}>
-                <Text style={styles.qtyBtnText}>+</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
+          <TouchableOpacity style={styles.deliveryLink} onPress={() => router.push({ pathname: "/entrega", params: { productId: product.id, ...(activeVariation ? { variationId: activeVariation.id } : {}), quantity: String(quantity) } })}>
+            <Ionicons name="location-outline" size={21} color={Colors.primary} /><Text>Calcular entrega pelo CEP</Text><Ionicons name="chevron-forward" size={19} />
+          </TouchableOpacity>
         </View>
 
         {secondaryVisible ? <>
         {/* ── DESCRIÇÃO ── */}
         <View style={styles.cardSection}>
-          <SectionLabel label="Descrição" />
+          <SectionLabel label="Sobre o produto" />
           <View style={styles.card}>
             {descriptionBlocks.length
               ? descriptionBlocks.map((block, index) => <Text key={index} style={[styles.bodyText, { marginBottom: 10 }]}>{block.bullet ? "• " : ""}{block.text}</Text>)
@@ -1008,13 +992,15 @@ export default function ProdutoScreen() {
 
       {/* Rodapé */}
       <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 12) + 8 }]}>
-        <View style={styles.footerPrice}>
-          <Text style={styles.footerPriceLabel}>Total</Text>
-          <Text style={styles.footerPriceValue}>{formatCurrency(price * quantity)}</Text>
+        <View style={styles.qtyControls} accessibilityLabel="Quantidade">
+          <TouchableOpacity style={styles.qtyBtn} accessibilityLabel="Diminuir quantidade" disabled={quantity <= 1} onPress={() => setQuantity(Math.max(1, quantity - 1))}><Text style={styles.qtyBtnText}>−</Text></TouchableOpacity>
+          <Text style={styles.qtyText}>{quantity}</Text>
+          <TouchableOpacity style={styles.qtyBtn} accessibilityLabel="Aumentar quantidade" onPress={() => setQuantity(Math.min(activeStock, quantity + 1))} disabled={quantity >= activeStock}><Text style={styles.qtyBtnText}>+</Text></TouchableOpacity>
         </View>
         <View style={styles.footerActions}>
-          <Button label={added ? "✓ Adicionado!" : "Adicionar ao carrinho"} onPress={() => handleCartAction("add")} loading={cartAction === "add"} disabled={loading || !isAvailable || matrixPurchaseBlocked || added || cartAction !== null} style={{ flex: 1 }} size="lg" variant="outline" />
-          <Button label="Comprar agora" onPress={() => handleCartAction("buy")} loading={cartAction === "buy"} disabled={loading || !isAvailable || matrixPurchaseBlocked || cartAction !== null} style={{ flex: 1 }} size="lg" />
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={added ? "Adicionado ao carrinho" : "Adicionar ao carrinho"} onPress={() => handleCartAction("add")} disabled={loading || !isAvailable || matrixPurchaseBlocked || added || cartAction !== null} style={[styles.primaryCart, (loading || !isAvailable || matrixPurchaseBlocked || added || cartAction !== null) && { opacity: 0.5 }]}>
+            {cartAction === "add" ? <ActivityIndicator color="#fff" /> : <><Ionicons name={added ? "checkmark" : "cart-outline"} size={23} color="#fff" /><Text style={styles.primaryCartText}>{added ? "Adicionado!" : "Adicionar ao carrinho"}</Text></>}
+          </TouchableOpacity>
         </View>
       </View>
     </SafeAreaView>
@@ -1024,19 +1010,29 @@ export default function ProdutoScreen() {
 // ─── Styles ────────────────────────────────────────────────────────────────────
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
+  safe: { flex: 1, backgroundColor: "#fff" },
+  brandHeader: { height: 74, backgroundColor: "#72001D", flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16 },
+  headerAction: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+  headerLogo: { width: 112, height: 64 },
+  primaryCart: { flex: 1, minHeight: 52, backgroundColor: "#F51D58", borderRadius: 14, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7, paddingHorizontal: 10 },
+  primaryCartText: { color: "#fff", fontSize: 14, fontWeight: "700", flexShrink: 1 },
+  featureRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
+  featureChip: { backgroundColor: "#F0F0F2", borderRadius: 8, paddingHorizontal: 12, paddingVertical: 6, fontSize: 14, color: "#171717" },
+  productPaymentRow: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", columnGap: 22, rowGap: 8 },
+  pixPayment: { flexDirection: "row", alignItems: "center", gap: 7 },
+  deliveryLink: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 14 },
   scrollContent: { paddingBottom: 16 },
   center: { flex: 1, alignItems: "center", justifyContent: "center", padding: Spacing.xl },
   emptyText: { fontSize: FontSizes.sm, color: Colors.textMuted, fontStyle: "italic" },
 
   // Floating buttons
-  floatingBtns: { position: "absolute", top: 16, left: 16, right: 16, flexDirection: "row", justifyContent: "space-between", zIndex: 10 },
+  floatingBtns: { position: "absolute", top: 16, right: 16, flexDirection: "row", zIndex: 10 },
   floatingRightActions: { flexDirection: "row", gap: 8 },
   floatingBtnInner: { width: 40, height: 40, borderRadius: 20, backgroundColor: "rgba(255,255,255,0.9)", alignItems: "center", justifyContent: "center", ...Shadows.sm },
   favBtnActive: { backgroundColor: Colors.primary },
 
   // Images
-  imagesContainer: { position: "relative", width: SCREEN_WIDTH, height: SCREEN_WIDTH, backgroundColor: "#fff" },
+  imagesContainer: { position: "relative", width: SCREEN_WIDTH, height: Math.min(SCREEN_WIDTH * 1.08, 460), backgroundColor: "#fff" },
   mainImage: { width: "100%", height: "100%" },
   imagePlaceholder: { alignItems: "center", justifyContent: "center" },
   discountBadge: {
@@ -1060,7 +1056,7 @@ const styles = StyleSheet.create({
   thumbnailImage: { width: "100%", height: "100%" },
 
   // Purchase panel
-  purchasePanel: { paddingHorizontal: Spacing.base, paddingTop: 8 },
+  purchasePanel: { paddingHorizontal: 20, paddingTop: 20 },
   badgesRow: { flexDirection: "row", gap: 8, alignItems: "center", marginBottom: 12 },
   badgeKA: { backgroundColor: "#17070C", borderRadius: BorderRadius.full, paddingHorizontal: 12, paddingVertical: 4 },
   badgeKAText: { color: "#fff", fontSize: 10, fontWeight: "900", textTransform: "uppercase", letterSpacing: 1.5 },
@@ -1072,13 +1068,13 @@ const styles = StyleSheet.create({
   badgeOutStockText: { fontSize: 11, fontWeight: "900", color: "#dc2626" },
 
   category: { fontSize: FontSizes.xs, color: Colors.primary, fontWeight: "600", textTransform: "uppercase", letterSpacing: 1 },
-  name: { fontSize: FontSizes["2xl"], fontWeight: "900", color: Colors.textPrimary, marginTop: 4, lineHeight: 32 },
+  name: { fontSize: 28, fontFamily: Platform.OS === "ios" ? "Georgia" : "serif", fontWeight: "700", color: "#111", marginTop: 8, lineHeight: 35 },
   ratingRow: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 8 },
   ratingText: { fontSize: FontSizes.sm, fontWeight: "900", color: Colors.textPrimary },
   ratingCount: { fontSize: FontSizes.xs, fontWeight: "600", color: Colors.textMuted },
 
   // Price box
-  priceBox: { marginTop: 16, borderRadius: BorderRadius.xl, borderWidth: 1, borderColor: "#eee7eb", backgroundColor: "#fafafa", padding: Spacing.base },
+  priceBox: { marginTop: 20, paddingBottom: 16, borderBottomWidth: 1, borderBottomColor: "#ddd" },
   priceBoxLabel: { fontSize: 11, fontWeight: "900", textTransform: "uppercase", letterSpacing: 1.5, color: "#8b5c6d" },
   priceBoxPromoRow: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 6 },
   originalPrice: { fontSize: FontSizes.sm, color: Colors.textMuted, textDecorationLine: "line-through" },
@@ -1087,7 +1083,7 @@ const styles = StyleSheet.create({
   price: { fontSize: 36, fontWeight: "800", color: "#171717", lineHeight: 44, marginTop: 4 },
   priceCurrency: { fontSize: 18, fontWeight: "600" },
   priceCents: { fontSize: 21, fontWeight: "700" },
-  installmentText: { fontSize: FontSizes.sm, color: Colors.textSecondary, fontWeight: "600", marginTop: 4 },
+  installmentText: { fontSize: FontSizes.sm, color: Colors.textSecondary, fontStyle: "italic" },
 
   // Variations
   section: { marginTop: 20 },
@@ -1116,15 +1112,15 @@ const styles = StyleSheet.create({
   qtyBox: { marginTop: 16, flexDirection: "row", alignItems: "center", justifyContent: "space-between", borderWidth: 1, borderColor: Colors.border, borderRadius: BorderRadius.xl, padding: 12, backgroundColor: "rgba(255,255,255,0.8)" },
   qtyBoxLabel: { fontSize: 11, fontWeight: "900", textTransform: "uppercase", letterSpacing: 1.5, color: Colors.textMuted },
   qtyBoxSub: { fontSize: FontSizes.xs, color: Colors.textMuted, marginTop: 2 },
-  qtyControls: { flexDirection: "row", alignItems: "center", borderWidth: 1, borderColor: Colors.border, borderRadius: BorderRadius.full, overflow: "hidden", backgroundColor: "#fff" },
-  qtyBtn: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+  qtyControls: { flexDirection: "row", alignItems: "center", borderWidth: 1, borderColor: Colors.border, borderRadius: 12, overflow: "hidden", backgroundColor: "#fff" },
+  qtyBtn: { width: 32, height: 50, alignItems: "center", justifyContent: "center" },
   qtyBtnText: { fontSize: 22, fontWeight: "900", color: Colors.primary },
-  qtyText: { fontSize: FontSizes.base, fontWeight: "900", color: Colors.textPrimary, minWidth: 40, textAlign: "center" },
+  qtyText: { fontSize: FontSizes.base, fontWeight: "900", color: Colors.textPrimary, minWidth: 25, textAlign: "center" },
 
   // Card sections
   cardSection: { paddingHorizontal: Spacing.base, marginTop: 24 },
-  sectionLabel: { fontSize: 11, fontWeight: "900", color: Colors.primary, letterSpacing: 1.8, textTransform: "uppercase", marginBottom: 10 },
-  card: { backgroundColor: Colors.surface, borderRadius: 30, padding: Spacing.base, borderWidth: 1, borderColor: Colors.border, ...Shadows.sm },
+  sectionLabel: { fontSize: 20, fontWeight: "800", color: "#171717", marginBottom: 10 },
+  card: { backgroundColor: Colors.surface, paddingVertical: 8 },
   bodyText: { fontSize: FontSizes.base, color: Colors.textSecondary, lineHeight: 24 },
 
   // Descrição + Benefícios
@@ -1220,9 +1216,9 @@ const styles = StyleSheet.create({
   feitoSub: { fontSize: FontSizes.sm, color: Colors.textMuted },
 
   // Footer
-  footer: { gap: 10, padding: Spacing.base, backgroundColor: Colors.surface, borderTopWidth: 1, borderTopColor: Colors.border },
+  footer: { flexDirection: "row", alignItems: "center", gap: 10, padding: Spacing.base, backgroundColor: Colors.surface, borderTopWidth: 1, borderTopColor: Colors.border },
   footerPrice: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  footerActions: { flexDirection: "row", gap: 10 },
+  footerActions: { flex: 1, flexDirection: "row", gap: 10 },
   footerPriceLabel: { fontSize: FontSizes.xs, color: Colors.textMuted },
   footerPriceValue: { fontSize: FontSizes.lg, fontWeight: "800", color: Colors.primary },
 });

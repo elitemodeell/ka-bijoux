@@ -375,10 +375,27 @@ function configureCheckout(
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.unstubAllEnvs();
   vi.stubEnv("PAYMENT_PIX_DUE_DAYS", "1");
 });
 
 describe("server-authoritative checkout service", () => {
+  it.each([2, 3])("rejects %s installments below R$150 before creating an order or charging", async count => {
+    vi.stubEnv("PAYMENT_CHECKOUT_RETURN_URL", "https://kabijoux.com.br");
+    vi.stubEnv("ASAAS_CREDIT_CARD_ENABLED", "true");
+    vi.stubEnv("ASAAS_PIX_ENABLED", "true");
+    vi.stubEnv("ASAAS_BOLETO_ENABLED", "false");
+    vi.stubEnv("ASAAS_MAX_INSTALLMENTS", "3");
+    vi.stubEnv("PAYMENT_BOLETO_DUE_DAYS", "1");
+    vi.stubEnv("PAYMENT_CHECKOUT_EXPIRATION_MINUTES", "30");
+    const setup = configureCheckout();
+    await expect(createOrResumeCheckout(customer.id, input({ paymentMethod: "CREDIT_CARD", installmentCount: count }), setup.service)).rejects.toMatchObject({
+      status: 422,
+      code: "INSTALLMENT_MINIMUM_NOT_MET",
+    });
+    expect(setup.tx.order.create).not.toHaveBeenCalled();
+    expect(setup.service.createPixPayment).not.toHaveBeenCalled();
+  });
   it("[01] ignores client shippingPrice zero and records the server mototaxi quote", async () => {
     const setup = configureCheckout();
     const malicious = { ...input(), shippingPrice: 0 } as CheckoutInput & { shippingPrice: number };

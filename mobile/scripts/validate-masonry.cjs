@@ -28,9 +28,10 @@ assert.match(details, /<MasonryColumns[\s\S]*?data=\{products\}/, "Related produ
 assert.match(columns, /flexDirection: "row"[\s\S]*alignItems: "flex-start"/, "Short showcases must not align product heights");
 assert.match(columns, /pair % 2 === 0 \? positionInPair : 1 - positionInPair/, "Short showcases must interleave varied cards across both columns");
 assert.match(columns, /\[0\.72, 0\.98, 1\.22, 0\.92, 1\.12, 0\.76\]/, "Masonry cards must have visibly tall, medium and compact frames");
-assert.match(productCard, /contentFit=\{preserveEntireImage \? "contain" : "cover"\}/, "Staggered cards must preserve the complete product artwork");
+assert.match(productCard, /contentFit="contain"/, "All cards must preserve the complete product artwork");
 assert.match(productCard, /onImageDimensions=\{updateImageDimensions\}/, "Photo dimensions must determine the card's natural ratio");
-assert.match(productCard, /floatingCart: \{ position: "absolute", right: 8, bottom: 8/, "Cart must sit in the lower image corner");
+assert.match(productCard, /testID="product-card-payment-row"[\s\S]*?<PixMark[\s\S]*?styles\.floatingCart/, "Price, Pix symbol and cart must share one row");
+assert.doesNotMatch(productCard, /floatingCart: \{ position: "absolute"/, "Cart must not overlay product artwork");
 assert.match(productCard, /knownRatio \? imageAspectRatio/, "Loaded photos must define their natural height without white bands");
 assert.match(productCard, /cents: \{ fontSize: 14/, "Prices must have smaller cents");
 assert.match(productCard, /color: "#171717"/, "Prices and titles must be black");
