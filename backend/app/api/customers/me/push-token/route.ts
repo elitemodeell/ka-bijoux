@@ -2,37 +2,39 @@ import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireCustomer } from "@/lib/auth";
 import { apiSuccess, apiError } from "@/lib/utils";
+import { isExpoPushToken } from "@/lib/notifications";
 
-// POST /api/customers/me/push-token
 export async function POST(req: NextRequest) {
   try {
     const customer = await requireCustomer(req);
-    const { token } = await req.json();
+    const body = await req.json().catch(() => null);
+    if (!isExpoPushToken(body?.token)) return apiError("Token inválido.", 400);
+    const token = body.token;
 
-    if (!token || typeof token !== "string") return apiError("Token inválido.", 400);
-
-    await prisma.customer.update({
-      where: { id: customer.id },
-      data: { pushToken: token },
+    await prisma.customerPushDevice.upsert({
+      where: { token },
+      create: { token, customerId: customer.id },
+      update: { customerId: customer.id },
     });
-
     return apiSuccess({ ok: true });
-  } catch (e) {
-    if (e instanceof Error && e.message === "Não autorizado") return apiError("Não autorizado.", 401);
+  } catch (error) {
+    if (error instanceof Error && error.message === "Não autorizado") return apiError("Não autorizado.", 401);
     return apiError("Erro ao salvar token.", 500);
   }
 }
 
-// DELETE /api/customers/me/push-token — ao fazer logout
 export async function DELETE(req: NextRequest) {
   try {
     const customer = await requireCustomer(req);
-    await prisma.customer.update({
-      where: { id: customer.id },
-      data: { pushToken: null },
+    const body = await req.json().catch(() => null);
+    if (!isExpoPushToken(body?.token)) return apiError("Token inválido.", 400);
+
+    await prisma.customerPushDevice.deleteMany({
+      where: { token: body.token, customerId: customer.id },
     });
     return apiSuccess({ ok: true });
-  } catch {
-    return apiSuccess({ ok: true }); // silencioso
+  } catch (error) {
+    if (error instanceof Error && error.message === "Não autorizado") return apiError("Não autorizado.", 401);
+    return apiError("Erro ao remover token.", 500);
   }
 }

@@ -1,14 +1,16 @@
 import { goBackOr } from "@/lib/navigation";
-import { useEffect, useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import {
   View, Text, StyleSheet, FlatList,
   TouchableOpacity, ActivityIndicator, RefreshControl,
-  Platform, ScrollView,
+  Alert, Linking, Platform, ScrollView,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/theme";
+import { registerPushToken } from "@/lib/pushNotifications";
+import { useAuthStore } from "@/stores/authStore";
 import { notificationsApi } from "@/services/api";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
@@ -20,6 +22,7 @@ type Notification = {
   title: string;
   body: string;
   read: boolean;
+  data?: { orderId?: unknown } | null;
   createdAt: string;
 };
 
@@ -41,36 +44,105 @@ function formatDate(iso: string) {
 
 export default function NotificacoesScreen() {
   const router = useRouter();
-  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const customerId = useAuthStore((state) => state.customer?.id);
+  const [enablingPush, setEnablingPush] = useState(false);
+  const [enabledForCustomer, setEnabledForCustomer] = useState<string>();
+  const [loaded, setLoaded] = useState<{ customerId: string; notifications: Notification[] }>();
+  const requestGeneration = useRef(0);
+  const notifications = loaded && loaded.customerId === customerId ? loaded.notifications : [];
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
   const load = useCallback(async (silent = false) => {
+    const generation = ++requestGeneration.current;
+    if (!customerId) {
+      setLoaded(undefined);
+      setLoading(false);
+      setRefreshing(false);
+      return;
+    }
     if (!silent) setLoading(true);
     try {
       const res = await notificationsApi.list();
-      setNotifications(res.data.data ?? []);
+      if (generation === requestGeneration.current && useAuthStore.getState().customer?.id === customerId) {
+        setLoaded({ customerId, notifications: res.data.data ?? [] });
+      }
     } catch {
       // silently fail
     } finally {
-      setLoading(false);
-      setRefreshing(false);
+      if (generation === requestGeneration.current) {
+        setLoading(false);
+        setRefreshing(false);
+      }
     }
-  }, []);
+  }, [customerId]);
 
-  useEffect(() => { load(); }, [load]);
+  useFocusEffect(useCallback(() => {
+    void load(true);
+    return () => { requestGeneration.current += 1; };
+  }, [load]));
+
+  function openNotification(item: Notification) {
+    void handleMarkRead(item.id);
+    const orderId = item.data?.orderId;
+    if (typeof orderId === "string" && orderId) {
+      router.push({ pathname: "/pedidos/[id]", params: { id: orderId } });
+    }
+  }
 
   async function handleMarkRead(id: string) {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+    setLoaded((prev) => prev && prev.customerId === customerId ? { ...prev,
+      notifications: prev.notifications.map((n) => (n.id === id ? { ...n, read: true } : n)),
+    } : prev
     );
     await notificationsApi.markRead(id).catch(() => {});
   }
 
   async function handleMarkAllRead() {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    setLoaded((prev) => prev && prev.customerId === customerId ? { ...prev,
+      notifications: prev.notifications.map((n) => ({ ...n, read: true })),
+    } : prev);
     await notificationsApi.markAllRead().catch(() => {});
   }
+
+  async function enableOrderPush() {
+    if (!customerId || enablingPush) return;
+    setEnablingPush(true);
+    try {
+      const result = await registerPushToken(customerId, true);
+      if (result === "enabled") {
+        setEnabledForCustomer(customerId);
+        return;
+      }
+      if (result === "denied") {
+        Alert.alert("Permissão de notificações", "Você pode permitir os avisos da KA Bijoux nos ajustes do celular.", [
+          { text: "Agora não", style: "cancel" },
+          { text: "Abrir ajustes", onPress: () => void Linking.openSettings().catch(() => {}) },
+        ]);
+        return;
+      }
+      Alert.alert("Avisos indisponíveis", "Tente ativar os avisos novamente.");
+    } catch {
+      Alert.alert("Avisos indisponíveis", "Confira sua conexão e tente novamente.");
+    } finally {
+      setEnablingPush(false);
+    }
+  }
+
+  const pushAction = customerId && Platform.OS !== "web" ? (
+    <TouchableOpacity
+      accessibilityRole="button"
+      accessibilityState={{ disabled: enablingPush || enabledForCustomer === customerId }}
+      disabled={enablingPush || enabledForCustomer === customerId}
+      onPress={() => void enableOrderPush()}
+      style={styles.pushAction}
+    >
+      <Ionicons name={enabledForCustomer === customerId ? "checkmark-circle-outline" : "notifications-outline"} size={20} color={Colors.primaryDark} />
+      <Text style={styles.pushLabel}>
+        {enabledForCustomer === customerId ? "Avisos de pedidos ativados" : enablingPush ? "Ativando avisos…" : "Ativar avisos de pedidos no celular"}
+      </Text>
+    </TouchableOpacity>
+  ) : null;
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
@@ -93,6 +165,8 @@ export default function NotificacoesScreen() {
 
           <Text accessibilityRole="header" style={iosStyles.title}>Notificações</Text>
           <Text style={iosStyles.subtitle}>Fique por dentro de tudo que acontece{`\n`}com seus pedidos e novidades da KA Bijoux.</Text>
+
+          {pushAction}
 
           {notifications.length === 0 ? (
             <>
@@ -122,7 +196,7 @@ export default function NotificacoesScreen() {
           ) : (
             <View style={iosStyles.notificationList}>
               {notifications.map((item) => (
-                <TouchableOpacity key={item.id} style={[iosStyles.notificationCard, !item.read && iosStyles.notificationUnread]} onPress={() => handleMarkRead(item.id)}>
+                <TouchableOpacity key={item.id} style={[iosStyles.notificationCard, !item.read && iosStyles.notificationUnread]} onPress={() => openNotification(item)}>
                   <View style={iosStyles.benefitIcon}><Ionicons name={TYPE_ICON[item.type] ?? "notifications"} size={23} color="#e70058" /></View>
                   <View style={{ flex: 1 }}><Text style={iosStyles.notificationTitle}>{item.title}</Text><Text style={iosStyles.notificationBody}>{item.body}</Text><Text style={iosStyles.notificationDate}>{formatDate(item.createdAt)}</Text></View>
                   {!item.read ? <View style={iosStyles.unreadDot} /> : null}
@@ -168,6 +242,7 @@ export default function NotificacoesScreen() {
 
       <FlatList
         data={notifications}
+        ListHeaderComponent={pushAction}
         keyExtractor={(item) => item.id}
         refreshControl={
           <RefreshControl
@@ -187,7 +262,7 @@ export default function NotificacoesScreen() {
         renderItem={({ item }) => (
           <TouchableOpacity
             style={[styles.card, !item.read && styles.cardUnread]}
-            onPress={() => handleMarkRead(item.id)}
+            onPress={() => openNotification(item)}
             activeOpacity={0.8}
           >
             <View style={[styles.iconBox, !item.read && styles.iconBoxUnread]}>
@@ -213,6 +288,8 @@ export default function NotificacoesScreen() {
 }
 
 const styles = StyleSheet.create({
+  pushAction: { flexDirection: "row", alignItems: "center", gap: 10, padding: 14, borderRadius: BorderRadius.lg, backgroundColor: Colors.pinkSoft, marginBottom: 12 },
+  pushLabel: { flex: 1, color: Colors.primaryDark, fontSize: FontSizes.sm, fontWeight: "700" },
   safe: { flex: 1, backgroundColor: Colors.background },
   header: {
     flexDirection: "row", alignItems: "center", justifyContent: "space-between",

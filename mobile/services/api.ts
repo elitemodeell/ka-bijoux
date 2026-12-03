@@ -270,6 +270,10 @@ export const customerApi = {
 // ─── Notifications ────────────────────────────────────────────────────────────
 
 export const notificationsApi = {
+  savePushToken: (token: string) =>
+    api.post("/api/customers/me/push-token", { token }, { timeout: 5000 }),
+  removePushToken: (token: string) =>
+    api.delete("/api/customers/me/push-token", { data: { token }, timeout: 5000 }),
   list: () => api.get(`${MOBILE_API_PREFIX}/notifications`),
   markRead: (id: string) => api.patch(`${MOBILE_API_PREFIX}/notifications/${id}`),
   markAllRead: () => api.patch(`${MOBILE_API_PREFIX}/notifications`),

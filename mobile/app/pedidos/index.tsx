@@ -1,10 +1,11 @@
 import { goBackOr } from "@/lib/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { getOrderDeliveryEstimate } from "@/lib/order-progress";
 import {
   View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { ordersApi } from "@/services/api";
@@ -13,6 +14,7 @@ import { useAuthStore } from "@/stores/authStore";
 type Order = {
   id: string; orderNumber: string; status: string;
   total: number; shippingType: string; createdAt: string;
+  shippingEstimatedDays?: number | null;
   items: Array<{ productName: string }>;
   payment?: { status: string };
 };
@@ -39,18 +41,25 @@ const formatCurrency = (v: number) =>
 
 export default function PedidosScreen() {
   const router = useRouter();
-  const { customer } = useAuthStore();
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [loading, setLoading] = useState(true);
+  const customerId = useAuthStore((state) => state.customer?.id);
+  const [loaded, setLoaded] = useState<{ customerId: string; orders: Order[] }>();
+  const [loadError, setLoadError] = useState(false);
 
-  useEffect(() => {
-    if (!customer) { setLoading(false); return; }
+  useFocusEffect(useCallback(() => {
+    if (!customerId) return;
+    let active = true;
+    setLoadError(false);
     ordersApi.list()
-      .then((res) => setOrders(res.data.data ?? []))
-      .finally(() => setLoading(false));
-  }, [customer]);
+      .then((res) => {
+        if (active) setLoaded({ customerId, orders: res.data.data ?? [] });
+      })
+      .catch(() => {
+        if (active) setLoadError(true);
+      });
+    return () => { active = false; };
+  }, [customerId]));
 
-  if (!customer) {
+  if (!customerId) {
     return (
       <SafeAreaView style={styles.safe} edges={["top"]}>
         <View style={styles.header}>
@@ -68,7 +77,7 @@ export default function PedidosScreen() {
     );
   }
 
-  if (loading) {
+  if (loaded?.customerId !== customerId && !loadError) {
     return (
       <View style={styles.center}>
         <ActivityIndicator color={Colors.primary} size="large" />
@@ -87,10 +96,11 @@ export default function PedidosScreen() {
       </View>
 
       <FlatList
-        data={orders}
+        data={loaded?.customerId === customerId ? loaded.orders : []}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
         renderItem={({ item }) => {
+          const estimate = getOrderDeliveryEstimate(item);
           const status = statusConfig[item.status] ?? { label: item.status, color: Colors.textMuted, bg: Colors.surfaceAlt };
           return (
             <TouchableOpacity
@@ -107,6 +117,7 @@ export default function PedidosScreen() {
               <Text style={styles.itemsList} numberOfLines={1}>
                 {item.items.map((i) => i.productName).join(", ")}
               </Text>
+              {estimate && <Text style={styles.estimate}>Prazo informado na compra de {estimate}</Text>}
               <View style={styles.cardFooter}>
                 <Text style={styles.date}>{new Date(item.createdAt).toLocaleDateString("pt-BR")}</Text>
                 <Text style={styles.total}>{formatCurrency(item.total)}</Text>
@@ -117,8 +128,8 @@ export default function PedidosScreen() {
         ListEmptyComponent={
           <View style={styles.center}>
             <Text style={styles.emptyIcon}>📦</Text>
-            <Text style={styles.emptyTitle}>Nenhum pedido ainda</Text>
-            <Text style={styles.emptyText}>Seus pedidos aparecerão aqui</Text>
+            <Text style={styles.emptyTitle}>{loadError ? "Não foi possível carregar os pedidos" : "Nenhum pedido ainda"}</Text>
+            <Text style={styles.emptyText}>{loadError ? "Confira a conexão e volte a esta tela." : "Seus pedidos aparecerão aqui"}</Text>
           </View>
         }
       />
@@ -145,6 +156,7 @@ const styles = StyleSheet.create({
   },
   cardHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   orderNumber: { fontSize: FontSizes.sm, fontWeight: "800", color: Colors.primary, fontFamily: "monospace" },
+  estimate: { color: Colors.textSecondary, fontSize: FontSizes.xs },
   statusBadge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: BorderRadius.full },
   statusText: { fontSize: FontSizes.xs, fontWeight: "700" },
   itemsList: { fontSize: FontSizes.sm, color: Colors.textMuted },
