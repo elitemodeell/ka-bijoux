@@ -7,6 +7,7 @@
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
+    "eas-build-post-install": "node ./scripts/configure-android-push.cjs",
     "android": "expo run:android",
     "ios": "expo run:ios",
     "build:android": "eas build --platform android",
@@ -17,6 +18,7 @@
     "test:masonry": "node ./scripts/validate-masonry.cjs",
     "test:privacy-permissions": "node ./scripts/validate-privacy-permissions.cjs",
     "test:cpf-profile": "node ./scripts/validate-cpf-profile.cjs",
+    "test:push": "node ./scripts/test-order-push.cjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "android:release:aab:local": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/build-android-release-local.ps1 -Task bundle",
@@ -45,6 +47,7 @@
     "expo-linear-gradient": "~15.0.8",
     "expo-linking": "~8.0.12",
     "expo-location": "~19.0.8",
+    "expo-notifications": "0.32.17",
     "expo-router": "~6.0.24",
     "expo-secure-store": "~15.0.8",
     "expo-splash-screen": "~31.0.13",

@@ -1,6 +1,6 @@
 workflows:
   ka-bijoux-ios-release: &ka_bijoux_ios_release
-    name: KA Bijoux iOS 1.1.2 - App Store público
+    name: KA Bijoux iOS 1.1.3 - App Store público
     triggering:
       events:
         - tag
@@ -18,8 +18,8 @@ workflows:
         - ka_bijoux_apple
       vars:
         BUNDLE_ID: com.kabijoux.app
-        MARKETING_VERSION: "1.1.2"
-        BUILD_NUMBER: "48"
+        MARKETING_VERSION: "1.1.3"
+        BUILD_NUMBER: "49"
         APP_STORE_APPLE_ID: "6798015933"
         XCODE_WORKSPACE: KABijoux.xcworkspace
         XCODE_SCHEME: KABijoux
@@ -99,6 +99,7 @@ workflows:
           npm --prefix mobile run test:google-auth
           npm --prefix mobile run test:commerce
           npm --prefix mobile run test:privacy-permissions
+          npm --prefix mobile run test:push
           npm --prefix mobile run test:cpf-profile
           node ./mobile/scripts/test-seasonal-audio-controller.cjs
 
@@ -197,6 +198,7 @@ workflows:
           test -n "$entitlements" || { echo "Missing iOS entitlements file" >&2; exit 1; }
           apple_sign_in="$(/usr/libexec/PlistBuddy -c 'Print :com.apple.developer.applesignin' "$entitlements" 2>/dev/null || true)"
           [[ "$apple_sign_in" == *Default* ]] || { echo "Sign in with Apple entitlement is missing" >&2; exit 1; }
+          /usr/libexec/PlistBuddy -c 'Print :aps-environment' "$entitlements" | grep -qx 'production'
           build_settings="$(xcodebuild -workspace "$workspace" -scheme "$XCODE_SCHEME" -configuration Release -showBuildSettings)"
           bundle_id="$(awk -F ' = ' '/^[[:space:]]*PRODUCT_BUNDLE_IDENTIFIER = / { print $2; exit }' <<< "$build_settings")"
           info_plist="$(find ios -maxdepth 2 -name 'Info.plist' -type f -print -quit)"
@@ -247,6 +249,7 @@ workflows:
             app_id="$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' /tmp/profile.plist 2>/dev/null || true)"
             if [[ "$app_id" == *.com.kabijoux.app ]]; then
               /usr/libexec/PlistBuddy -c 'Print :Entitlements:com.apple.developer.applesignin' /tmp/profile.plist | grep -q 'Default'
+              /usr/libexec/PlistBuddy -c 'Print :Entitlements:aps-environment' /tmp/profile.plist | grep -qx 'production'
               /usr/libexec/PlistBuddy -c 'Print :Name' /tmp/profile.plist
               /usr/libexec/PlistBuddy -c 'Print :UUID' /tmp/profile.plist
               profile_ok=1
@@ -283,6 +286,7 @@ workflows:
           codesign --verify --deep --strict --verbose=2 "$app"
           codesign -d --entitlements :- "$app" > /tmp/ka-bijoux-entitlements.plist
           /usr/libexec/PlistBuddy -c 'Print :com.apple.developer.applesignin' /tmp/ka-bijoux-entitlements.plist | grep -q 'Default'
+          /usr/libexec/PlistBuddy -c 'Print :aps-environment' /tmp/ka-bijoux-entitlements.plist | grep -qx 'production'
           test -d "$app/Assets.car" -o -f "$app/Assets.car"
           cp /tmp/ka-bijoux-entitlements.plist "build/ios/ipa/KA-Bijoux-build-$BUILD_NUMBER-entitlements.plist"
           cp "$app/embedded.mobileprovision" "build/ios/ipa/KA-Bijoux-build-$BUILD_NUMBER.mobileprovision"
@@ -316,7 +320,7 @@ workflows:
     publishing: {}
 
   ka-bijoux-ios-testflight:
-    name: KA Bijoux iOS 1.1.2 - TestFlight interno
+    name: KA Bijoux iOS 1.1.3 - TestFlight interno
     triggering:
       events:
         - tag
@@ -334,8 +338,8 @@ workflows:
         - ka_bijoux_apple
       vars:
         BUNDLE_ID: com.kabijoux.app
-        MARKETING_VERSION: "1.1.2"
-        BUILD_NUMBER: "48"
+        MARKETING_VERSION: "1.1.3"
+        BUILD_NUMBER: "49"
         APP_STORE_APPLE_ID: "6798015933"
         XCODE_WORKSPACE: KABijoux.xcworkspace
         XCODE_SCHEME: KABijoux
@@ -415,6 +419,7 @@ workflows:
           npm --prefix mobile run test:google-auth
           npm --prefix mobile run test:commerce
           npm --prefix mobile run test:privacy-permissions
+          npm --prefix mobile run test:push
           npm --prefix mobile run test:cpf-profile
           npm --prefix mobile run test:masonry
 
@@ -505,6 +510,7 @@ workflows:
           test -n "$entitlements" || { echo "Missing iOS entitlements file" >&2; exit 1; }
           apple_sign_in="$(/usr/libexec/PlistBuddy -c 'Print :com.apple.developer.applesignin' "$entitlements" 2>/dev/null || true)"
           [[ "$apple_sign_in" == *Default* ]] || { echo "Sign in with Apple entitlement is missing" >&2; exit 1; }
+          /usr/libexec/PlistBuddy -c 'Print :aps-environment' "$entitlements" | grep -qx 'production'
           build_settings="$(xcodebuild -workspace "$workspace" -scheme "$XCODE_SCHEME" -configuration Release -showBuildSettings)"
           bundle_id="$(awk -F ' = ' '/^[[:space:]]*PRODUCT_BUNDLE_IDENTIFIER = / { print $2; exit }' <<< "$build_settings")"
           info_plist="$(find ios -maxdepth 2 -name 'Info.plist' -type f -print -quit)"
@@ -555,6 +561,7 @@ workflows:
             app_id="$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' /tmp/profile.plist 2>/dev/null || true)"
             if [[ "$app_id" == *.com.kabijoux.app ]]; then
               /usr/libexec/PlistBuddy -c 'Print :Entitlements:com.apple.developer.applesignin' /tmp/profile.plist | grep -q 'Default'
+              /usr/libexec/PlistBuddy -c 'Print :Entitlements:aps-environment' /tmp/profile.plist | grep -qx 'production'
               /usr/libexec/PlistBuddy -c 'Print :Name' /tmp/profile.plist
               /usr/libexec/PlistBuddy -c 'Print :UUID' /tmp/profile.plist
               profile_ok=1
@@ -589,6 +596,7 @@ workflows:
           codesign --verify --deep --strict --verbose=2 "$app"
           codesign -d --entitlements :- "$app" > /tmp/ka-bijoux-entitlements.plist
           /usr/libexec/PlistBuddy -c 'Print :com.apple.developer.applesignin' /tmp/ka-bijoux-entitlements.plist | grep -q 'Default'
+          /usr/libexec/PlistBuddy -c 'Print :aps-environment' /tmp/ka-bijoux-entitlements.plist | grep -qx 'production'
           test -d "$app/Assets.car" -o -f "$app/Assets.car"
           cp /tmp/ka-bijoux-entitlements.plist "build/ios/ipa/KA-Bijoux-build-$BUILD_NUMBER-entitlements.plist"
           cp "$app/embedded.mobileprovision" "build/ios/ipa/KA-Bijoux-build-$BUILD_NUMBER.mobileprovision"

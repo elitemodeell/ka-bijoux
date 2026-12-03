@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   findFirst: vi.fn(),
   update: vi.fn(),
   signAdminToken: vi.fn(),
+  rateLimit: vi.fn(),
 }));
 
 vi.mock("bcryptjs", () => ({
@@ -19,6 +20,7 @@ vi.mock("@/lib/prisma", () => ({
 vi.mock("@/lib/auth", () => ({
   signAdminToken: mocks.signAdminToken,
 }));
+vi.mock("@/lib/ratelimit", () => ({ rateLimit: mocks.rateLimit }));
 
 import { POST as login } from "@/app/api/auth/admin/login/route";
 import { POST as logout } from "@/app/api/auth/admin/logout/route";
@@ -47,6 +49,7 @@ beforeEach(() => {
     emailVerificationRequired: false,
   });
   mocks.update.mockResolvedValue({});
+  mocks.rateLimit.mockResolvedValue(null);
 });
 
 describe("admin authentication routes", () => {
@@ -72,6 +75,22 @@ describe("admin authentication routes", () => {
     expect(cookie).toContain("Path=/");
     expect(cookie).toContain("HttpOnly");
     expect(cookie).toContain("SameSite=lax");
+    const session = response.cookies.get("ka-admin-token");
+    expect(session?.maxAge).toBeUndefined();
+    expect(session?.expires).toBeUndefined();
+  });
+
+  it.each([true, false])("honors explicit rememberMe=%s without changing JWT lifetime", async rememberMe => {
+    const response = await login(loginRequest({ email: "admin@kabijoux.com.br", password: "correct-password", rememberMe }));
+    expect(response.status).toBe(200);
+    expect(response.cookies.get("ka-admin-token")?.maxAge).toBe(rememberMe ? 86400 : undefined);
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
+  });
+
+  it("rejects string booleans instead of silently persisting the session", async () => {
+    const response = await login(loginRequest({ email: "admin@kabijoux.com.br", password: "correct-password", rememberMe: "false" }));
+    expect(response.status).toBe(422);
+    expect(mocks.findFirst).not.toHaveBeenCalled();
   });
 
   it("returns a clear authentication failure without creating a session", async () => {
@@ -100,11 +119,21 @@ describe("admin authentication routes", () => {
     });
     const response = await logout(request);
 
-    expect(response.status).toBe(307);
+    expect(response.status).toBe(303);
     expect(response.headers.get("location")).toBe("https://admin.example.com/admin/login");
     const cookie = response.headers.get("set-cookie") ?? "";
     expect(cookie).toContain("ka-admin-token=");
     expect(cookie).toContain("Path=/");
     expect(cookie).toContain("Max-Age=0");
+    expect(response.cookies.get("ka-admin-mfa")?.maxAge).toBe(0);
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
+  });
+
+  it("rejects cross-site logout requests", async () => {
+    const response = await logout(new NextRequest("https://admin.example.com/api/auth/admin/logout", {
+      method: "POST", headers: { origin: "https://other.example.com" },
+    }));
+    expect(response.status).toBe(403);
+    expect(response.headers.get("set-cookie")).toBeNull();
   });
 });

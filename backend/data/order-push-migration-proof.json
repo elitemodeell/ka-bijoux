@@ -1,0 +1,21 @@
+{
+  "migration": "20261203120000_customer_push_devices",
+  "verifiedAt": "2026-12-03T11:27:00.819Z",
+  "checksum": "3aa4a43022cc56f22dd0e9360faf0b7249b8768784dc1a091840019a87983f30",
+  "registered": [
+    {
+      "migration_name": "20261203120000_customer_push_devices",
+      "finished_at": "2026-12-03T11:27:00.341Z",
+      "applied_steps_count": 1
+    }
+  ],
+  "security": [
+    {
+      "rls": true,
+      "anon_access": false,
+      "authenticated_access": false
+    }
+  ],
+  "legacyTokens": 0,
+  "method": "Transactional DDL via Prisma; verified migration checksum recorded after migrate resolve timed out on the connection pooler"
+}

@@ -36,14 +36,18 @@ check("tela lista notificações, localização e câmera/fotos", privacy.includ
 check("tela contém links legais e exclusão", privacy.includes("LEGAL_LINKS.terms") && privacy.includes("LEGAL_LINKS.privacy") && privacy.includes("LEGAL_LINKS.accountDeletion"));
 check("endereço manual por CEP continua disponível", address.includes("addressesApi.lookupPostalCode") && address.includes("Salvar endereço"));
 check("localização só é solicitada por ação do usuário", address.includes("requestForegroundPermissionsAsync") && address.includes("completeWithLocation") && !rootLayout.match(/requestForegroundPermissionsAsync/));
-check("app.json não solicita permissões Android", Array.isArray(config.expo.android.permissions) && config.expo.android.permissions.length === 0);
+const pushClient = read("lib/pushNotifications.ts");
+const notificationsScreen = read("app/notificacoes.tsx");
+check("Android declara apenas a permissão de avisos", JSON.stringify(config.expo.android.permissions) === JSON.stringify(["android.permission.POST_NOTIFICATIONS"]));
+check("Expo configura notificações nativas", config.expo.plugins.some((plugin) => Array.isArray(plugin) && plugin[0] === "expo-notifications"));
+check("push pede permissão apenas na ação Ativar avisos", pushClient.includes("permission.canAskAgain && requestPermission") &&
+  notificationsScreen.includes("registerPushToken(customerId, true)") && !rootLayout.includes("requestPermissionsAsync"));
 const videoPlugin = config.expo.plugins.find((plugin) => Array.isArray(plugin) && plugin[0] === "expo-video");
 check("vídeo não habilita reprodução em segundo plano ou PiP", videoPlugin?.[1]?.supportsBackgroundPlayback === false && videoPlugin?.[1]?.supportsPictureInPicture === false);
 
 const blocked = new Set(config.expo.android.blockedPermissions ?? []);
 for (const permission of [
   "android.permission.ACCESS_FINE_LOCATION",
-  "android.permission.POST_NOTIFICATIONS",
   "android.permission.READ_CONTACTS",
   "android.permission.READ_MEDIA_IMAGES",
   "android.permission.READ_PHONE_STATE",
@@ -56,7 +60,8 @@ const pickerPlugin = config.expo.plugins.find((plugin) => Array.isArray(plugin) 
 check("profile picker declares contextual permissions", Boolean(pickerPlugin?.[1]?.cameraPermission && pickerPlugin?.[1]?.photosPermission));
 check("camera permission is requested only from the profile flow", !rootLayout.match(/requestCameraPermissionsAsync/i) && profileEditor.includes("requestCameraPermissionsAsync"));
 const positiveManifestPermissions = [...manifest.matchAll(/<uses-permission\s+android:name="([^"]+)"(?![^>]*tools:node="remove")[^>]*\/>/g)].map((match) => match[1]);
-check("manifest fonte mantém apenas INTERNET como permissão positiva", positiveManifestPermissions.length === 1 && positiveManifestPermissions[0] === "android.permission.INTERNET");
+check("manifest fonte mantém Internet e avisos", JSON.stringify(positiveManifestPermissions.sort()) ===
+  JSON.stringify(["android.permission.INTERNET", "android.permission.POST_NOTIFICATIONS"]));
 check("Info.plist has contextual location, camera and photo purpose strings", config.expo.ios.infoPlist?.NSLocationWhenInUseUsageDescription && config.expo.ios.infoPlist?.NSCameraUsageDescription && config.expo.ios.infoPlist?.NSPhotoLibraryUsageDescription && !Object.keys(config.expo.ios.infoPlist ?? {}).some((key) => /^NS.+Always.+UsageDescription$/.test(key)));
 check("não há API de solicitação de permissão no fluxo inicial", !rootLayout.match(/request.*Permission/i) && !welcome.match(/request.*Permission/i));
 

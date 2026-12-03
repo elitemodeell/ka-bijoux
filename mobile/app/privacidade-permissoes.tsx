@@ -88,7 +88,7 @@ export default function PrivacyPermissionsScreen() {
           <Text style={iosStyles.intro}>A KA Bijoux solicita acesso somente quando um recurso realmente precisa dele. Você pode negar uma permissão e continuar usando as demais funções.</Text>
 
           <View style={iosStyles.card}>
-            <PermissionItem icon="notifications-outline" title="Notificações" status="Não solicitada" description="As atualizações de pedidos ficam disponíveis dentro do aplicativo. Alertas push ainda não estão ativos e, por isso, nenhuma permissão é solicitada." />
+            <PermissionItem icon="notifications-outline" title="Notificações" status="Sob demanda" description="Você pode ativar avisos de pedidos na tela Notificações. O celular pede sua permissão antes de enviar alertas." />
             <View style={iosStyles.divider} />
             <PermissionItem icon="location-outline" title="Localização" status="Sob demanda" description="A localização é solicitada somente quando você toca em Completar com minha localização. O preenchimento manual por CEP continua disponível." />
             <View style={iosStyles.divider} />
@@ -138,8 +138,8 @@ export default function PrivacyPermissionsScreen() {
           <PermissionItem
             icon="notifications-outline"
             title="Notificações"
-            status="Não solicitada"
-            description="As atualizações de pedidos ficam disponíveis dentro do aplicativo. Alertas push ainda não estão ativos e, por isso, nenhuma permissão é solicitada."
+            status="Sob demanda"
+            description="Você pode ativar avisos de pedidos na tela Notificações. O celular pede sua permissão antes de enviar alertas."
           />
           <View style={styles.divider} />
           <PermissionItem

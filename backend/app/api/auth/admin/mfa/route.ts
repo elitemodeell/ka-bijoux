@@ -14,8 +14,8 @@ export async function POST(request: NextRequest) {
       if (limited) return limited;
     }
     const { code } = z.object({ code: z.string().trim().min(6).max(36) }).strict().parse(await request.json());
-    const a = await completeMfaChallenge(token, code);
+    const { admin: a, rememberMe } = await completeMfaChallenge(token, code);
     await writeAdminAudit(request, a, "admin.mfa_login", "admin", a.id);
-    return adminLoginResponse(a, true);
+    return adminLoginResponse(a, true, rememberMe);
   } catch (error) { return passwordError(error); }
 }

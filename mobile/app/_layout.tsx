@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Stack } from "expo-router";
+import { Platform } from "react-native";
+import { PushOrderNotifications } from "@/components/orders/PushOrderNotifications";
 import { StatusBar } from "expo-status-bar";
 import * as SplashScreen from "expo-splash-screen";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -63,6 +65,7 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <SeasonalAudioProvider>
           <StatusBar style={isDark ? "light" : "dark"} backgroundColor={Colors.background} />
+          {onboardingCompleted && Platform.OS !== "web" && <PushOrderNotifications />}
           {!onboardingCompleted ? (
             <WelcomeScreen onFinish={finishOnboarding} busy={savingOnboarding} />
           ) : <Stack screenOptions={{ headerShown: false }}>

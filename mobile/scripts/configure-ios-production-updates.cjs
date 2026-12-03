@@ -4,13 +4,13 @@ const config = require('../app.json').expo;
 const EXPECTED = {
   EXUpdatesEnabled: ['bool', 'true'],
   EXUpdatesURL: ['string', 'https://u.expo.dev/0d5ab81a-3a19-47f3-96e6-90d8e2767e93'],
-  EXUpdatesRuntimeVersion: ['string', '1.0.0'],
+  EXUpdatesRuntimeVersion: ['string', '1.2.0'],
   EXUpdatesCheckOnLaunch: ['string', 'ALWAYS'],
   'EXUpdatesRequestHeaders:expo-channel-name': ['string', 'production'],
 };
 
 function configureProductionUpdates(file, { verifyOnly = false, run } = {}) {
-  if (config.updates?.enabled !== true || config.runtimeVersion !== '1.0.0' ||
+  if (config.updates?.enabled !== true || config.runtimeVersion !== '1.2.0' ||
       config.updates.url !== EXPECTED.EXUpdatesURL[1] ||
       config.updates.requestHeaders?.['expo-channel-name'] !== 'production') {
     throw new Error('App configuration does not target the confirmed production runtime/channel');

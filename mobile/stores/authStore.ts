@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import * as SecureStore from "expo-secure-store";
 import { AUTH_MODE_KEY, authApi, setAuthSessionInvalidatedHandler } from "@/services/api";
-import { registerPushToken, unregisterPushToken } from "@/lib/pushNotifications";
+import { registerPushToken, resetPushRegistration, resumePushRegistration, unregisterPushToken } from "@/lib/pushNotifications";
 import { useCheckoutStore } from "@/stores/checkoutStore";
 import { useCartStore } from "@/stores/cartStore";
 import { getSupabaseClientIfConfigured } from "@/lib/supabase";
@@ -61,9 +61,10 @@ export const useAuthStore = create<AuthState>((set) => ({
       }
       const customerJson = await SecureStore.getItemAsync("ka-customer");
       if (token && customerJson) {
-        set({ token, customer: JSON.parse(customerJson), isLoading: false });
-        // Registrar push token em background (não bloqueia a sessão)
-        registerPushToken().catch(() => {});
+        const customer: Customer = JSON.parse(customerJson);
+        set({ token, customer, isLoading: false });
+        resumePushRegistration();
+        registerPushToken(customer.id).catch(() => {});
       } else {
         set({ isLoading: false });
       }
@@ -96,7 +97,8 @@ export const useAuthStore = create<AuthState>((set) => ({
     await SecureStore.setItemAsync(AUTH_MODE_KEY, "backend");
     await SecureStore.setItemAsync("ka-customer", JSON.stringify(customer));
     set({ token, customer });
-    registerPushToken().catch(() => {});
+    resumePushRegistration();
+    registerPushToken(customer.id).catch(() => {});
   },
 
   register: async (data) => {
@@ -122,7 +124,8 @@ export const useAuthStore = create<AuthState>((set) => ({
     await SecureStore.setItemAsync(AUTH_MODE_KEY, "backend");
     await SecureStore.setItemAsync("ka-customer", JSON.stringify(customer));
     set({ token, customer });
-    registerPushToken().catch(() => {});
+    resumePushRegistration();
+    registerPushToken(customer.id).catch(() => {});
   },
 
   logout: async () => {
@@ -151,11 +154,13 @@ export const useAuthStore = create<AuthState>((set) => ({
     await SecureStore.setItemAsync("ka-customer", JSON.stringify(customer));
     await SecureStore.setItemAsync(AUTH_MODE_KEY, "supabase");
     set({ token: accessToken, customer, isLoading: false });
-    registerPushToken().catch(() => {});
+    resumePushRegistration();
+    registerPushToken(customer.id).catch(() => {});
   },
 }));
 
 setAuthSessionInvalidatedHandler(() => {
+  resetPushRegistration();
   useCheckoutStore.getState().reset({ preserveAddress: true });
   useCartStore.getState().resetLocal();
   useAuthStore.setState({ token: null, customer: null, isLoading: false });

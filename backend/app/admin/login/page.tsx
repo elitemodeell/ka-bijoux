@@ -1,7 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import AdminPasswordInput from "@/components/admin/AdminPasswordInput";
+
+const EMAIL_STORAGE_KEY = "ka-admin-login-email";
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
@@ -10,8 +13,15 @@ export default function AdminLoginPage() {
   const [error, setError] = useState("");
   const [mfaRequired, setMfaRequired] = useState(false);
   const [code, setCode] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const submitting = useRef(false);
+
+  useEffect(() => {
+    try {
+      const savedEmail = window.localStorage.getItem(EMAIL_STORAGE_KEY);
+      if (savedEmail) setEmail(current => current || savedEmail);
+    } catch { /* Login also works when browser storage is blocked. */ }
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -34,7 +44,7 @@ export default function AdminLoginPage() {
       const res = await fetch(mfaRequired ? "/api/auth/admin/mfa" : "/api/auth/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(mfaRequired ? { code } : { email: email.trim().toLowerCase(), password }),
+        body: JSON.stringify(mfaRequired ? { code } : { email: email.trim().toLowerCase(), password, rememberMe }),
         signal: controller.signal,
       });
 
@@ -49,6 +59,10 @@ export default function AdminLoginPage() {
           ? "O servidor não conseguiu concluir o acesso. Tente novamente em instantes."
           : typeof json?.error === "string" ? json.error : `Não foi possível entrar (erro ${res.status}). Tente novamente.`);
         return;
+      }
+      if (json?.data?.mfaRequired || json?.data?.admin) {
+        // Only the address is remembered. Credentials stay with the browser's password manager.
+        try { window.localStorage.setItem(EMAIL_STORAGE_KEY, email.trim().toLowerCase()); } catch { /* Optional preference. */ }
       }
       if (json?.data?.mfaRequired) { setMfaRequired(true); setPassword(""); return; }
       if (!json?.data?.admin) {
@@ -95,6 +109,7 @@ export default function AdminLoginPage() {
               <label htmlFor="admin-email" className="block text-sm font-medium text-gray-700 mb-1.5">E-mail</label>
               <input
                 id="admin-email"
+                name="username"
                 autoComplete="username"
                 autoCapitalize="none"
                 inputMode="email"
@@ -112,27 +127,25 @@ export default function AdminLoginPage() {
 
             <div hidden={mfaRequired}>
               <label htmlFor="admin-password" className="block text-sm font-medium text-gray-700 mb-1.5">Senha</label>
-              <div className="relative">
-                <input
+              <AdminPasswordInput
                 id="admin-password"
+                name="password"
                 autoComplete="current-password"
-                type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 required
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? "admin-login-error" : undefined}
-                className="input-field pr-12"
               />
-                <button type="button" aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)} className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-gray-500 hover:text-pink-600">
-                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-                    <circle cx="12" cy="12" r="3" />
-                    {showPassword && <path d="m3 3 18 18" />}
-                  </svg>
-                </button>
-              </div>
+            </div>
+
+            <div hidden={mfaRequired}>
+              <label htmlFor="admin-remember-me" className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-gray-700">
+                <input id="admin-remember-me" name="rememberMe" type="checkbox" checked={rememberMe} onChange={e => setRememberMe(e.target.checked)} aria-describedby="admin-session-help" className="h-5 w-5 accent-pink-500" />
+                Manter conectado
+              </label>
+              <p id="admin-session-help" className="text-xs text-gray-500">Neste dispositivo, por até 24 horas. Desmarcado, a sessão dura enquanto o navegador estiver aberto. O e-mail será lembrado para o próximo acesso.</p>
             </div>
 
             {mfaRequired && <div><label htmlFor="admin-mfa-code" className="block text-sm font-medium mb-2">Código do autenticador ou de recuperação</label><input id="admin-mfa-code" className="input-field" autoComplete="one-time-code" autoCapitalize="none" value={code} onChange={e => setCode(e.target.value)} maxLength={36} required autoFocus /><p className="mt-2 text-xs text-gray-500">Digite os 6 números do aplicativo ou um código de recuperação não utilizado.</p><button type="button" className="mt-3 text-sm text-pink-600" onClick={() => { setMfaRequired(false); setCode(""); }}>Voltar ao login</button></div>}
