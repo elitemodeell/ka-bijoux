@@ -11,7 +11,7 @@ module.exports = ({ config }) => {
   const previewVersion = process.env.KA_IOS_HOMOLOGATION_VERSION;
   const previewBuildNumber = process.env.KA_IOS_HOMOLOGATION_BUILD_NUMBER;
   const runtimeVersion = process.env.KA_EAS_RUNTIME_VERSION?.trim();
-  if (runtimeVersion && !["1.0.0", "1.1.0"].includes(runtimeVersion)) {
+  if (runtimeVersion && !["1.2.0"].includes(runtimeVersion)) {
     throw new Error("KA_EAS_RUNTIME_VERSION deve ser um runtime publicado da KA Bijoux.");
   }
   const nonProduction = ["development", "preview"].includes(profile) ||
@@ -42,6 +42,11 @@ module.exports = ({ config }) => {
       ...config,
       ...(previewVersion ? { version: previewVersion } : {}),
       ios,
+      plugins: ["development", "preview"].includes(profile)
+        ? config.plugins?.map((plugin) => Array.isArray(plugin) && plugin[0] === "expo-notifications"
+          ? [plugin[0], { ...plugin[1], mode: "development" }]
+          : plugin)
+        : config.plugins,
       ...(runtimeVersion ? { runtimeVersion } : {}),
       updates: { ...config.updates, enabled: false },
     };

@@ -32,12 +32,11 @@
       },
       "package": "com.kabijoux.app",
       "versionCode": 14,
-      "permissions": [],
+      "permissions": ["android.permission.POST_NOTIFICATIONS"],
       "blockedPermissions": [
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.CALL_PHONE",
-        "android.permission.POST_NOTIFICATIONS",
         "android.permission.READ_CONTACTS",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.READ_MEDIA_IMAGES",
@@ -64,6 +63,7 @@
       "expo-updates",
       "expo-secure-store",
       "expo-apple-authentication",
+      ["expo-notifications", { "defaultChannel": "orders", "mode": "production" }],
       [
         "expo-image-picker",
         {
@@ -93,7 +93,7 @@
         "expo-channel-name": "production"
       }
     },
-    "runtimeVersion": "1.0.0",
+    "runtimeVersion": "1.2.0",
     "extra": {
       "router": {
         "origin": false

@@ -197,6 +197,7 @@ workflows:
           test -n "$entitlements" || { echo "Missing iOS entitlements file" >&2; exit 1; }
           apple_sign_in="$(/usr/libexec/PlistBuddy -c 'Print :com.apple.developer.applesignin' "$entitlements" 2>/dev/null || true)"
           [[ "$apple_sign_in" == *Default* ]] || { echo "Sign in with Apple entitlement is missing" >&2; exit 1; }
+          /usr/libexec/PlistBuddy -c 'Print :aps-environment' "$entitlements" | grep -qx 'production'
           build_settings="$(xcodebuild -workspace "$workspace" -scheme "$XCODE_SCHEME" -configuration Release -showBuildSettings)"
           bundle_id="$(awk -F ' = ' '/^[[:space:]]*PRODUCT_BUNDLE_IDENTIFIER = / { print $2; exit }' <<< "$build_settings")"
           info_plist="$(find ios -maxdepth 2 -name 'Info.plist' -type f -print -quit)"
@@ -247,6 +248,7 @@ workflows:
             app_id="$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' /tmp/profile.plist 2>/dev/null || true)"
             if [[ "$app_id" == *.com.kabijoux.app ]]; then
               /usr/libexec/PlistBuddy -c 'Print :Entitlements:com.apple.developer.applesignin' /tmp/profile.plist | grep -q 'Default'
+              /usr/libexec/PlistBuddy -c 'Print :Entitlements:aps-environment' /tmp/profile.plist | grep -qx 'production'
               /usr/libexec/PlistBuddy -c 'Print :Name' /tmp/profile.plist
               /usr/libexec/PlistBuddy -c 'Print :UUID' /tmp/profile.plist
               profile_ok=1
@@ -283,6 +285,7 @@ workflows:
           codesign --verify --deep --strict --verbose=2 "$app"
           codesign -d --entitlements :- "$app" > /tmp/ka-bijoux-entitlements.plist
           /usr/libexec/PlistBuddy -c 'Print :com.apple.developer.applesignin' /tmp/ka-bijoux-entitlements.plist | grep -q 'Default'
+          /usr/libexec/PlistBuddy -c 'Print :aps-environment' /tmp/ka-bijoux-entitlements.plist | grep -qx 'production'
           test -d "$app/Assets.car" -o -f "$app/Assets.car"
           cp /tmp/ka-bijoux-entitlements.plist "build/ios/ipa/KA-Bijoux-build-$BUILD_NUMBER-entitlements.plist"
           cp "$app/embedded.mobileprovision" "build/ios/ipa/KA-Bijoux-build-$BUILD_NUMBER.mobileprovision"
@@ -505,6 +508,7 @@ workflows:
           test -n "$entitlements" || { echo "Missing iOS entitlements file" >&2; exit 1; }
           apple_sign_in="$(/usr/libexec/PlistBuddy -c 'Print :com.apple.developer.applesignin' "$entitlements" 2>/dev/null || true)"
           [[ "$apple_sign_in" == *Default* ]] || { echo "Sign in with Apple entitlement is missing" >&2; exit 1; }
+          /usr/libexec/PlistBuddy -c 'Print :aps-environment' "$entitlements" | grep -qx 'production'
           build_settings="$(xcodebuild -workspace "$workspace" -scheme "$XCODE_SCHEME" -configuration Release -showBuildSettings)"
           bundle_id="$(awk -F ' = ' '/^[[:space:]]*PRODUCT_BUNDLE_IDENTIFIER = / { print $2; exit }' <<< "$build_settings")"
           info_plist="$(find ios -maxdepth 2 -name 'Info.plist' -type f -print -quit)"
@@ -555,6 +559,7 @@ workflows:
             app_id="$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' /tmp/profile.plist 2>/dev/null || true)"
             if [[ "$app_id" == *.com.kabijoux.app ]]; then
               /usr/libexec/PlistBuddy -c 'Print :Entitlements:com.apple.developer.applesignin' /tmp/profile.plist | grep -q 'Default'
+              /usr/libexec/PlistBuddy -c 'Print :Entitlements:aps-environment' /tmp/profile.plist | grep -qx 'production'
               /usr/libexec/PlistBuddy -c 'Print :Name' /tmp/profile.plist
               /usr/libexec/PlistBuddy -c 'Print :UUID' /tmp/profile.plist
               profile_ok=1
@@ -589,6 +594,7 @@ workflows:
           codesign --verify --deep --strict --verbose=2 "$app"
           codesign -d --entitlements :- "$app" > /tmp/ka-bijoux-entitlements.plist
           /usr/libexec/PlistBuddy -c 'Print :com.apple.developer.applesignin' /tmp/ka-bijoux-entitlements.plist | grep -q 'Default'
+          /usr/libexec/PlistBuddy -c 'Print :aps-environment' /tmp/ka-bijoux-entitlements.plist | grep -qx 'production'
           test -d "$app/Assets.car" -o -f "$app/Assets.car"
           cp /tmp/ka-bijoux-entitlements.plist "build/ios/ipa/KA-Bijoux-build-$BUILD_NUMBER-entitlements.plist"
           cp "$app/embedded.mobileprovision" "build/ios/ipa/KA-Bijoux-build-$BUILD_NUMBER.mobileprovision"

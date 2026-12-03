@@ -7,26 +7,47 @@ interface PushMessage {
   data?: Record<string, string>;
 }
 
-export async function sendPushNotification(msg: PushMessage): Promise<void> {
-  if (!msg.to.startsWith("ExponentPushToken")) return;
+export function isExpoPushToken(value: unknown): value is string {
+  return typeof value === "string" && value.length <= 150 &&
+    /^(?:ExponentPushToken|ExpoPushToken)\[[A-Za-z0-9_-]+\]$/.test(value);
+}
+
+export async function sendPushNotification(msg: PushMessage): Promise<"unregistered" | "accepted" | "failed"> {
+  if (!isExpoPushToken(msg.to)) return "unregistered";
 
   try {
-    await fetch("https://exp.host/--/api/v2/push/send", {
+    const accessToken = process.env.EXPO_PUSH_ACCESS_TOKEN?.trim();
+    const response = await fetch("https://exp.host/--/api/v2/push/send", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+      },
+      signal: AbortSignal.timeout(4_000),
       body: JSON.stringify({
         to: msg.to,
+        sound: "default",
         title: msg.title,
         body: msg.body,
         data: msg.data ?? {},
-        sound: "default",
+        channelId: "orders",
         priority: "high",
+        ttl: 86_400,
       }),
     });
-  } catch (err) {
-    // Push é best-effort — não quebrar o fluxo principal
-    console.error("Push notification error:", err);
+    if (!response.ok) {
+      console.error("Expo push request failed", response.status);
+      return "failed";
+    }
+    const result = await response.json() as { data?: { status?: string; details?: { error?: string } } };
+    if (result.data?.status === "ok") return "accepted";
+    if (result.data?.details?.error === "DeviceNotRegistered") return "unregistered";
+    console.error("Expo rejected push", result.data?.details?.error ?? "UNKNOWN");
+  } catch {
+    console.error("Expo push could not be sent");
   }
+  return "failed";
 }
 
 export function orderStatusMessage(

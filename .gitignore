@@ -80,3 +80,6 @@ artifacts/database-backups/*.backup
 .vercel
 
 .vercel
+
+# Configuração do Firebase usada na compilação Android
+mobile/android/app/google-services.json

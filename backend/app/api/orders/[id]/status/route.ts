@@ -70,7 +70,7 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
 
     const order = await prisma.order.findUnique({
       where: { id: params.id },
-      include: { payment: true, customer: { select: { pushToken: true } } },
+      include: { payment: true },
     });
     if (!order) return apiError("Pedido não encontrado.", 404);
     if (order.payment?.status !== PaymentStatus.PAGO) {
@@ -153,12 +153,24 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
       return apiError("O pedido foi atualizado simultaneamente. Recarregue e tente novamente.", 409);
     }
 
-    if (order.customer.pushToken) {
-      void sendPushNotification({
-        to: order.customer.pushToken,
-        ...message,
-        data: notificationData,
+    try {
+      const devices = await prisma.customerPushDevice.findMany({
+        where: { customerId: order.customerId },
+        select: { token: true },
       });
+      await Promise.all(devices.map(async ({ token }) => {
+        const result = await sendPushNotification({
+          to: token,
+          title: message.title,
+          body: "Abra a KA Bijoux para ver a atualização.",
+          data: { orderId: order.id, customerId: order.customerId },
+        });
+        if (result === "unregistered") {
+          await prisma.customerPushDevice.deleteMany({ where: { token, customerId: order.customerId } });
+        }
+      }));
+    } catch {
+      console.error("Não foi possível enviar o push de atualização do pedido.");
     }
 
     await writeAdminAudit(req, actor, "order.status_updated", "order", order.id, { from: order.status, to: status });

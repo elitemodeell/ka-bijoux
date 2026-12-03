@@ -3,12 +3,14 @@ import { useState, useCallback } from "react";
 import {
   View, Text, StyleSheet, FlatList,
   TouchableOpacity, ActivityIndicator, RefreshControl,
-  Platform, ScrollView,
+  Alert, Linking, Platform, ScrollView,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/theme";
+import { registerPushToken } from "@/lib/pushNotifications";
+import { useAuthStore } from "@/stores/authStore";
 import { notificationsApi } from "@/services/api";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
@@ -42,6 +44,9 @@ function formatDate(iso: string) {
 
 export default function NotificacoesScreen() {
   const router = useRouter();
+  const customerId = useAuthStore((state) => state.customer?.id);
+  const [enablingPush, setEnablingPush] = useState(false);
+  const [enabledForCustomer, setEnabledForCustomer] = useState<string>();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -81,6 +86,45 @@ export default function NotificacoesScreen() {
     await notificationsApi.markAllRead().catch(() => {});
   }
 
+  async function enableOrderPush() {
+    if (!customerId || enablingPush) return;
+    setEnablingPush(true);
+    try {
+      const result = await registerPushToken(customerId, true);
+      if (result === "enabled") {
+        setEnabledForCustomer(customerId);
+        return;
+      }
+      if (result === "denied") {
+        Alert.alert("Permissão de notificações", "Você pode permitir os avisos da KA Bijoux nos ajustes do celular.", [
+          { text: "Agora não", style: "cancel" },
+          { text: "Abrir ajustes", onPress: () => void Linking.openSettings().catch(() => {}) },
+        ]);
+        return;
+      }
+      Alert.alert("Avisos indisponíveis", "Tente ativar os avisos novamente.");
+    } catch {
+      Alert.alert("Avisos indisponíveis", "Confira sua conexão e tente novamente.");
+    } finally {
+      setEnablingPush(false);
+    }
+  }
+
+  const pushAction = customerId && Platform.OS !== "web" ? (
+    <TouchableOpacity
+      accessibilityRole="button"
+      accessibilityState={{ disabled: enablingPush || enabledForCustomer === customerId }}
+      disabled={enablingPush || enabledForCustomer === customerId}
+      onPress={() => void enableOrderPush()}
+      style={styles.pushAction}
+    >
+      <Ionicons name={enabledForCustomer === customerId ? "checkmark-circle-outline" : "notifications-outline"} size={20} color={Colors.primaryDark} />
+      <Text style={styles.pushLabel}>
+        {enabledForCustomer === customerId ? "Avisos de pedidos ativados" : enablingPush ? "Ativando avisos…" : "Ativar avisos de pedidos no celular"}
+      </Text>
+    </TouchableOpacity>
+  ) : null;
+
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   if (Platform.OS === "ios" && !loading) {
@@ -102,6 +146,8 @@ export default function NotificacoesScreen() {
 
           <Text accessibilityRole="header" style={iosStyles.title}>Notificações</Text>
           <Text style={iosStyles.subtitle}>Fique por dentro de tudo que acontece{`\n`}com seus pedidos e novidades da KA Bijoux.</Text>
+
+          {pushAction}
 
           {notifications.length === 0 ? (
             <>
@@ -177,6 +223,7 @@ export default function NotificacoesScreen() {
 
       <FlatList
         data={notifications}
+        ListHeaderComponent={pushAction}
         keyExtractor={(item) => item.id}
         refreshControl={
           <RefreshControl
@@ -222,6 +269,8 @@ export default function NotificacoesScreen() {
 }
 
 const styles = StyleSheet.create({
+  pushAction: { flexDirection: "row", alignItems: "center", gap: 10, padding: 14, borderRadius: BorderRadius.lg, backgroundColor: Colors.pinkSoft, marginBottom: 12 },
+  pushLabel: { flex: 1, color: Colors.primaryDark, fontSize: FontSizes.sm, fontWeight: "700" },
   safe: { flex: 1, backgroundColor: Colors.background },
   header: {
     flexDirection: "row", alignItems: "center", justifyContent: "space-between",
