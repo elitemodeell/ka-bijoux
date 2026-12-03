@@ -26,6 +26,27 @@ const formatPhone = (value: string) => { const digits = cleanDigits(value).repla
 const normalizeState = (value?: string | null) => { const normalized = value?.trim() ?? ""; return normalized.length === 2 ? normalized.toUpperCase() : STATE_CODES[normalized.toLocaleLowerCase("pt-BR")] ?? ""; };
 const withTimeout = async <T,>(promise: Promise<T>, timeoutMs: number): Promise<T> => { let timer: ReturnType<typeof setTimeout> | undefined; try { return await Promise.race([promise, new Promise<T>((_, reject) => { timer = setTimeout(() => reject(new Error("TIMEOUT")), timeoutMs); })]); } finally { if (timer) clearTimeout(timer); } };
 
+const normalizeAddressName = (value: string) =>
+  value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+async function confirmLocatedAddress(candidate: Partial<LocatedAddress> | undefined): Promise<LocatedAddress | null> {
+  const zipCode = candidate?.zipCode?.trim() ?? "";
+  if (!candidate?.street || !candidate.city || !candidate.state || !/^\d{5}-?\d{3}$/.test(zipCode)) return null;
+
+  const digits = cleanDigits(zipCode);
+  const response = await addressesApi.lookupPostalCode(digits);
+  const postalAddress = response.data.data as LocatedAddress | undefined;
+  if (
+    !postalAddress?.street || !postalAddress.neighborhood || !postalAddress.city ||
+    cleanDigits(postalAddress.zipCode) !== digits ||
+    normalizeAddressName(postalAddress.street) !== normalizeAddressName(candidate.street) ||
+    normalizeAddressName(postalAddress.city) !== normalizeAddressName(candidate.city) ||
+    normalizeState(postalAddress.state) !== normalizeState(candidate.state)
+  ) return null;
+
+  return { ...postalAddress, zipCode: digits };
+}
+
 function Field({ label, value, onChangeText, placeholder, keyboardType = "default", autoCapitalize = "words", maxLength }: { label: string; value: string; onChangeText: (value: string) => void; placeholder?: string; keyboardType?: "default" | "number-pad" | "phone-pad"; autoCapitalize?: "none" | "words" | "characters"; maxLength?: number }) {
   return <View style={styles.fieldGroup}><Text style={styles.fieldLabel}>{label}</Text><View style={styles.inputWrap}><TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor="#aaa3ab" keyboardType={keyboardType} autoCapitalize={autoCapitalize} maxLength={maxLength} style={styles.input} /></View></View>;
 }
@@ -55,17 +76,67 @@ export default function EnderecoScreen() {
 
   const completeWithLocation = async () => {
     if (Platform.OS !== "ios") { Alert.alert("Preenchimento manual", "A localização automática está disponível no iPhone. Você pode preencher pelo CEP normalmente."); return; }
-    const requestId = ++locationRequest.current; const revision = editRevision.current; setError(""); setNotice(""); setLocationStep("location");
+
+    const requestId = ++locationRequest.current;
+    const revision = editRevision.current;
+    const isCurrent = () => requestId === locationRequest.current && revision === editRevision.current;
+    setError("");
+    setNotice("");
+    setLocationStep("location");
+
     try {
-      let permission = await Location.getForegroundPermissionsAsync(); if (permission.status !== "granted" && permission.canAskAgain) permission = await Location.requestForegroundPermissionsAsync();
-      if (permission.status !== "granted") { setLocationStep(""); if (!permission.canAskAgain) Alert.alert("Localização bloqueada", "Ative a localização da KA Bijoux nos Ajustes do iPhone ou continue preenchendo manualmente.", [{ text: "Continuar manualmente", style: "cancel" }, { text: "Abrir Ajustes", onPress: () => void Linking.openSettings() }]); else setError("Localização não autorizada. O preenchimento manual continua disponível."); return; }
-      const position = await withTimeout(Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }), 15_000); if (requestId !== locationRequest.current) return; setLocationStep("address");
-      const native = (await withTimeout(Location.reverseGeocodeAsync(position.coords), 12_000))[0];
-      let located: LocatedAddress = { zipCode: cleanDigits(native?.postalCode ?? "").slice(0, 8), street: native?.street?.trim() || "", neighborhood: native?.district?.trim() || native?.subregion?.trim() || "", city: native?.city?.trim() || native?.subregion?.trim() || "", state: normalizeState(native?.region) };
-      if (!located.zipCode || !located.street || !located.city || !located.state) { try { const fallback = (await addressesApi.reverseGeocode(position.coords.latitude, position.coords.longitude)).data.data as LocatedAddress; located = { ...located, ...Object.fromEntries(Object.entries(fallback).filter(([, value]) => Boolean(value))) } as LocatedAddress; } catch { /* Campos ausentes ficam editáveis. */ } }
-      if (requestId !== locationRequest.current || revision !== editRevision.current) return; if (located.zipCode) setLastCep(located.zipCode); setForm((current) => ({ ...current, ...located, number: current.number }));
-      setNotice((position.coords.accuracy ?? 0) > 100 ? "Localização aproximada encontrada. Confira e complete todos os dados antes de salvar." : "Endereço encontrado! Confira os dados e informe o número antes de salvar.");
-    } catch { if (requestId === locationRequest.current) setError("Não foi possível identificar seu endereço automaticamente. Tente novamente ou preencha manualmente."); } finally { if (requestId === locationRequest.current) setLocationStep(""); }
+      let permission = await Location.getForegroundPermissionsAsync();
+      if (!isCurrent()) return;
+      if (permission.status !== "granted" && permission.canAskAgain) {
+        permission = await Location.requestForegroundPermissionsAsync();
+      }
+      if (!isCurrent()) return;
+      if (permission.status !== "granted") {
+        if (!permission.canAskAgain) Alert.alert("Localização bloqueada", "Ative a localização da KA Bijoux nos Ajustes do iPhone ou continue preenchendo manualmente.", [{ text: "Continuar manualmente", style: "cancel" }, { text: "Abrir Ajustes", onPress: () => void Linking.openSettings() }]);
+        else setError("Localização não autorizada. O preenchimento manual continua disponível.");
+        return;
+      }
+
+      const { coords } = await withTimeout(Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High }), 15_000);
+      if (!isCurrent()) return;
+      if (coords.accuracy == null || coords.accuracy > 100) {
+        setError("Sua localização está aproximada. Ative a Localização Precisa nos Ajustes do iPhone ou informe o CEP manualmente.");
+        return;
+      }
+
+      setLocationStep("address");
+      const nativeResults = await withTimeout(Location.reverseGeocodeAsync(coords), 12_000).catch(() => []);
+      if (!isCurrent()) return;
+      const native = nativeResults[0];
+      let located = await confirmLocatedAddress({
+        zipCode: native?.postalCode ?? "",
+        street: native?.street?.trim(),
+        city: native?.city?.trim() || native?.subregion?.trim(),
+        state: normalizeState(native?.region),
+      });
+      if (!isCurrent()) return;
+
+      if (!located) {
+        const fallback = await addressesApi.reverseGeocode(coords.latitude, coords.longitude);
+        if (!isCurrent()) return;
+        located = await confirmLocatedAddress(fallback.data.data);
+      }
+      if (!isCurrent()) return;
+      if (!located) {
+        setError("Não foi possível confirmar o endereço pela localização. Informe o CEP ou preencha o endereço manualmente.");
+        return;
+      }
+
+      cepRequest.current += 1;
+      setLoadingCep(false);
+      setLastCep(located.zipCode);
+      setForm((current) => ({ ...current, ...located }));
+      setNotice("Endereço encontrado! Confira os dados e informe o número antes de salvar.");
+    } catch {
+      if (isCurrent()) setError("Não foi possível confirmar o endereço pela localização. Tente novamente ou preencha manualmente.");
+    } finally {
+      if (requestId === locationRequest.current) setLocationStep("");
+    }
   };
 
   const handleUnknownCep = () => Alert.alert("Encontrar meu CEP", "Use sua localização ou consulte o endereço no site oficial dos Correios.", [{ text: "Cancelar", style: "cancel" }, ...(Platform.OS === "ios" ? [{ text: "Usar localização", onPress: () => void completeWithLocation() }] : []), { text: "Consultar Correios", onPress: () => void Linking.openURL("https://buscacepinter.correios.com.br/app/endereco/index.php") }]);
