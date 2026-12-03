@@ -212,9 +212,20 @@ describe.skipIf(!process.env.KA_QA_PLAYWRIGHT_PATH || !process.env.KA_QA_CHROMIU
       const errors: string[] = []; context.on("page", (p: any) => p.on("pageerror", (error: Error) => errors.push(error.message)));
       page.on("pageerror", (error: Error) => errors.push(error.message));
       const { link } = await invitation();
+      // Gmail/in-app browsers can reuse the document when only the fragment changes.
+      // A superseded invitation must not survive opening the latest email's link.
+      await page.goto(localOrigin + link.pathname + "#token=" + "z".repeat(43) + "&kind=INVITE");
+      await page.getByLabel("Criar senha", { exact: true }).fill(password);
+      await page.getByLabel("Repetir senha", { exact: true }).fill(password);
+      await page.getByRole("button", { name: "Confirmar endereço", exact: true }).click();
+      await page.getByRole("alert").filter({ hasText: "Link inválido" }).waitFor();
       await page.goto(localOrigin + link.pathname + link.hash);
+      await page.waitForFunction(() => location.hash === "");
       const newPassword = page.getByLabel("Criar senha", { exact: true });
       await newPassword.waitFor();
+      expect(await newPassword.inputValue()).toBe("");
+      expect(await page.getByLabel("Repetir senha", { exact: true }).inputValue()).toBe("");
+      expect(await page.getByRole("alert").count()).toBe(0);
       expect(await page.evaluate(() => location.hash)).toBe("");
       expect(await newPassword.getAttribute("autocomplete")).toBe("new-password");
       expect(await newPassword.getAttribute("minlength")).toBe("8");
