@@ -24,7 +24,7 @@ describe('iOS production Expo.plist release gate', () => {
     const f = plistFixture();
     expect(configureProductionUpdates('Expo.plist', f)['EXUpdatesRequestHeaders:expo-channel-name']).toBe('production');
     expect(f.values.get('EXUpdatesEnabled')).toBe('true');
-    expect(f.values.get('EXUpdatesRuntimeVersion')).toBe('1.0.0');
+    expect(f.values.get('EXUpdatesRuntimeVersion')).toBe('1.2.0');
   });
   it('rejects an IPA without production routing without modifying the artifact', () => {
     const f = plistFixture();
