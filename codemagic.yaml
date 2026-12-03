@@ -1,4 +1,73 @@
 workflows:
+  ka-bijoux-ios-launch-smoke:
+    name: KA Bijoux - reproduce iOS release startup
+    triggering:
+      events: []
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    environment:
+      groups:
+        - ka_bijoux_mobile
+      node: 22.12.0
+      xcode: 26.6
+      cocoapods: default
+    cache:
+      cache_paths:
+        - $CM_BUILD_DIR/mobile/node_modules
+        - $CM_BUILD_DIR/node_modules
+        - $HOME/Library/Caches/CocoaPods
+    scripts:
+      - name: Verify source and install dependencies
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR"
+          case "$(git remote get-url origin)" in
+            *github.com/elitemodeell/ka-bijoux|*github.com/elitemodeell/ka-bijoux.git) ;;
+            *) exit 1 ;;
+          esac
+          npm ci
+          npm ci --prefix mobile
+      - name: Prepare instrumented simulator entry without changing app behavior
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/mobile"
+          node - <<'NODE'
+          const fs = require('fs');
+          const config = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const entry = config.main;
+          fs.writeFileSync('ka-smoke-entry.js', `
+            require('react-native');
+            const previous = global.ErrorUtils.getGlobalHandler();
+            global.ErrorUtils.setGlobalHandler((error, fatal) => {
+              console.error('KA_SMOKE_FATAL ' + String(error?.message) + '\\n' + String(error?.stack));
+              previous(error, fatal);
+            });
+            require(${JSON.stringify(entry)});
+          `);
+          config.main = './ka-smoke-entry.js';
+          fs.writeFileSync('package.json', JSON.stringify(config));
+          NODE
+          npx expo prebuild --platform ios --clean --no-install
+          cd ios
+          pod install --repo-update
+      - name: Compile simulator Release with the production bundle
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/mobile"
+          mkdir -p build/ios-launch-smoke
+          xcodebuild -workspace ios/KABijoux.xcworkspace -scheme KABijoux \
+            -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$CM_BUILD_DIR/mobile/build/ios-simulator" \
+            CODE_SIGNING_ALLOWED=NO build > build/ios-launch-smoke/compile.log 2>&1 || {
+              tail -n 100 build/ios-launch-smoke/compile.log
+              exit 1
+            }
+      - name: Observe startup before and after onboarding
+        script: bash "$CM_BUILD_DIR/mobile/scripts/smoke-ios-launch.sh"
+    artifacts:
+      - mobile/build/ios-launch-smoke/*
+
   ka-bijoux-ios-release: &ka_bijoux_ios_release
     name: KA Bijoux iOS 1.1.3 - App Store público
     triggering:
