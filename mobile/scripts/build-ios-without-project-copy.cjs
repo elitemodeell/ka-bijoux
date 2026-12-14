@@ -4,17 +4,17 @@
 const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
 const {cliPaths,archive}=require('./direct-eas-archive.cjs');
 const mobile=path.resolve(__dirname,'..');
-function assertDiditProofResult(result,now=Date.now()){
+function assertDiditInternalTestReadiness(result,now=Date.now()){
  const time=Date.parse(result?.at);
- if(result?.application!=='ce89e5bd-d8a8-4689-a14f-6270c24abfbf'||result?.environment!=='live'||result?.realDocumentaryChallengeCompleted!==true||result?.liveWebhookConfirmed!==true||!(result?.freshDocumentaryProofsValidated>0)||result?.adultCatalogueEnabled!==false||result?.privateMediaReady!==false||!Number.isFinite(time)||time>now||now-time>3600000)throw Error('Didit release blocked: a fresh, real Live documentary verification and successful provider webhook are required; adult flags must remain closed.');
+ if(result?.application!=='ce89e5bd-d8a8-4689-a14f-6270c24abfbf'||result?.environment!=='live'||result?.readOnly!==true||result?.documentary18WorkflowConfirmed!==true||result?.enabled!==true||result?.secretMatchedBackend!==true||result?.version!=='v3'||result?.url!=='https://kabijoux.com.br/api/webhooks/age-verification'||result?.adultCatalogueEnabled!==false||result?.privateMediaReady!==false||!Number.isFinite(time)||time>now||now-time>3600000)throw Error('Didit internal TestFlight blocked: the published documentary workflow, authenticated webhook and closed catalogue gates must be confirmed.');
 }
 function verifyDiditBeforeBuild(){
- const script=path.resolve(mobile,'../backend/scripts/audit-didit-live-proof.cjs');
+ const script=path.resolve(mobile,'../backend/scripts/enable-didit-live-webhook.cjs');
  const audit=spawnSync(process.execPath,[script],{cwd:path.dirname(mobile),windowsHide:true,encoding:'utf8',maxBuffer:1024*1024,stdio:['ignore','pipe','pipe']});
- if(audit.status!==0)throw Error('Didit Live proof could not be audited using the existing official backend access. Build not started.');
- let result;try{result=JSON.parse(audit.stdout.trim());}catch{throw Error('Didit proof audit response invalid. Build not started.');}
- assertDiditProofResult(result);
- console.log('Didit Live documentary proof revalidated against the provider; adult catalogue remains closed.');
+ if(audit.status!==0)throw Error('Didit Live configuration could not be audited using the existing official backend access. Build not started.');
+ let result;try{result=JSON.parse(audit.stdout.trim());}catch{throw Error('Didit configuration audit response invalid. Build not started.');}
+ assertDiditInternalTestReadiness(result);
+ console.log('Didit documentary workflow and webhook confirmed for internal TestFlight. Real Live approval remains to be tested by the person in the app; adult catalogue remains closed.');
 }
 function configureBuildEnvironment(env){
  const {configChecks}=require('./testflight-security-preflight.cjs');
@@ -49,4 +49,4 @@ process.env.EAS_NO_VCS='1';process.env.EAS_PROJECT_ROOT=path.resolve(mobile,'..'
 process.argv=[process.execPath,cli.entry,'build','--platform','ios','--profile','testflight-adult-security','--non-interactive','--freeze-credentials'];
 require(cli.entry);
 }
-if(require.main===module)main();module.exports={configureBuildEnvironment,assertDiditProofResult};
+if(require.main===module)main();module.exports={configureBuildEnvironment,assertDiditInternalTestReadiness};

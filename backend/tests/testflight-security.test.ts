@@ -9,11 +9,11 @@ const { checks: backendChecks } = require("../scripts/check-homologation.cjs");
 const staging = { EXPO_PUBLIC_API_URL:"https://ka-staging.vercel.app", EXPO_PUBLIC_SITE_URL:"https://ka-staging.vercel.app", EXPO_PUBLIC_SUPABASE_URL:"https://stagingproject.supabase.co", EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"sb_publishable_synthetic_test_only_123456" };
 const current={...staging,EXPO_PUBLIC_API_URL:"https://kabijoux.com.br",EXPO_PUBLIC_SITE_URL:"https://kabijoux.com.br",EXPO_PUBLIC_SUPABASE_URL:"https://sxohqngzypmxtmuulfoa.supabase.co",EXPO_PUBLIC_KA_ENVIRONMENT:"current-testflight"};
 describe("TestFlight security preparation", () => {
-  it("does not ship Didit based only on configuration, Sandbox or a local approval boolean", () => {
-    const { assertDiditProofResult } = require("../../mobile/scripts/build-ios-without-project-copy.cjs");
-    const proof = { at: new Date().toISOString(), application: "ce89e5bd-d8a8-4689-a14f-6270c24abfbf", environment: "live", freshDocumentaryProofsValidated: 1, realDocumentaryChallengeCompleted: true, liveWebhookConfirmed: true, adultCatalogueEnabled: false, privateMediaReady: false };
-    expect(() => assertDiditProofResult(proof)).not.toThrow();
-    for (const patch of [{ environment: "sandbox" }, { freshDocumentaryProofsValidated: 0 }, { realDocumentaryChallengeCompleted: false }, { liveWebhookConfirmed: false }, { adultCatalogueEnabled: true }, { privateMediaReady: true }, { at: new Date(0).toISOString() }]) expect(() => assertDiditProofResult({ ...proof, ...patch })).toThrow("Didit release blocked");
+  it("allows the requested internal TestFlight validation only with a real published workflow and protected catalogue", () => {
+    const { assertDiditInternalTestReadiness } = require("../../mobile/scripts/build-ios-without-project-copy.cjs");
+    const readiness = { at: new Date().toISOString(), application: "ce89e5bd-d8a8-4689-a14f-6270c24abfbf", environment: "live", readOnly: true, documentary18WorkflowConfirmed: true, enabled: true, secretMatchedBackend: true, version: "v3", url: "https://kabijoux.com.br/api/webhooks/age-verification", adultCatalogueEnabled: false, privateMediaReady: false };
+    expect(() => assertDiditInternalTestReadiness(readiness)).not.toThrow();
+    for (const patch of [{ environment: "sandbox" }, { documentary18WorkflowConfirmed: false }, { secretMatchedBackend: false }, { enabled: false }, { adultCatalogueEnabled: true }, { privateMediaReady: true }, { at: new Date(0).toISOString() }]) expect(() => assertDiditInternalTestReadiness({ ...readiness, ...patch })).toThrow("Didit internal TestFlight blocked");
   });
   it.each(["production", "testflight-homologation", undefined])("uses build 54 in the actual Expo CLI resolver despite inherited profile %s", (profile) => {
     const previous = { ...process.env };

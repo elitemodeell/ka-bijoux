@@ -44,7 +44,7 @@ describe("native age session recovery", () => {
   it("renews an expired bearer through the existing authenticated profile before retrying status", async () => {
     const read = vi.fn().mockResolvedValueOnce({ data: { data: { authenticated: false } } }).mockResolvedValueOnce({ data: { data: { authenticated: true, state: "VERIFIED" } } });
     const reconcile = vi.fn().mockResolvedValue({});
-    expect((await requestAgeStatus(read, async () => true, reconcile)).data.data.state).toBe("VERIFIED");
+    expect((await requestAgeStatus(read, async () => true, reconcile)).data?.data).toMatchObject({ authenticated: true, state: "VERIFIED" });
     expect(reconcile).toHaveBeenCalledOnce(); expect(read).toHaveBeenCalledTimes(2);
   });
   it("does not probe a profile for an anonymous request", async () => {

@@ -22,7 +22,7 @@ function main(){
  const beforeHead=ordinary(['rev-parse','HEAD']),beforeIndex=ordinary(['write-tree']);
  git(['read-tree',parent]);git(['add','--',...files]);const tree=git(['write-tree']);
  if(tree===ordinary(['rev-parse',parent+'^{tree}']))throw Error('No new delivery changes; previous commit preserved');
- const commit=git(['commit-tree',tree,'-p',parent,'-m',followup?'fix(release): require a confirmed Live webhook before iOS build':'feat(age): integrate Didit documentary verification and safe native return','-m','Keep APP_STORE catalogue and adult/private-media gates unchanged. Require real Live documentary proof before iOS distribution. Record this delivery only; preserve the existing working tree and main index.']);
+ const commit=git(['commit-tree',tree,'-p',parent,'-m',followup?'fix(release): validate Didit safety before internal TestFlight tests':'feat(age): integrate Didit documentary verification and safe native return','-m','Keep APP_STORE catalogue and adult/private-media gates unchanged. Validate the real Live challenge in the requested internal TestFlight before claiming production readiness. Record this delivery only; preserve the existing working tree and main index.']);
  git(['update-ref','refs/heads/'+branch,commit,followup?parent:'0'.repeat(40)]);
  if(ordinary(['rev-parse','HEAD'])!==beforeHead||ordinary(['write-tree'])!==beforeIndex)throw Error('Main/index unexpectedly changed');
  const report={at:new Date().toISOString(),commit,branch,parentCommit:parent,parentVisualCommit:base,mainPreserved:true,userIndexPreserved:true,localOnly:true,gitHubPushPermission:false,files,existingUncommittedWorkExcluded:true};

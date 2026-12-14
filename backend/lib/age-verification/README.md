@@ -44,9 +44,12 @@ Não há migration nova: são utilizados os modelos de maioridade existentes.
 Os testes de contrato oficiais no Sandbox não contam como comprovação Live.
 O auditor `backend/scripts/audit-didit-live-proof.cjs` consulta o banco oficial
 e a API Live, sem registrar identidade ou relatório do fornecedor.
-O gerador iOS existente executa esse auditor e exige também um recibo real de
-webhook Live aceito pelo endpoint oficial antes de iniciar uma nova build.
-Sem comprovação documental real e atual, a distribuição fica bloqueada.
+O gerador iOS existente verifica a configuração Live, o workflow documental
+publicado, o webhook autenticado e as proteções antes de uma build interna.
+A primeira comprovação documental será validada pela pessoa no TestFlight
+oficial, conforme solicitado. Isso não autoriza catálogo nem lançamento público.
+Só declarar o fluxo Live validado após a comprovação real e a confirmação do
+webhook no auditor, sem tratar o Sandbox como evidência de maioridade.
 
 A prévia visual utiliza a tela nativa real renderizada em React Native Web;
 não substitui o teste físico de câmera/retorno no iPhone pelo TestFlight.
