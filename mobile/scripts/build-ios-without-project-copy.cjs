@@ -6,7 +6,7 @@ const {cliPaths,archive}=require('./direct-eas-archive.cjs');
 const mobile=path.resolve(__dirname,'..');
 function assertDiditProofResult(result,now=Date.now()){
  const time=Date.parse(result?.at);
- if(result?.application!=='ce89e5bd-d8a8-4689-a14f-6270c24abfbf'||result?.environment!=='live'||result?.realDocumentaryChallengeCompleted!==true||!(result?.freshDocumentaryProofsValidated>0)||result?.adultCatalogueEnabled!==false||result?.privateMediaReady!==false||!Number.isFinite(time)||time>now||now-time>3600000)throw Error('Didit release blocked: a fresh, real Live documentary verification is required; adult flags must remain closed.');
+ if(result?.application!=='ce89e5bd-d8a8-4689-a14f-6270c24abfbf'||result?.environment!=='live'||result?.realDocumentaryChallengeCompleted!==true||result?.liveWebhookConfirmed!==true||!(result?.freshDocumentaryProofsValidated>0)||result?.adultCatalogueEnabled!==false||result?.privateMediaReady!==false||!Number.isFinite(time)||time>now||now-time>3600000)throw Error('Didit release blocked: a fresh, real Live documentary verification and successful provider webhook are required; adult flags must remain closed.');
 }
 function verifyDiditBeforeBuild(){
  const script=path.resolve(mobile,'../backend/scripts/audit-didit-live-proof.cjs');

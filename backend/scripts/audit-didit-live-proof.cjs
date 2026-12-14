@@ -22,16 +22,25 @@ async function main(){
     stage='validator-load';
     const filename=path.join(root,'backend/lib/age-verification/didit.ts'),mod=new Module(filename);mod.filename=filename;mod.paths=Module._nodeModulePaths(path.dirname(filename));
     const ts=require('typescript');mod._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,filename);
-    let verified=0;
+    let verified=0,webhooks=0;
     for(const row of evidence){
       if(!row.currentAttemptId||row.revokedAt||!row.verifiedAt||!row.validUntil||row.validUntil<=new Date())continue;
       const attempt=await db.ageVerificationAttempt.findUnique({where:{id:row.currentAttemptId},select:{id:true,customerId:true,provider:true,providerSessionId:true,nonceHash:true,status:true}});
       if(!attempt?.providerSessionId||attempt.customerId!==row.customerId||attempt.provider!=='didit'||attempt.status!=='VERIFIED')continue;
       stage='provider-reconciliation';
       const decision=await mod.exports.retrieveDiditDecision(attempt.providerSessionId);
-      if(decision.state==='VERIFIED'&&decision.attemptId===attempt.id&&crypto.createHash('sha256').update(decision.nonce).digest('hex')===attempt.nonceHash)verified++;
+      if(decision.state==='VERIFIED'&&decision.attemptId===attempt.id&&crypto.createHash('sha256').update(decision.nonce).digest('hex')===attempt.nonceHash){
+        verified++;
+        const response=await fetch(`https://verification.didit.me/v3/session/${attempt.providerSessionId}/webhooks/`,{headers:{'x-api-key':process.env.DIDIT_API_KEY},redirect:'error',signal:AbortSignal.timeout(15000)});
+        if(!response.ok)throw Error('Live webhook receipt unavailable');
+        const deliveries=await response.json();if(!Array.isArray(deliveries))throw Error('Invalid delivery receipt');
+        if(deliveries.some(item=>{
+          if(item.session_id!==attempt.providerSessionId||item.request_url!=='https://kabijoux.com.br/api/webhooks/age-verification'||!Number.isInteger(item.response_status)||item.response_status<200||item.response_status>=300||item.status!=='Approved')return false;
+          try{const envelope=JSON.parse(item.request_body);return envelope.environment==='live'&&envelope.application_id===process.env.DIDIT_APPLICATION_ID&&envelope.session_id===attempt.providerSessionId&&envelope.sandbox_scenario==null;}catch{return false;}
+        }))webhooks++;
+      }
     }
-    const report={at:new Date().toISOString(),readOnly:true,organization:'KA Bijoux',application:process.env.DIDIT_APPLICATION_ID,environment:'live',states:Object.fromEntries(grouped.map(x=>[x.status,x._count._all])),freshDocumentaryProofsValidated:verified,realDocumentaryChallengeCompleted:verified>0,adultCatalogueEnabled:remote.environment.ADULT_CATALOG_ENABLED==='true',privateMediaReady:remote.environment.ADULT_MEDIA_PRIVATE_READY==='true',personalDataStoredInReport:false};
+    const report={at:new Date().toISOString(),readOnly:true,organization:'KA Bijoux',application:process.env.DIDIT_APPLICATION_ID,environment:'live',states:Object.fromEntries(grouped.map(x=>[x.status,x._count._all])),freshDocumentaryProofsValidated:verified,realDocumentaryChallengeCompleted:verified>0,liveWebhookConfirmed:webhooks>0,adultCatalogueEnabled:remote.environment.ADULT_CATALOG_ENABLED==='true',privateMediaReady:remote.environment.ADULT_MEDIA_PRIVATE_READY==='true',personalDataStoredInReport:false};
     fs.writeFileSync(path.join(output,'didit-live-proof-audit.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
   }finally{await db.$disconnect();}
 }

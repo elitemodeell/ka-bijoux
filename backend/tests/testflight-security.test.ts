@@ -11,9 +11,9 @@ const current={...staging,EXPO_PUBLIC_API_URL:"https://kabijoux.com.br",EXPO_PUB
 describe("TestFlight security preparation", () => {
   it("does not ship Didit based only on configuration, Sandbox or a local approval boolean", () => {
     const { assertDiditProofResult } = require("../../mobile/scripts/build-ios-without-project-copy.cjs");
-    const proof = { at: new Date().toISOString(), application: "ce89e5bd-d8a8-4689-a14f-6270c24abfbf", environment: "live", freshDocumentaryProofsValidated: 1, realDocumentaryChallengeCompleted: true, adultCatalogueEnabled: false, privateMediaReady: false };
+    const proof = { at: new Date().toISOString(), application: "ce89e5bd-d8a8-4689-a14f-6270c24abfbf", environment: "live", freshDocumentaryProofsValidated: 1, realDocumentaryChallengeCompleted: true, liveWebhookConfirmed: true, adultCatalogueEnabled: false, privateMediaReady: false };
     expect(() => assertDiditProofResult(proof)).not.toThrow();
-    for (const patch of [{ environment: "sandbox" }, { freshDocumentaryProofsValidated: 0 }, { realDocumentaryChallengeCompleted: false }, { adultCatalogueEnabled: true }, { privateMediaReady: true }, { at: new Date(0).toISOString() }]) expect(() => assertDiditProofResult({ ...proof, ...patch })).toThrow("Didit release blocked");
+    for (const patch of [{ environment: "sandbox" }, { freshDocumentaryProofsValidated: 0 }, { realDocumentaryChallengeCompleted: false }, { liveWebhookConfirmed: false }, { adultCatalogueEnabled: true }, { privateMediaReady: true }, { at: new Date(0).toISOString() }]) expect(() => assertDiditProofResult({ ...proof, ...patch })).toThrow("Didit release blocked");
   });
   it.each(["production", "testflight-homologation", undefined])("uses build 54 in the actual Expo CLI resolver despite inherited profile %s", (profile) => {
     const previous = { ...process.env };
