@@ -8,6 +8,9 @@ const overlay=[
  'backend/components/loja/AdultAccessGate.tsx','backend/components/loja/AdultStorefrontUnavailable.tsx',
  'backend/components/loja/MasonryProductGrid.tsx','backend/components/loja/ProductCard.tsx',
  'backend/components/loja/ProductListingPage.tsx','backend/lib/adult-page-access.ts','backend/lib/adult-storefront.ts',
+ 'backend/lib/adult-policy.ts','backend/lib/adult-access.ts','backend/lib/checkout/checkout-service.ts',
+ 'backend/app/api/products/route.ts','backend/app/api/products/[id]/route.ts','backend/app/api/cart/route.ts',
+ 'backend/app/api/adult/media/[id]/route.ts','backend/app/(loja)/produto/[slug]/page.tsx',
 ];
 const read=name=>JSON.parse(fs.readFileSync(path.join(out,name),'utf8'));
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');

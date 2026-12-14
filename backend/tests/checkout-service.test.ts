@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ShippingType } from "@prisma/client";
 
 const prismaMock = vi.hoisted((): any => ({
+  ageVerification: { findUnique: vi.fn() },
   order: { findUnique: vi.fn() },
   payment: { updateMany: vi.fn(), findUnique: vi.fn() },
   customer: { findUnique: vi.fn(), updateMany: vi.fn() },
@@ -23,6 +24,7 @@ import {
 } from "@/lib/checkout/checkout-service";
 import { CheckoutError } from "@/lib/checkout/domain";
 import { PaymentProviderError } from "@/lib/payments/types";
+import { appStoreHandler } from "@/lib/distribution-context";
 
 const customer = {
   id: "customer-1",
@@ -694,5 +696,84 @@ describe("authoritative reconciliation before returning Pix", () => {
       code: "PAYMENT_ACCOUNT_MISMATCH",
     });
     expect(setup.service.reconcileOrderPayment).not.toHaveBeenCalled();
+  });
+});
+
+
+describe("adult checkout authorization", () => {
+  it("blocks a verified customer before payment when the current product/category approval is missing", async () => {
+    vi.stubEnv("ADULT_CATALOG_ENABLED", "true");vi.stubEnv("ADULT_MEDIA_PRIVATE_READY", "true");
+    const setup=configureCheckout(),current=await setup.tx.cart.findUnique();
+    current.items[0].product.category={slug:"sex-shop"};
+    prismaMock.ageVerification.findUnique.mockResolvedValue({status:"VERIFIED",verifiedAt:new Date(Date.now()-1000),validUntil:new Date(Date.now()+60_000)});
+    prismaMock.product.findFirst.mockResolvedValue(null);
+    await expect(createOrResumeCheckout(customer.id,input(),setup.service)).rejects.toMatchObject({status:403,code:"CATALOG_ITEM_UNAVAILABLE"});
+    expect(setup.tx.order.create).not.toHaveBeenCalled();expect(setup.service.assertAccountIdentity).not.toHaveBeenCalled();expect(setup.service.createPixPayment).not.toHaveBeenCalled();
+  });
+  it("stops an existing adult payment after product withdrawal while age proof remains valid", async () => {
+    vi.stubEnv("ADULT_CATALOG_ENABLED", "true");vi.stubEnv("ADULT_MEDIA_PRIVATE_READY", "true");
+    const setup=configureCheckout(),current=await setup.tx.cart.findUnique();current.items[0].product.category={slug:"sex-shop"};
+    prismaMock.ageVerification.findUnique.mockResolvedValue({status:"VERIFIED",verifiedAt:new Date(Date.now()-1000),validUntil:new Date(Date.now()+60_000)});
+    prismaMock.product.findFirst.mockResolvedValue(current.items[0].product);
+    await createOrResumeCheckout(customer.id,input(),setup.service);
+    expect(setup.service.createPixPayment).toHaveBeenCalledTimes(1);
+    const stored=setup.getStoredOrder();stored.items[0].product=current.items[0].product;
+    prismaMock.product.findFirst.mockResolvedValue(null);
+    await expect(createOrResumeCheckout(customer.id,input(),setup.service)).rejects.toMatchObject({status:403,code:"CATALOG_ITEM_UNAVAILABLE"});
+    expect(setup.service.createPixPayment).toHaveBeenCalledTimes(1);
+  });
+  it("rejects a new restricted cart before order creation or any Asaas call", async () => {
+    const setup = configureCheckout();
+    const current = await setup.tx.cart.findUnique();
+    current.items[0].product.category = { slug: "sex-shop" };
+    await expect(createOrResumeCheckout(customer.id, input(), setup.service)).rejects.toMatchObject({ status: 403, code: "ADULT_ACCESS_REQUIRED" });
+    expect(setup.tx.order.create).not.toHaveBeenCalled();
+    expect(setup.service.assertAccountIdentity).not.toHaveBeenCalled();
+    expect(setup.service.createPixPayment).not.toHaveBeenCalled();
+  });
+  it("does not resume an idempotent adult payment after revocation", async () => {
+    vi.stubEnv("ADULT_CATALOG_ENABLED", "true");
+    vi.stubEnv("ADULT_MEDIA_PRIVATE_READY", "true");
+    const setup = configureCheckout();
+    const current = await setup.tx.cart.findUnique();
+    current.items[0].product.category = { slug: "sex-shop" };
+    prismaMock.ageVerification.findUnique.mockResolvedValue({ status: "VERIFIED", verifiedAt: new Date(Date.now()-1000), validUntil: new Date(Date.now()+60_000) });
+    await createOrResumeCheckout(customer.id, input(), setup.service);
+    expect(setup.service.createPixPayment).toHaveBeenCalledTimes(1);
+    prismaMock.ageVerification.findUnique.mockResolvedValue({ status: "REVOKED" });
+    await expect(createOrResumeCheckout(customer.id, input(), setup.service)).rejects.toMatchObject({ status: 403, code: "ADULT_ACCESS_REQUIRED" });
+    expect(setup.service.createPixPayment).toHaveBeenCalledTimes(1);
+    expect(setup.service.reconcileOrderPayment).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("Apple category approval reaches the payment boundary", () => {
+  const policy = { active: true, distributionChannels: ['WEB_FULL', 'APP_STORE'], appStoreStatus: 'PLAY_ALLOWED', contentClassification: 'GENERAL', policyReviewStatus: 'APPROVED' };
+  it("rejects an unreviewed subcategory before order creation and Asaas calls", async () => {
+    const setup = configureCheckout();
+    const current = await setup.tx.cart.findUnique();
+    Object.assign(current.items[0].product, policy, { category: {...policy, slug:'bijuterias'}, subcategory:{...policy, slug:'colares', appStoreStatus:'PLAY_REVIEW_REQUIRED'} });
+    await appStoreHandler(async () => {
+      await expect(createOrResumeCheckout(customer.id, input(), setup.service, {distribution:'APP_STORE'})).rejects.toMatchObject({code:'CATALOG_ITEM_UNAVAILABLE'});
+    })();
+    expect(setup.tx.order.create).not.toHaveBeenCalled();
+    expect(setup.service.assertAccountIdentity).not.toHaveBeenCalled();
+    expect(setup.service.createPixPayment).not.toHaveBeenCalled();
+    expect(setup.tx.cart.findUnique.mock.calls.some(([args]: any[]) => args?.include?.items?.include?.product?.include?.subcategory === true)).toBe(true);
+  });
+  it("permits a reviewed general purchase locally, then stops idempotent payment resumption after subcategory revocation", async () => {
+    const setup = configureCheckout();
+    const current = await setup.tx.cart.findUnique();
+    const product = current.items[0].product;
+    Object.assign(product, policy, { category: {...policy, slug:'bijuterias'}, subcategory:{...policy, slug:'colares'} });
+    await appStoreHandler(async () => {
+      await createOrResumeCheckout(customer.id, input(), setup.service, {distribution:'APP_STORE'});
+      const stored = setup.getStoredOrder();
+      stored.items[0].product = product;
+      product.subcategory.appStoreStatus = 'PLAY_BLOCKED';
+      await expect(createOrResumeCheckout(customer.id, input(), setup.service, {distribution:'APP_STORE'})).rejects.toMatchObject({code:'CATALOG_ITEM_UNAVAILABLE'});
+    })();
+    expect(setup.service.createPixPayment).toHaveBeenCalledTimes(1);
+    expect(setup.getUniqueCharges()).toBe(1);
   });
 });

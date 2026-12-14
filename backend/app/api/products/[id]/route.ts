@@ -1,3 +1,8 @@
+import { guardProduct, canReadAdult, privateResponse } from "@/lib/adult-access";
+import { isRestrictedProduct } from "@/lib/adult-policy";
+import { adultWebProductWhere } from "@/lib/adult-storefront";
+import { generalCatalogWhere } from "@/lib/adult-access";
+import { privateAdultMedia } from "@/lib/adult-media";
 import { NextRequest } from "next/server";
 import { belongsToCatalogGallery, isKaCatalogAsset, isOfficialCatalogPhoto, officialDatabaseGallery, visibleCatalogPhotos } from "@/lib/catalog-photo";
 import { catalogGalleryForPurchase, catalogPurchaseBlocked, catalogPurchaseModes, validateCatalogOptions } from "@/lib/catalog-purchase-mode";
@@ -57,8 +62,10 @@ export async function GET(req: NextRequest, props: { params: Promise<{ id: strin
 
     if (!product) return apiError("Produto nao encontrado.", 404);
 
+    if (!isAdmin) { const denied = await guardProduct(req, product); if (denied) return denied; }
+    const adultAllowed = isAdmin || await canReadAdult(req);
     const related = await prisma.product.findMany({
-      where: { categoryId: product.categoryId, active: true, id: { not: product.id } },
+      where: { categoryId: product.categoryId, active: true, id: { not: product.id }, ...(!isAdmin ? { AND: [{ OR: [generalCatalogWhere(), ...(adultAllowed ? [adultWebProductWhere()] : [])] }] } : {}) },
       include: {
         images: { where: visibleCatalogPhotos, orderBy: { order: "asc" }, take: 1 },
         category: true,
@@ -68,7 +75,7 @@ export async function GET(req: NextRequest, props: { params: Promise<{ id: strin
       take: 30,
     });
 
-    const isAdultProduct = product.category?.slug === "sex-shop";
+    const isAdultProduct = isRestrictedProduct(product);
     const officialImages = product.images.filter((img) => isOfficialCatalogPhoto(img.url, product.id, product.sku));
     const publicImages = isAdultProduct ? officialImages : officialImages.filter((img) => !isAdultImageUrl(img.url));
     const purchaseReviewRequired = catalogPurchaseBlocked(product.purchaseMode, product.variations.filter((option) => option.active).length);
@@ -90,8 +97,8 @@ export async function GET(req: NextRequest, props: { params: Promise<{ id: strin
       Object.assign(filteredProduct, sale);
     }
 
-    const filteredRelated = related.flatMap((r) => {
-      const isAdultRelated = r.category?.slug === "sex-shop";
+    const filteredRelated = related.filter(r => adultAllowed || !isRestrictedProduct(r)).flatMap((r) => {
+      const isAdultRelated = isRestrictedProduct(r);
       const images = r.images.filter((img) => isOfficialCatalogPhoto(img.url, r.id, r.sku));
       const sharedSkuInventory = variationsShareSkuInventory(r.sharedVariationStock, r.variations);
       const card = {
@@ -123,7 +130,8 @@ export async function GET(req: NextRequest, props: { params: Promise<{ id: strin
       description: product.description,
     };
 
-    return apiSuccess({ product: enrichedProduct, related: filteredRelated });
+    const result = { product: enrichedProduct, related: filteredRelated };
+    return privateResponse(apiSuccess(!isAdmin && isRestrictedProduct(product) ? await privateAdultMedia(result) : result));
   } catch {
     return apiError("Erro ao buscar produto.", 500);
   }
@@ -229,6 +237,7 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
         where: { id: params.id },
         data: {
           ...rest,
+          ...(["name", "description", "categoryId", "subcategoryId", "benefits", "howToUse", "composition", "careInstructions"].some(key => key in rest) || images || variations ? { appStoreStatus: "PLAY_REVIEW_REQUIRED" as const } : {}),
           fixedColor: rest.assortedColors ? null : rest.fixedColor,
           importSource,
           enrichmentStatus: shouldQueueResearch
@@ -300,6 +309,7 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
     if (updated && "catalogValidation" in updated) return apiError(updated.catalogValidation, 422);
     if (updated && (images || variations?.some((variation) => variation.imageUrl))) {
       const plan = planKaPhotoPush({
+        subject: updated,
         productId: updated.id,
         blingId: updated.blingId,
         sku: updated.sku,

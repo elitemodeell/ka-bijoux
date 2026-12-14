@@ -1,3 +1,6 @@
+import { canReadAdult, guardProduct, privateResponse, assertAdultPurchase, approvedAdultProduct } from "@/lib/adult-access";
+import { isRestrictedProduct } from "@/lib/adult-policy";
+import { privateAdultMedia } from "@/lib/adult-media";
 export const dynamic = 'force-dynamic';
 import { catalogCartPhoto, isOfficialCatalogPhoto, visibleCatalogPhotos } from "@/lib/catalog-photo";
 import { catalogPurchaseBlocked, catalogReviewMessage } from "@/lib/catalog-purchase-mode";
@@ -66,7 +69,12 @@ export async function GET(req: NextRequest) {
   try {
     const customer = await requireCustomer(req);
     const cart = await getOrCreateCart(customer.id);
-    return apiSuccess(serializeCart(cart));
+    const allowed = await canReadAdult(req);
+    const serialized = serializeCart(cart);
+    const permitted = await Promise.all(serialized.items.map(async item => !isRestrictedProduct(item.product) || (allowed && await approvedAdultProduct(item.productId))));
+    const visible = await Promise.all(serialized.items.filter((_, index) => permitted[index]).map(item => isRestrictedProduct(item.product) ? privateAdultMedia(item) : item));
+    const restrictedItemCount = serialized.items.length - visible.length;
+    return privateResponse(apiSuccess({ ...serialized, items: visible, ...calculateCartTotals({ items: visible }), itemCount: visible.length, restrictedItemCount }));
   } catch (e: unknown) {
     if (e instanceof Error && e.message === "Não autorizado") return apiError("Não autorizado.", 401);
     return apiError("Erro ao buscar carrinho.", 500);
@@ -105,7 +113,7 @@ export async function POST(req: NextRequest) {
       `;
 
       for (const { productId, variationId, quantity } of items) {
-        const include = { variations: { where: { active: true } } } as const;
+        const include = { category: true, subcategory: true, variations: { where: { active: true } } } as const;
         let product = await tx.product.findFirst({
           where: { active: true, id: productId },
           include,
@@ -122,6 +130,7 @@ export async function POST(req: NextRequest) {
           product = candidates[0] ?? null;
         }
         if (!product) throw new CartMutationError("Produto não encontrado.", 404);
+        if (await guardProduct(req, product)) throw new CartMutationError("Comprove sua maioridade para acessar este item.", 403);
         if (catalogPurchaseBlocked(product.purchaseMode, product.variations.length)) {
           throw new CartMutationError(catalogReviewMessage, 409);
         }
@@ -197,7 +206,7 @@ export async function POST(req: NextRequest) {
     });
     if (!updatedCart) return apiError("Carrinho não encontrado.", 404);
 
-    return apiSuccess(serializeCart(updatedCart));
+    return GET(req);
   } catch (error: unknown) {
     if (error instanceof z.ZodError) return apiError(error.issues[0].message, 422);
     if (error instanceof CartMutationError) return apiError(error.message, error.status);

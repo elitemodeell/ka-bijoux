@@ -1,3 +1,8 @@
+import { adultPageAllowed, requireAdultPage } from "@/lib/adult-page-access";
+import { approvedAdultProduct } from "@/lib/adult-access";
+import { adultWebProductWhere } from "@/lib/adult-storefront";
+import { isRestrictedProduct } from "@/lib/adult-policy";
+import { privateAdultMedia } from "@/lib/adult-media";
 import type { Metadata } from "next";
 import { isOfficialCatalogPhoto, officialDatabaseGallery } from "@/lib/catalog-photo";
 import { catalogGalleryForPurchase, catalogPurchaseBlocked } from "@/lib/catalog-purchase-mode";
@@ -27,7 +32,7 @@ import {
 } from "@/lib/bling-catalog";
 import { getProductCatalogLine, matchesCatalogLine } from "@/lib/product-line";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 const DETAIL_DB_TIMEOUT_MS = 5000;
 
@@ -57,6 +62,7 @@ type DbProduct = {
   sku: string | null;
   brand: string | null;
   ean: string | null;
+  contentClassification?: string;
   description: string | null;
   benefits: string | null;
   howToUse: string | null;
@@ -79,8 +85,8 @@ type DbProduct = {
   blingId: string | null;
   categoryId: string;
   subcategoryId: string | null;
-  category: { name: string; slug: string } | null;
-  subcategory: { name: string; slug: string } | null;
+  category: { name: string; slug: string; contentClassification?: string } | null;
+  subcategory: { name: string; slug: string; contentClassification?: string } | null;
   images: { url: string; alt: string | null; order: number }[];
   variations: {
     id: string;
@@ -165,6 +171,7 @@ async function fetchDbProduct(lookup: ProductLookup): Promise<DbProduct | null> 
       sku: product.sku,
       brand: product.brand,
       ean: product.ean,
+      contentClassification: product.contentClassification,
       description: product.description,
       benefits: product.benefits,
       howToUse: product.howToUse,
@@ -188,7 +195,7 @@ async function fetchDbProduct(lookup: ProductLookup): Promise<DbProduct | null> 
       categoryId: product.categoryId,
       subcategoryId: product.subcategoryId,
       category: product.category
-        ? { name: product.category.name, slug: product.category.slug }
+        ? { name: product.category.name, slug: product.category.slug, contentClassification: product.category.contentClassification }
         : null,
       subcategory: product.subcategory
         ? { name: product.subcategory.name, slug: product.subcategory.slug }
@@ -284,6 +291,9 @@ function normalizeProductText(value: string) {
 export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const params = await props.params;
   const { dbProduct, blingProduct, staticProduct } = await getCanonicalProduct(params.slug);
+  if (staticProduct || (dbProduct && isRestrictedProduct(dbProduct)) || (blingProduct && isRestrictedProduct(blingProduct))) {
+    if (!await adultPageAllowed() || !await approvedAdultProduct(dbProduct?.id)) return { title: "Área com acesso restrito", robots: { index: false, follow: false } };
+  }
 
   const name = dbProduct?.name ?? staticProduct?.name ?? blingProduct?.name ?? "Produto";
   const rawDescription =
@@ -315,10 +325,14 @@ export default async function ProdutoPage(props: PageProps) {
   const params = await props.params;
   const { dbProduct, blingProduct, staticProduct, canonicalSlug } = await getCanonicalProduct(params.slug);
   if (!dbProduct) notFound();
+  if (isRestrictedProduct(dbProduct)) {
+    await requireAdultPage();
+    if (!await approvedAdultProduct(dbProduct.id)) notFound();
+  }
   if (params.slug !== canonicalSlug) redirect(`/produto/${canonicalSlug}`);
 
   if (dbProduct) {
-    const isAdultProduct = dbProduct.category?.slug === "sex-shop";
+    const isAdultProduct = isRestrictedProduct(dbProduct);
     const purchaseReviewRequired = catalogPurchaseBlocked(dbProduct.purchaseMode, dbProduct.variations.length);
     const rawDbImages = officialDatabaseGallery(dbProduct.images.map((image) => image.url), dbProduct.id, dbProduct.sku);
     const visibleImages = isAdultProduct ? rawDbImages : rawDbImages.filter((url) => !isAdultImageUrl(url));
@@ -349,6 +363,7 @@ export default async function ProdutoPage(props: PageProps) {
     const relatedDbProducts = await prisma.product.findMany({
       where: {
         active: true,
+        ...(isAdultProduct ? { AND: [adultWebProductWhere()] } : {}),
         id: { not: dbProduct.id },
         OR: dbProduct.subcategoryId
           ? [{ subcategoryId: dbProduct.subcategoryId }, { categoryId: dbProduct.categoryId }]
@@ -388,6 +403,7 @@ export default async function ProdutoPage(props: PageProps) {
     });
     const relatedProducts = dedupeProductCards(
       relatedDbProducts
+        .filter(product => isAdultProduct || !isRestrictedProduct(product))
         .map(mapRelatedDbProduct)
         .filter((product): product is ProductCardProduct => Boolean(product))
         .flatMap((product) => {
@@ -477,7 +493,7 @@ export default async function ProdutoPage(props: PageProps) {
 
     return (
       <ProductDetailPage
-        product={adaptedProduct}
+        product={isAdultProduct ? await privateAdultMedia(adaptedProduct) : adaptedProduct}
         subcategoryName={subcategoryName}
         subcategoryPathSlug={subcategoryPathSlug}
       />
@@ -569,7 +585,7 @@ function mapRelatedDbProduct(product: RelatedDbProduct): ProductCardProduct | nu
   const promotionalPrice = product.promotionalPrice
       ? Number(product.promotionalPrice)
       : null;
-  const category = product.category ? { name: product.category.name, slug: product.category.slug } : null;
+  const category = product.category ? { name: product.category.name, slug: product.category.slug, contentClassification: product.category.contentClassification } : null;
   const subcategory = product.subcategory
     ? { name: product.subcategory.name, slug: product.subcategory.slug }
     : null;

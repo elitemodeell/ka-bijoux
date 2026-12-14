@@ -1,0 +1,17 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{spawnSync}=require('node:child_process');
+const {assertOfficialBaseline,digest}=require('./deploy-storefront-official.cjs'),{prepare}=require('./prepare-storefront-source.cjs');
+const {PROJECT,TEAM}=require('./current-vercel-readonly.cjs');
+const root=path.resolve(__dirname,'../..'),out=path.join(root,'artifacts/home-adult-shortcut');
+async function main(){
+ const candidate=JSON.parse(fs.readFileSync(path.join(out,'storefront-official-deployment.json'))),checks=JSON.parse(fs.readFileSync(path.join(out,'storefront-candidate-checks.json'))),tests=JSON.parse(fs.readFileSync(path.join(out,'storefront-completion-tests.json')));
+ assert.equal(candidate.project,PROJECT);assert.equal(candidate.team,TEAM);assert.equal(checks.deployment,candidate.id);assert.equal(checks.manifestSha256,candidate.manifestSha256);assert.equal(checks.passed,true);assert(checks.tests.length>=15&&checks.tests.every(row=>row.passed));assert.equal(tests.numFailedTests,0);assert(tests.numPassedTests>=1175);assert(Date.now()-Date.parse(checks.at)<3600000,'Candidate checks expired');
+ const {report}=prepare();assert.equal(digest(JSON.stringify(report.sourceFiles)),candidate.manifestSha256,'Candidate source changed');
+ const remote=await assertOfficialBaseline(candidate.baseline),deployment=await remote.get(`/v13/deployments/${candidate.id}`);assert.equal(deployment.projectId,PROJECT);assert.equal(deployment.readyState,'READY');assert.equal(deployment.meta.kaSourcePlanSha256,candidate.manifestSha256);
+ if(!process.argv.includes('--promote')){console.log(JSON.stringify({readyToPromote:true,id:candidate.id}));return;}
+ const cli=path.join(process.env.APPDATA,'npm/node_modules/vercel/dist/vc.js'),promotion=spawnSync(process.execPath,[cli,'promote',candidate.id,'--scope',TEAM,'--timeout','3m'],{cwd:root,windowsHide:true,encoding:'utf8',maxBuffer:1024*1024,timeout:200000});
+ if(promotion.status!==0)throw Error('Official Vercel promotion failed; output suppressed. Inspect the existing project before retry.');
+ const alias=await remote.get('/v4/aliases/kabijoux.com.br');assert.equal(alias.deploymentId,candidate.id,'Production alias not confirmed');
+ const receipt={at:new Date().toISOString(),project:PROJECT,team:TEAM,deployment:candidate.id,previousDeployment:candidate.baseline,manifestSha256:candidate.manifestSha256,url:'https://kabijoux.com.br',storefront:'https://kabijoux.com.br/categoria/sex-shop',candidateChecksPassed:true,testsPassed:tests.numPassedTests,adultFlagsChanged:false,environmentChanged:false,projectLinksChanged:false,published:true};
+ fs.writeFileSync(path.join(out,'storefront-production-promotion.json'),JSON.stringify(receipt,null,2));fs.writeFileSync(path.join(out,'storefront-production-source-plan.json'),JSON.stringify({...report,published:true,publishedDeployment:candidate.id,loginPerformed:true},null,2));console.log(JSON.stringify(receipt));
+}
+main().catch(error=>{console.error(error.message);process.exitCode=2});

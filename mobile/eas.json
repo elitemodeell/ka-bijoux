@@ -72,7 +72,7 @@
         "EXPO_PUBLIC_SITE_URL": "https://kabijoux.com.br",
         "EXPO_PUBLIC_SUPABASE_URL": "https://sxohqngzypmxtmuulfoa.supabase.co",
         "KA_IOS_HOMOLOGATION_VERSION": "1.1.4",
-          "KA_IOS_HOMOLOGATION_BUILD_NUMBER": "54"
+        "KA_IOS_HOMOLOGATION_BUILD_NUMBER": "55"
       }
     }
   },

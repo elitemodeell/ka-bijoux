@@ -1,3 +1,7 @@
+import { canReadAdult, adultDenied, generalCatalogWhere, privateResponse } from "@/lib/adult-access";
+import { isRestrictedProduct } from "@/lib/adult-policy";
+import { adultWebProductWhere } from "@/lib/adult-storefront";
+import { privateAdultMedia } from "@/lib/adult-media";
 import { NextRequest } from "next/server";
 import { isKaCatalogAsset, isOfficialCatalogPhoto, visibleCatalogPhotos } from "@/lib/catalog-photo";
 import { Prisma, ProductEnrichmentStatus, ProductImportSource, ProductPublicationStatus } from "@prisma/client";
@@ -44,7 +48,8 @@ const productListSelect = {
   sku: true,
   blingId: true,
   ean: true,
-  category: { select: { name: true, slug: true } },
+  contentClassification: true,
+  category: { select: { name: true, slug: true, contentClassification: true } },
   subcategory: { select: { name: true, slug: true } },
   images: {
     where: visibleCatalogPhotos,
@@ -92,7 +97,10 @@ export async function GET(req: NextRequest) {
       return apiSuccess({ products: [], total: 0, page, pageSize, totalPages: 0, hasMoreCandidates: false });
     }
     const catalogLine = getRequestedCatalogLine(searchParams, category, subcategory);
-    const where: Prisma.ProductWhereInput = { active: true };
+    const adultAllowed = await canReadAdult(req);
+    if (catalogLine === "adult" && !adultAllowed) return adultDenied();
+    const where: Prisma.ProductWhereInput = { active: true, ...(!adultAllowed ? generalCatalogWhere() : {}) };
+    if (adultAllowed) where.AND = [{ OR: [generalCatalogWhere(), adultWebProductWhere()] }];
     if (category) where.category = { slug: category };
     if (subcategory) where.subcategory = { slug: subcategory };
     if (featured) where.featured = true;
@@ -142,6 +150,7 @@ export async function GET(req: NextRequest) {
     })(), DB_QUERY_TIMEOUT_MS);
 
     const dbProducts = candidates
+      .filter((product) => adultAllowed || !isRestrictedProduct(product))
       .map((product) => mapDbProductToCard(product))
       .filter((product): product is ProductCardProduct => Boolean(product))
       .filter((product) => !withImage || Boolean(product.image))
@@ -158,14 +167,14 @@ export async function GET(req: NextRequest) {
     const metrics = await catalogCardMetrics(products.map((product) => product.id));
 
     const response = apiSuccess({
-      products: products.map((product) => ({ ...product, description: null, cardMetrics: metrics.get(product.id) })),
+      products: await Promise.all(products.map(async (product) => { const card = { ...product, description: null, cardMetrics: metrics.get(product.id) }; return isRestrictedProduct(product) ? privateAdultMedia(card) : card; })),
       total,
       page,
       pageSize,
       totalPages: Math.ceil(total / pageSize),
       hasMoreCandidates: suggestionsOnly && candidates.length >= 100,
     });
-    response.headers.set("Cache-Control", "public, s-maxage=30, stale-while-revalidate=120");
+    privateResponse(response);
     return response;
   } catch {
     return apiError("Erro ao buscar produtos.", 500);
@@ -181,7 +190,7 @@ function mapDbProductToCard(product: Prisma.ProductGetPayload<{ select: typeof p
     name: product.name,
   });
 
-  const isAdultCategory = product.category?.slug === "sex-shop";
+  const isAdultCategory = isRestrictedProduct(product);
   const rawDbImages = product.images
     .filter(({ url }) => isOfficialCatalogPhoto(url, product.id, product.sku))
     .map((image) => ({ url: image.url, alt: image.alt ?? product.name }));
@@ -196,7 +205,7 @@ function mapDbProductToCard(product: Prisma.ProductGetPayload<{ select: typeof p
   const subcategory = product.subcategory
     ? { name: product.subcategory.name, slug: product.subcategory.slug }
     : null;
-  const catalogLine = getProductCatalogLine({
+  const catalogLine = isAdultCategory ? "adult" : getProductCatalogLine({
     name: product.name,
     categorySlug: category?.slug,
     categoryName: category?.name,

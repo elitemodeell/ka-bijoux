@@ -1,3 +1,4 @@
+import { assertAdultPurchase } from "@/lib/adult-access";
 import {
   OrderStatus,
   PaymentMethod,
@@ -44,7 +45,7 @@ export interface CheckoutInput {
 }
 
 export interface CheckoutExecutionOptions {
-  distribution: "WEB_FULL" | "GOOGLE_PLAY";
+  distribution: "WEB_FULL" | "GOOGLE_PLAY" | "APP_STORE";
 }
 
 export interface CheckoutPaymentResult {
@@ -133,6 +134,9 @@ const orderInclude = Prisma.validator<Prisma.OrderInclude>()({
       product: {
         select: {
           images: { where: visibleCatalogPhotos, take: 1, orderBy: [{ order: "asc" }, { id: "asc" }] },
+          name: true,
+          appStoreStatus: true,
+          subcategory: true,
           active: true,
           distributionChannels: true,
           playStoreStatus: true,
@@ -140,6 +144,8 @@ const orderInclude = Prisma.validator<Prisma.OrderInclude>()({
           policyReviewStatus: true,
           category: {
             select: {
+              slug: true,
+              appStoreStatus: true,
               active: true,
               distributionChannels: true,
               playStoreStatus: true,
@@ -215,7 +221,7 @@ async function getContext(
       },
     }),
     input.directSelection
-      ? readDirectSelection(db, input.directSelection).then((item) => ({ id: null, items: [item] }))
+      ? readDirectSelection(db, input.directSelection, options.distribution).then((item) => ({ id: null, items: [item] }))
       : db.cart.findUnique({
       where: { customerId },
       include: {
@@ -225,6 +231,7 @@ async function getContext(
               include: {
                 images: { where: visibleCatalogPhotos, orderBy: [{ order: "asc" }, { id: "asc" }] },
                 category: true,
+                subcategory: true,
                 _count: { select: { variations: { where: { active: true } } } },
               },
             },
@@ -277,7 +284,7 @@ async function getContext(
   if (couponCode && !coupon) {
     throw new CheckoutError("Cupom inválido ou expirado.", 422, "INVALID_COUPON");
   }
-  if (options.distribution === "GOOGLE_PLAY") {
+  if (options.distribution !== "WEB_FULL") {
     const hasUnavailableItem = cart.items.some(
       (item) =>
         !isGooglePlayEligibleRecord(item.product) ||
@@ -299,6 +306,7 @@ async function getContext(
     }
   }
 
+  await assertAdultPurchase(customerId, cart.items.map(item => item.product));
   return { customer, cart, settings, address, coupon };
 }
 
@@ -1245,6 +1253,16 @@ async function findExisting(idempotencyKey: string) {
   });
 }
 
+async function authorizeOrderItems(customerId: string, items: CheckoutOrder["items"]) {
+  const products = await Promise.all(items.map(async item => {
+    // Never interpret a missing relation/projection as an unrestricted product.
+    const product = item.product ?? await prisma.product.findFirst({ where: { id: item.productId }, include: { category: true, subcategory: true } });
+    if (!product) throw new CheckoutError("Um item exige revisão antes de pagar.", 403, "CATALOG_ITEM_UNAVAILABLE");
+    return { ...product, id: item.productId, name: item.productName || product.name };
+  }));
+  await assertAdultPurchase(customerId, products);
+}
+
 export async function createOrResumeCheckout(
   customerId: string,
   input: CheckoutInput,
@@ -1300,7 +1318,7 @@ export async function createOrResumeCheckout(
   if (existing) {
     assertIdempotentMatch(existing, customerId, input);
     if (
-      options.distribution === "GOOGLE_PLAY" &&
+      options.distribution !== "WEB_FULL" &&
       existing.items.some(
         (item) =>
           !isGooglePlayEligibleRecord(item.product) ||
@@ -1313,6 +1331,7 @@ export async function createOrResumeCheckout(
         "CATALOG_ITEM_UNAVAILABLE"
       );
     }
+    await authorizeOrderItems(customerId, existing.items);
     return ensurePayment(existing, paymentService);
   }
 
@@ -1536,5 +1555,6 @@ export async function createOrResumeCheckout(
     }
   }
 
+  await authorizeOrderItems(customerId, created.items);
   return ensurePayment(created, paymentService);
 }
