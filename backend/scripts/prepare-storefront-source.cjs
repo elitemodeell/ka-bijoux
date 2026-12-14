@@ -21,11 +21,20 @@ function prepare(){
  assert.equal(release.id,'dpl_5CecQVGjPQeVzX7kHRAWZ4mPrQCV');assert.equal(prior.baseline,base.deployment);assert.equal(release.baseline,base.deployment);
  const expected=new Map(base.files.map(f=>[f.path,f.sha256]));
  for(const row of [...prior.preservedFromProduction,...prior.overlay])expected.set(row.path,row.sha256);
+ let currentRelease=release.id;
+ const promotionFile=path.join(out,'storefront-production-promotion.json'),publishedFile=path.join(out,'storefront-published-source.json');
+ if(fs.existsSync(promotionFile)){
+  const promotion=read('storefront-production-promotion.json');assert.equal(promotion.project,link.projectId);assert.equal(promotion.published,true);assert.equal(promotion.candidateChecksPassed,true);assert.equal(promotion.environmentChanged,false);assert.equal(promotion.adultFlagsChanged,false);
+  let published=fs.existsSync(publishedFile)?read('storefront-published-source.json'):read('storefront-production-source-plan.json');
+  assert.equal(published.published,true);assert.equal(published.publishedDeployment,promotion.deployment);assert.equal(sha(JSON.stringify(published.sourceFiles)),promotion.manifestSha256);
+  if(!fs.existsSync(publishedFile))fs.writeFileSync(publishedFile,JSON.stringify(published,null,2));
+  expected.clear();for(const row of published.sourceFiles)expected.set(row.path,row.sha256);currentRelease=promotion.deployment;
+ }
  const originals=read('didit-production-preserved-files.json'),preserved=new Map(originals.files.map(f=>[f.path,f]));
  const allowed=new Set(overlay),files=new Map();
  for(const [name,digest]of expected){const original=preserved.get(name),bytes=original?Buffer.from(original.data,'base64'):fs.readFileSync(path.join(root,name));if(!allowed.has(name))assert.equal(sha(bytes),digest,'Unrelated source difference: '+name);files.set(name,bytes);}
  for(const name of overlay){assert(/^backend\/(?:app|components|lib)\//.test(name)&&/\.tsx?$/.test(name));files.set(name,fs.readFileSync(path.join(root,name)));}
- const report={at:new Date().toISOString(),preparedOffline:true,published:false,loginPerformed:false,credentialsChanged:false,projectId:link.projectId,orgId:link.orgId,projectName:link.projectName,teamSlug:'elite-modell-s-projects',expectedLiveBaseline:release.id,requiresLiveAliasAndAccountRecheck:true,requiresProductionFlagsReadback:true,adultFlagsChanged:false,supabaseLinkChanged:false,projectCopyCreated:false,unrelatedChangesIncluded:false,existingPublishedSources:expected.size,candidateFiles:files.size,overlay:overlay.map(name=>({path:name,previousSha256:expected.get(name)??null,sha256:sha(files.get(name))})),preservedOriginalSourceFiles:[...preserved.keys()],sourceFiles:[...files].map(([name,bytes])=>({path:name,sha256:sha(bytes),bytes:bytes.length}))};
+ const report={at:new Date().toISOString(),preparedOffline:true,published:false,loginPerformed:false,credentialsChanged:false,projectId:link.projectId,orgId:link.orgId,projectName:link.projectName,teamSlug:'elite-modell-s-projects',expectedLiveBaseline:currentRelease,diditBaseline:release.id,requiresLiveAliasAndAccountRecheck:true,requiresProductionFlagsReadback:true,adultFlagsChanged:false,supabaseLinkChanged:false,projectCopyCreated:false,unrelatedChangesIncluded:false,existingPublishedSources:expected.size,candidateFiles:files.size,overlay:overlay.map(name=>({path:name,previousSha256:expected.get(name)??null,sha256:sha(files.get(name))})),preservedOriginalSourceFiles:[...preserved.keys()],sourceFiles:[...files].map(([name,bytes])=>({path:name,sha256:sha(bytes),bytes:bytes.length}))};
  fs.writeFileSync(path.join(out,'storefront-production-source-plan.json'),JSON.stringify(report,null,2));return{files,report};
 }
 if(require.main===module)try{const {report:r}=prepare();console.log(JSON.stringify({preparedOffline:r.preparedOffline,published:r.published,existingSources:r.existingPublishedSources,candidateFiles:r.candidateFiles,reviewedOverlay:r.overlay.length,project:r.projectName,loginPerformed:false,projectCopyCreated:false}));}catch(e){console.error(e.message);process.exitCode=2}

@@ -6,7 +6,7 @@ async function main(){
   assert.equal(remote.project.id,PROJECT);
   const storefrontFile=path.join(output,'storefront-production-promotion.json');
   const storefront=fs.existsSync(storefrontFile)?JSON.parse(fs.readFileSync(storefrontFile)):null;
-  const verifiedStorefront=storefront?.published===true&&storefront.project===PROJECT&&storefront.previousDeployment===release.id&&storefront.candidateChecksPassed===true&&storefront.environmentChanged===false&&storefront.adultFlagsChanged===false;
+  const verifiedStorefront=storefront?.published===true&&storefront.project===PROJECT&&(storefront.previousDeployment===release.id||storefront.diditBaseline===release.id)&&storefront.candidateChecksPassed===true&&storefront.environmentChanged===false&&storefront.adultFlagsChanged===false;
   assert.equal(remote.alias.deploymentId,verifiedStorefront?storefront.deployment:release.id);
   const env=parseEnv(fs.readFileSync(path.join(root,'backend/.env.didit.local'),'utf8'));
   for(const key of ['DIDIT_API_KEY','DIDIT_WEBHOOK_SECRET','DIDIT_APPLICATION_ID','DIDIT_WORKFLOW_ID'])assert.equal(remote.environment[key],env[key]);

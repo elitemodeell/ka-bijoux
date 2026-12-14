@@ -9,7 +9,7 @@ function loadEligibility(){
  return require('../lib/catalog-storefront-eligibility.ts');
 }
 async function main(){
- const snapshot=JSON.parse(fs.readFileSync(path.join(out,'adult-storefront-audit.json'))),erp=JSON.parse(fs.readFileSync(path.join(out,'adult-bling-live-audit.json')));
+ const snapshot=JSON.parse(fs.readFileSync(path.join(out,'adult-storefront-audit.json'))),currentErp=path.join(out,'active-adult-bling-current.json'),erp=JSON.parse(fs.readFileSync(fs.existsSync(currentErp)?currentErp:path.join(out,'adult-bling-live-audit.json')));
  if(snapshot.databaseProject!=='sxohqngzypmxtmuulfoa'||!erp.accountCatalogueIdentityConfirmed)throw Error('Official catalogue audit identity mismatch');
  const url=new URL(parseEnv(fs.readFileSync(path.join(backend,'.env'),'utf8')).DATABASE_URL);
  if(!(url.hostname==='db.sxohqngzypmxtmuulfoa.supabase.co'||url.hostname.endsWith('.pooler.supabase.com')&&decodeURIComponent(url.username)==='postgres.sxohqngzypmxtmuulfoa'))throw Error('KA database mismatch');

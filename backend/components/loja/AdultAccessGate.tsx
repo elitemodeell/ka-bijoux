@@ -83,7 +83,7 @@ export default function AdultAccessGate() {
     } catch { setError("Não foi possível concluir sua verificação. Tente novamente."); }
     finally { setBusy(false); }
   }
-  return <main className="min-h-screen bg-gradient-to-b from-pink-50 via-white to-white px-4 pb-16 pt-32 md:pt-28">
+  return <main className="min-h-screen bg-gradient-to-b from-pink-50 via-white to-white px-4 pb-16 pt-48 md:pt-28">
     <section className="mx-auto max-w-md rounded-[32px] border border-pink-100 bg-white p-6 shadow-[0_24px_80px_rgba(236,72,153,0.12)] sm:p-8" aria-labelledby="adult-access-title">
       <span className="mb-4 inline-flex rounded-full bg-pink-50 px-3 py-1 text-sm font-bold text-pink-700">18+ · Acesso restrito</span>
       <h1 id="adult-access-title" className="font-playfair text-3xl font-bold text-gray-900">Sex Shop +18</h1>
