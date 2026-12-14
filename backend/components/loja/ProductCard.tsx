@@ -45,9 +45,10 @@ interface Props {
   priority?: boolean;
   badgeSeal?: boolean;
   compact?: boolean;
+  imageAspectRatio?: number;
 }
 
-function ProductCard({ product, priority = false, badgeSeal = false, compact = false }: Props) {
+function ProductCard({ product, priority = false, badgeSeal = false, compact = false, imageAspectRatio }: Props) {
   const [imgError, setImgError] = useState(false);
   const [cartAdded, setCartAdded] = useState(false);
   const normalized = useMemo(() => normalizeProduct(product), [product]);
@@ -101,16 +102,18 @@ function ProductCard({ product, priority = false, badgeSeal = false, compact = f
 
   return (
     <div
+      data-product-id={product.id}
       className={`ka-product-card group flex w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-zinc-200/70 bg-white shadow-[0_2px_8px_rgba(24,24,27,0.04)] transition-shadow duration-150 hover:shadow-md ${compact ? "ka-home-product-card" : ""}`}
     >
       {/* Image area */}
-      <div className="relative w-full overflow-hidden bg-white">
+      <div data-product-image className="relative w-full overflow-hidden bg-white">
         {normalized.slug ? (
           <Link
             href={`/produto/${normalized.slug}`}
             prefetch={false}
             onClick={rememberListingPosition}
             className="block w-full"
+            style={imageAspectRatio ? { aspectRatio: imageAspectRatio } : undefined}
             aria-label={`Ver detalhes de ${displayName}`}
           >
             {image && !imgError ? (
@@ -119,8 +122,8 @@ function ProductCard({ product, priority = false, badgeSeal = false, compact = f
                 alt={displayName}
                 productName={name}
                 sku={normalized.sku}
-                frameClassName="w-full"
-                imageClassName="block h-auto w-full object-contain"
+                frameClassName={imageAspectRatio ? "h-full w-full" : "w-full"}
+                imageClassName={imageAspectRatio ? "block h-full w-full object-contain" : "block h-auto w-full object-contain"}
                 onError={() => setImgError(true)}
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                 priority={priority}
@@ -134,6 +137,7 @@ function ProductCard({ product, priority = false, badgeSeal = false, compact = f
             type="button"
             onClick={openQuickShop}
             className="block w-full"
+            style={imageAspectRatio ? { aspectRatio: imageAspectRatio } : undefined}
             aria-label={`Ver detalhes de ${displayName}`}
           >
             {image && !imgError ? (
@@ -142,8 +146,8 @@ function ProductCard({ product, priority = false, badgeSeal = false, compact = f
                 alt={displayName}
                 productName={name}
                 sku={normalized.sku}
-                frameClassName="w-full"
-                imageClassName="block h-auto w-full object-contain"
+                frameClassName={imageAspectRatio ? "h-full w-full" : "w-full"}
+                imageClassName={imageAspectRatio ? "block h-full w-full object-contain" : "block h-auto w-full object-contain"}
                 onError={() => setImgError(true)}
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                 priority={priority}

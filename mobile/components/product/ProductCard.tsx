@@ -1,5 +1,7 @@
 import { memo, useRef, useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet, Alert, ActivityIndicator, Dimensions, PixelRatio } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, Alert, ActivityIndicator, Dimensions, PixelRatio, Platform } from "react-native";
+import { reviewedProductThumbnail } from "@/lib/product-media-policy";
+import { traceCount } from "@/lib/performance-trace";
 import { thumbnail } from "@/components/home/brand";
 import { useRouter } from "expo-router";
 import { Colors, BorderRadius, FontSizes, Shadows } from "@/constants/theme";
@@ -46,6 +48,7 @@ interface ProductCardProps {
   onFavoriteToggle?: (productId: string) => void;
   imageAspectRatio?: number;
   preserveEntireImage?: boolean;
+  performanceScope?: string;
 }
 
 const currencyFormatter = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -72,7 +75,9 @@ function ProductCardComponent({
   isFavorite = false,
   onFavoriteToggle,
   imageAspectRatio: imageAspectRatioOverride,
+  performanceScope,
 }: ProductCardProps) {
+  if(performanceScope)traceCount(`${performanceScope}.product_card_renders`);
   const router = useRouter();
   const addItem = useCartStore((state) => state.addItem);
   const actionLock = useRef(false);
@@ -92,10 +97,9 @@ function ProductCardComponent({
   const imageAspectRatio = mainImageUrl
     ? measuredImage?.url === mainImageUrl ? measuredImage.ratio : productImageAspectRatios.get(mainImageUrl) ?? 1
     : 1;
-  // Use the staggered frame only while dimensions are unknown. Once loaded, the
-  // photograph defines its own height: no crop and no artificial white bands.
-  const knownRatio = mainImageUrl ? measuredImage?.url === mainImageUrl || productImageAspectRatios.has(mainImageUrl) : false;
-  const presentationAspectRatio = knownRatio ? imageAspectRatio : imageAspectRatioOverride ?? imageAspectRatio;
+  // Restore dacb3fc's tall/medium/compact frames after the photo loads too.
+  // Keep the current commercial information and contain the complete photo.
+  const presentationAspectRatio = imageAspectRatioOverride ?? imageAspectRatio;
   function updateImageDimensions(width: number, height: number) {
     if (!mainImageUrl || width <= 0 || height <= 0) return;
     const ratio = width / height;
@@ -164,14 +168,16 @@ function ProductCardComponent({
 
   return (
     <TouchableOpacity
+      testID={`product-card-${product.id}`}
       style={[styles.card, compact && styles.compactCard]}
       onPress={openProduct}
       activeOpacity={0.9}
     >
       {/* Imagem */}
-      <View style={[styles.imageContainer, { aspectRatio: presentationAspectRatio }]}>
+      <View testID="product-card-image" style={[styles.imageContainer, { aspectRatio: presentationAspectRatio }]}>
         <ResilientProductImage
-          sources={[mainImageUrl ? thumbnail(mainImageUrl, PRODUCT_THUMBNAIL_WIDTH) : null, mainImageUrl]}
+          sources={Platform.OS==='ios' ? [reviewedProductThumbnail(product.id,mainImageUrl,PRODUCT_THUMBNAIL_WIDTH)] : [mainImageUrl ? thumbnail(mainImageUrl, PRODUCT_THUMBNAIL_WIDTH) : null, mainImageUrl]}
+          performanceScope={performanceScope}
           style={styles.image}
           contentFit="contain"
           accessibilityLabel={`Imagem de ${product.name}`}

@@ -7,6 +7,11 @@ type Props = {
   desktopColumns?: 3 | 4 | 5;
 };
 
+// Same approved cascade rhythm as native commit dacb3fc (01/12).
+export function masonryImageAspectRatio(index: number) {
+  return [0.72, 0.98, 1.22, 0.92, 1.12, 0.76][index % 6];
+}
+
 /** Native CSS multi-column flow provides true independent masonry columns without JS positioning. */
 export default function MasonryProductGrid({
   children,

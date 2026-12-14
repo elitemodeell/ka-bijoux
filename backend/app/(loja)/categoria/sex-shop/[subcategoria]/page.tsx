@@ -1,3 +1,7 @@
+export const dynamic = "force-dynamic";
+import { requireVerifiedAdultPage } from "@/lib/adult-page-access";
+import { adultReleaseEnabled } from "@/lib/adult-policy";
+import AdultStorefrontUnavailable from "@/components/loja/AdultStorefrontUnavailable";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,10 +12,7 @@ export async function generateMetadata(props: { params: Promise<{ subcategoria: 
   const params = await props.params;
   const sub = getSubcategoryByPath("sex-shop", params.subcategoria);
   if (!sub) return { title: "Linha Adulto — KA Bijoux" };
-  return {
-    title: `${sub.name} — Linha Adulto | KA Bijoux`,
-    description: sub.description,
-  };
+  return { title: "Área com acesso restrito", robots: { index: false, follow: false } };
 }
 
 export default async function SexShopSubcategoriaPage(
@@ -20,10 +21,12 @@ export default async function SexShopSubcategoriaPage(
     searchParams?: Promise<Record<string, string | string[] | undefined>>;
   }
 ) {
+  await requireVerifiedAdultPage();
   const searchParams = await props.searchParams;
   const params = await props.params;
   const sub = getSubcategoryByPath("sex-shop", params.subcategoria);
   if (!sub) notFound();
+  if (!adultReleaseEnabled()) return <AdultStorefrontUnavailable categoryName={sub.name} />;
 
   return (
     <div className="bg-[#0d0d0d] min-h-screen">

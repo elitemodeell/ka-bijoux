@@ -6,7 +6,11 @@ const {PrismaClient}=require('@prisma/client');
 const root=path.resolve(__dirname,'../..'),output=path.join(root,'artifacts/home-adult-shortcut');
 let stage='configuration';
 async function main(){
-  const remote=await readCurrentVercel();
+  const localCredentials = process.argv.includes("--local-credentials");
+  const remote = localCredentials
+    ? { environment: parseEnv(fs.readFileSync(path.join(root,"backend/.env.didit.local"),"utf8")) }
+    : await readCurrentVercel();
+  if (localCredentials && (remote.environment.DIDIT_APPLICATION_ID !== "ce89e5bd-d8a8-4689-a14f-6270c24abfbf" || remote.environment.AGE_PUBLIC_ORIGIN !== "https://kabijoux.com.br")) throw Error("Official Live credential identity mismatch");
   // Vercel deliberately does not export sensitive variables. Reuse only the
   // existing official backend credential, and validate its project before SQL.
   const local=parseEnv(fs.readFileSync(path.join(root,'backend/.env'),'utf8'));
@@ -40,7 +44,7 @@ async function main(){
         }))webhooks++;
       }
     }
-    const report={at:new Date().toISOString(),readOnly:true,organization:'KA Bijoux',application:process.env.DIDIT_APPLICATION_ID,environment:'live',states:Object.fromEntries(grouped.map(x=>[x.status,x._count._all])),freshDocumentaryProofsValidated:verified,realDocumentaryChallengeCompleted:verified>0,liveWebhookConfirmed:webhooks>0,adultCatalogueEnabled:remote.environment.ADULT_CATALOG_ENABLED==='true',privateMediaReady:remote.environment.ADULT_MEDIA_PRIVATE_READY==='true',personalDataStoredInReport:false};
+    const report={at:new Date().toISOString(),readOnly:true,organization:'KA Bijoux',application:process.env.DIDIT_APPLICATION_ID,environment:'live',configurationSource:localCredentials?'existing-official-local-backend-credentials':'official-vercel-environment',states:Object.fromEntries(grouped.map(x=>[x.status,x._count._all])),freshDocumentaryProofsValidated:verified,realDocumentaryChallengeCompleted:verified>0,liveWebhookConfirmed:webhooks>0,adultCatalogueEnabled:localCredentials?null:remote.environment.ADULT_CATALOG_ENABLED==='true',privateMediaReady:localCredentials?null:remote.environment.ADULT_MEDIA_PRIVATE_READY==='true',personalDataStoredInReport:false};
     fs.writeFileSync(path.join(output,'didit-live-proof-audit.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
   }finally{await db.$disconnect();}
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Stack, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -18,8 +18,17 @@ export default function AdultAccessInformation() {
   const display = status ?? normalizeServerAgeStatus(owner ? { authenticated: true } : null);
   const copy = ageStatusCopy(display);
   const action = agePrimaryAction(display, failed);
+  useEffect(() => {
+    if (owner && !loading && !failed && status?.authenticated && status.state === "VERIFIED") router.replace("/sex-shop");
+  }, [owner, loading, failed, status, router]);
+  useEffect(() => {
+    if (loading || failed || status?.state !== "PENDING") return;
+    const timer = setTimeout(() => { void check(); }, 5000);
+    return () => clearTimeout(timer);
+  }, [loading, failed, status, check]);
   function continueFlow() {
     if (action.kind === "login") router.push(authEntryRoute("/(auth)/entrada", "/acesso-18"));
+    else if (status?.state === "VERIFIED") router.replace("/sex-shop");
     else if (action.kind === "store") router.replace("/(tabs)");
     else void check(true);
   }
@@ -34,7 +43,7 @@ export default function AdultAccessInformation() {
         <Text style={styles.subtitle}>Um espaço exclusivo para maiores de 18 anos.</Text>
       </LinearGradient>
       <View style={styles.card}>
-        <Text style={styles.heading}>{copy.title}</Text>
+        <Text style={styles.heading}>{loading ? "Consultando seu acesso…" : copy.title}</Text>
         <Text style={styles.paragraph}>{copy.message}</Text>
         {!owner && <Text style={styles.hint}>Entre ou crie sua conta para continuar.</Text>}
         {loading && <View style={styles.loading}><ActivityIndicator color={Colors.primaryDark} /><Text style={styles.hint}>Consultando sua verificação…</Text></View>}

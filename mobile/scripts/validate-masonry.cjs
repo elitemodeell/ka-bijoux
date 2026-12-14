@@ -16,7 +16,8 @@ const android = read("android/gradle.properties");
 const packageJson = JSON.parse(read("package.json"));
 const appConfig = JSON.parse(read("app.json")).expo;
 
-assert.equal(packageJson.dependencies["@shopify/flash-list"], "2.3.3");
+const bundledNativeModules = JSON.parse(fs.readFileSync(path.join(path.dirname(require.resolve("expo/package.json")), "bundledNativeModules.json"), "utf8"));
+assert.equal(packageJson.dependencies["@shopify/flash-list"], bundledNativeModules["@shopify/flash-list"], "FlashList must match the installed Expo SDK's supported version");
 for (const [name, source] of [["products", productListing], ["search", search], ["favorites", favorites]]) {
   assert.match(source, /<FlashList[\s\S]*?masonry[\s\S]*?numColumns=\{2\}/, `${name} must use a virtualized two-column masonry list`);
   assert.match(source, /optimizeItemArrangement(?:\s|\/>)/, `${name} must balance measured card heights across both columns`);
@@ -32,7 +33,7 @@ assert.match(productCard, /contentFit="contain"/, "All cards must preserve the c
 assert.match(productCard, /onImageDimensions=\{updateImageDimensions\}/, "Photo dimensions must determine the card's natural ratio");
 assert.match(productCard, /testID="product-card-payment-row"[\s\S]*?<PixMark[\s\S]*?styles\.floatingCart/, "Price, Pix symbol and cart must share one row");
 assert.doesNotMatch(productCard, /floatingCart: \{ position: "absolute"/, "Cart must not overlay product artwork");
-assert.match(productCard, /knownRatio \? imageAspectRatio/, "Loaded photos must define their natural height without white bands");
+assert.match(productCard, /presentationAspectRatio = imageAspectRatioOverride \?\? imageAspectRatio/, "Approved cascade frames must remain staggered after photos load");
 assert.match(productCard, /cents: \{ fontSize: 14/, "Prices must have smaller cents");
 assert.match(productCard, /color: "#171717"/, "Prices and titles must be black");
 assert.ok(!productCard.includes("addButtonText") && !productCard.includes("Comprar agora"), "Product cards must not show the wide buy CTA");

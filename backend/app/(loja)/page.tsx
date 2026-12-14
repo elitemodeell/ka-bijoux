@@ -6,7 +6,7 @@ import { unstable_cache } from "next/cache";
 import { connection } from "next/server";
 import AnnouncementBar from "@/components/loja/AnnouncementBar";
 import ProductCard from "@/components/loja/ProductCard";
-import MasonryProductGrid from "@/components/loja/MasonryProductGrid";
+import MasonryProductGrid, { masonryImageAspectRatio } from "@/components/loja/MasonryProductGrid";
 import MarketplaceCampaignCard from "@/components/loja/MarketplaceCampaignCard";
 import AnimatedSection from "@/components/loja/AnimatedSection";
 import KABijouxStories from "@/components/loja/KABijouxStories";
@@ -135,7 +135,7 @@ function SectionGrid({
       <MasonryProductGrid desktopColumns={5}>
         {products.map((product, i) => (
           <Fragment key={`${keyPrefix}-${product.id}`}>
-            <ProductCard product={{ ...product, badge: showProductBadge ? product.badge : null }} revealDelay={i * revealStep} badgeSeal={badgeSeal} compact={compact} />
+            <ProductCard product={{ ...product, badge: showProductBadge ? product.badge : null }} imageAspectRatio={masonryImageAspectRatio(i)} revealDelay={i * revealStep} badgeSeal={badgeSeal} compact={compact} />
             {campaign && i === 3 ? <MarketplaceCampaignCard {...campaign} /> : null}
           </Fragment>
         ))}

@@ -1,10 +1,14 @@
+import { isRestrictedProduct } from "@/lib/adult-policy";
+import { requireAdultPage } from "@/lib/adult-page-access";
+import { privateAdultMedia } from "@/lib/adult-media";
 import Link from "next/link";
 import { christmasCatalogWhere } from '@/lib/christmas-catalog';
 import Image from "next/image";
 import { Prisma } from "@prisma/client";
 import ListingScrollRestorer from "@/components/loja/ListingScrollRestorer";
 import ProductCard from "@/components/loja/ProductCard";
-import MasonryProductGrid from "@/components/loja/MasonryProductGrid";
+import MasonryProductGrid, { masonryImageAspectRatio } from "@/components/loja/MasonryProductGrid";
+import { adultWebProductWhere } from "@/lib/adult-storefront";
 import { prisma } from "@/lib/prisma";
 import { catalogSearchAlternatives } from "@/lib/catalog-search";
 import {
@@ -53,7 +57,8 @@ const productSelect = {
   isNew: true,
   sku: true,
   blingId: true,
-  category: { select: { name: true, slug: true } },
+  contentClassification: true,
+  category: { select: { name: true, slug: true, contentClassification: true } },
   subcategory: { select: { name: true, slug: true } },
   images: {
     orderBy: { order: "asc" as const },
@@ -154,7 +159,8 @@ export default async function ProductListingPage({
   const currentCategoryLabel = selectedSubcategory ? `${categoryLabel} / ${selectedSubcategory.name}` : categoryLabel;
   const productListKey = `${categorySlug ?? "todos"}-${subcategorySlug ?? "todas"}-${promo ? "promo" : onlyNew ? "new" : "all"}-${sort}-${query ?? ""}-${requestedPage}`;
 
-  const listing = await getLiveProducts({
+  if (catalogLine === "adult") await requireAdultPage();
+  const rawListing = await getLiveProducts({
     categorySlug,
     subcategorySlug,
     selectedPrice,
@@ -165,6 +171,7 @@ export default async function ProductListingPage({
     catalogLine,
     page: requestedPage,
   });
+  const listing = catalogLine === "adult" ? await privateAdultMedia(rawListing) : rawListing;
   const { products, total, page, totalPages } = listing;
   const visibleCategories = CATALOG_CATEGORIES.filter((item) =>
     catalogLine === "adult" ? item.adult : !item.adult
@@ -205,6 +212,19 @@ export default async function ProductListingPage({
           ))}
 
         <div className={`${premiumExperience ? "mt-5" : "mt-6"} space-y-5`}>
+          {adultNotice && <form action={basePath} method="get" role="search" aria-label="Buscar na área Sex Shop" className="flex flex-wrap gap-3 rounded-3xl border border-pink-100 bg-white p-4">
+            <label className="min-w-0 flex-1 text-sm font-semibold text-[#59082d]">Buscar produtos
+              <input name="q" defaultValue={query ?? ""} maxLength={120} placeholder="Nome ou código do produto" className="mt-2 min-h-12 w-full rounded-xl border border-pink-200 px-3 font-normal" />
+            </label>
+            <label className="text-sm font-semibold text-[#59082d]">Ordenar por
+              <select name="sort" defaultValue={sort} className="mt-2 block min-h-12 max-w-full rounded-xl border border-pink-200 px-3 font-normal">
+                <option value="createdAt">Mais recentes</option><option value="price_asc">Menor preço</option><option value="price_desc">Maior preço</option><option value="best_sellers">Mais vendidos</option>
+              </select>
+            </label>
+            {promo && <input type="hidden" name="promo" value="true" />}
+            {onlyNew && <input type="hidden" name="new" value="true" />}
+            <button className="min-h-12 self-end rounded-xl bg-[#900b42] px-5 py-3 text-sm font-bold text-white">Buscar</button>
+          </form>}
           {premiumExperience ? (
             <PremiumCategoryFilters
               basePath={basePath}
@@ -325,7 +345,7 @@ export default async function ProductListingPage({
                 desktopColumns={4}
               >
                 {products.map((product, index) => (
-                  <ProductCard key={product.id} product={product} revealDelay={index * 70} priority={index < 3} compact />
+                  <ProductCard key={product.id} product={product} imageAspectRatio={masonryImageAspectRatio(index)} revealDelay={index * 70} priority={index < 3} compact />
                 ))}
               </MasonryProductGrid>
             ) : (
@@ -880,20 +900,13 @@ async function getLiveProducts(params: LiveProductParams & { page: number }) {
       LISTING_DB_TIMEOUT_MS
     );
     const adultListing = params.catalogLine === "adult";
-    const eligibleProducts = candidates
+    const rawEligibleProducts = candidates
+      .filter(product => adultListing || !isRestrictedProduct(product))
       .map((product) => mapDbProductToCard(product))
       .filter((product): product is ProductCardProduct => Boolean(product))
       .filter((product) => Boolean(product.image))
       .filter((product) => matchesCatalogLine(toProductLineSource(product), params.catalogLine))
       .flatMap<ProductCardProduct>((product) => {
-        if (adultListing) return [{
-          ...product,
-          images: product.images?.slice(0, 1),
-          variations: undefined,
-          purchaseReviewRequired: undefined,
-          requiresOptionSelection: undefined,
-          sharedVariationStock: undefined,
-        }];
         const sale = saleReadyProduct(product);
         return sale ? [{
           ...product,
@@ -903,6 +916,9 @@ async function getLiveProducts(params: LiveProductParams & { page: number }) {
           variations: sale.variations,
         } as ProductCardProduct] : [];
       });
+    const eligibleProducts = adultListing
+      ? (await privateAdultMedia(rawEligibleProducts)).filter(product => product.image?.startsWith("/api/adult/media/"))
+      : rawEligibleProducts;
     const total = eligibleProducts.length;
     const totalPages = Math.max(1, Math.ceil(total / LISTING_PAGE_SIZE));
     const page = Math.min(requestedPage, totalPages);
@@ -920,6 +936,7 @@ function buildProductWhere(params: LiveProductParams): Prisma.ProductWhereInput 
     active: true,
     images: { some: {} },
   };
+  if (catalogLine === "adult") where.AND = [adultWebProductWhere()];
 
   if (categorySlug) {
     where.category = { slug: categorySlug };
@@ -941,7 +958,7 @@ function buildProductWhere(params: LiveProductParams): Prisma.ProductWhereInput 
     ];
     if (query.trim().toLowerCase() === 'natal') {
       delete where.OR;
-      where.AND = [christmasCatalogWhere()];
+      where.AND = [...(Array.isArray(where.AND) ? where.AND : where.AND ? [where.AND] : []), christmasCatalogWhere()];
     }
   }
 

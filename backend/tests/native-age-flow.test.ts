@@ -110,22 +110,23 @@ function hookHarness() {
 const payload = (state: string, available = false) => ({ data: { data: { authenticated: true, state, available, allowed: true } } });
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
-function renderScreen(status: assurance.ServerAgeStatus | null, owner: string | null) {
+function renderScreen(status: assurance.ServerAgeStatus | null, owner: string | null, options: { loading?: boolean; failed?: boolean; screen?: string } = {}) {
   const router = { push: vi.fn(), replace: vi.fn() }, check = vi.fn(), openURL = vi.fn();
   const jsx = (type: any, props: any) => ({ type, props });
+  const effects: (() => void | (() => void))[] = [];
   const dependencies: Record<string, any> = {
-    react: { useState: (initial: any) => [initial, vi.fn()] }, "react/jsx-runtime": { jsx, jsxs: jsx },
+    react: { useState: (initial: any) => [initial, vi.fn()], useEffect: (effect: () => void) => effects.push(effect) }, "react/jsx-runtime": { jsx, jsxs: jsx },
     "react-native": { ActivityIndicator: "Spinner", Linking: { openURL }, ScrollView: "Scroll", StyleSheet: { create: (styles: any) => styles }, Text: "Text", TouchableOpacity: "Button", View: "View" },
     "expo-router": { Stack: { Screen: "Screen" }, useRouter: () => router }, "react-native-safe-area-context": { SafeAreaView: "SafeArea" },
-    "@expo/vector-icons/Ionicons": "Icon", "expo-linear-gradient": { LinearGradient: "Gradient" }, "@/hooks/useAgeVerification": { useAgeVerification: () => ({ owner, status, failed: false, loading: false, check }) },
+    "@expo/vector-icons/Ionicons": "Icon", "expo-linear-gradient": { LinearGradient: "Gradient" }, "@/hooks/useAgeVerification": { useAgeVerification: () => ({ owner, status, failed: options.failed ?? false, loading: options.loading ?? false, check }) },
     "@/lib/age-assurance": assurance, "@/lib/auth-return": { authEntryRoute }, "@/lib/legalLinks": { LEGAL_LINKS: { privacy: "https://kabijoux.com.br/privacidade" } }, "@/constants/theme": { Colors: {} },
   };
-  const source = readFileSync(resolve(__dirname, "../../mobile/app/acesso-18.tsx"), "utf8"), mod = { exports: {} as any };
-  runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } }).outputText, { module: mod, exports: mod.exports, require: (name: string) => { if (!(name in dependencies)) throw Error(name); return dependencies[name]; } });
+  const source = readFileSync(resolve(__dirname, `../../mobile/app/${options.screen ?? "acesso-18"}.tsx`), "utf8"), mod = { exports: {} as any };
+  runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } }).outputText, { module: mod, exports: mod.exports, setTimeout, clearTimeout, require: (name: string) => { if (!(name in dependencies)) throw Error(name); return dependencies[name]; } });
   const buttons: any[] = [];
   function walk(node: any) { if (Array.isArray(node)) { node.forEach(walk); return; } if (!node?.props) return; if (node.type === "Button") buttons.push(node); walk(node.props.children); }
   walk(mod.exports.default());
-  return { router, check, openURL, primary: buttons[0] };
+  return { router, check, openURL, primary: buttons[0], effects, runEffects: () => effects.map(effect => effect()) };
 }
 
 describe("actual native age screen navigation", () => {
@@ -138,9 +139,31 @@ describe("actual native age screen navigation", () => {
     const s = renderScreen(assurance.normalizeServerAgeStatus(payload("UNVERIFIED").data.data), "synthetic"); s.primary.props.onPress();
     expect(s.check).toHaveBeenCalledWith(true); expect(s.router.push).not.toHaveBeenCalled(); expect(s.router.replace).not.toHaveBeenCalled(); expect(s.openURL).not.toHaveBeenCalled();
   });
-  it.each(["VERIFIED", "UNDERAGE", "REVOKED"])("keeps navigation within the filtered general store for %s", state => {
+  it.each(["UNDERAGE", "REVOKED"])("keeps navigation within the filtered general store for %s", state => {
     const s = renderScreen(assurance.normalizeServerAgeStatus(payload(state).data.data), "synthetic"); s.primary.props.onPress();
     expect(s.router.replace).toHaveBeenCalledWith("/(tabs)"); expect(s.check).not.toHaveBeenCalled(); expect(s.openURL).not.toHaveBeenCalled();
+  });
+  it("automatically opens the dedicated native storefront after server proof", () => {
+    const s = renderScreen(assurance.normalizeServerAgeStatus(payload("VERIFIED").data.data), "synthetic"); s.runEffects();
+    expect(s.router.replace).toHaveBeenCalledWith("/sex-shop");
+    expect(s.router.replace).not.toHaveBeenCalledWith("/(tabs)"); expect(s.openURL).not.toHaveBeenCalled();
+  });
+  it.each(["PENDING", "UNDERAGE", "REVOKED", "EXPIRED"])("does not automatically open the storefront for %s", state => {
+    const s = renderScreen(assurance.normalizeServerAgeStatus(payload(state).data.data), "synthetic"); const cleanup=s.runEffects();
+    expect(s.router.replace).not.toHaveBeenCalled(); cleanup.forEach(fn => { if (typeof fn === "function") fn(); });
+  });
+  it("rechecks a pending result automatically and cancels the timer on exit", async () => {
+    vi.useFakeTimers();
+    try { const s=renderScreen(assurance.normalizeServerAgeStatus(payload("PENDING").data.data), "synthetic"); const cleanup=s.runEffects();
+      await vi.advanceTimersByTimeAsync(5000); expect(s.check).toHaveBeenCalledExactlyOnceWith();
+      cleanup.forEach(fn=>{if(typeof fn==="function")fn()}); await vi.advanceTimersByTimeAsync(10000); expect(s.check).toHaveBeenCalledTimes(1);
+    } finally { vi.useRealTimers(); }
+  });
+  it.each([{loading:true},{failed:true}])("does not navigate on a stale verification during %j", options => {
+    const s=renderScreen(assurance.normalizeServerAgeStatus(payload("VERIFIED").data.data),"synthetic",options); s.runEffects(); expect(s.router.replace).not.toHaveBeenCalled();
+  });
+  it.each(["UNVERIFIED","EXPIRED","REVOKED","UNDERAGE"])("revalidates the dedicated storefront and returns %s to the age flow",state=>{
+    const s=renderScreen(assurance.normalizeServerAgeStatus(payload(state).data.data),"synthetic",{screen:"sex-shop"});s.runEffects();expect(s.router.replace).toHaveBeenCalledWith("/acesso-18");expect(s.openURL).not.toHaveBeenCalled();
   });
 });
 

@@ -17,6 +17,9 @@ import {
   View,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { canPersistHomeCatalog } from "@/lib/distribution";
+import { homeShortcuts } from "@/lib/home-shortcuts";
+import { traceFirst, measureFrames } from "@/lib/performance-trace";
 import { orderedHomeProductSections } from '@ka-bijoux/shared';
 import { useFonts } from "expo-font";
 import * as WebBrowser from "expo-web-browser";
@@ -87,6 +90,7 @@ function isSafeStoreHref(value: string | null | undefined, allowedCategorySlugs:
   try {
     const parsed = new URL(value, SITE);
     const pathname = parsed.pathname;
+    if (pathname === "/acesso-18") return parsed.origin === SITE;
     if (pathname.startsWith("/(tabs)/")) return true;
     if (pathname === "/entrega") return parsed.origin === SITE && Boolean(parsed.searchParams.get("productId"));
     if (pathname === "/produtos") {
@@ -393,6 +397,8 @@ function HeroCarousel({ banners, onNavigate }: { banners: HomeBanner[]; onNaviga
               cachePolicy="memory-disk"
               priority={index <= 2 ? "high" : "normal"}
               transition={180}
+              enforceEarlyResizing
+              onDisplay={()=>traceFirst('home.first_banner_image')}
             />
           </TouchableOpacity>
         )}
@@ -568,7 +574,8 @@ function Stories({ stories, logoUrl, onOpen }: { stories: HomeStory[]; logoUrl?:
 function QuickCategories({ categories, onNavigate }: { categories: HomeQuickCategory[]; onNavigate: (href: string) => void }) {
   const { width } = useWindowDimensions();
   if (!categories.length) return null;
-  const icons: Record<HomeQuickCategory["icon"], ImageSource> = {
+  const shortcuts = homeShortcuts(categories, Platform.OS);
+  const icons: Partial<Record<HomeQuickCategory["icon"], ImageSource>> = {
     sparkles: require("@/assets/home/shortcuts-3d/01-novidades.webp"),
     tag: require("@/assets/home/shortcuts-3d/02-promocoes.webp"),
     new: require("@/assets/home/shortcuts-3d/03-lancamentos.webp"),
@@ -578,36 +585,31 @@ function QuickCategories({ categories, onNavigate }: { categories: HomeQuickCate
   };
   return <View style={styles.quickSection}>
     <ScrollView horizontal scrollEnabled={false} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.quickRow}>
-      {categories.map((category, index) => <TouchableOpacity key={category.href} style={[styles.quickCard, index < categories.length - 1 && styles.quickCardDivider]}
-        accessibilityLabel={`Abrir categoria ${category.label}. ${category.description}`} onPress={() => onNavigate(category.href)}>
-        <Image source={icons[category.icon]} style={[styles.quickIcon, { maxWidth: width >= 600 ? 80 : 48 }]} contentFit="contain" />
-        <Text numberOfLines={width < 375 ? 2 : 1} style={[styles.quickTitle, { minHeight: width < 375 ? 24 : undefined, fontSize: width >= 600 ? 14 : width >= 430 ? 10 : width >= 375 ? 9 : 8, lineHeight: width >= 600 ? 18 : 12 }]}>{category.label === "Ver categorias" ? "Categorias" : category.label}</Text>
+      {shortcuts.map((category, index) => <TouchableOpacity key={category.href} style={[styles.quickCard, index < shortcuts.length - 1 && styles.quickCardDivider, category.icon === "adult" && { alignSelf: "stretch" }]}
+        accessibilityRole="button" accessibilityLabel={`Abrir ${category.label}. ${category.description}`} onPress={() => onNavigate(category.href)}>
+        {category.icon === "adult" ? <LinearGradient
+          colors={["#8b173f", "#650725", "#b91762"]} locations={[0, 0.48, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+          accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+          style={[styles.adultShortcut, { maxWidth: width >= 600 ? 80 : 48, borderRadius: width >= 600 ? 22 : 13 }]}>
+          <Text allowFontScaling={false} style={[styles.adultShortcutNumber, { fontSize: width >= 600 ? 40 : 24, lineHeight: width >= 600 ? 44 : 27 }]}>+18</Text>
+          <View style={[styles.adultShortcutAccent, { width: width >= 600 ? 54 : 30 }]} />
+          <Text numberOfLines={1} style={[styles.adultShortcutLabel, { fontSize: width >= 600 ? 14 : width >= 375 ? 9 : 8, lineHeight: width >= 600 ? 18 : 12 }]}>Sex Shop</Text>
+        </LinearGradient> : <Image source={icons[category.icon]} style={[styles.quickIcon, { maxWidth: width >= 600 ? 80 : 48 }]} contentFit="contain" />}
+        {category.icon !== "adult" && <Text numberOfLines={width < 375 ? 2 : 1} style={[styles.quickTitle, { minHeight: width < 375 ? 24 : undefined, fontSize: width >= 600 ? 14 : width >= 430 ? 10 : width >= 375 ? 9 : 8, lineHeight: width >= 600 ? 18 : 12 }]}>{category.label === "Ver categorias" ? "Categorias" : category.label}</Text>}
       </TouchableOpacity>)}
     </ScrollView>
   </View>;
 }
 
-function SpecialArea({ category, onNavigate }: { category?: HomeCategory; onNavigate: (href: string) => void }) {
-  if (!category) return null;
-  return <TouchableOpacity style={styles.specialArea} onPress={() => onNavigate(`/categoria/${category.slug}`)} accessibilityLabel="Entrar no Sex Shop">
-    <LinearGradient colors={['#40051d', '#b20f4e', '#ff4f87', '#4b0521']} style={styles.specialInner}>
-      <Image source={categoryArtwork.heart} style={{ width: 56, height: 56 }} />
-      <View style={{ flex: 1 }}><Text style={styles.specialLabel}>ÁREA ESPECIAL</Text>
-        <Text style={styles.specialTitle}>Entrar no Sex Shop</Text>
-        <Text style={styles.specialSubtitle}>{category.description || 'Lingerie e produtos especiais'}</Text>
-      </View><Ionicons name="chevron-forward" size={20} color="#fff" />
-    </LinearGradient>
-  </TouchableOpacity>;
-}
-
-function ProductSection({ section, onNavigate, favoriteIds, onFavoriteToggle }: {
+const ProductSection=memo(function ProductSection({ section, onNavigate, favoriteIds, onFavoriteToggle }: {
   section: HomeProductSection;
   onNavigate: (href: string) => void;
   favoriteIds: Record<string, string>;
   onFavoriteToggle: (productId: string) => void;
 }) {
-  if (!section.products.length) return null;
   const showNewBadge = section.id === "novidades";
+  const cardProducts=useMemo(()=>new Map(section.products.map(product=>[product.id,{...product,badge:showNewBadge&&product.badge==='Novo'?'Novo':null}])),[section.products,showNewBadge]);
+  if (!section.products.length) return null;
   return (
     <View style={[styles.productSection, section.background === "subtle" && styles.productSectionSubtle]}>
       <View style={styles.sectionHeader}>
@@ -618,18 +620,11 @@ function ProductSection({ section, onNavigate, favoriteIds, onFavoriteToggle }: 
         </View>
         <TouchableOpacity onPress={() => onNavigate(section.route)}><Text style={styles.more}>Ver mais →</Text></TouchableOpacity>
       </View>
-      {section.id === "especial-de-natal" && (
-        <TouchableOpacity style={{ flexDirection: "row", alignItems: "center", gap: 9, borderWidth: 1, borderColor: "#dedde3", borderRadius: 12, padding: 13, marginBottom: 12 }} onPress={() => onNavigate(`/entrega?productId=${encodeURIComponent(section.products[0].id)}`)} accessibilityRole="button">
-          <Ionicons name="location-outline" size={23} color={Colors.primary} />
-          <Text style={{ flex: 1, fontSize: 15 }}>Calcular entrega pelo CEP</Text>
-          <Ionicons name="chevron-forward" size={20} color={Colors.textPrimary} />
-        </TouchableOpacity>
-      )}
       <MasonryColumns
         data={section.products}
         keyExtractor={(product) => product.id}
-        renderItem={(product, index) => <ProductCard product={{ ...product, badge: showNewBadge && product.badge === "Novo" ? "Novo" : null }} badgeSeal={false} compact showFavorite
-          imageAspectRatio={masonryImageAspectRatio(index)} preserveEntireImage
+        renderItem={(product, index) => <ProductCard product={cardProducts.get(product.id)!} badgeSeal={false} compact showFavorite
+          imageAspectRatio={masonryImageAspectRatio(index)} preserveEntireImage performanceScope="home"
           isFavorite={Boolean(favoriteIds[product.id])} onFavoriteToggle={onFavoriteToggle} />}
       />
       <TouchableOpacity style={styles.allButton} onPress={() => onNavigate(section.route)}>
@@ -637,7 +632,7 @@ function ProductSection({ section, onNavigate, favoriteIds, onFavoriteToggle }: 
       </TouchableOpacity>
     </View>
   );
-}
+});
 
 function Benefits({ benefits }: { benefits: MobileHomePayload["benefits"] }) {
   const icons: Record<string, keyof typeof Ionicons.glyphMap> = {
@@ -741,7 +736,7 @@ function HomeSkeleton() {
 }
 
 type HomeBlock =
-  | { key: "special"; type: "special"; category?: HomeCategory }
+  | { key: "loading-catalogue"; type: "loading" }
   | { key: "hero"; type: "hero"; banners: HomeBanner[] }
   | { key: "stories"; type: "stories"; stories: HomeStory[]; logoUrl?: string }
   | { key: "quick"; type: "quick"; categories: HomeQuickCategory[] }
@@ -758,7 +753,7 @@ const HomeBlockView = memo(function HomeBlockView({ block, onNavigate, onOpenSto
   onFavoriteToggle: (productId: string) => void;
 }) {
   switch (block.type) {
-    case "special": return <SpecialArea category={block.category} onNavigate={onNavigate} />;
+    case "loading": return <View style={{padding:16}}><View style={[styles.skeleton,styles.skeletonTitle]}/><View style={styles.skeletonRow}><View style={[styles.skeleton,styles.skeletonProduct,{flex:1}]}/><View style={[styles.skeleton,styles.skeletonProduct,{flex:1}]}/></View></View>;
     case "hero": return <HeroCarousel banners={block.banners} onNavigate={onNavigate} />;
     case "stories": return <Stories stories={block.stories} logoUrl={block.logoUrl} onOpen={onOpenStory} />;
     case "quick": return <QuickCategories categories={block.categories} onNavigate={onNavigate} />;
@@ -776,11 +771,13 @@ export default function HomeScreen() {
     PlayfairDisplay: require('../../assets/fonts/PlayfairDisplay-Bold.ttf'),
     Inter: require('../../assets/fonts/Inter-Regular.ttf'),
   });
-  const customer = useAuthStore((state) => state.customer);
+  const customer = useAuthStore((state) => state.customer?.id??null);
   const itemCount = useCartStore((state) => state.itemCount);
   const fetchCart = useCartStore((state) => state.fetchCart);
   const [home, setHome] = useState<MobileHomePayload | null>(null);
   const [favoriteIds, setFavoriteIds] = useState<Record<string, string>>({});
+  const favoriteIdsRef=useRef(favoriteIds);
+  useEffect(()=>{favoriteIdsRef.current=favoriteIds;},[favoriteIds]);
   const [selectedStory, setSelectedStory] = useState<HomeStory | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -832,7 +829,7 @@ export default function HomeScreen() {
     if (favoriteLocks.current.has(productId)) return;
     favoriteLocks.current.add(productId);
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
-    const existingId = favoriteIds[productId];
+    const existingId = favoriteIdsRef.current[productId];
     if (existingId) {
       setFavoriteIds((current) => { const next = { ...current }; delete next[productId]; return next; });
       try { await favoritesApi.remove(existingId); }
@@ -850,7 +847,7 @@ export default function HomeScreen() {
       }
     }
     favoriteLocks.current.delete(productId);
-  }, [customer, favoriteIds, router]);
+  }, [customer, router]);
 
   const loadHome = useCallback(async (refresh = false) => {
     activeController.current?.abort();
@@ -859,6 +856,12 @@ export default function HomeScreen() {
     if (refresh) setRefreshing(true);
     else setLoading(true);
     setError(null);
+    let catalogueArrived=false;
+    if(Platform.OS==='ios'&&!hasHomeContent.current)void homeApi.presentation(controller.signal).then(response=>{
+      if(!controller.signal.aborted&&!catalogueArrived&&isHomePayload(response.data?.data)){
+        setHome(response.data.data);traceFirst('home.presentation_ready');
+      }
+    }).catch(()=>undefined);
 
     const networkRequest = (async () => {
       try {
@@ -872,7 +875,7 @@ export default function HomeScreen() {
 
     if (!refresh) {
       try {
-        const cached = await AsyncStorage.getItem(CACHE_KEY);
+        const cached = canPersistHomeCatalog(Platform.OS) ? await AsyncStorage.getItem(CACHE_KEY) : null;
         const parsed = cached ? JSON.parse(cached) : null;
         if (isHomePayload(parsed)) {
           setHome(parsed);
@@ -888,10 +891,22 @@ export default function HomeScreen() {
       const response = await networkRequest;
       const payload = response.data?.data;
       if (!isHomePayload(payload)) throw new Error("Resposta inválida da Home");
+      catalogueArrived=true;
+      traceFirst('home.catalogue_ready');
       setHome(payload);
       hasHomeContent.current = true;
       setOffline(false);
-      void AsyncStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+      if (canPersistHomeCatalog(Platform.OS)) void AsyncStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+      if(Platform.OS==='ios')setTimeout(()=>{
+        if(controller.signal.aborted)return;
+        void homeApi.social(controller.signal).then(extra=>{
+          if(!controller.signal.aborted)setHome(current=>{
+            if(!current)return current;
+            const stories=extra.data.data.stories??[],reviews=extra.data.data.reviews??[];
+            return JSON.stringify([current.stories,current.reviews])===JSON.stringify([stories,reviews])?current:{...current,stories,reviews};
+          });
+        }).catch(()=>undefined);
+      },500);
     } catch (requestError) {
       if (controller.signal.aborted) return;
       setOffline(true);
@@ -905,9 +920,13 @@ export default function HomeScreen() {
   }, []);
 
   useEffect(() => {
+    traceFirst('home.mounted');
     void loadHome();
     return () => activeController.current?.abort();
   }, [loadHome]);
+
+  const catalogueVisible=Boolean(home&&!home.presentationOnly);
+  useEffect(()=>{if(catalogueVisible){traceFirst('home.catalogue_commit');return measureFrames();}},[catalogueVisible]);
 
   useEffect(() => {
     if (customer) void fetchCart();
@@ -915,14 +934,14 @@ export default function HomeScreen() {
 
   const homeBlocks = useMemo<HomeBlock[]>(() => {
     if (!home) return [];
-    const special: HomeBlock = { key: "special", type: "special", category: home.categories.find((category) => category.slug === "sex-shop") };
     const banners = home.banners;
     const featured: HomeBlock[] = [
       { key: "hero", type: "hero", banners },
       { key: "stories", type: "stories", stories: home.stories, logoUrl: home.theme?.storyLogoUrl },
       { key: "quick", type: "quick", categories: home.quickCategories },
     ];
-    const blocks: HomeBlock[] = Platform.OS === "ios" ? [...featured, special] : [special, ...featured];
+    const blocks: HomeBlock[] = [...featured];
+    if(home.presentationOnly)return [...blocks,{key:'loading-catalogue',type:'loading'}];
     // A ordem editorial vem do backend para permitir campanhas sazonais sem
     // nova versão do app (por exemplo, Especial de Natal antes de Achadinhos).
     const sections = orderedHomeProductSections(home.sections);
@@ -1082,13 +1101,12 @@ const styles = StyleSheet.create({
   quickRow: { width: "100%", flexGrow: 1, paddingHorizontal: 4, alignItems: "center", gap: 0 },
   quickCard: { flex: 1, minWidth: 0, paddingHorizontal: 1, flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4 },
   quickIcon: { width: "100%", maxWidth: 48, aspectRatio: 1 },
+  adultShortcut: { width: "100%", flex: 1, minHeight: 0, alignItems: "center", justifyContent: "center", gap: 2, borderWidth: 2, borderColor: "#ff237e", shadowColor: "#db2777", shadowOpacity: 0.4, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
+  adultShortcutNumber: { color: "#fff", fontWeight: "800", fontStyle: "italic", letterSpacing: -1 },
+  adultShortcutAccent: { height: 6, borderTopWidth: 1.5, borderTopColor: "#edc46e", borderTopLeftRadius: 20, borderTopRightRadius: 20, transform: [{ rotate: "-4deg" }] },
+  adultShortcutLabel: { color: "#fff", fontWeight: "600" },
   quickCardDivider: { borderRightWidth: StyleSheet.hairlineWidth, borderRightColor: "#e7bdcc" },
   quickTitle: { color: '#21181d', fontSize: 9, fontWeight: '500', textAlign: 'center', lineHeight: 12 },
-  specialArea: { margin: 10, borderRadius: 28, overflow: 'hidden' },
-  specialInner: { padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  specialLabel: { color: '#fff', fontSize: 10, fontWeight: '700', letterSpacing: 1 },
-  specialTitle: { fontFamily: 'PlayfairDisplay', color: '#fff', fontSize: 24, marginVertical: 4 },
-  specialSubtitle: { color: '#ffe4ef', fontSize: 12 },
   productSection: { paddingHorizontal: 8, paddingVertical: 10, backgroundColor: "#fff" },
   productSectionSubtle: { backgroundColor: Colors.pinkPale },
   sectionHeader: { flexDirection: "row", alignItems: "flex-end", gap: 8, marginBottom: 8 },

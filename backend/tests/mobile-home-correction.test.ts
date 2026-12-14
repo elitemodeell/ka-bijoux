@@ -222,7 +222,6 @@ describe("correção completa da Home mobile", () => {
     const homeScreen = mobileHome.slice(mobileHome.indexOf("export default function HomeScreen"));
     const blockPlan = homeScreen.slice(homeScreen.indexOf("const homeBlocks"));
     const markers = [
-      '{ key: "special"',
       '{ key: "hero"',
       '{ key: "stories"',
       '{ key: "quick"',
@@ -234,6 +233,8 @@ describe("correção completa da Home mobile", () => {
       expect(current).toBeGreaterThan(previous);
       previous = current;
     }
+    expect(mobileHome).not.toContain("function SpecialArea(");
+    expect(siteStories).not.toContain("SexShopMobileAccess");
   });
 
   it("mantém seis atalhos reais na Home, em ordem e sem duplicar a seção de Stories", () => {
@@ -320,7 +321,8 @@ describe("correção completa da Home mobile", () => {
 
   it("preserva a apresentação compacta do card web", () => {
     expect(webProductCard).toContain('className="relative w-full overflow-hidden bg-white"');
-    expect(webProductCard).toContain('imageClassName="block h-auto w-full object-contain"');
+    expect(webProductCard).toContain('"block h-auto w-full object-contain"');
+    expect(webProductCard).toContain('style={imageAspectRatio ? { aspectRatio: imageAspectRatio } : undefined}');
     expect(webProductCard).toContain("ProductFavoriteButton");
     expect(webProductCard).toContain("onClick={handleAddToCart}");
     expect(webProductCard).not.toContain("className={`ka-btn mt-1.5");

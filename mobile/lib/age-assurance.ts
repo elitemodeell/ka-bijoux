@@ -34,6 +34,7 @@ export function needsAgeVerification(status: ServerAgeStatus) {
 
 export function agePrimaryAction(status: ServerAgeStatus, failed: boolean) {
   if (!status.authenticated) return { kind: "login", label: "Verificar minha idade" } as const;
-  if (["VERIFIED", "UNDERAGE", "REVOKED"].includes(status.state)) return { kind: "store", label: "Continuar na loja" } as const;
+  if (status.state === "VERIFIED") return { kind: "store", label: "Acessar seleção +18" } as const;
+  if (["UNDERAGE", "REVOKED"].includes(status.state)) return { kind: "store", label: "Continuar na loja" } as const;
   return { kind: "check", label: failed ? "Tentar novamente" : status.state === "PENDING" ? "Acompanhar verificação" : "Verificar minha idade" } as const;
 }
