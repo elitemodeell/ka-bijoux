@@ -17,13 +17,14 @@ Representante legal: **${LEGAL_IDENTITY.legalRepresentative}**. Canal para atend
 
 A empresa não designou publicamente um encarregado separado nesta versão. As solicitações LGPD são recebidas diretamente pelo canal oficial acima.
 
-Versão: **2026-08-03 (v3.0)**.`,
+Versão: **2026-12-14 (v3.2)**.`,
   },
   {
     title: "2. Dados que tratamos",
     content: `Dependendo da função utilizada, tratamos:
 
 • **Conta:** nome, e-mail, telefone opcional, CPF quando necessário ao checkout, senha protegida por hash, estado da conta e datas de criação/alteração.
+• **Verificação de maioridade, quando utilizada:** resultado da condição 18+, estado, identificador opaco do fornecedor e da tentativa, datas de verificação/validade/revogação, versão da política e tokens de sessão protegidos por hash. O documento e a selfie são enviados diretamente à **Didit**, que realiza validação documental, prova de vida e correspondência facial. O backend da KA Bijoux recebe o relatório autenticado e calcula a idade a partir da data de nascimento apenas durante o processamento; não baixa imagens nem persiste documentos, selfies, biometria ou data de nascimento. O resultado positivo tem validade de 30 dias e pode ser revogado antes disso. A comprovação não altera a seleção de produtos permitida em cada distribuição.
 • **Entrega:** rótulo do endereço, rua, número, complemento, bairro, cidade, estado e CEP.
 • **Compras:** carrinho, itens, favoritos, avaliações, pedidos, valores, descontos, modalidade de entrega, histórico de status e atendimento.
 • **Pagamentos:** método, valor, parcelas, estado, identificadores e referências externas da Asaas, URLs hospedadas, linha digitável de boleto e dados Pix necessários à exibição. A KA Bijoux não coleta nem armazena número completo de cartão ou CVV; o cartão usa checkout hospedado pelo provedor quando estiver habilitado.
@@ -69,6 +70,7 @@ Não utilizamos os dados para publicidade comportamental nesta versão.`,
 • **Vercel ou hospedagem equivalente:** execução do site/API e logs técnicos de segurança e disponibilidade.
 • **Expo/EAS:** build, atualização do aplicativo e dados técnicos indispensáveis a esses serviços; push está inativo no mobile.
 • **Bling:** integração operacional de catálogo/estoque; não foi comprovado envio de dados pessoais de clientes no fluxo atual.
+• **Didit:** comprovação de maioridade mediante documento de identidade brasileiro e selfie, com prova de vida e correspondência facial, além de sinais técnicos de prevenção de fraude. A coleta ocorre no verificador hospedado da Didit. Na configuração inicial do plano gratuito, os relatórios e evidências do fornecedor têm retenção padrão de até um ano; essa retenção é distinta da validade de 30 dias da comprovação na KA Bijoux. Consulte a política do fornecedor em **https://didit.me/privacy-policy/** e os avisos apresentados no início da verificação. Pedidos sobre dados tratados nesse fluxo podem ser encaminhados ao canal oficial da KA Bijoux.
 
 Cloudinary aparece como configuração legada, mas o armazenamento ativo encontrado no código usa Supabase; ele não é declarado como destinatário de dados do usuário sem comprovação de uso. Mercado Pago não é gateway ativo.`,
   },
@@ -143,7 +145,7 @@ export default function PrivacidadePage() {
     <main className="mx-auto max-w-3xl px-5 py-12 sm:px-6 sm:py-16">
       <h1 className="mb-2 text-3xl font-black text-gray-900">Política de Privacidade</h1>
       <p className="mb-5 text-sm text-gray-500">
-        KA Bijoux · versão 3.0 · última atualização: 3 de agosto de 2026
+        KA Bijoux · versão 3.2 · última atualização: 14 de dezembro de 2026
       </p>
 
       <div className="space-y-10">
@@ -164,6 +166,8 @@ export default function PrivacidadePage() {
           </section>
         ))}
       </div>
+
+      <p className="mt-8 text-sm text-gray-600"><a href="https://didit.me/terms/privacy-policy/" className="font-semibold text-rose-800 underline" target="_blank" rel="noopener noreferrer">Política de privacidade da Didit</a></p>
 
       <p className="mt-12 border-t pt-6 text-sm text-gray-600">
         Solicite a exclusão pela{" "}

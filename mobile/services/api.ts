@@ -1,12 +1,18 @@
+import { mobileApiPrefix, mobileApiBase } from "@/lib/distribution";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { safeNativeProductMedia } from "@/lib/product-media-policy";
+import { trace } from "@/lib/performance-trace";
+import { loadRevalidatedHome } from "../../shared/revalidated-home-cache.cjs";
 import axios from "axios";
 import * as SecureStore from "expo-secure-store";
 import Constants from "expo-constants";
 import { Platform } from "react-native";
 import { getSupabaseClientIfConfigured } from "@/lib/supabase";
 import { logAuthFailure } from "@/lib/authDiagnostics";
+import { requestAgeStatus } from "@/lib/age-status-request";
 
-const BASE_URL = process.env.EXPO_PUBLIC_API_URL || (__DEV__ ? "http://127.0.0.1:3000" : "https://kabijoux.com.br");
-export const MOBILE_API_PREFIX = "/api/mobile" as const;
+const BASE_URL = mobileApiBase(process.env.EXPO_PUBLIC_API_URL,process.env.EXPO_PUBLIC_KA_ENVIRONMENT??Constants.expoConfig?.extra?.environment,__DEV__);
+export const MOBILE_API_PREFIX = mobileApiPrefix(Platform.OS);
 
 export const api = axios.create({
   baseURL: BASE_URL,
@@ -99,6 +105,7 @@ async function refreshAccessToken() {
 
 // Interceptor: adicionar token automaticamente
 api.interceptors.request.use(async (config) => {
+  requestStarted.set(config,performance.now());
   const method = config.method?.toLowerCase() ?? "get";
   const path = config.url ?? "";
   const isPublicCatalogRead = method === "get" && [
@@ -106,6 +113,7 @@ api.interceptors.request.use(async (config) => {
     `${MOBILE_API_PREFIX}/products`,
     `${MOBILE_API_PREFIX}/categories`,
     `${MOBILE_API_PREFIX}/stories`,
+    `${MOBILE_API_PREFIX}/presentation`,
   ].some((prefix) => path === prefix || path.startsWith(`${prefix}/`) || path.startsWith(`${prefix}?`));
   if (isPublicCatalogRead) return config;
 
@@ -117,9 +125,12 @@ api.interceptors.request.use(async (config) => {
 });
 
 // Interceptor: tratar erros globais
+const requestStarted = new WeakMap<object,number>();
+function traceRequest(config:object|undefined,url:string|undefined,status?:number){const at=config&&requestStarted.get(config);if(at===undefined||!url)return;const path=url.split('?')[0];if(/\/home$|\/categories$|\/presentation$|\/products(?:\/[^/]+)?$/.test(path))trace('http.'+path.replace(/\/products\/[^/]+$/,'/products/:id'),performance.now()-at,status);}
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {traceRequest(response.config,response.config.url,response.status);return response;},
   async (error) => {
+    traceRequest(error.config,error.config?.url,error.response?.status);
     const original = error.config as (typeof error.config & { _kaRetried?: boolean }) | undefined;
     const isAuthBootstrap =
       typeof original?.url === "string" &&
@@ -161,6 +172,16 @@ export const authApi = {
 };
 
 export { persistSession };
+
+export const ageVerificationApi = {
+  start: (signal?: AbortSignal) => api.post("/api/age-verification/start", { client: "ios" }, { signal }),
+  // Authenticated request; deliberately outside public catalogue exemptions.
+  status: (signal?: AbortSignal) => requestAgeStatus(
+    () => api.get("/api/age-verification/status", { signal }),
+    async () => Boolean(await SecureStore.getItemAsync(ACCESS_TOKEN_KEY)),
+    () => api.get("/api/customers/me", { signal }),
+  ),
+};
 
 // ─── Products ─────────────────────────────────────────────────────────────────
 
@@ -233,7 +254,7 @@ export interface CreateOrderInput {
 export const ordersApi = {
   create: (data: CreateOrderInput) => api.post(`${MOBILE_API_PREFIX}/orders`, data),
 
-  list: () => api.get(`${MOBILE_API_PREFIX}/orders`),
+  list: (signal?: AbortSignal) => api.get(`${MOBILE_API_PREFIX}/orders`, { signal, headers: { "Cache-Control": "no-cache" } }),
 
   getById: (id: string) => api.get(`${MOBILE_API_PREFIX}/orders/${id}`),
 };
@@ -300,7 +321,15 @@ export const instagramStoriesApi = {
 };
 
 export const homeApi = {
-  get: (signal?: AbortSignal) => api.get(`${MOBILE_API_PREFIX}/home`, { signal, headers: { 'x-ka-home-editorial-order': 'v2' } }),
+  get: (signal?: AbortSignal) => Platform.OS !== 'ios'
+    ? api.get(`${MOBILE_API_PREFIX}/home`, { signal, headers: { 'x-ka-home-editorial-order': 'v2' } })
+    : loadRevalidatedHome({signal,
+      read:()=>AsyncStorage.getItem('ka-app-store-home-fresh-v1'),write:(value:string)=>AsyncStorage.setItem('ka-app-store-home-fresh-v1',value),
+      validate:(body:any)=>{const p=body?.data;return p?.schemaVersion===2&&p?.catalogCacheContract==='app-store-fresh-v1'&&p?.catalogPhase==='catalogue'&&Array.isArray(p.sections)&&Array.isArray(p.categories)&&p.categories.every((c:any)=>c.slug!=='sex-shop')&&p.sections.every((s:any)=>Array.isArray(s.products)&&s.products.every((v:any)=>Array.isArray(v.images)&&v.images.every((i:any)=>safeNativeProductMedia(i.url))));},
+      request:(etag?:string)=>api.get(`${MOBILE_API_PREFIX}/home`,{signal,params:{phase:'catalogue'},headers:{'x-ka-home-editorial-order':'v2',...(etag?{'If-None-Match':etag}:{})},validateStatus:s=>s===200||s===304}),
+    }),
+  presentation: (signal?:AbortSignal)=>api.get(`${MOBILE_API_PREFIX}/presentation`,{signal}),
+  social: (signal?:AbortSignal)=>api.get(`${MOBILE_API_PREFIX}/home`,{signal,params:{phase:'social'},headers:{'x-ka-home-editorial-order':'v2'}}),
 };
 
 export const storeLikesApi = {

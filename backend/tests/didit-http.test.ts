@@ -1,0 +1,21 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { NextRequest } from "next/server";
+const mocks = vi.hoisted(()=>({customer:vi.fn(),start:vi.fn(),rate:vi.fn()}));
+vi.mock("@/lib/auth",()=>({requireCustomer:mocks.customer}));
+vi.mock("@/lib/age-verification/service",()=>({startAgeVerification:mocks.start}));
+vi.mock("@/lib/age-verification/provider",()=>({providerReady:()=>true}));
+vi.mock("@/lib/ratelimit",()=>({rateLimit:mocks.rate,RATE_LIMITS:{auth:{}}}));
+import { POST } from "../app/api/age-verification/start/route";
+import { GET as callback } from "../app/api/age-verification/return/route";
+const req=(headers:Record<string,string>,body='{"client":"ios"}')=>new NextRequest("https://kabijoux.com.br/api/age-verification/start",{method:"POST",headers,body});
+beforeEach(()=>{vi.stubEnv("AGE_PUBLIC_ORIGIN","https://kabijoux.com.br");mocks.customer.mockResolvedValue({id:"account-a"});mocks.start.mockResolvedValue({state:"PENDING",verificationUrl:"https://verify.didit.me/session/3FaJ9wLqX2Mz"});});
+describe("native/web start trust boundary",()=>{
+  it("authenticates the existing native bearer before creating a session",async()=>{expect((await POST(req({authorization:"Bearer native-session"}))).status).toBe(201);expect(mocks.start).toHaveBeenCalledWith("account-a","ios");});
+  it("accepts the official same-origin web request",async()=>{expect((await POST(req({origin:"https://kabijoux.com.br",authorization:"Bearer web-session"},""))).status).toBe(201);expect(mocks.start).toHaveBeenCalledWith("account-a","web");});
+  it.each([{origin:"https://evil.test",authorization:"Bearer token"},{"sec-fetch-site":"cross-site",authorization:"Bearer token"},{cookie:"ka_age_session=opaque"},{}])("rejects missing/foreign browser origins %j",async headers=>{expect((await POST(req(headers))).status).toBe(403);expect(mocks.start).not.toHaveBeenCalled();});
+  it("rejects an expired native credential through real authentication",async()=>{mocks.customer.mockRejectedValue(Error("Não autorizado"));expect((await POST(req({authorization:"Bearer expired"}))).status).toBe(401);expect(mocks.start).not.toHaveBeenCalled();});
+  it("does not accept a client age decision or catalogue override",async()=>{expect((await POST(req({authorization:"Bearer token"},'{"client":"ios","over18":true,"distribution":"WEB"}'))).status).toBe(400);expect(mocks.start).not.toHaveBeenCalled();});
+  it("returns a bounded response for an oversized request",async()=>{expect((await POST(req({authorization:"Bearer token"},"x".repeat(200)))).status).toBe(400);expect(mocks.start).not.toHaveBeenCalled();});
+  it("returns a retry conflict for an already reserved start",async()=>{mocks.start.mockRejectedValue(Error("AGE_START_IN_PROGRESS"));expect((await POST(req({authorization:"Bearer token"}))).status).toBe(409);});
+  it("the public callback only navigates to the fixed app screen",async()=>{const result=await callback();expect(result.status).toBe(302);expect(result.headers.get("location")).toBe("com.kabijoux.app://acesso-18");expect(result.headers.get("cache-control")).toContain("no-store");expect(mocks.start).not.toHaveBeenCalled();});
+});
