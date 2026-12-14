@@ -292,7 +292,6 @@ export default function KABijouxStories({ presentation }: { presentation: HomePr
       </div>
 
       <div className="relative z-10 pb-4 pt-0 sm:pb-12 sm:pt-3">
-        <SexShopMobileAccess />
         <MainHeroCarousel slides={presentation.banners} />
         <ChristmasBenefits />
         <StorySpotlight
@@ -410,52 +409,6 @@ export default function KABijouxStories({ presentation }: { presentation: HomePr
           </div>
         </div>
       )}
-    </section>
-  );
-}
-
-function SexShopMobileAccess() {
-  return (
-    <section className="mx-auto mb-3 mt-1 w-full px-3 sm:hidden" aria-label="Acesso ao Sex Shop">
-      <Link
-        href="/categoria/sex-shop"
-        className="ka-btn group relative flex min-h-[86px] w-full items-center gap-3 overflow-hidden rounded-[22px] border border-white/40 px-3 py-3 text-white shadow-[0_14px_34px_rgba(126,9,49,0.25)] ring-1 ring-pink-100/45"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 18% 18%, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 32%), linear-gradient(116deg, rgba(64, 5, 29, 0.98) 0%, rgba(178, 15, 78, 0.96) 42%, rgba(255, 79, 135, 0.72) 62%, rgba(75, 5, 33, 0.96) 100%), url('/banners/ka-intima-hero-premium-mobile.webp')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-        }}
-        aria-label="Entrar no Sex Shop - Lingerie e produtos especiais"
-      >
-        <span className="ka-story-spotlight-shine opacity-70" aria-hidden="true" />
-        <span className="pointer-events-none absolute -left-8 -top-10 h-32 w-32 rounded-full bg-white/16 blur-2xl" aria-hidden="true" />
-        <span className="pointer-events-none absolute -right-7 -top-8 h-36 w-36 rounded-full bg-pink-200/24 blur-2xl transition-transform duration-500 group-hover:scale-110" aria-hidden="true" />
-        <span className="pointer-events-none absolute bottom-0 left-10 h-px w-56 bg-gradient-to-r from-transparent via-white/65 to-transparent" aria-hidden="true" />
-        <span className="pointer-events-none absolute -bottom-9 right-10 h-24 w-24 rounded-[38%_62%_48%_52%] border border-white/16 bg-white/8 backdrop-blur-sm" aria-hidden="true" />
-        <span className="pointer-events-none absolute right-[72px] top-4 h-10 w-10 rounded-full border border-white/12 bg-white/10" aria-hidden="true" />
-
-        <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-[17px] border border-white/25 bg-white/16 shadow-[inset_0_0_22px_rgba(255,255,255,0.20),0_14px_26px_rgba(70,0,30,0.26)] backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
-          <HeartIcon className="h-6 w-6 text-pink-50 drop-shadow-[0_0_10px_rgba(255,255,255,0.72)]" />
-        </span>
-
-        <span className="relative min-w-0 flex-1">
-          <span className="mb-0.5 inline-flex rounded-full border border-white/35 bg-white/10 px-2 py-0.5 text-[8px] font-black uppercase tracking-[0.14em] text-pink-50 backdrop-blur">
-            Area especial
-          </span>
-          <span className="block truncate font-playfair text-[21px] font-bold leading-tight tracking-normal text-white drop-shadow-sm">
-            Entrar no Sex Shop
-          </span>
-          <span className="mt-0.5 block truncate text-[11px] font-semibold leading-snug text-pink-50/95">
-            Lingerie e produtos especiais
-          </span>
-        </span>
-
-        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#b30f51] shadow-[0_14px_28px_rgba(80,0,32,0.28)] transition-transform duration-300 group-hover:translate-x-1 group-hover:scale-105">
-          <ChevronRightIcon className="h-4 w-4" />
-        </span>
-      </Link>
-
     </section>
   );
 }
@@ -776,14 +729,6 @@ function StoryPlayIcon({ className }: { className?: string }) {
   );
 }
 
-function HeartIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z" />
-    </svg>
-  );
-}
-
 function StoryCategoryIcon({ category }: { category: StoryCategory }) {
   const paths: Record<StoryCategory, string> = {
     OFFICIAL: "M12 3 2 8l10 5 10-5-10-5Zm-8 9 8 4 8-4M4 16l8 5 8-5",
@@ -792,14 +737,6 @@ function StoryCategoryIcon({ category }: { category: StoryCategory }) {
     HIGHLIGHT: "m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Zm7 11 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14Z",
   };
   return <svg className="h-9 w-9 text-pink-500 sm:h-12 sm:w-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[category]} /></svg>;
-}
-
-function ChevronRightIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m9 18 6-6-6-6" />
-    </svg>
-  );
 }
 
 function StoryFallback({ title }: { title: string }) {
