@@ -1,0 +1,441 @@
+{
+  "source": "https://developer.bling.com.br/build/assets/openapi-BRiQYaue.json",
+  "routes": {
+    "/contatos/{idContato}": {
+      "summary": "Obtém um contato",
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/idContato"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/ContatosDadosBaseDTO"
+                      },
+                      {
+                        "$ref": "#/components/schemas/ContatosDadosDTO"
+                      }
+                    ]
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "404": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ErrorResponse"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contatos/{idContato}/tipos": {
+      "summary": "Obtém os tipos de contato de um contato",
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/idContato"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ContatosTipoContatoDTO"
+                    }
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "404": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ErrorResponse"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/produtos/fornecedores": {
+      "summary": "Obtém produtos fornecedores",
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/pagina"
+        },
+        {
+          "$ref": "#/components/parameters/limite"
+        },
+        {
+          "name": "idProduto",
+          "in": "query",
+          "description": "ID do produto",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "example": 12345678
+          }
+        },
+        {
+          "name": "idFornecedor",
+          "in": "query",
+          "description": "ID do contato do tipo fornecedor",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "example": 12345678
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/ProdutosFornecedoresDadosBaseDTO"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/produtos/fornecedores/{idProdutoFornecedor}": {
+      "summary": "Obtém um produto fornecedor",
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/idProdutoFornecedor"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/ProdutosFornecedoresDadosBaseDTO"
+                      },
+                      {
+                        "$ref": "#/components/schemas/ProdutosFornecedoresDadosDTO"
+                      }
+                    ]
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "404": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ErrorResponse"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "schemas": {
+    "PedidosComprasFornecedorDTO": {
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "example": 12345678
+        }
+      },
+      "type": "object"
+    },
+    "FornecedorContatoDTO": {
+      "properties": {
+        "id": {
+          "description": "ID do contato",
+          "type": "integer",
+          "example": 123456789
+        },
+        "nome": {
+          "description": "Nome do contato",
+          "type": "string",
+          "example": "Fornecedor padrão"
+        }
+      },
+      "type": "object",
+      "readOnly": true
+    },
+    "ProdutoFornecedorDTO": {
+      "properties": {
+        "id": {
+          "description": "ID do vínculo entre Produto e Fornecedor",
+          "type": "integer",
+          "example": 123456789
+        },
+        "contato": {
+          "$ref": "#/components/schemas/FornecedorContatoDTO"
+        },
+        "codigo": {
+          "description": "Código do produto no fornecedor",
+          "type": "string",
+          "example": "SKU-FORNECEDOR"
+        },
+        "precoCusto": {
+          "description": "Preço de custo do produto no fornecedor",
+          "type": "number",
+          "format": "float",
+          "example": 55.55
+        },
+        "precoCompra": {
+          "description": "Preço de compra do produto no fornecedor",
+          "type": "number",
+          "format": "float",
+          "example": 55.55
+        }
+      },
+      "type": "object",
+      "readOnly": true
+    },
+    "ProdutosFornecedoresDadosBaseDTO": {
+      "properties": {
+        "id": {
+          "description": "Utilizado no GET.",
+          "type": "integer",
+          "example": 12345678
+        },
+        "descricao": {
+          "description": "Descrição do produto no fornecedor.",
+          "type": "string",
+          "example": "Copo do Bling"
+        },
+        "codigo": {
+          "description": "Código do produto no fornecedor.",
+          "type": "string",
+          "example": "COD-123"
+        },
+        "precoCusto": {
+          "description": "Valor de compra do produto com rateio de frete, descontos e impostos.",
+          "type": "number",
+          "format": "float",
+          "example": 5.9
+        },
+        "precoCompra": {
+          "description": "Valor de compra do produto.",
+          "type": "number",
+          "format": "float",
+          "example": 3.5
+        },
+        "padrao": {
+          "description": "Indica se é o fornecedor padrão do produto.",
+          "type": "boolean",
+          "example": false
+        },
+        "produto": {
+          "$ref": "#/components/schemas/ProdutosFornecedoresProdutoDTO"
+        },
+        "fornecedor": {
+          "$ref": "#/components/schemas/ProdutosFornecedoresFornecedorDTO"
+        }
+      },
+      "type": "object"
+    },
+    "ProdutosFornecedoresDadosBaseUpdateDTO": {
+      "properties": {
+        "id": {
+          "description": "Utilizado no GET.",
+          "type": "integer",
+          "example": 12345678
+        },
+        "descricao": {
+          "description": "Descrição do produto no fornecedor.",
+          "type": "string",
+          "example": "Copo do Bling"
+        },
+        "codigo": {
+          "description": "Código do produto no fornecedor.",
+          "type": "string",
+          "example": "COD-123"
+        },
+        "precoCusto": {
+          "description": "Valor de compra do produto com rateio de frete, descontos e impostos.",
+          "type": "number",
+          "format": "float",
+          "example": 5.9
+        },
+        "precoCompra": {
+          "description": "Valor de compra do produto.",
+          "type": "number",
+          "format": "float",
+          "example": 3.5
+        },
+        "padrao": {
+          "description": "Indica se é o fornecedor padrão do produto.",
+          "type": "boolean",
+          "example": false
+        },
+        "produto": {
+          "$ref": "#/components/schemas/ProdutosFornecedoresProdutoDTO"
+        },
+        "fornecedor": {
+          "$ref": "#/components/schemas/ProdutosFornecedoresFornecedorUpdateDTO"
+        }
+      },
+      "type": "object"
+    },
+    "ProdutosFornecedoresDadosPatchDTO": {
+      "properties": {
+        "precoCusto": {
+          "description": "Valor de compra do produto com rateio de frete, descontos e impostos.",
+          "type": "number",
+          "format": "float",
+          "example": 5.9
+        },
+        "precoCompra": {
+          "description": "Valor de compra do produto.",
+          "type": "number",
+          "format": "float",
+          "example": 3.5
+        },
+        "codigo": {
+          "description": "Código do produto no fornecedor.",
+          "type": "string",
+          "example": "COD-123"
+        },
+        "padrao": {
+          "description": "Indica se é o fornecedor padrão do produto. Enviar true torna este o fornecedor padrão e remove o padrão do vínculo anterior. Enviar false no vínculo que já é o padrão não tem efeito; para trocar o padrão, envie true no outro vínculo.",
+          "type": "boolean",
+          "example": true
+        },
+        "descricao": {
+          "description": "Descrição do produto no fornecedor.",
+          "type": "string",
+          "example": "Copo do Bling"
+        },
+        "garantia": {
+          "description": "Quantidade de meses de garantia.",
+          "type": "integer",
+          "example": 3
+        }
+      },
+      "type": "object"
+    },
+    "ProdutosFornecedoresDadosDTO": {
+      "required": [
+        "produto",
+        "fornecedor"
+      ],
+      "properties": {
+        "garantia": {
+          "description": "Quantidade de meses de garantia.",
+          "type": "integer",
+          "example": 3
+        }
+      },
+      "type": "object"
+    },
+    "ProdutosFornecedoresDadosUpdateDTO": {
+      "required": [
+        "produto"
+      ],
+      "properties": {
+        "garantia": {
+          "description": "Quantidade de meses de garantia.",
+          "type": "integer",
+          "example": 3
+        }
+      },
+      "type": "object"
+    },
+    "ProdutosFornecedoresFornecedorDTO": {
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "example": 12345678
+        }
+      },
+      "type": "object"
+    },
+    "ProdutosFornecedoresFornecedorUpdateDTO": {
+      "properties": {
+        "id": {
+          "type": "integer",
+          "example": 12345678
+        }
+      },
+      "type": "object"
+    },
+    "ProdutosFornecedoresProdutoDTO": {
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "example": 12345678
+        }
+      },
+      "type": "object"
+    },
+    "ProdutosLojasFornecedorLojaDTO": {
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "ID do fornecedor na loja virtual",
+          "type": "integer",
+          "example": 12345678
+        }
+      },
+      "type": "object"
+    }
+  }
+}

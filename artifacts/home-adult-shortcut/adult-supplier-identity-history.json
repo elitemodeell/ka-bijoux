@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-15T12:16:08.814Z",
+  "source": "backend/data/catalog-work-details-part2-20261203.json",
+  "hits": [
+    {
+      "contactId": "15850909394",
+      "pointer": "/15/data/fornecedor/contato",
+      "fields": [
+        "id",
+        "nome"
+      ],
+      "name": "ISIS MAKEUP COSMETICOS LTDA"
+    }
+  ],
+  "namesResolved": 1
+}

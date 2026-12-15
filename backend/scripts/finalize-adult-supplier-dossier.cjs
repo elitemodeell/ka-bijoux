@@ -1,0 +1,26 @@
+// Enrich the completed read-only dossier from existing caches; no repeated ERP requests.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../..'),file=path.join(__dirname,'build-adult-supplier-recovery-dossier.cjs');
+let text=fs.readFileSync(file,'utf8');
+if(text.includes('const compatible=new Set')){console.log('Templates already enriched; no changes.');process.exit(0);}
+const replace=(a,b)=>{assert(text.includes(a),'Missing template marker');text=text.replace(a,b)};
+replace("const supplierIds=",`const history=load('adult-supplier-identity-history.json'),rawLinks=JSON.parse(fs.readFileSync(path.join(root,'artifacts/adult-media/ADULT_SUPPLIER_LINKS_PRIVATE.json'),'utf8'));
+const compatible=new Set(['3104000001499','3104000000804','3104000000802','3104000000814','3104000000789','3104000000809']);
+for(const p of rows)for(const r of p.supplierRelations){const raw=rawLinks.products.find(x=>x.productId===p.productId)?.supplierRows.find(x=>String(x.id)===r.relationId);r.supplierDescription=raw?.descricao??null;r.identityAssessment=r.contactId==='0'?'UNDEFINED_CONTACT':compatible.has(p.sku)?'CATEGORY_COMPATIBLE_VARIANT_UNCONFIRMED':'CONFLICTING_PRODUCT_DESCRIPTION';r.exactProductConfirmed=false;}
+const supplierIds=`);
+replace("contactId:id,name:null,contactLookupStatus", "contactId:id,name:history.hits.find(h=>h.contactId===id&&h.name)?.name??null,nameSource:history.hits.some(h=>h.contactId===id&&h.name)?history.source:null,contactLookupStatus");
+replace("supplierCode:p.supplierRelations.find(r=>r.contactId===id)?.supplierCode||null", "supplierCode:p.supplierRelations.find(r=>r.contactId===id)?.supplierCode||null,supplierDescription:p.supplierRelations.find(r=>r.contactId===id)?.supplierDescription||null,identityAssessment:p.supplierRelations.find(r=>r.contactId===id)?.identityAssessment,exactProductConfirmed:false");
+replace("confirmedSupplierLinks:{", "recordedSupplierLinks:{");
+replace("namesResolved:0,contactDetails403:4", "namesResolved:groups.filter(g=>g.name).length,contactDetails403:4,exactProductMatches:0,conflictingDescriptions:groups.flatMap(g=>g.products).filter(p=>p.identityAssessment==='CONFLICTING_PRODUCT_DESCRIPTION').length,categoryCompatibleButVariantUnconfirmed:groups.flatMap(g=>g.products).filter(p=>p.identityAssessment==='CATEGORY_COMPATIBLE_VARIANT_UNCONFIRMED').length");
+replace("${p.supplierCode||'não preenchido'} |", "${p.supplierCode||'não preenchido'} | ${safe(p.supplierDescription)} | ${p.identityAssessment||'Identidade não comprovada'} |");
+replace("| Código no fornecedor |\\n|---|---|---|---|", "| Código no fornecedor | Descrição registrada pelo fornecedor | Conciliação necessária |\\n|---|---|---|---|---|---|");
+replace("Destinatário: pendente de identificar o nome/contato da ficha ${g.contactId};", "Destinatário: ${g.name??'razão social não recuperada'}; confirmar canal comercial da ficha ${g.contactId};");
+replace("pedimos confirmar a razão social e o código de cada item antes de enviar fotos.", "há divergências de descrição entre os cadastros KA e as referências de fornecedor listadas abaixo. O vínculo não comprova que seja o mesmo produto. Pedimos conciliar a razão social, o código e a identidade exata de cada item antes de enviar fotos. Não usar fotos das referências conflitantes.");
+replace("## Quatro fichas de fornecedor a identificar", "## Vínculos registrados com descrição divergente ou variante não comprovada\\n\\nNenhum dos 35 vínculos foi confirmado como correspondência exata. Descrições de batons, tesouras, sabonetes e anéis não identificam os jogos, plugs e géis locais. Não alterar esses vínculos automaticamente; confirmar nota de entrada e referência original.\\n\\n${groups.map(g=>'### '+g.contactId+' — '+(g.name??'nome não recuperado')+'\\n\\n'+table(g.products)).join('\\n\\n')}\\n\\n## Quatro fichas de fornecedor a identificar");
+replace("${g.products.length} vínculos de produtos; recuperar", "${g.products.length} vínculos registrados; nome histórico: ${g.name??'não recuperado'}; recuperar");
+replace("demonstram fornecedores reais para 32 deles.", "registram quatro IDs de contato para 32 deles, sem comprovar a identidade comercial dos produtos associados.");
+replace("Pesquisa dirigida pelos quatro IDs no histórico local encontrou vínculos, sem nome comercial demonstrável.", "Pesquisa dirigida pelos quatro IDs no histórico local recuperou ISIS MAKEUP COSMETICOS LTDA para o contato 15850909394. Os outros três nomes não foram recuperados. O canal comercial da ISIS não foi comprovado; uma loja homônima não foi usada. Foram identificados 29 vínculos com descrições conflitantes e seis compatíveis apenas por categoria, ainda sem comprovar modelo/variante. Nenhum dos 35 vínculos comprova o produto exato. Não se utilizaram marcas das descrições conflitantes como prova do fabricante KA.");
+replace("| Não acessível: HTTP 403 |", "| ${g.name??'Nome não recuperado'}; canal inacessível: HTTP 403 |");
+replace("quatro solicitações pelos fornecedores reais", "quatro solicitações para conciliar os vínculos de fornecedor registrados");
+fs.writeFileSync(file,text);
+console.log('Supplier templates enriched from completed caches.');

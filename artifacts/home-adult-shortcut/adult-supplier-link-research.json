@@ -1,0 +1,2305 @@
+{
+  "at": "2026-12-15T12:09:41.214Z",
+  "project": "sxohqngzypmxtmuulfoa",
+  "readOnly": true,
+  "messagesSent": 0,
+  "accountsCreated": 0,
+  "products": [
+    {
+      "productId": "cmr6i1ooa000grhf88o8zohg0",
+      "sku": "3104000000321",
+      "name": "SABONETE INTIMO",
+      "blingId": "16440936860",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "684234730",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "684234730",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16440936860"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmrc5e51h0017n3i4i7kn26q4",
+      "sku": "3104000004699",
+      "name": "Lub-Plus Gel 100ml",
+      "blingId": "16665916691",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789352492",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789352492",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16665916691"
+        },
+        {
+          "relationId": "789352494",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "23598-Tutti-Frutti",
+          "verifiedProductId": "16665916691"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6i20q5009srhf8c4mlnoej",
+      "sku": "3104000001499",
+      "name": "PLUG METAL PREMIUM SEXY",
+      "blingId": "16527796028",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "721718856",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "721718856",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16527796028"
+        },
+        {
+          "relationId": "721718857",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "83918-Vermelho",
+          "verifiedProductId": "16527796028"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6i20tx009vrhf8qk0jtm4e",
+      "sku": "3104000000804",
+      "name": "PLUG METAL SEXY",
+      "blingId": "16516507925",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "715673670",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "715673670",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16516507925"
+        },
+        {
+          "relationId": "716718826",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "83918-Vermelho",
+          "verifiedProductId": "16516507925"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmrc5e5z7001mn3i4mqumqxy4",
+      "sku": "3104000004953",
+      "name": "Duelo do Prazer — 36 Posições",
+      "blingId": "16668699789",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "790812142",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "790812142",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16668699789"
+        },
+        {
+          "relationId": "790812143",
+          "contactId": "15850909394",
+          "name": null,
+          "supplierCode": "116",
+          "verifiedProductId": "16668699789"
+        },
+        {
+          "relationId": "790812144",
+          "contactId": "15850911894",
+          "name": null,
+          "supplierCode": "HB102230",
+          "verifiedProductId": "16668699789"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmrc5e5s9001jn3i4d3e8eeym",
+      "sku": "3104000004954",
+      "name": "Duelo do Prazer — Fetiches",
+      "blingId": "16668699792",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "790812145",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "790812145",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16668699792"
+        },
+        {
+          "relationId": "790812147",
+          "contactId": "15850909394",
+          "name": null,
+          "supplierCode": "116",
+          "verifiedProductId": "16668699792"
+        },
+        {
+          "relationId": "790812148",
+          "contactId": "15850911894",
+          "name": null,
+          "supplierCode": "HB102230",
+          "verifiedProductId": "16668699792"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr96mbxp001v5zirh371ov0d",
+      "sku": null,
+      "name": "FORSEXY ICE CEREJA 15ML",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": "ForSexy",
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6i1wy3006yrhf8jyn5q8y7",
+      "sku": "3104000004391",
+      "name": "JOGO DUELO DO PRAZER SEXY",
+      "blingId": "16653024561",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "782955222",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "782955222",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16653024561"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6i1yyf008jrhf8dsw8wxli",
+      "sku": "3104000004716",
+      "name": "NABUCETÃO GEL",
+      "blingId": "16666180492",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789499002",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789499002",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16666180492"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6i21yk00asrhf85bsmt3bs",
+      "sku": "3104000001682",
+      "name": "ROLETA SEXY",
+      "blingId": "16543909026",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "729603372",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "729603372",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16543909026"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6i22dg00b4rhf8aytkq1gu",
+      "sku": "3104000004402",
+      "name": "TAPA MAMILO PREMIUM SEXY",
+      "blingId": "16653274018",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "783075896",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "783075896",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16653274018"
+        },
+        {
+          "relationId": "783075898",
+          "contactId": "15850909394",
+          "name": null,
+          "supplierCode": "23",
+          "verifiedProductId": "16653274018"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6i22h700b7rhf8ghsztrqj",
+      "sku": "3104000001688",
+      "name": "TAPA MAMILO SEXY",
+      "blingId": "16543926929",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "729613518",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "729613518",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16543926929"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6k8485000d5qx7k4jl2b51",
+      "sku": null,
+      "name": "Bolinhas Excitantes 50 Unidades",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmrc5e5eo001dn3i4kwmn7ftb",
+      "sku": "3104000004949",
+      "name": "Jogo Sedução Sexy",
+      "blingId": "16668688883",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "790805510",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "790805510",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16668688883"
+        },
+        {
+          "relationId": "790805512",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "4268-Branco",
+          "verifiedProductId": "16668688883"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6k83rl00045qx7mhp2zv21",
+      "sku": null,
+      "name": "Beijo Adormecida Loka Sensacao",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdfuj001376si7wo9u97r",
+      "sku": "3104000004702",
+      "name": "GARGANTA PROFUNDA MAÇA VERDE",
+      "blingId": "16665920073",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789353438",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789353438",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16665920073"
+        },
+        {
+          "relationId": "789353439",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "2392",
+          "verifiedProductId": "16665920073"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr96me8w00255zir7s1pwvs5",
+      "sku": null,
+      "name": "FORSEXY ICE MENTA 15ML",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": "ForSexy",
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdgq1001o76sia38gelrf",
+      "sku": null,
+      "name": "Hot Ball Plus Conforto",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdh1c001t76si1qopngov",
+      "sku": null,
+      "name": "In Dolor Gel",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdihb002j76sip3kguxrg",
+      "sku": null,
+      "name": "Love Lub Lubrificante Hot",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdnf7005676sie3ojnf9h",
+      "sku": null,
+      "name": "Satisfaction Caps Caipirinha",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdnt0005f76simvxgd5s8",
+      "sku": null,
+      "name": "Satisfaction Caps Smirnfuck",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdklb003j76silp84rhvb",
+      "sku": "3104000003960",
+      "name": "GEL NAPEPEX SEXY",
+      "blingId": "16622720743",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "769856728",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "769856728",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16622720743"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdlv6004676sijcxe1ww4",
+      "sku": null,
+      "name": "Pocao Do Amor",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdmq9004r76si79wbndag",
+      "sku": null,
+      "name": "Rala Loka Mel",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6i1tzm004mrhf8v4hsd8uk",
+      "sku": "3104000004680",
+      "name": "CALCINHA COM CINTA",
+      "blingId": "16662984864",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "787979850",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "787979850",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16662984864"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdpud006l76si98qekoz6",
+      "sku": "3104000004816",
+      "name": "GEL YUMMY CAIPIRINHA",
+      "blingId": "16667066796",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789933904",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789933904",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16667066796"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdqaj006u76sillm541lt",
+      "sku": "3104000004815",
+      "name": "GEL YUMMY ICE MENTA",
+      "blingId": "16667066790",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789933900",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789933900",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16667066790"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdoqx006076sib9tqgvsa",
+      "sku": "3104000003405",
+      "name": "TESAO DE TOURO 20ML SEX",
+      "blingId": "16595848008",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "755877210",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "755877210",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16595848008"
+        },
+        {
+          "relationId": "755877211",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "2392",
+          "verifiedProductId": "16595848008"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr96mfv8002d5zirfy6vkto3",
+      "sku": "3104000004388",
+      "name": "PERFUME DE CUECA SEXY",
+      "blingId": "16652984502",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "782932962",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "782932962",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16652984502"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr96mr40003p5zirdgatlmbs",
+      "sku": "3104000000802",
+      "name": "PERFUME DE CALCINHA SEXY",
+      "blingId": "16516507412",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "715673398",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "715673398",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16516507412"
+        },
+        {
+          "relationId": "716707376",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "41284-Algodão Doce",
+          "verifiedProductId": "16516507412"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr96lwam00015ziru3tkwxhb",
+      "sku": null,
+      "name": "FORSEXY HOT LEITE CONDENSADO 30ML",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": "ForSexy",
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr96m02y000b5zirq25hnt5f",
+      "sku": "3104000000814",
+      "name": "TATTOO TEMPORARIA SEXY",
+      "blingId": "16516511297",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "715675994",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "715675994",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16516511297"
+        },
+        {
+          "relationId": "716718825",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "67121",
+          "verifiedProductId": "16516511297"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr96mluo00315zir77xclzqx",
+      "sku": "3104000000393",
+      "name": "MEIA ARRASTAO ADULTO",
+      "blingId": "16440937080",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "684234815",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "684234815",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16440937080"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr96modb003d5zirku6szjek",
+      "sku": null,
+      "name": "MASCARA SENSUAL PRETA",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr96mtrt00415zir9dwn4994",
+      "sku": "3104000001603",
+      "name": "DESODORANTE INTIMO BABASOUL",
+      "blingId": "16539822514",
+      "erpBrand": null,
+      "localBrand": "Babasoul",
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "727670818",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "727670818",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16539822514"
+        },
+        {
+          "relationId": "727670819",
+          "contactId": "15850909394",
+          "name": null,
+          "supplierCode": "4",
+          "verifiedProductId": "16539822514"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdix4002r76siha9cfmpj",
+      "sku": "3104000004788",
+      "name": "GEL MASSAGEM SEMPRE VIRGEM",
+      "blingId": "16666992748",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789887378",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789887378",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16666992748"
+        },
+        {
+          "relationId": "789887379",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "03138-Rosa",
+          "verifiedProductId": "16666992748"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdppw006i76si7exjo4p6",
+      "sku": "3104000004819",
+      "name": "GEL YUMMY CHICLETE",
+      "blingId": "16667066803",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789933910",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789933910",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16667066803"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdq3d006r76si7hqmk02o",
+      "sku": "3104000004820",
+      "name": "GEL YUMMY FRAMBOESA",
+      "blingId": "16667066805",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789933913",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789933913",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16667066805"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdqlu006z76si1wo25cpr",
+      "sku": "3104000004817",
+      "name": "GEL YUMMY MORANGO",
+      "blingId": "16667066799",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789933906",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789933906",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16667066799"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdpyu006o76si6ftgu7ja",
+      "sku": "3104000004818",
+      "name": "GEL YUMMY VINHO TINTO",
+      "blingId": "16667066801",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789933909",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789933909",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16667066801"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdi8a002d76si29sj7vw6",
+      "sku": "3104000004821",
+      "name": "GEL LAMB HORTELÃ",
+      "blingId": "16667090739",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789945341",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789945341",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16667090739"
+        },
+        {
+          "relationId": "789945342",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "03138-Rosa",
+          "verifiedProductId": "16667090739"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdi3r002a76sibloomisq",
+      "sku": "3104000004823",
+      "name": "GEL LAMB PÊSSEGO E CHANTILLY",
+      "blingId": "16667090745",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789945348",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789945348",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16667090745"
+        },
+        {
+          "relationId": "789945350",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "03138-Rosa",
+          "verifiedProductId": "16667090745"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdics002g76sielt8s7j7",
+      "sku": "3104000004822",
+      "name": "GEL LAMB YOGURTE",
+      "blingId": "16667090741",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789945344",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789945344",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16667090741"
+        },
+        {
+          "relationId": "789945346",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "03138-Rosa",
+          "verifiedProductId": "16667090741"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdfyy001676si49nkiell",
+      "sku": "3104000004701",
+      "name": "GARGANTA PROFUNDA MORANGO COM LICHIA",
+      "blingId": "16665919468",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789353295",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789353295",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16665919468"
+        },
+        {
+          "relationId": "789353296",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "2392",
+          "verifiedProductId": "16665919468"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdg3r001976sifamjkvxj",
+      "sku": "3104000003967",
+      "name": "GARGANTA PROFUNDA SEX ON THE BEACH",
+      "blingId": "16622751943",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "769873252",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "769873252",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16622751943"
+        },
+        {
+          "relationId": "769873253",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "2392",
+          "verifiedProductId": "16622751943"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmrc5e585001an3i4beecwa64",
+      "sku": "3104000000789",
+      "name": "Lubrificante Íntimo Sexy",
+      "blingId": "16516499068",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "715669952",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "715669952",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16516499068"
+        },
+        {
+          "relationId": "716707375",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "23598-Tutti-Frutti",
+          "verifiedProductId": "16516499068"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdn67005076siv8a8675z",
+      "sku": null,
+      "name": "Satisfaction Caps Babaluu Moranguinho",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdnk2005976sio6nqeimg",
+      "sku": null,
+      "name": "Satisfaction Caps Hot Redbull",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdnxw005i76sisxtdnsw8",
+      "sku": null,
+      "name": "Satisfaction Caps Tequila",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdo2d005l76sive60ssvs",
+      "sku": null,
+      "name": "Satisfaction Caps Viber Chocolate Avela",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdg89001c76sia91jwe8v",
+      "sku": "3104000004810",
+      "name": "BEIJO FRESH",
+      "blingId": "16667060383",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789930751",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789930751",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16667060383"
+        },
+        {
+          "relationId": "789930752",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "03138-Rosa",
+          "verifiedProductId": "16667060383"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdgcq001f76sihqn1ma9d",
+      "sku": "3104000004811",
+      "name": "BEIJO FRESH UVA",
+      "blingId": "16667062428",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789931818",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789931818",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16667062428"
+        },
+        {
+          "relationId": "789931819",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "03138-Rosa",
+          "verifiedProductId": "16667062428"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6k83yy00075qx77zl9l7gz",
+      "sku": null,
+      "name": "Bg Hot Baba Loob Bala Gel",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6dj2zb000g13u7lw9zadfs",
+      "sku": "3104000004693",
+      "name": "Creme Adstringente Sexy — Close Love 15g",
+      "blingId": "16665820670",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": "7899661744377",
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789307048",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789307048",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16665820670"
+        },
+        {
+          "relationId": "789307050",
+          "contactId": "15850909394",
+          "name": null,
+          "supplierCode": "23",
+          "verifiedProductId": "16665820670"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdfdf000u76sixgqs2spv",
+      "sku": null,
+      "name": "Excita Femme Cream Lub",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdpgu006c76si7s64bi50",
+      "sku": "3104000000811",
+      "name": "GEL BABBALLO FEMININO",
+      "blingId": "16516510721",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "715675515",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "715675515",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16516510721"
+        },
+        {
+          "relationId": "716718828",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "4123-Caipiroska",
+          "verifiedProductId": "16516510721"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmrc5e5le001gn3i409j9l092",
+      "sku": "3104000004955",
+      "name": "Duelo do Prazer — Namoro",
+      "blingId": "16668699794",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "790812151",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "790812151",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16668699794"
+        },
+        {
+          "relationId": "790812153",
+          "contactId": "15850909394",
+          "name": null,
+          "supplierCode": "116",
+          "verifiedProductId": "16668699794"
+        },
+        {
+          "relationId": "790812154",
+          "contactId": "15850911894",
+          "name": null,
+          "supplierCode": "HB102230",
+          "verifiedProductId": "16668699794"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6k843i000a5qx7wgwr9u04",
+      "sku": "3104000001466",
+      "name": "HIDRATANTE CORPORAL MORANGO NORDESTE",
+      "blingId": "16527190533",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "721311368",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "721311368",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16527190533"
+        },
+        {
+          "relationId": "721311369",
+          "contactId": "15850909394",
+          "name": null,
+          "supplierCode": "4",
+          "verifiedProductId": "16527190533"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdh61001w76simki9ibeg",
+      "sku": null,
+      "name": "Intt Lis In Sete Gel Anal",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdhax001z76sij1vggaau",
+      "sku": null,
+      "name": "Intt Ooh Delicia Tutti Frutti",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdilq002m76sixl74ciri",
+      "sku": "3104000004700",
+      "name": "LUB-PLUS GEL15ML",
+      "blingId": "16665917438",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789352757",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789352757",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16665917438"
+        },
+        {
+          "relationId": "789352758",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "23598-Tutti-Frutti",
+          "verifiedProductId": "16665917438"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdjod003976si0rgbgt45",
+      "sku": null,
+      "name": "Max Men Intense",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdjsr003c76sic0dw0d9l",
+      "sku": null,
+      "name": "Melzinho Arabe Chillies",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6dj8l3003a13u78f72vogb",
+      "sku": "3104000001500",
+      "name": "Nocucedim Sex 18ml",
+      "blingId": "16527797757",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "721720114",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "721720114",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16527797757"
+        },
+        {
+          "relationId": "721720115",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "23598-Tutti-Frutti",
+          "verifiedProductId": "16527797757"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdlgs004076sianjarfr3",
+      "sku": null,
+      "name": "Pepper Ball Beijavel Morango",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdmlv004o76sivd6mqfei",
+      "sku": null,
+      "name": "Prazer Ste Pico Pulse Gel",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdozp006676si3do90fx5",
+      "sku": null,
+      "name": "Tesao Sexy Energy",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdhum002476siedfu6527",
+      "sku": null,
+      "name": "Kit Completo 45 Itens",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdhz6002776silx6jlh21",
+      "sku": null,
+      "name": "Kit Lubrificantes Intimos 10 Sabores",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6i1wuh006vrhf8t4dpnupu",
+      "sku": "3104000001671",
+      "name": "JOGO DE SEDUCÃO SEXY",
+      "blingId": "16543533646",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "737345854",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "737345854",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16543533646"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmrc5e3ep000yn3i40gh1dsy5",
+      "sku": "3104000003540",
+      "name": "Vibrador Golfinho Sexy",
+      "blingId": "16602132978",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "759237276",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "759237276",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16602132978"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdjat003076si64hjzjz4",
+      "sku": null,
+      "name": "Magical Kiss Capsule Stepper",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdjjz003676siyf43cw70",
+      "sku": null,
+      "name": "Magical Kiss Capsule Wavy",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr96m333000n5zirxd7bxdah",
+      "sku": null,
+      "name": "SEXY BALLS OLHO DE TANDERA",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr96m9x3001l5zirl3tefk76",
+      "sku": null,
+      "name": "SEXY BALLS 100 DOR 6X1",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr96n2ap00535zirg5gkkibp",
+      "sku": "3104000005008",
+      "name": "PLUG M CORACAO ROXO",
+      "blingId": "16669030335",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "790996234",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "790996234",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16669030335"
+        },
+        {
+          "relationId": "790996235",
+          "contactId": "17281171142",
+          "name": null,
+          "supplierCode": "C60214",
+          "verifiedProductId": "16669030335"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr96m55v000x5zirx0efdude",
+      "sku": null,
+      "name": "SEXY BALLS LOOPING FORSEXY",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": "ForSexy",
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr96m7ky00195zirk7xd4nal",
+      "sku": "3104000000796",
+      "name": "BOLINHA TAILANDESA SEXY",
+      "blingId": "16516505900",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "715672613",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "715672613",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16516505900"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr96miy6002p5zir10h72p9x",
+      "sku": null,
+      "name": "QUERO MAIS GEL SEGRED LOVE 20ML",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": "Secret Love",
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr96mw6c004d5zirquma2giq",
+      "sku": "3104000001672",
+      "name": "CHICOTE SEXY",
+      "blingId": "16543776912",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "729536143",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "729536143",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16543776912"
+        },
+        {
+          "relationId": "729536144",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "67121",
+          "verifiedProductId": "16543776912"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr96n53t005f5zirr0ij0jsg",
+      "sku": "3104000005006",
+      "name": "PLUG M CORACAO CRISTAL",
+      "blingId": "16669030333",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "790996230",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "790996230",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16669030333"
+        },
+        {
+          "relationId": "790996231",
+          "contactId": "17281171142",
+          "name": null,
+          "supplierCode": "C60214",
+          "verifiedProductId": "16669030333"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr96nbnq00695zira1fw8heu",
+      "sku": "3104000004945",
+      "name": "PROTESE PP COM ESCROTO",
+      "blingId": "16668647240",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "790776039",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "790776039",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16668647240"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6dj7rk002v13u792cjcc0j",
+      "sku": null,
+      "name": "EGG Silky",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdeh6000j76siv8kly4tu",
+      "sku": "3104000000627",
+      "name": "UMIDIFICADOR EGG",
+      "blingId": "16676754737",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "794713340",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "794713340",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16676754737"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6kdj1m002u76simmbq3wvy",
+      "sku": null,
+      "name": "Magical Kiss Capsule Silky",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdj6a002x76sitq66wrtn",
+      "sku": null,
+      "name": "Magical Kiss Capsule Spider",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdjfc003376si9m5vkluj",
+      "sku": null,
+      "name": "Magical Kiss Capsule Twister",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdplh006f76sia00b0wcz",
+      "sku": null,
+      "name": "Xana Eletrica Vibrador Liquido",
+      "blingId": null,
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": null,
+      "supplierRelations": [],
+      "supplierConfirmed": false,
+      "status": "IDENTITY_RECONCILIATION_REQUIRED"
+    },
+    {
+      "productId": "cmr6kdp9f006976sir06ae1lq",
+      "sku": "3104000000809",
+      "name": "VIBRADOR SEXY",
+      "blingId": "16516509432",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "715674502",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "715674502",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16516509432"
+        },
+        {
+          "relationId": "716707379",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "03169-Branco",
+          "verifiedProductId": "16516509432"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    },
+    {
+      "productId": "cmr6i23id00byrhf8b2wd1eny",
+      "sku": "3104000004756",
+      "name": "VIBRADOR SEXY CONTROLE PRETO",
+      "blingId": "16666351847",
+      "erpBrand": null,
+      "localBrand": null,
+      "gtin": null,
+      "compositionPresent": false,
+      "manufacturerCnpjInErp": false,
+      "defaultSupplier": {
+        "relationId": "789581527",
+        "contactId": "0",
+        "name": "Não definido",
+        "supplierCode": null
+      },
+      "supplierRelations": [
+        {
+          "relationId": "789581527",
+          "contactId": "0",
+          "name": null,
+          "supplierCode": "",
+          "verifiedProductId": "16666351847"
+        },
+        {
+          "relationId": "789581529",
+          "contactId": "17386168966",
+          "name": null,
+          "supplierCode": "03138-Rosa",
+          "verifiedProductId": "16666351847"
+        }
+      ],
+      "supplierConfirmed": false,
+      "status": "NO_NAMED_SUPPLIER_RELATION"
+    }
+  ],
+  "errors": [],
+  "completedAt": "2026-12-15T12:10:57.471Z",
+  "counts": {
+    "products": 91,
+    "erpIdentified": 52,
+    "withoutErpIdentity": 39,
+    "confirmedSuppliers": 0,
+    "defaultUndefined": 52,
+    "scopeDenied": false
+  }
+}

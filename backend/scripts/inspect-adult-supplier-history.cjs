@@ -1,0 +1,4 @@
+// Targeted lookup of the four actual contact IDs in the single matching cache.
+const fs=require('node:fs'),path=require('node:path');const root=path.resolve(__dirname,'../..'),file='backend/data/catalog-work-details-part2-20261203.json',ids=new Set(['17386168966','15850909394','15850911894','17281171142']),hits=[];
+function visit(v,pointer=''){if(!v||typeof v!=='object')return;if(ids.has(String(v.id)))hits.push({contactId:String(v.id),pointer,fields:Object.keys(v),name:v.nome??v.razaoSocial??v.name??null});for(const [k,x]of Object.entries(v))if(x&&typeof x==='object')visit(x,pointer+'/'+k);}
+visit(JSON.parse(fs.readFileSync(path.join(root,file),'utf8')));const result={at:new Date().toISOString(),source:file,hits,namesResolved:hits.filter(h=>h.name).length};fs.writeFileSync(path.join(root,'artifacts/home-adult-shortcut/adult-supplier-identity-history.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
