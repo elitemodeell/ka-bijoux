@@ -15,6 +15,8 @@ const prismaMock = vi.hoisted((): any => ({
 }));
 
 vi.mock("@/lib/prisma", () => ({ prisma: prismaMock }));
+const adultInventoryCheck = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/adult-purchase-stock", () => ({ verifyAdultInventoryBeforePayment: adultInventoryCheck }));
 
 import {
   createOrResumeCheckout,
@@ -379,6 +381,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.unstubAllEnvs();
   vi.stubEnv("PAYMENT_PIX_DUE_DAYS", "1");
+  adultInventoryCheck.mockResolvedValue(undefined);
 });
 
 describe("server-authoritative checkout service", () => {
@@ -701,6 +704,15 @@ describe("authoritative reconciliation before returning Pix", () => {
 
 
 describe("adult checkout authorization", () => {
+  it("does not call the payment provider when the live adult stock service is unavailable", async () => {
+    vi.stubEnv("ADULT_CATALOG_ENABLED", "true");vi.stubEnv("ADULT_MEDIA_PRIVATE_READY", "true");
+    const setup=configureCheckout(),current=await setup.tx.cart.findUnique();current.items[0].product.category={slug:"sex-shop"};
+    prismaMock.ageVerification.findUnique.mockResolvedValue({status:"VERIFIED",verifiedAt:new Date(Date.now()-1000),validUntil:new Date(Date.now()+60_000)});
+    prismaMock.product.findFirst.mockResolvedValue(current.items[0].product);
+    adultInventoryCheck.mockRejectedValueOnce(new CheckoutError("Estoque indisponível",503,"ADULT_STOCK_UNAVAILABLE"));
+    await expect(createOrResumeCheckout(customer.id,input(),setup.service)).rejects.toMatchObject({status:503,code:"ADULT_STOCK_UNAVAILABLE"});
+    expect(setup.service.assertAccountIdentity).not.toHaveBeenCalled();expect(setup.service.createPixPayment).not.toHaveBeenCalled();
+  });
   it("blocks a verified customer before payment when the current product/category approval is missing", async () => {
     vi.stubEnv("ADULT_CATALOG_ENABLED", "true");vi.stubEnv("ADULT_MEDIA_PRIVATE_READY", "true");
     const setup=configureCheckout(),current=await setup.tx.cart.findUnique();

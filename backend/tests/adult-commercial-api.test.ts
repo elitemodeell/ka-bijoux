@@ -1,0 +1,21 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { NextRequest } from "next/server";
+const auth=vi.hoisted(()=>vi.fn());
+const decide=vi.hoisted(()=>vi.fn());
+vi.mock("@/lib/auth",()=>({requireAdminPermission:auth}));
+vi.mock("@/lib/adult-commercial",async original=>({...await original<any>(),decideAdultReview:decide}));
+import { POST,GET } from "../app/api/admin/adult-commercial/route";
+import { POST as stockPost } from "../app/api/admin/adult-commercial/stock/route";
+const input={entity:"PRODUCT",action:"APPROVE",items:[{id:"one",fingerprint:"a".repeat(64)}],notes:"Conferi as fotos e as informações comerciais.",reviewedImages:true,reviewedDescription:true};
+const request=(body:any=input,origin="https://kabijoux.com.br")=>new NextRequest("https://kabijoux.com.br/api/admin/adult-commercial",{method:"POST",headers:{Origin:origin,"Content-Type":"application/json"},body:JSON.stringify(body)});
+beforeEach(()=>{vi.stubEnv("AGE_PUBLIC_ORIGIN","https://kabijoux.com.br");auth.mockResolvedValue({id:"admin",email:"reviewer@example.test",role:"ADMIN"});decide.mockResolvedValue({flagsChanged:false})});
+describe("authenticated commercial decisions",()=>{
+ it("denies unauthenticated reads and writes",async()=>{auth.mockRejectedValue(new Error("denied"));expect((await GET(new NextRequest("https://kabijoux.com.br/api/admin/adult-commercial"))).status).toBe(403);expect((await POST(request())).status).toBe(403);expect(decide).not.toHaveBeenCalled()});
+ it("denies a foreign browser origin before authorization or mutation",async()=>{expect((await POST(request(input,"https://untrusted.invalid"))).status).toBe(403);expect(auth).not.toHaveBeenCalled();expect(decide).not.toHaveBeenCalled()});
+ it.each([{ADULT_CATALOG_ENABLED:true},{stock:999},{price:.01},{distributionChannels:["APP_STORE"]}])("rejects frontend attempts to modify protected fields %j",async patch=>{expect((await POST(request({...input,...patch}))).status).toBe(422);expect(decide).not.toHaveBeenCalled()});
+ it("uses the authenticated actor and preserves private/no-store headers",async()=>{const response=await POST(request());expect(response.status).toBe(200);expect(auth).toHaveBeenCalledWith(expect.anything(),"products.manage");expect(decide.mock.calls[0][1].id).toBe("admin");expect(response.headers.get("Cache-Control")).toContain("no-store")});
+ it("requires the category-management permission in addition to product management",async()=>{auth.mockResolvedValueOnce({id:"admin",role:"MANAGER"}).mockRejectedValueOnce(new Error("denied"));expect((await POST(request({...input,entity:"CATEGORY"}))).status).toBe(403);expect(decide).not.toHaveBeenCalled()});
+ it("denies unauthenticated stock reconciliation before querying the provider",async()=>{auth.mockRejectedValue(new Error("denied"));expect((await stockPost(request({ids:["one"]}))).status).toBe(403)});
+ it("requires the existing inventory-adjustment permission as well",async()=>{auth.mockResolvedValueOnce({id:"admin",role:"MANAGER"}).mockRejectedValueOnce(new Error("denied"));expect((await stockPost(request({ids:["one"]}))).status).toBe(403)});
+ it("does not accept a client-supplied stock balance",async()=>{expect((await stockPost(request({ids:["one"],stock:999}))).status).toBe(422)});
+});

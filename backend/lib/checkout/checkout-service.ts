@@ -1,4 +1,6 @@
 import { assertAdultPurchase } from "@/lib/adult-access";
+import { isRestrictedProduct } from "@/lib/adult-policy";
+import { verifyAdultInventoryBeforePayment } from "@/lib/adult-purchase-stock";
 import {
   OrderStatus,
   PaymentMethod,
@@ -1261,6 +1263,8 @@ async function authorizeOrderItems(customerId: string, items: CheckoutOrder["ite
     return { ...product, id: item.productId, name: item.productName || product.name };
   }));
   await assertAdultPurchase(customerId, products);
+  const restrictedIds = new Set(products.filter(isRestrictedProduct).map(product => product.id));
+  await verifyAdultInventoryBeforePayment(items.filter(item => restrictedIds.has(item.productId)));
 }
 
 export async function createOrResumeCheckout(

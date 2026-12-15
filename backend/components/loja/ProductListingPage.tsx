@@ -907,7 +907,15 @@ async function getLiveProducts(params: LiveProductParams & { page: number }) {
       .filter((product) => Boolean(product.image))
       .filter((product) => matchesCatalogLine(toProductLineSource(product), params.catalogLine))
       .flatMap<ProductCardProduct>((product) => {
-        const sale = saleReadyProduct(product);
+        // Adult rows are reconciled by their exact ERP identity. The historic
+        // general-catalog JSON is not a current stock source for this batch.
+        // Original-photo/publication gates and private media still apply, and
+        // checkout independently confirms the live ERP before any payment.
+        const sale = adultListing
+          ? !product.purchaseReviewRequired && Number(product.stock) > 0 && product.image
+            ? { stock: Number(product.stock), image: product.image, variations: product.variations ?? [] }
+            : null
+          : saleReadyProduct(product);
         return sale ? [{
           ...product,
           stock: sale.stock,
@@ -1022,7 +1030,7 @@ function mapDbProductToCard(product: Prisma.ProductGetPayload<{ select: typeof p
     sharedVariationStock: product.sharedVariationStock,
     requiresOptionSelection: product.purchaseMode === "OPTIONS",
     sku: product.sku,
-    blingId: bling?.blingId ?? product.blingId,
+    blingId: isAdultCategory ? product.blingId : bling?.blingId ?? product.blingId,
     category,
     subcategory,
     images,

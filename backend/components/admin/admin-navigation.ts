@@ -11,6 +11,7 @@ export const adminNavigation: { label: string; description: string; href: string
   { label: "Relatórios", description: "Indicadores comerciais", href: "/admin/relatorios", icon: "chart", permission: "reports.view" },
   { label: "Curadoria da vitrine", description: "Organização da vitrine", href: "/admin/curadoria", icon: "image", permission: "catalog.manage" },
   { label: "Produtos Bling", description: "Catálogo integrado", href: "/admin/produtos/bling", icon: "inventory", permission: "products.manage" },
+  { label: "Revisão Sex Shop +18", description: "Conferência privada e aprovação para web", href: "/admin/produtos/revisao-18", icon: "shield", permission: "products.manage" },
   { label: "Categorias", description: "Organização do catálogo", href: "/admin/categorias", icon: "product", permission: "catalog.manage" },
   { label: "Stories", description: "Conteúdo da loja", href: "/admin/stories", icon: "image", permission: "catalog.manage" },
   { label: "Avaliações", description: "Opiniões dos clientes", href: "/admin/avaliacoes", icon: "check", permission: "catalog.manage" },

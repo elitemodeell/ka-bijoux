@@ -23,6 +23,11 @@ async function main(){
  check('APP_STORE readiness remains safe',()=>{const r=request('/api/app-store/readiness');assert.equal(r.status,200);const value=JSON.parse(r.body);assert.equal(value.ready,true);assert.equal(value.adultEnabled,false);assert.equal(value.checks.adultClosed,true);});
  check('APP_STORE retains reviewed general products only',()=>{const r=request('/api/app-store/products?pageSize=3');assert.equal(r.status,200);const products=JSON.parse(r.body).data.products;assert(products.length>0);assert(products.every(p=>p.category?.slug!=='sex-shop'&&p.contentClassification!=='ADULT_PRODUCT'));});
  check('home cascade and commercial presentation render',()=>{const r=request('/');assert.equal(r.status,200);assert(r.body.includes('data-product-id'));assert(r.body.includes('aspect-ratio:0.72'));assert(/Pix|PIX/.test(r.body));});
+ check('commercial review requires an authenticated administrator',()=>{const r=request('/admin/produtos/revisao-18');assert([302,303,307,308].includes(r.status));assert(r.redirect.includes('/admin/login'));});
+ check('commercial review metadata denied anonymously',()=>assert.equal(request('/api/admin/adult-commercial').status,403));
+ check('commercial decisions denied anonymously',()=>assert.equal(request('/api/admin/adult-commercial',['--request','POST','--header','Origin: https://kabijoux.com.br','--header','Content-Type: application/json','--data','{}']).status,403));
+ check('stock reconciliation denied anonymously',()=>assert.equal(request('/api/admin/adult-commercial/stock',['--request','POST','--header','Origin: https://kabijoux.com.br','--header','Content-Type: application/json','--data','{}']).status,403));
+ check('commercial decisions reject foreign origin',()=>assert.equal(request('/api/admin/adult-commercial',['--request','POST','--header','Origin: https://untrusted.invalid','--header','Content-Type: application/json','--data','{}']).status,403));
  const report={at:new Date().toISOString(),deployment:candidate.id,project:PROJECT,manifestSha256:candidate.manifestSha256,productionTarget:true,protectionKeptEnabled:true,passed:true,tests,liveCustomerImpersonated:false,livePurchasesExecuted:false};
  fs.writeFileSync(path.join(out,'storefront-candidate-checks.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:true,checks:tests.length,deployment:candidate.id}));
 }

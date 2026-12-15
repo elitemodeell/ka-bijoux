@@ -26,6 +26,7 @@ export function defaultPermissions(role: string): AdminPermission[] { return [..
 export function apiAdminPermission(path: string, method: string): AdminPermission | null {
   const read = ["GET", "HEAD"].includes(method);
   if (["/api/admin/me", "/api/admin/account/password", "/api/admin/account/security"].includes(path)) return null;
+  if (path.startsWith("/api/admin/adult-commercial")) return "products.manage";
   if (path.startsWith("/api/admin/notification-settings")) return "notifications.manage";
   if (path.startsWith("/api/admin/notifications")) return "notifications.view";
   if (path.startsWith("/api/admin/team")) return "team.manage";
@@ -49,6 +50,7 @@ export const ADMIN_ROUTE_PERMISSIONS: Array<[string, AdminPermission]> = [
   ["/admin/configuracoes/notificacoes", "notifications.manage"],
   ["/admin/equipe", "team.manage"], ["/admin/configuracoes", "settings.manage"], ["/admin/relatorios", "reports.view"],
   ["/admin/estoque", "inventory.view"], ["/admin/clientes", "customers.view"], ["/admin/pedidos", "orders.view"],
+  ["/admin/produtos/revisao-18", "products.manage"],
   ["/admin/produtos", "products.view"], ["/admin/curadoria", "catalog.manage"], ["/admin/categorias", "catalog.manage"],
   ["/admin/stories", "catalog.manage"], ["/admin/avaliacoes", "catalog.manage"], ["/admin/distribuicao-play", "settings.manage"],
   ["/admin/dashboard", "dashboard.view"],

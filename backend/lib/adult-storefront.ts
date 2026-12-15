@@ -15,6 +15,7 @@ export function adultWebProductWhere(): Prisma.ProductWhereInput {
     distributionChannels: { has: "WEB_FULL" },
     contentClassification: { in: ["ADULT_PRODUCT", "SEXUALLY_EXPLICIT"] },
     price: { gt: 0 },
+    stock: { gt: 0 },
     category: { is: category },
     OR: [{ subcategoryId: null }, { subcategory: { is: category } }],
   };

@@ -11,6 +11,9 @@ const overlay=[
  'backend/lib/adult-policy.ts','backend/lib/adult-access.ts','backend/lib/checkout/checkout-service.ts',
  'backend/app/api/products/route.ts','backend/app/api/products/[id]/route.ts','backend/app/api/cart/route.ts',
  'backend/app/api/adult/media/[id]/route.ts','backend/app/(loja)/produto/[slug]/page.tsx',
+ 'backend/lib/adult-commercial.ts','backend/lib/adult-bling-stock.ts','backend/lib/adult-purchase-stock.ts',
+ 'backend/app/api/admin/adult-commercial/route.ts','backend/app/api/admin/adult-commercial/stock/route.ts',
+ 'backend/app/admin/produtos/revisao-18/page.tsx','backend/lib/admin-permissions.ts','backend/components/admin/admin-navigation.ts',
 ];
 const read=name=>JSON.parse(fs.readFileSync(path.join(out,name),'utf8'));
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
