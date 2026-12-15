@@ -1,0 +1,2028 @@
+{
+  "at": "2026-12-15T11:31:59.523Z",
+  "previousCorrected": 106,
+  "newGalleriesApplied": 0,
+  "totalCorrected": 106,
+  "remaining": 92,
+  "privateVariantDrafts": 7,
+  "draftSkus": [
+    "3104000004865",
+    "3104000004866",
+    "3104000004867",
+    "3104000004868",
+    "3104000004872",
+    "3104000004870",
+    "3104000004871"
+  ],
+  "missingVariantSku": "3104000004869",
+  "catalogChanged": false,
+  "securityChanged": false,
+  "commercialChanged": false,
+  "liveProductsAvailable": 0,
+  "tests": {
+    "passed": 207,
+    "failed": 0,
+    "http": 7,
+    "widths": [
+      320,
+      390,
+      430
+    ],
+    "existingGalleriesVerified": 106,
+    "privateObjects": 373
+  },
+  "blocked": [
+    {
+      "productId": "cmr6i1ooa000grhf88o8zohg0",
+      "sku": "3104000000321",
+      "name": "SABONETE INTIMO",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 73,
+      "localCandidateFiles": [
+        {
+          "file": "backend/public/uploads/products/167-sabonete-intimo-com-opcoes-de-aroma-3104000000321-amora-negra.png",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        },
+        {
+          "file": "backend/public/uploads/products/166-sabonete-intimo-com-opcoes-de-aroma-3104000000321-tutti-frutti.png",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        },
+        {
+          "file": "backend/public/uploads/products/165-sabonete-intimo-com-opcoes-de-aroma-3104000000321-aroeira.png",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        },
+        {
+          "file": "backend/public/uploads/products/164-sabonete-intimo-com-opcoes-de-aroma-3104000000321-morango.png",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        },
+        {
+          "file": "backend/public/uploads/products/163-sabonete-intimo-com-opcoes-de-aroma-3104000000321-chocolate-e-menta.png",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        },
+        {
+          "file": "backend/public/uploads/products/162-sabonete-intimo-com-opcoes-de-aroma-3104000000321-barbatimao.png",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        },
+        {
+          "file": "backend/public/uploads/products/161-sabonete-intimo-com-opcoes-de-aroma-3104000000321-aromas-sortidos.png",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmrc5e51h0017n3i4i7kn26q4",
+      "sku": "3104000004699",
+      "name": "Lub-Plus Gel 100ml",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6i20q5009srhf8c4mlnoej",
+      "sku": "3104000001499",
+      "name": "PLUG METAL PREMIUM SEXY",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 60,
+      "localCandidateFiles": [
+        {
+          "file": "backend/public/uploads/products/plug-metal-premium-sexy-3104000001499.jpg",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6hgmp90035s34hla6kb5en",
+      "sku": "3104000000812",
+      "name": "caneta comestivel sexy",
+      "group": "SKU_NOT_FOUND",
+      "reason": "SKU antigo não encontrado; candidato de mesmo nome no pai 16516510904, com oito sabores e sete fotos recuperadas. O cadastro local não possui ID Bling comprovando o vínculo; a arte antiga não prova o sabor comercial.",
+      "needed": "Conferir vínculo do cadastro antigo com o pai/variantes e quais sabores estão de fato disponíveis; foto de Morango 3104000004869 ausente.",
+      "erpCheck": {
+        "status": "SKU_NOT_FOUND",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 26,
+      "localCandidateFiles": [
+        {
+          "file": "backend/public/uploads/products/caneta-comestivel-sexy-3104000000812.jpg",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_SKU_IN_ACTIVE_INACTIVE_OR_DELETED_SEARCH"
+    },
+    {
+      "productId": "cmr6i20tx009vrhf8qk0jtm4e",
+      "sku": "3104000000804",
+      "name": "PLUG METAL SEXY",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 52,
+      "localCandidateFiles": [
+        {
+          "file": "backend/public/uploads/products/plug-metal-sexy-3104000000804.jpg",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmrc5e5z7001mn3i4mqumqxy4",
+      "sku": "3104000004953",
+      "name": "Duelo do Prazer — 36 Posições",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 39,
+      "localCandidateFiles": [
+        {
+          "file": "backend/public/uploads/products/duelo-do-prazer-36-posicoes-3104000004953.jpg",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmrc5e5s9001jn3i4d3e8eeym",
+      "sku": "3104000004954",
+      "name": "Duelo do Prazer — Fetiches",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr96mbxp001v5zirh371ov0d",
+      "sku": null,
+      "name": "FORSEXY ICE CEREJA 15ML",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 51,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6i1wy3006yrhf8jyn5q8y7",
+      "sku": "3104000004391",
+      "name": "JOGO DUELO DO PRAZER SEXY",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 40,
+      "localCandidateFiles": [
+        {
+          "file": "backend/public/uploads/products/jogo-duelo-do-prazer-sexy-3104000004391.jpg",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6i1yyf008jrhf8dsw8wxli",
+      "sku": "3104000004716",
+      "name": "NABUCETÃO GEL",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 40,
+      "localCandidateFiles": [
+        {
+          "file": "backend/public/uploads/products/nabucetao-gel-3104000004716.jpg",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6i21yk00asrhf85bsmt3bs",
+      "sku": "3104000001682",
+      "name": "ROLETA SEXY",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 40,
+      "localCandidateFiles": [
+        {
+          "file": "backend/public/uploads/products/roleta-sexy-3104000001682.jpg",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6i22dg00b4rhf8aytkq1gu",
+      "sku": "3104000004402",
+      "name": "TAPA MAMILO PREMIUM SEXY",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 40,
+      "localCandidateFiles": [
+        {
+          "file": "backend/public/uploads/products/tapa-mamilo-premium-sexy-3104000004402.jpg",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6i22h700b7rhf8ghsztrqj",
+      "sku": "3104000001688",
+      "name": "TAPA MAMILO SEXY",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 40,
+      "localCandidateFiles": [
+        {
+          "file": "backend/public/uploads/products/tapa-mamilo-sexy-3104000001688.jpg",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6k8485000d5qx7k4jl2b51",
+      "sku": null,
+      "name": "Bolinhas Excitantes 50 Unidades",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Identificar o SKU do kit/lote e comprovar composição, quantidade e foto real.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmrc5e5eo001dn3i4kwmn7ftb",
+      "sku": "3104000004949",
+      "name": "Jogo Sedução Sexy",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 34,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6k83rl00045qx7mhp2zv21",
+      "sku": null,
+      "name": "Beijo Adormecida Loka Sensacao",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdfuj001376si7wo9u97r",
+      "sku": "3104000004702",
+      "name": "GARGANTA PROFUNDA MAÇA VERDE",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr96me8w00255zir7s1pwvs5",
+      "sku": null,
+      "name": "FORSEXY ICE MENTA 15ML",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 35,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdgq1001o76sia38gelrf",
+      "sku": null,
+      "name": "Hot Ball Plus Conforto",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdh1c001t76si1qopngov",
+      "sku": null,
+      "name": "In Dolor Gel",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdihb002j76sip3kguxrg",
+      "sku": null,
+      "name": "Love Lub Lubrificante Hot",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdnf7005676sie3ojnf9h",
+      "sku": null,
+      "name": "Satisfaction Caps Caipirinha",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdnt0005f76simvxgd5s8",
+      "sku": null,
+      "name": "Satisfaction Caps Smirnfuck",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdklb003j76silp84rhvb",
+      "sku": "3104000003960",
+      "name": "GEL NAPEPEX SEXY",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdlv6004676sijcxe1ww4",
+      "sku": null,
+      "name": "Pocao Do Amor",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdmq9004r76si79wbndag",
+      "sku": null,
+      "name": "Rala Loka Mel",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6i1tzm004mrhf8v4hsd8uk",
+      "sku": "3104000004680",
+      "name": "CALCINHA COM CINTA",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 38,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdpud006l76si98qekoz6",
+      "sku": "3104000004816",
+      "name": "GEL YUMMY CAIPIRINHA",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdqaj006u76sillm541lt",
+      "sku": "3104000004815",
+      "name": "GEL YUMMY ICE MENTA",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 41,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdoqx006076sib9tqgvsa",
+      "sku": "3104000003405",
+      "name": "TESAO DE TOURO 20ML SEX",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 36,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr96mfv8002d5zirfy6vkto3",
+      "sku": "3104000004388",
+      "name": "PERFUME DE CUECA SEXY",
+      "group": "SKU_NOT_FOUND",
+      "reason": "ID histórico 16652984502 existe como pai sem SKU (PERFUME DE CUECA); 6 variantes reais, todas sem foto.",
+      "needed": "Fotos de cada variante; conciliação do cadastro-pai com os SKUs filhos, sem mudar estoque/preço.",
+      "erpCheck": {
+        "status": "SKU_NOT_FOUND",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 50,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "HISTORICAL_ID_NOW_VARIANT_PARENT_WITHOUT_SKU"
+    },
+    {
+      "productId": "cmr96mr40003p5zirdgatlmbs",
+      "sku": "3104000000802",
+      "name": "PERFUME DE CALCINHA SEXY",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Fotos originais de cada variante real, identificadas pelo SKU filho.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": [
+          {
+            "sku": "3104000004989",
+            "blingId": "16669117853",
+            "name": "PERFUME DE CALCINHA APINIL UVA",
+            "images": 0
+          },
+          {
+            "sku": "3104000004990",
+            "blingId": "16669117855",
+            "name": "PERFUME DE CALCINHA APINIL MORANGO",
+            "images": 0
+          },
+          {
+            "sku": "3104000004991",
+            "blingId": "16669117859",
+            "name": "PERFUME DE CALCINHA APINIL MELANCIA",
+            "images": 0
+          },
+          {
+            "sku": "3104000004992",
+            "blingId": "16669117862",
+            "name": "PERFUME DE CALCINHA APINIL MENTA",
+            "images": 0
+          },
+          {
+            "sku": "3104000004993",
+            "blingId": "16669117866",
+            "name": "PERFUME DE CALCINHA APINIL BAUNILHA",
+            "images": 0
+          },
+          {
+            "sku": "3104000004994",
+            "blingId": "16669117872",
+            "name": "PERFUME DE CALCINHA APINIL CARAMELO",
+            "images": 0
+          },
+          {
+            "sku": "3104000004995",
+            "blingId": "16669117882",
+            "name": "PERFUME DE CALCINHA SEXY UVA",
+            "images": 0
+          },
+          {
+            "sku": "3104000004996",
+            "blingId": "16669117888",
+            "name": "PERFUME DE CALCINHA BG HOT MENTA",
+            "images": 0
+          },
+          {
+            "sku": "3104000004997",
+            "blingId": "16669117890",
+            "name": "PERFUME DE CALCINHA BG HOT CHOCO MENTA",
+            "images": 0
+          },
+          {
+            "sku": "3104000004998",
+            "blingId": "16669117894",
+            "name": "PERFUME DE CALCINHA GARJI SINTONIA",
+            "images": 0
+          },
+          {
+            "sku": "3104000004999",
+            "blingId": "16669117897",
+            "name": "PERFUME DE CALCINHA GARJI TERNURA",
+            "images": 0
+          }
+        ]
+      },
+      "historicalEvidenceFiles": 112,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr96lwam00015ziru3tkwxhb",
+      "sku": null,
+      "name": "FORSEXY HOT LEITE CONDENSADO 30ML",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 43,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr96m02y000b5zirq25hnt5f",
+      "sku": "3104000000814",
+      "name": "TATTOO TEMPORARIA SEXY",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 38,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr96mluo00315zir77xclzqx",
+      "sku": "3104000000393",
+      "name": "MEIA ARRASTAO ADULTO",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 85,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr96modb003d5zirku6szjek",
+      "sku": null,
+      "name": "MASCARA SENSUAL PRETA",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 59,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr96mtrt00415zir9dwn4994",
+      "sku": "3104000001603",
+      "name": "DESODORANTE INTIMO BABASOUL",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 77,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdix4002r76siha9cfmpj",
+      "sku": "3104000004788",
+      "name": "GEL MASSAGEM SEMPRE VIRGEM",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdppw006i76si7exjo4p6",
+      "sku": "3104000004819",
+      "name": "GEL YUMMY CHICLETE",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdq3d006r76si7hqmk02o",
+      "sku": "3104000004820",
+      "name": "GEL YUMMY FRAMBOESA",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdqlu006z76si1wo25cpr",
+      "sku": "3104000004817",
+      "name": "GEL YUMMY MORANGO",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdpyu006o76si6ftgu7ja",
+      "sku": "3104000004818",
+      "name": "GEL YUMMY VINHO TINTO",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdi8a002d76si29sj7vw6",
+      "sku": "3104000004821",
+      "name": "GEL LAMB HORTELÃ",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdi3r002a76sibloomisq",
+      "sku": "3104000004823",
+      "name": "GEL LAMB PÊSSEGO E CHANTILLY",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdics002g76sielt8s7j7",
+      "sku": "3104000004822",
+      "name": "GEL LAMB YOGURTE",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdfyy001676si49nkiell",
+      "sku": "3104000004701",
+      "name": "GARGANTA PROFUNDA MORANGO COM LICHIA",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdg3r001976sifamjkvxj",
+      "sku": "3104000003967",
+      "name": "GARGANTA PROFUNDA SEX ON THE BEACH",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmrc5e585001an3i4beecwa64",
+      "sku": "3104000000789",
+      "name": "Lubrificante Íntimo Sexy",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 39,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdn67005076siv8a8675z",
+      "sku": null,
+      "name": "Satisfaction Caps Babaluu Moranguinho",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdnk2005976sio6nqeimg",
+      "sku": null,
+      "name": "Satisfaction Caps Hot Redbull",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdnxw005i76sisxtdnsw8",
+      "sku": null,
+      "name": "Satisfaction Caps Tequila",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdo2d005l76sive60ssvs",
+      "sku": null,
+      "name": "Satisfaction Caps Viber Chocolate Avela",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdg89001c76sia91jwe8v",
+      "sku": "3104000004810",
+      "name": "BEIJO FRESH",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Fotos originais de cada variante real, identificadas pelo SKU filho.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": [
+          {
+            "sku": "3104000004811",
+            "blingId": "16667062428",
+            "name": "BEIJO FRESH UVA",
+            "images": 0
+          },
+          {
+            "sku": "3104000004812",
+            "blingId": "16667062437",
+            "name": "BEIJO FRESH MORANGO C/ CANELA",
+            "images": 0
+          }
+        ]
+      },
+      "historicalEvidenceFiles": 47,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdgcq001f76sihqn1ma9d",
+      "sku": "3104000004811",
+      "name": "BEIJO FRESH UVA",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 40,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6k83yy00075qx77zl9l7gz",
+      "sku": null,
+      "name": "Bg Hot Baba Loob Bala Gel",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6dj2zb000g13u7lw9zadfs",
+      "sku": "3104000004693",
+      "name": "Creme Adstringente Sexy — Close Love 15g",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada. EAN 7899661744377 conflita com referências externas de adstringente facial; não foi usado para atribuir foto.",
+      "needed": "Foto real do próprio produto e saneamento comprovado do EAN no cadastro de origem.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdfdf000u76sixgqs2spv",
+      "sku": null,
+      "name": "Excita Femme Cream Lub",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdpgu006c76si7s64bi50",
+      "sku": "3104000000811",
+      "name": "GEL BABBALLO FEMININO",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 34,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmrc5e5le001gn3i409j9l092",
+      "sku": "3104000004955",
+      "name": "Duelo do Prazer — Namoro",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 39,
+      "localCandidateFiles": [
+        {
+          "file": "backend/public/uploads/products/duelo-do-prazer-namoro-3104000004955.jpg",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6k843i000a5qx7wgwr9u04",
+      "sku": "3104000001466",
+      "name": "HIDRATANTE CORPORAL MORANGO NORDESTE",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 34,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdh61001w76simki9ibeg",
+      "sku": null,
+      "name": "Intt Lis In Sete Gel Anal",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdhax001z76sij1vggaau",
+      "sku": null,
+      "name": "Intt Ooh Delicia Tutti Frutti",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdilq002m76sixl74ciri",
+      "sku": "3104000004700",
+      "name": "LUB-PLUS GEL15ML",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdjod003976si0rgbgt45",
+      "sku": null,
+      "name": "Max Men Intense",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdjsr003c76sic0dw0d9l",
+      "sku": null,
+      "name": "Melzinho Arabe Chillies",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6dj8l3003a13u78f72vogb",
+      "sku": "3104000001500",
+      "name": "Nocucedim Sex 18ml",
+      "group": "PACKAGE_IDENTITY_DECISION",
+      "reason": "Foto com duas apresentações distintas; Bling S/UN, sem variantes, descrição ou observação que identifique a embalagem da unidade real.",
+      "needed": "Foto da unidade efetivamente em estoque ou confirmação documental da apresentação vigente; não aprovar um kit de duas caixas.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_PHOTO_FOUND",
+        "imageFields": {
+          "internal": 1,
+          "external": 0,
+          "url": 0,
+          "list": 1
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 0,
+      "localCandidateFiles": [
+        {
+          "file": "artifacts/adult-media/original-3104000001500.jpg",
+          "kind": "ORIGINAL_FILENAME_CANDIDATE_ONLY"
+        },
+        {
+          "file": "artifacts/adult-media/corrected-3104000001500-v1.png",
+          "kind": "PREVIOUS_GENERATED_DRAFT"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "ORIGINAL_PHOTO_AVAILABLE"
+    },
+    {
+      "productId": "cmr6kdlgs004076sianjarfr3",
+      "sku": null,
+      "name": "Pepper Ball Beijavel Morango",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdmlv004o76sivd6mqfei",
+      "sku": null,
+      "name": "Prazer Ste Pico Pulse Gel",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdozp006676si3do90fx5",
+      "sku": null,
+      "name": "Tesao Sexy Energy",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdhum002476siedfu6527",
+      "sku": null,
+      "name": "Kit Completo 45 Itens",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Identificar o SKU do kit/lote e comprovar composição, quantidade e foto real.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdhz6002776silx6jlh21",
+      "sku": null,
+      "name": "Kit Lubrificantes Intimos 10 Sabores",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Identificar o SKU do kit/lote e comprovar composição, quantidade e foto real.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6i1wuh006vrhf8t4dpnupu",
+      "sku": "3104000001671",
+      "name": "JOGO DE SEDUCÃO SEXY",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 40,
+      "localCandidateFiles": [
+        {
+          "file": "backend/public/uploads/products/jogo-de-seducao-sexy-3104000001671.jpg",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmrc5e3ep000yn3i40gh1dsy5",
+      "sku": "3104000003540",
+      "name": "Vibrador Golfinho Sexy",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdjat003076si64hjzjz4",
+      "sku": null,
+      "name": "Magical Kiss Capsule Stepper",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdjjz003676siyf43cw70",
+      "sku": null,
+      "name": "Magical Kiss Capsule Wavy",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr96m333000n5zirxd7bxdah",
+      "sku": null,
+      "name": "SEXY BALLS OLHO DE TANDERA",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr96m9x3001l5zirl3tefk76",
+      "sku": null,
+      "name": "SEXY BALLS 100 DOR 6X1",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 19,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr96n2ap00535zirg5gkkibp",
+      "sku": "3104000005008",
+      "name": "PLUG M CORACAO ROXO",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 53,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr96m55v000x5zirx0efdude",
+      "sku": null,
+      "name": "SEXY BALLS LOOPING FORSEXY",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 31,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr96m7ky00195zirk7xd4nal",
+      "sku": "3104000000796",
+      "name": "BOLINHA TAILANDESA SEXY",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 45,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr96miy6002p5zir10h72p9x",
+      "sku": null,
+      "name": "QUERO MAIS GEL SEGRED LOVE 20ML",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr96mw6c004d5zirquma2giq",
+      "sku": "3104000001672",
+      "name": "CHICOTE SEXY",
+      "group": "SKU_NOT_FOUND",
+      "reason": "ID histórico 16543776912 existe como pai sem SKU (CHICOTE SEXY); 3 variantes reais, todas sem foto.",
+      "needed": "Fotos de cada variante; conciliação do cadastro-pai com os SKUs filhos, sem mudar estoque/preço.",
+      "erpCheck": {
+        "status": "SKU_NOT_FOUND",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 46,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "HISTORICAL_ID_NOW_VARIANT_PARENT_WITHOUT_SKU"
+    },
+    {
+      "productId": "cmr96n53t005f5zirr0ij0jsg",
+      "sku": "3104000005006",
+      "name": "PLUG M CORACAO CRISTAL",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 53,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr96nbnq00695zira1fw8heu",
+      "sku": "3104000004945",
+      "name": "PROTESE PP COM ESCROTO",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6dj7rk002v13u792cjcc0j",
+      "sku": null,
+      "name": "EGG Silky",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdeh6000j76siv8kly4tu",
+      "sku": "3104000000627",
+      "name": "UMIDIFICADOR EGG",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 53,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6kdj1m002u76simmbq3wvy",
+      "sku": null,
+      "name": "Magical Kiss Capsule Silky",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdj6a002x76sitq66wrtn",
+      "sku": null,
+      "name": "Magical Kiss Capsule Spider",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdjfc003376si9m5vkluj",
+      "sku": null,
+      "name": "Magical Kiss Capsule Twister",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdplh006f76sia00b0wcz",
+      "sku": null,
+      "name": "Xana Eletrica Vibrador Liquido",
+      "group": "SKU_OR_IDENTITY_REQUIRED",
+      "reason": "Cadastro sem SKU/ID de origem; a nova consulta não prova correspondência exata. As artes antigas não comprovam o produto do ERP.",
+      "needed": "Comprovar SKU/EAN e variante/unidade no cadastro de origem; em duplicatas, definir o cadastro canônico.",
+      "erpCheck": {
+        "status": "NO_EXACT_IDENTITY",
+        "imageFields": null,
+        "variants": []
+      },
+      "historicalEvidenceFiles": 15,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "NO_EXACT_IDENTITY_IN_ACTIVE_OR_INACTIVE_SEARCH"
+    },
+    {
+      "productId": "cmr6kdp9f006976sir06ae1lq",
+      "sku": "3104000000809",
+      "name": "VIBRADOR SEXY",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 37,
+      "localCandidateFiles": [],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    },
+    {
+      "productId": "cmr6i23id00byrhf8b2wd1eny",
+      "sku": "3104000004756",
+      "name": "VIBRADOR SEXY CONTROLE PRETO",
+      "group": "ORIGINAL_PHOTO_REQUIRED",
+      "reason": "Identidade do SKU conferida, porém sem foto original nas imagens internas, externas, URLs e resultado da listagem. Arquivos comerciais antigos não têm origem fotográfica comprovada.",
+      "needed": "Foto original do próprio SKU, incluindo modelo/cor/quantidade reais.",
+      "erpCheck": {
+        "status": "EXACT_IDENTITY_NO_PHOTO",
+        "imageFields": {
+          "internal": 0,
+          "external": 0,
+          "url": 0,
+          "list": 0
+        },
+        "variants": []
+      },
+      "historicalEvidenceFiles": 40,
+      "localCandidateFiles": [
+        {
+          "file": "backend/public/uploads/products/vibrador-sexy-controle-preto-3104000004756.jpg",
+          "kind": "LEGACY_CATALOG_ART_NOT_ORIGINAL_PROOF"
+        }
+      ],
+      "oldFilesAreNotOriginalProof": true,
+      "erpCurrentFinding": "EXACT_IDENTITY_NO_ORIGINAL_PHOTO"
+    }
+  ]
+}
