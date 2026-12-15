@@ -1,3 +1,5 @@
+import { isRestrictedProduct } from "@/lib/adult-policy";
+import { hasReviewedAppStoreAccess } from "@/lib/distribution-context";
 import { NextRequest } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -59,9 +61,9 @@ export async function GET(_req: NextRequest, props: { params: Promise<{ id: stri
       include: detailInclude,
     });
 
-    if (!product) return apiError("Produto não encontrado.", 404);
+    if (!product || isRestrictedProduct(product) && !hasReviewedAppStoreAccess()) return apiError("Produto não encontrado.", 404);
 
-    const related = await prisma.product.findMany({
+    const [related, linkedOptions] = await Promise.all([prisma.product.findMany({
       where: googlePlayProductWhere({
         categoryId: product.categoryId,
         id: { not: product.id },
@@ -73,9 +75,7 @@ export async function GET(_req: NextRequest, props: { params: Promise<{ id: stri
         variations: { where: { active: true }, orderBy: { order: "asc" } },
       },
       take: 30,
-    });
-
-    const linkedOptions = await linkedCatalogOptions(product.id, googlePlayProductWhere({}));
+    }), linkedCatalogOptions(product.id, googlePlayProductWhere({}))]);
     const currentLinkedOption = linkedOptions.find((option) => option.id === product.id);
     const missingConfirmedPhoto = Boolean(currentLinkedOption && !currentLinkedOption.imageUrl);
     const serializedProduct = serialize(product);
@@ -87,7 +87,7 @@ export async function GET(_req: NextRequest, props: { params: Promise<{ id: stri
     // or photo-pending children stay visible as unavailable instead of
     // disappearing after another option is selected.
     publicProduct.variations = selectionVariations;
-    const relatedProducts = related.flatMap((entry) => {
+    const relatedProducts = related.filter(entry => !isRestrictedProduct(entry) || hasReviewedAppStoreAccess()).flatMap((entry) => {
       const serialized = serialize(entry);
       const eligible = saleReadyProduct(serialized);
       return eligible ? [{ ...serialized, ...eligible }] : [];

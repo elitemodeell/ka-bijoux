@@ -1,3 +1,5 @@
+import { isRestrictedProduct } from "./adult-policy";
+import { hasReviewedAppStoreAccess } from "./distribution-context";
 import { Prisma, PrismaClient } from "@prisma/client";
 import { catalogCartPhoto, isOfficialCatalogPhoto, visibleCatalogPhotos } from "@/lib/catalog-photo";
 import { prisma } from "@/lib/prisma";
@@ -41,6 +43,11 @@ export async function sanitizeGooglePlayCart(
       id: true,
       product: {
         select: {
+          publicationStatus: true,
+          purchaseMode: true,
+          name: true,
+          subcategory: true,
+          appStoreStatus: true,
           active: true,
           distributionChannels: true,
           playStoreStatus: true,
@@ -48,6 +55,8 @@ export async function sanitizeGooglePlayCart(
           policyReviewStatus: true,
           category: {
             select: {
+              slug: true,
+              appStoreStatus: true,
               active: true,
               distributionChannels: true,
               playStoreStatus: true,
@@ -68,20 +77,16 @@ export async function sanitizeGooglePlayCart(
     )
     .map((item) => item.id);
 
-  if (blockedIds.length) {
-    await db.cartItem.deleteMany({
-      where: { cartId: cart.id, id: { in: blockedIds } },
-    });
-  }
 
   const safeCart = await db.cart.findUniqueOrThrow({
     where: { id: cart.id },
-    include: googlePlayCartInclude,
+    // Resolve policy inside this request; the exported legacy include is static.
+    include: { ...googlePlayCartInclude, items: { ...googlePlayCartInclude.items, where: { product: { is: googlePlayProductWhere() } } } },
   });
 
   return {
     ...safeCart,
-    items: safeCart.items.map((item) => ({
+    items: safeCart.items.filter(item => !isRestrictedProduct(item.product) || hasReviewedAppStoreAccess()).map((item) => ({
       ...item,
       selectionLabel: item.variation ? null : linkedCatalogOptionLabel(item.productId, item.product.sku),
       selectedPhotoUrl: catalogCartPhoto(item.selectedPhotoUrl, item.product, item.variation),
@@ -104,7 +109,8 @@ export async function sanitizeGooglePlayCart(
           }
         : null,
     })),
-    removedItemCount: blockedIds.length,
+    removedItemCount: 0,
+    restrictedItemCount: blockedIds.length,
   };
 }
 

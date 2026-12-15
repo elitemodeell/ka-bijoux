@@ -4,6 +4,7 @@ import * as WebBrowser from "expo-web-browser";
 import { useFocusEffect } from "expo-router";
 import { useAuthStore } from "@/stores/authStore";
 import { ageVerificationApi } from "@/services/api";
+import { requestReviewedAppStoreCatalog } from "@/services/api";
 import { needsAgeVerification, normalizeServerAgeStatus, type ServerAgeStatus } from "@/lib/age-assurance";
 import { logAgeFailure } from "@/lib/age-status-request";
 import { AGE_APP_RETURN, trustedDiditUrl } from "@/lib/didit-verification";
@@ -54,11 +55,13 @@ export function useAgeVerification() {
         if (!isCurrent()) return;
         status = normalizeServerAgeStatus(fresh.data?.data);
       }
+      requestReviewedAppStoreCatalog?.(status?.authenticated === true && status.state === "VERIFIED");
       setResult({ owner, token, status, failed: false, busy: false });
     } catch (error) {
       if (!isCurrent()) return;
       const httpStatus = (error as { response?: { status?: number } })?.response?.status;
       logAgeFailure(error instanceof Error && error.message === "AGE_PROVIDER_UNAVAILABLE" ? "AGE_PROVIDER_UNAVAILABLE" : "AGE_STATUS_FAILED", httpStatus);
+      requestReviewedAppStoreCatalog?.(false);
       setResult({ owner, token, status, failed: true, busy: false });
     }
   }, [owner, token, restoring]);

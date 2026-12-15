@@ -3,6 +3,11 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..'),out=path.join(root,'artifacts/home-adult-shortcut');
 const overlay=[
+ 'backend/tsconfig.json',
+ 'backend/lib/distribution-context.ts','backend/lib/app-store-private-media.ts','backend/lib/fresh-catalog-cache.ts',
+ 'backend/lib/google-play-distribution.ts','backend/lib/google-play-cart.ts','backend/lib/checkout/direct-selection.ts',
+ 'backend/app/api/mobile/products/route.ts','backend/app/api/mobile/products/[id]/route.ts','backend/app/api/orders/route.ts',
+ 'backend/app/api/admin/app-store-distribution/route.ts','backend/app/api/app-store/adult-catalog/route.ts','backend/app/api/app-store/adult-media/[id]/route.ts',
  'backend/app/(loja)/page.tsx','backend/app/(loja)/maioridade/page.tsx',
  'backend/app/(loja)/categoria/sex-shop/page.tsx','backend/app/(loja)/categoria/sex-shop/[subcategoria]/page.tsx',
  'backend/components/loja/AdultAccessGate.tsx','backend/components/loja/AdultStorefrontUnavailable.tsx',
@@ -37,7 +42,7 @@ function prepare(){
  const originals=read('didit-production-preserved-files.json'),preserved=new Map(originals.files.map(f=>[f.path,f]));
  const allowed=new Set(overlay),files=new Map();
  for(const [name,digest]of expected){const original=preserved.get(name),bytes=original?Buffer.from(original.data,'base64'):fs.readFileSync(path.join(root,name));if(!allowed.has(name))assert.equal(sha(bytes),digest,'Unrelated source difference: '+name);files.set(name,bytes);}
- for(const name of overlay){assert(/^backend\/(?:app|components|lib)\//.test(name)&&/\.tsx?$/.test(name));files.set(name,fs.readFileSync(path.join(root,name)));}
+ for(const name of overlay){assert(name==='backend/tsconfig.json'||/^backend\/(?:app|components|lib)\//.test(name)&&/\.tsx?$/.test(name));files.set(name,fs.readFileSync(path.join(root,name)));}
  const report={at:new Date().toISOString(),preparedOffline:true,published:false,loginPerformed:false,credentialsChanged:false,projectId:link.projectId,orgId:link.orgId,projectName:link.projectName,teamSlug:'elite-modell-s-projects',expectedLiveBaseline:currentRelease,diditBaseline:release.id,requiresLiveAliasAndAccountRecheck:true,requiresProductionFlagsReadback:true,adultFlagsChanged:false,supabaseLinkChanged:false,projectCopyCreated:false,unrelatedChangesIncluded:false,existingPublishedSources:expected.size,candidateFiles:files.size,overlay:overlay.map(name=>({path:name,previousSha256:expected.get(name)??null,sha256:sha(files.get(name))})),preservedOriginalSourceFiles:[...preserved.keys()],sourceFiles:[...files].map(([name,bytes])=>({path:name,sha256:sha(bytes),bytes:bytes.length}))};
  fs.writeFileSync(path.join(out,'storefront-production-source-plan.json'),JSON.stringify(report,null,2));return{files,report};
 }

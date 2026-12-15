@@ -1,3 +1,5 @@
+import { mobileDistribution, hasReviewedAppStoreAccess } from "./distribution-context";
+import { isRestrictedProduct } from "./adult-policy";
 import {
   ContentClassification,
   DistributionChannel,
@@ -18,6 +20,7 @@ export const GOOGLE_PLAY_BLOCKED_CATEGORY_SLUGS = ["sex-shop", "lingerie"] as co
 
 const INTERNAL_PLAY_POLICY_FIELDS = new Set([
   "distributionChannels",
+  "appStoreStatus",
   "playStoreStatus",
   "playStoreReviewedAt",
   "playStoreReviewedBy",
@@ -44,6 +47,14 @@ export function toGooglePlayPublicData<T>(value: T): T {
 }
 
 type PolicyRecord = {
+  id?: string;
+  publicationStatus?: string;
+  purchaseMode?: string | null;
+  name?: string | null;
+  category?: PolicyRecord | null;
+  subcategory?: PolicyRecord | null;
+  slug?: string | null;
+  appStoreStatus?: PlayStoreStatus;
   active?: boolean;
   isActive?: boolean;
   distributionChannels?: DistributionChannel[];
@@ -57,16 +68,33 @@ export function isGooglePlayMobilePath(pathname: string) {
 }
 
 export function isGooglePlayMobileRequest(req: Pick<NextRequest, "nextUrl">) {
-  return isGooglePlayMobilePath(req.nextUrl.pathname);
+  return isGooglePlayMobilePath(req.nextUrl.pathname) || req.nextUrl.pathname === "/api/app-store" || req.nextUrl.pathname.startsWith("/api/app-store/");
 }
 
 export function isGooglePlayEligibleRecord(record: PolicyRecord | null | undefined) {
   if (!record) return false;
   if (record.active === false || record.isActive === false) return false;
-  return (
-    record.distributionChannels?.includes(DistributionChannel.GOOGLE_PLAY) === true &&
-    record.playStoreStatus === PlayStoreStatus.PLAY_ALLOWED
-  );
+  const channel = mobileDistribution();
+  const reviewed = hasReviewedAppStoreAccess();
+  const restricted = isRestrictedProduct(record) || record.slug === "sex-shop" || record.slug?.startsWith("sex-shop-");
+  if (restricted && (!reviewed || record.contentClassification !== ContentClassification.ADULT_PRODUCT)) return false;
+  if (restricted && record.category && (record.publicationStatus !== "PUBLISHED" || record.purchaseMode === "REVIEW")) return false;
+  if (record.category && !isGooglePlayEligibleRecord(record.category)) return false;
+  if (channel === "APP_STORE" && record.subcategory && !isGooglePlayEligibleRecord(record.subcategory)) return false;
+  const allowed = [...GOOGLE_PLAY_ALLOWED_CLASSIFICATIONS, ...(reviewed ? [ContentClassification.ADULT_PRODUCT] : [])] as readonly string[];
+  if (channel === "APP_STORE" && (!record.contentClassification || !allowed.includes(record.contentClassification) || record.policyReviewStatus !== PolicyReviewStatus.APPROVED)) return false;
+  return record.distributionChannels?.includes(channel as DistributionChannel) === true &&
+    (channel === "APP_STORE" ? record.appStoreStatus : record.playStoreStatus) === PlayStoreStatus.PLAY_ALLOWED;
+}
+
+function mobilePolicyWhere() {
+  if (mobileDistribution() === "APP_STORE") return {
+    distributionChannels: { has: DistributionChannel.APP_STORE }, appStoreStatus: PlayStoreStatus.PLAY_ALLOWED,
+    contentClassification: { in: [...GOOGLE_PLAY_ALLOWED_CLASSIFICATIONS, ...(hasReviewedAppStoreAccess() ? [ContentClassification.ADULT_PRODUCT] : [])] }, policyReviewStatus: PolicyReviewStatus.APPROVED,
+  };
+  return { distributionChannels: { has: DistributionChannel.GOOGLE_PLAY }, playStoreStatus: PlayStoreStatus.PLAY_ALLOWED,
+    contentClassification: { notIn: [ContentClassification.ADULT_PRODUCT, ContentClassification.SEXUALLY_EXPLICIT] },
+  };
 }
 
 export function googlePlayCategoryWhere(
@@ -74,9 +102,8 @@ export function googlePlayCategoryWhere(
 ): Prisma.CategoryWhereInput {
   const policy: Prisma.CategoryWhereInput = {
     active: true,
-    slug: { notIn: [...GOOGLE_PLAY_BLOCKED_CATEGORY_SLUGS] },
-    distributionChannels: { has: DistributionChannel.GOOGLE_PLAY },
-    playStoreStatus: PlayStoreStatus.PLAY_ALLOWED,
+    ...(!hasReviewedAppStoreAccess() ? { slug: { notIn: [...GOOGLE_PLAY_BLOCKED_CATEGORY_SLUGS] } } : {}),
+    ...mobilePolicyWhere(),
   };
   return extra ? { AND: [policy, extra] } : policy;
 }
@@ -86,9 +113,15 @@ export function googlePlayProductWhere(
 ): Prisma.ProductWhereInput {
   const policy: Prisma.ProductWhereInput = {
     active: true,
-    distributionChannels: { has: DistributionChannel.GOOGLE_PLAY },
-    playStoreStatus: PlayStoreStatus.PLAY_ALLOWED,
+    ...mobilePolicyWhere(),
     category: { is: googlePlayCategoryWhere() },
+    ...(hasReviewedAppStoreAccess() ? { AND: [{ OR: [
+      { contentClassification: { in: [...GOOGLE_PLAY_ALLOWED_CLASSIFICATIONS] }, category: { is: { slug: { notIn: [...GOOGLE_PLAY_BLOCKED_CATEGORY_SLUGS] }, contentClassification: { in: [...GOOGLE_PLAY_ALLOWED_CLASSIFICATIONS] } } }, OR: [{ subcategoryId: null }, { subcategory: { is: { contentClassification: { in: [...GOOGLE_PLAY_ALLOWED_CLASSIFICATIONS] } } } }] },
+      { contentClassification: ContentClassification.ADULT_PRODUCT, publicationStatus: "PUBLISHED", OR: [{ purchaseMode: null }, { purchaseMode: { not: "REVIEW" } }], price: { gt: 0 }, stock: { gt: 0 } },
+    ] }] } : {}),
+    ...(mobileDistribution() === "APP_STORE" ? { OR: [
+      { subcategoryId: null }, { subcategory: { is: googlePlayCategoryWhere() } },
+    ] } : {}),
   };
   return extra ? { AND: [policy, extra] } : policy;
 }
@@ -98,8 +131,7 @@ export function googlePlayCouponWhere(
 ): Prisma.CouponWhereInput {
   const policy: Prisma.CouponWhereInput = {
     active: true,
-    distributionChannels: { has: DistributionChannel.GOOGLE_PLAY },
-    playStoreStatus: PlayStoreStatus.PLAY_ALLOWED,
+    ...mobilePolicyWhere(),
   };
   return extra ? { AND: [policy, extra] } : policy;
 }
@@ -109,8 +141,7 @@ export function googlePlayStoryGroupWhere(
 ): Prisma.StoryGroupWhereInput {
   const policy: Prisma.StoryGroupWhereInput = {
     isActive: true,
-    distributionChannels: { has: DistributionChannel.GOOGLE_PLAY },
-    playStoreStatus: PlayStoreStatus.PLAY_ALLOWED,
+    ...mobilePolicyWhere(),
   };
   return extra ? { AND: [policy, extra] } : policy;
 }
@@ -120,8 +151,7 @@ export function googlePlayStoryItemWhere(
 ): Prisma.StoryItemWhereInput {
   const policy: Prisma.StoryItemWhereInput = {
     isActive: true,
-    distributionChannels: { has: DistributionChannel.GOOGLE_PLAY },
-    playStoreStatus: PlayStoreStatus.PLAY_ALLOWED,
+    ...mobilePolicyWhere(),
   };
   return extra ? { AND: [policy, extra] } : policy;
 }
@@ -130,8 +160,7 @@ export function googlePlayNotificationWhere(
   extra?: Prisma.NotificationWhereInput
 ): Prisma.NotificationWhereInput {
   const policy: Prisma.NotificationWhereInput = {
-    distributionChannels: { has: DistributionChannel.GOOGLE_PLAY },
-    playStoreStatus: PlayStoreStatus.PLAY_ALLOWED,
+    ...mobilePolicyWhere(),
   };
   return extra ? { AND: [policy, extra] } : policy;
 }
@@ -141,8 +170,7 @@ export function googlePlayReviewWhere(
 ): Prisma.ReviewWhereInput {
   const policy: Prisma.ReviewWhereInput = {
     approved: true,
-    distributionChannels: { has: DistributionChannel.GOOGLE_PLAY },
-    playStoreStatus: PlayStoreStatus.PLAY_ALLOWED,
+    ...mobilePolicyWhere(),
     product: { is: googlePlayProductWhere() },
   };
   return extra ? { AND: [policy, extra] } : policy;

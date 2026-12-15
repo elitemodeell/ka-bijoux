@@ -1,4 +1,5 @@
 import { goBackOr } from "@/lib/navigation";
+import { traceFirst } from "@/lib/performance-trace";
 import { useEffect, useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { catalogAttributeChoices, catalogOptionMatrix, catalogSelectionPhoto, chooseCatalogAttribute, resolveCatalogCombination } from "@shared/catalog-options";
@@ -266,7 +267,7 @@ export default function ProdutoScreen() {
   const customer = useAuthStore((state) => state.customer);
 
   const [product, setProduct] = useState<Product | null>(() => {
-    if (!previewName || !previewPrice) return null;
+    if (!previewName || !previewPrice || previewImage?.includes("/api/app-store/adult-media/")) return null;
     const promotionalPrice = previewPromotionalPrice ? Number(previewPromotionalPrice) : null;
     return {
       id,
@@ -284,6 +285,7 @@ export default function ProdutoScreen() {
     };
   });
   const [linkedFamilyOptions, setLinkedFamilyOptions] = useState<Product["linkedOptions"]>(undefined);
+  const [productOwner, setProductOwner] = useState<string | null>(null);
   const [related, setRelated] = useState<RelatedProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
@@ -314,6 +316,7 @@ export default function ProdutoScreen() {
     let current = true;
     const controller = new AbortController();
     setSecondaryVisible(false);
+    setProductOwner(null);
     setLoading(true);
     setNotFound(false);
     setSelectedPhoto(null);
@@ -332,6 +335,8 @@ export default function ProdutoScreen() {
         const confirmedSavedPhoto = confirmedImages.find((url) => sameCatalogPhoto(url, savedPhoto)) ?? null;
         const confirmedPreviewPhoto = confirmedImages.find((url) => sameCatalogPhoto(url, previewImage)) ?? null;
         setProduct(p);
+        setProductOwner(customer?.id ?? null);
+        traceFirst('product.detail_ready');
         if (p.linkedOptions?.some((option) => option.id === p.id)) {
           setLinkedFamilyOptions((current) => {
             if (!current?.length) return p.linkedOptions;
@@ -349,7 +354,7 @@ export default function ProdutoScreen() {
       .catch(() => { if (current) setNotFound(true); })
       .finally(() => { if (current) setLoading(false); });
     return () => { current = false; controller.abort(); };
-  }, [id]);
+  }, [id, customer?.id]);
 
   useEffect(() => {
     if (loading || !product) return;
@@ -509,7 +514,7 @@ export default function ProdutoScreen() {
     return <View style={styles.center}><ActivityIndicator color={Colors.primary} size="large" /></View>;
   }
 
-  if (notFound || !product) {
+  if (notFound || !product || (product.images.some(image => image.url.includes("/api/app-store/adult-media/")) && (!customer || productOwner !== customer.id))) {
     return (
       <View style={styles.center}>
         <Ionicons name="alert-circle-outline" size={48} color={Colors.textMuted} />
@@ -544,7 +549,7 @@ export default function ProdutoScreen() {
     const photo = galleryPhotos[index]?.url;
     if (activeVariation || selectionPhoto || !product || !photo) return;
     setSelectedPhoto(photo);
-    void AsyncStorage.setItem(`catalog-photo:${product.id}`, photo).catch(() => undefined);
+    if (!photo.includes("/api/app-store/adult-media/")) void AsyncStorage.setItem(`catalog-photo:${product.id}`, photo).catch(() => undefined);
   }
   const isAvailable = !product.purchaseReviewRequired && selectedLinked?.available !== false && (hasVariations && !product.sharedVariationStock
     ? product.variations.some((v) => v.sku?.trim() && v.stock > 0 && v.available !== false && Boolean(v.imageUrl))

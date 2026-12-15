@@ -1,3 +1,5 @@
+import { isRestrictedProduct } from "@/lib/adult-policy";
+import { hasReviewedAppStoreAccess } from "@/lib/distribution-context";
 import type { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { catalogCartPhoto, visibleCatalogPhotos } from "@/lib/catalog-photo";
@@ -13,17 +15,19 @@ export const directSelectionSchema = z.object({
 
 export type DirectSelection = z.infer<typeof directSelectionSchema>;
 
-export async function readDirectSelection(db: Pick<Prisma.TransactionClient, "product">, selection: DirectSelection) {
+export async function readDirectSelection(db: Pick<Prisma.TransactionClient, "product">, selection: DirectSelection, distribution: "WEB_FULL" | "GOOGLE_PLAY" | "APP_STORE" = "GOOGLE_PLAY") {
   const product = await db.product.findFirst({
-    where: googlePlayProductWhere({ id: selection.productId }),
+    where: distribution === "WEB_FULL" ? { id: selection.productId, active: true } : googlePlayProductWhere({ id: selection.productId }),
     include: {
       images: { where: visibleCatalogPhotos, orderBy: [{ order: "asc" }, { id: "asc" }] },
       variations: { where: { active: true } },
       category: true,
+      subcategory: true,
       _count: { select: { variations: { where: { active: true } } } },
     },
   });
   if (!product) throw new CheckoutError("Produto indisponível.", 404, "CATALOG_ITEM_UNAVAILABLE");
+  if (distribution !== "WEB_FULL" && isRestrictedProduct(product) && !hasReviewedAppStoreAccess()) throw new CheckoutError("Produto indisponível.", 404, "CATALOG_ITEM_UNAVAILABLE");
   const variation = product.variations.find(({ id }) => id === selection.variationId) ?? null;
   const photo = catalogCartPhoto(selection.selectedPhotoUrl, product, variation);
   if (selection.selectedPhotoUrl && !photo) {

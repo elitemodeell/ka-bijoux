@@ -115,8 +115,10 @@ function renderScreen(status: assurance.ServerAgeStatus | null, owner: string | 
   const jsx = (type: any, props: any) => ({ type, props });
   const effects: (() => void | (() => void))[] = [];
   const dependencies: Record<string, any> = {
+    "@/services/api": { api: { get: vi.fn() }, requestReviewedAppStoreCatalog: vi.fn() },
+    "@/components/product/ProductCard": { ProductCard: "ProductCard" },
     react: { useState: (initial: any) => [initial, vi.fn()], useEffect: (effect: () => void) => effects.push(effect) }, "react/jsx-runtime": { jsx, jsxs: jsx },
-    "react-native": { ActivityIndicator: "Spinner", Linking: { openURL }, ScrollView: "Scroll", StyleSheet: { create: (styles: any) => styles }, Text: "Text", TouchableOpacity: "Button", View: "View" },
+    "react-native": { PixelRatio: { getFontScale: () => 1 }, ActivityIndicator: "Spinner", Linking: { openURL }, ScrollView: "Scroll", StyleSheet: { create: (styles: any) => styles }, Text: "Text", TouchableOpacity: "Button", View: "View" },
     "expo-router": { Stack: { Screen: "Screen" }, useRouter: () => router }, "react-native-safe-area-context": { SafeAreaView: "SafeArea" },
     "@expo/vector-icons/Ionicons": "Icon", "expo-linear-gradient": { LinearGradient: "Gradient" }, "@/hooks/useAgeVerification": { useAgeVerification: () => ({ owner, status, failed: options.failed ?? false, loading: options.loading ?? false, check }) },
     "@/lib/age-assurance": assurance, "@/lib/auth-return": { authEntryRoute }, "@/lib/legalLinks": { LEGAL_LINKS: { privacy: "https://kabijoux.com.br/privacidade" } }, "@/constants/theme": { Colors: {} },

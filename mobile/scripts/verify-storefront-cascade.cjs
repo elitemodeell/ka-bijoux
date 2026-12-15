@@ -17,12 +17,13 @@ const rn={...native,Text:props=>{
  const s=native.StyleSheet.flatten(props.style)||{};
  return React.createElement(native.Text,{...props,style:[s,{fontSize:(s.fontSize||14)*Math.min(fontScale,props.maxFontSizeMultiplier||Infinity),...(s.lineHeight?{lineHeight:s.lineHeight*fontScale}:{})}]});
 }};
-function nativeCard(product,ratio,before,dimensions){
+function nativeCard(product,ratio,before,dimensions,photoMap={},scale=1){
+ fontScale=scale;
  let cursor=0,callback;const slots=[];
  const hooks={...React,memo:x=>x,useState(initial){const i=cursor++;if(!(i in slots))slots[i]=initial;return[slots[i],v=>{slots[i]=typeof v==='function'?v(slots[i]):v}]},useRef(initial){const i=cursor++;if(!(i in slots))slots[i]={current:initial};return slots[i]}};
  const sourceFile=path.join(root,'mobile/components/product/ProductCard.tsx');let source=fs.readFileSync(sourceFile,'utf8');
  if(before)source=source.replace('const presentationAspectRatio = imageAspectRatioOverride ?? imageAspectRatio;','const knownRatio = measuredImage?.url === mainImageUrl || productImageAspectRatios.has(mainImageUrl); const presentationAspectRatio = knownRatio ? imageAspectRatio : imageAspectRatioOverride ?? imageAspectRatio;');
- const C=load(sourceFile,{react:hooks,'react/jsx-runtime':nr('react/jsx-runtime'),'react-native':rn,'expo-router':{useRouter:()=>({push(){}})},'@expo/vector-icons/Ionicons':icon,'@expo/vector-icons/FontAwesome6':icon,'@/lib/performance-trace':{traceCount(){}},'@/lib/product-media-policy':{reviewedProductThumbnail:(_,u)=>u},'@/components/home/brand':{thumbnail:u=>u},'@/stores/cartStore':{useCartStore:select=>select({addItem:async()=>{}})},'@/stores/authStore':{useAuthStore:select=>select({customer:{id:'layout-only'}})},'@/components/product/ResilientProductImage':{ResilientProductImage:p=>{callback=p.onImageDimensions;return React.createElement('img',{src:p.sources.find(Boolean),alt:p.accessibilityLabel,style:{...native.StyleSheet.flatten(p.style),objectFit:'contain'}})}}},source).ProductCard;
+ const C=load(sourceFile,{react:hooks,'react/jsx-runtime':nr('react/jsx-runtime'),'react-native':rn,'expo-router':{useRouter:()=>({push(){}})},'@expo/vector-icons/Ionicons':icon,'@expo/vector-icons/FontAwesome6':icon,'@/lib/performance-trace':{traceCount(){}},'@/lib/product-media-policy':{reviewedProductThumbnail:(_,u)=>u},'@/components/home/brand':{thumbnail:u=>u},'@/stores/cartStore':{useCartStore:select=>select({addItem:async()=>{}})},'@/stores/authStore':{useAuthStore:select=>select({customer:{id:'layout-only'}})},'@/components/product/ResilientProductImage':{ResilientProductImage:p=>{callback=p.onImageDimensions;return React.createElement('img',{src:photoMap[p.sources.find(Boolean)]??p.sources.find(Boolean),alt:p.accessibilityLabel,style:{...native.StyleSheet.flatten(p.style),objectFit:'contain'}})}}},source).ProductCard;
  return {Node:()=>{cursor=0;return React.createElement(C,{product,compact:true,showFavorite:true,imageAspectRatio:ratio,preserveEntireImage:true})},loaded:()=>callback?.(dimensions.width,dimensions.height)};
 }
 function html(body,styles,title){const font=pathToFileURL(path.join(root,'mobile/assets/fonts/Inter-Regular.ttf')).href;return `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${styles}<style>@font-face{font-family:Inter;src:url('${font}')}*{box-sizing:border-box}html,body{margin:0;background:#fff7fa;font-family:Inter,sans-serif}header{padding:18px;font-weight:bold;color:#59082d;background:white;border-bottom:1px solid #efd9e3}</style><header>${title}</header>${body}`}
@@ -53,4 +54,5 @@ async function main(){
   const report={at:new Date().toISOString(),passed:true,realPublicProducts:products.map(p=>({id:p.id,price:Number(p.price),promotionalPrice:p.promotionalPrice??null})),referenceCommit:'dacb3fc9b1bc9383b10cc140f125407d3e37728e',commercialValuesUnchanged:true,purchasesExecuted:false,renderer:'Actual product components / RNW and Chromium with native service boundaries stubbed',physicalDevice:false,results};fs.writeFileSync(path.join(out,'storefront-cascade-visual-validation.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:true,layouts:results.length,realProducts:products.length,physicalDevice:false}));
  }finally{socket?.close();chrome.kill()}
 }
-main().catch(e=>{console.error(e.stack);process.exitCode=2});
+if(require.main===module)main().catch(e=>{console.error(e.stack);process.exitCode=2});
+module.exports={nativeCard};

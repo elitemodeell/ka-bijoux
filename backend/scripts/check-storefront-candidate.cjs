@@ -19,6 +19,9 @@ async function main(){
  for(const route of ['/categoria/sex-shop','/categoria/sex-shop/lubrificantes'])check('unverified storefront denied '+route,()=>{const r=request(route);assert([302,303,307,308].includes(r.status));assert(r.redirect.endsWith('/maioridade'));});
  check('adult catalogue remains closed',()=>assert.equal(request('/api/products?line=adult&pageSize=1').status,403));
  check('private media denied without proof',()=>assert.equal(request('/api/adult/media/release-security-probe').status,403));
+ check('native reviewed selection denies a spoofed preference header without proof',()=>assert.equal(request('/api/app-store/adult-catalog',['--header','x-ka-reviewed-catalog: reviewed-v1']).status,403));
+ check('native reviewed selection denies an invalid bearer',()=>assert.equal(request('/api/app-store/adult-catalog',['--header','x-ka-reviewed-catalog: reviewed-v1','--header','Authorization: Bearer invalid-contract-test']).status,403));
+ check('native private media denies missing proof',()=>assert.equal(request('/api/app-store/adult-media/release-security-probe',['--header','x-ka-reviewed-catalog: reviewed-v1']).status,403));
  check('existing cart requires authentication',()=>assert.equal(request('/api/cart').status,401));
  check('APP_STORE readiness remains safe',()=>{const r=request('/api/app-store/readiness');assert.equal(r.status,200);const value=JSON.parse(r.body);assert.equal(value.ready,true);assert.equal(value.adultEnabled,false);assert.equal(value.checks.adultClosed,true);});
  check('APP_STORE retains reviewed general products only',()=>{const r=request('/api/app-store/products?pageSize=3');assert.equal(r.status,200);const products=JSON.parse(r.body).data.products;assert(products.length>0);assert(products.every(p=>p.category?.slug!=='sex-shop'&&p.contentClassification!=='ADULT_PRODUCT'));});

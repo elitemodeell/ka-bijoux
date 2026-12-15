@@ -1,3 +1,6 @@
+import { canReadAdult, privateResponse } from "@/lib/adult-access";
+import { toAgeSafeOrder } from "@/lib/adult-order";
+import { mobileDistribution } from "@/lib/distribution-context";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
@@ -26,6 +29,7 @@ import { apiError, apiSuccess } from "@/lib/utils";
 
 import { directSelectionSchema } from "@/lib/checkout/direct-selection";
 import { scheduleAdminNotificationDispatch } from "@/lib/admin-notification-dispatch";
+import { scheduleCustomerOrderPushDispatch } from "@/lib/customer-order-push-dispatch";
 import { projectAdminOrder } from "@/lib/admin-order-projection";
 
 const checkoutSchema = z
@@ -48,6 +52,11 @@ const orderQueryInclude = Prisma.validator<Prisma.OrderInclude>()({
       product: {
         select: {
           images: { take: 1, orderBy: { order: "asc" } },
+          name: true,
+          publicationStatus: true,
+          purchaseMode: true,
+          appStoreStatus: true,
+          subcategory: true,
           active: true,
           distributionChannels: true,
           playStoreStatus: true,
@@ -55,6 +64,8 @@ const orderQueryInclude = Prisma.validator<Prisma.OrderInclude>()({
           policyReviewStatus: true,
           category: {
             select: {
+              slug: true,
+              appStoreStatus: true,
               active: true,
               distributionChannels: true,
               playStoreStatus: true,
@@ -99,11 +110,12 @@ export async function POST(req: NextRequest) {
       customer.id,
       input,
       paymentService,
-      { distribution: googlePlay ? "GOOGLE_PLAY" : "WEB_FULL" }
+      { distribution: googlePlay ? mobileDistribution() : "WEB_FULL" }
     );
     scheduleAdminNotificationDispatch();
+    scheduleCustomerOrderPushDispatch();
     return apiSuccess(
-      googlePlay ? toGooglePlayPublicOrder(order) : toPublicOrder(order),
+      googlePlay ? toGooglePlayPublicOrder(order) : await toAgeSafeOrder(order, await canReadAdult(req)),
       201
     );
   } catch (error) {
@@ -170,9 +182,9 @@ export async function GET(req: NextRequest) {
     });
 
     return apiSuccess(
-      orders.map((order) =>
-        googlePlay ? toGooglePlayPublicOrder(order) : toPublicOrder(order)
-      )
+      await Promise.all(orders.map(async (order) =>
+        googlePlay ? toGooglePlayPublicOrder(order) : await toAgeSafeOrder(order, await canReadAdult(req))
+      ))
     );
   } catch (error) {
     if (error instanceof Error && error.message === "Não autorizado") {

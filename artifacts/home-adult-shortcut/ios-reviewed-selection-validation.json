@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-15T18:57:15.674Z",
+  "officialRepository": "https://github.com/elitemodeell/ka-bijoux.git",
+  "backendPublished": true,
+  "deployment": "dpl_7XQMyzXGF68rzbQDcZj7L1hBrqD7",
+  "url": "https://kabijoux.com.br",
+  "productsReviewed": 22,
+  "originalPhotoMatches": 22,
+  "iosProductsReleased": 0,
+  "neutralDocumentationCandidates": [
+    "3104000004310",
+    "3104000004311"
+  ],
+  "tests": {
+    "passed": 1274,
+    "failed": 0,
+    "skipped": 3,
+    "files": 139
+  },
+  "backendBuildPassed": true,
+  "backendTypecheckPassed": true,
+  "mobileTypecheckPassed": true,
+  "offlineLayouts": 48,
+  "privateControlledSelectionLayouts": 8,
+  "physicalIphoneJourneyValidated": false,
+  "livePurchaseExecuted": false,
+  "galleriesPreserved": 107,
+  "draftsPreserved": 7,
+  "pricesStockDiditAndSecurityFlagsChanged": false,
+  "explicitContentRestrictionsWeakened": false,
+  "iosAuthorizationNowPerProduct": true,
+  "testflightVersion": "1.1.4",
+  "testflightBuild": "56",
+  "newNativeCodeInThatBuild": false,
+  "newBuildCreated": false,
+  "blockedStep": "Document a non-explicit product identity/purpose and applicable regularity before commercial/iOS approval and physical purchase validation",
+  "workingTreePreserved": true
+}

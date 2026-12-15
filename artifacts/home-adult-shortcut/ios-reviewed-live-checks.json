@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-15T18:53:36.541Z",
+  "url": "https://kabijoux.com.br",
+  "results": [
+    {
+      "route": "/api/app-store/adult-catalog",
+      "status": 403,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "route": "/api/app-store/adult-media/release-security-probe",
+      "status": 403,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "route": "/api/app-store/products?pageSize=1",
+      "status": 200,
+      "cacheControl": "private, no-store",
+      "count": 1,
+      "adult": false
+    },
+    {
+      "route": "/api/age-verification/status",
+      "status": 200,
+      "cacheControl": "private, no-store, max-age=0",
+      "state": "UNVERIFIED",
+      "available": true
+    },
+    {
+      "route": "/api/app-store/readiness",
+      "status": 200,
+      "cacheControl": "private, no-store",
+      "ready": true,
+      "adultEnabled": false
+    }
+  ]
+}

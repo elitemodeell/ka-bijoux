@@ -304,7 +304,7 @@ describe("correção completa da Home mobile", () => {
 
   it("cards exibem foto comercial e ação circular de carrinho sem botão largo", () => {
     expect(productCard).toContain("ResilientProductImage");
-    expect(resilientProductImage).toContain('cachePolicy="memory-disk"');
+    expect(resilientProductImage).toContain('cachePolicy={privatePhoto ? "none" : "memory-disk"}');
     expect(productCard).toContain("Esgotado");
     expect(productCard).toContain("catalogPriceParts(displayPrice)");
     expect(productCard).toContain("priceParts.fraction");

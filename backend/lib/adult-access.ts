@@ -4,6 +4,7 @@ import { prisma } from "./prisma";
 import type { CustomerPayload } from "./auth";
 import { adultReleaseEnabled, ageState, isRestrictedProduct, type CatalogSubject } from "./adult-policy";
 import { adultWebProductWhere } from "./adult-storefront";
+import { hasReviewedAppStoreAccess, reviewedAppStoreCustomerId } from "./distribution-context";
 
 export const ADULT_SESSION_COOKIE = "ka-adult-session";
 export const hashSecret = (value: string) => createHash("sha256").update(value).digest("hex");
@@ -32,6 +33,7 @@ export async function hasAdultEvidence(customerId: string): Promise<boolean> {
 }
 
 export async function canReadAdult(req: NextRequest) {
+  if (hasReviewedAppStoreAccess()) return true; // identity/evidence checked by the server request wrapper
   if (!adultReleaseEnabled()) return false;
   const customer = await adultCustomer(req);
   return Boolean(customer && await hasAdultEvidence(customer.id));
@@ -51,13 +53,18 @@ export async function guardProduct(req: NextRequest, product: CatalogSubject) {
 export async function approvedAdultProduct(id?: string | null): Promise<boolean> {
   if (!id) return false;
   try {
+    if (hasReviewedAppStoreAccess()) {
+      const { googlePlayProductWhere } = await import("./google-play-distribution");
+      return Boolean(await prisma.product.findFirst({ where: googlePlayProductWhere({ id, contentClassification: "ADULT_PRODUCT", publicationStatus: "PUBLISHED", policyReviewStatus: "APPROVED" }), select: { id: true } }));
+    }
     return Boolean(await prisma.product.findFirst({ where: { AND: [{ id }, adultWebProductWhere()] }, select: { id: true } }));
   } catch { return false; }
 }
 
 export async function assertAdultPurchase(customerId: string, products: CatalogSubject[]) {
   if (!products.some(isRestrictedProduct)) return;
-  if (!adultReleaseEnabled() || !await hasAdultEvidence(customerId)) {
+  const native = hasReviewedAppStoreAccess() && reviewedAppStoreCustomerId() === customerId;
+  if ((!native && !adultReleaseEnabled()) || !await hasAdultEvidence(customerId)) {
     const { CheckoutError } = await import("./checkout/domain");
     throw new CheckoutError("Comprove sua maioridade para acessar este item.", 403, "ADULT_ACCESS_REQUIRED");
   }

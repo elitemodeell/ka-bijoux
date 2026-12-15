@@ -170,7 +170,7 @@ export async function DELETE(req: NextRequest) {
       where: { customerId: customer.id },
       select: { id: true },
     });
-    if (cart) await prisma.cartItem.deleteMany({ where: { cartId: cart.id } });
+    if (cart) await prisma.cartItem.deleteMany({ where: { cartId: cart.id, product: { is: googlePlayProductWhere() } } });
     return apiSuccess({ cleared: true });
   } catch (error) {
     if (error instanceof Error && error.message === "Não autorizado") {

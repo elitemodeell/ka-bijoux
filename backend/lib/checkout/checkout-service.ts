@@ -137,6 +137,8 @@ const orderInclude = Prisma.validator<Prisma.OrderInclude>()({
         select: {
           images: { where: visibleCatalogPhotos, take: 1, orderBy: [{ order: "asc" }, { id: "asc" }] },
           name: true,
+          publicationStatus: true,
+          purchaseMode: true,
           appStoreStatus: true,
           subcategory: true,
           active: true,

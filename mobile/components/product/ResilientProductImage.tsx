@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { StyleSheet, View, type ImageStyle, type StyleProp, type ViewStyle } from "react-native";
+import { Platform, StyleSheet, View, type ImageStyle, type StyleProp, type ViewStyle } from "react-native";
 import { Image } from "expo-image";
+import { reviewedProductThumbnail, safeNativeProductMedia } from "@/lib/product-media-policy";
+import { traceFirst } from "@/lib/performance-trace";
+import { useAuthStore } from "@/stores/authStore";
 
 const imageOrigin = process.env.EXPO_PUBLIC_API_URL || (__DEV__ ? "http://127.0.0.1:3000" : "https://kabijoux.com.br");
 
@@ -12,6 +15,7 @@ type Props = {
   compact?: boolean;
   accessibilityLabel?: string;
   onImageDimensions?: (width: number, height: number) => void;
+  performanceScope?: string;
 };
 
 export function ResilientProductImage({
@@ -21,11 +25,16 @@ export function ResilientProductImage({
   contentFit = "contain",
   accessibilityLabel,
   onImageDimensions,
+  performanceScope,
+  compact=false,
 }: Props) {
+  const token = useAuthStore(state => state.token);
+  const customerId = useAuthStore(state => state.customer?.id);
   const candidates = useMemo(
-    () => [...new Set(sources.filter((source): source is string => Boolean(source?.trim()))
-      .map((source) => source.startsWith("/") ? `${imageOrigin.replace(/\/$/, "")}${source}` : source))],
-    [sources.join("|")],
+    () => [...new Set(sources.filter((source): source is string => safeNativeProductMedia(source))
+      .map((source) => source.startsWith("/") ? `${imageOrigin.replace(/\/$/, "")}${source}` : source)
+      .map(source=>{const owner=compact&&Platform.OS==='ios'?new URL(source).pathname.match(/\/products\/catalog\/products\/([^/]+)\//)?.[1]:null;return owner?reviewedProductThumbnail(owner,source,256)??source:source;}))],
+    [sources.join("|"),compact],
   );
   const [candidateIndex, setCandidateIndex] = useState(0);
   const [loaded, setLoaded] = useState(false);
@@ -33,20 +42,25 @@ export function ResilientProductImage({
   useEffect(() => {
     setCandidateIndex(0);
     setLoaded(false);
-  }, [candidates.join("|")]);
+  }, [candidates.join("|"), token]);
 
   const uri = candidates[candidateIndex];
+  const privatePhoto = Boolean(uri && new URL(uri).origin === "https://kabijoux.com.br" && new URL(uri).pathname.startsWith("/api/app-store/adult-media/"));
 
   return (
     <View style={[styles.frame, style as StyleProp<ViewStyle>]}>
       <View style={[StyleSheet.absoluteFill, styles.placeholder, placeholderStyle]} />
-      {uri ? (
+      {uri && (!privatePhoto || token) ? (
         <Image
-          source={{ uri }}
+          source={{ uri, ...(privatePhoto && token ? { headers: { Authorization: `Bearer ${token}`, "x-ka-reviewed-catalog": "reviewed-v1" } } : {}) }}
           style={[StyleSheet.absoluteFill, !loaded && styles.hidden]}
           contentFit={contentFit}
-          cachePolicy="memory-disk"
+          cachePolicy={privatePhoto ? "none" : "memory-disk"}
           transition={160}
+          allowDownscaling
+          enforceEarlyResizing
+          recyclingKey={privatePhoto ? `${uri}:${customerId ?? "anonymous"}` : uri}
+          onDisplay={() => {if(performanceScope)traceFirst(`${performanceScope}.first_product_image`);}}
           accessibilityLabel={accessibilityLabel}
           onLoad={(event) => {
             setLoaded(true);

@@ -13,6 +13,9 @@ import { requestAgeStatus } from "@/lib/age-status-request";
 
 const BASE_URL = mobileApiBase(process.env.EXPO_PUBLIC_API_URL,process.env.EXPO_PUBLIC_KA_ENVIRONMENT??Constants.expoConfig?.extra?.environment,__DEV__);
 export const MOBILE_API_PREFIX = mobileApiPrefix(Platform.OS);
+let reviewedCatalogRequested = false;
+// In-memory request preference only. The backend checks identity and evidence.
+export function requestReviewedAppStoreCatalog(enabled: boolean) { reviewedCatalogRequested = enabled; }
 
 export const api = axios.create({
   baseURL: BASE_URL,
@@ -50,6 +53,7 @@ async function persistSession(data: {
 }
 
 export async function clearStoredAuthSession() {
+  reviewedCatalogRequested = false;
   const authMode = await SecureStore.getItemAsync(AUTH_MODE_KEY);
   if (authMode === "supabase") {
     await getSupabaseClientIfConfigured()?.auth.signOut({ scope: "local" }).catch(() => undefined);
@@ -115,11 +119,12 @@ api.interceptors.request.use(async (config) => {
     `${MOBILE_API_PREFIX}/stories`,
     `${MOBILE_API_PREFIX}/presentation`,
   ].some((prefix) => path === prefix || path.startsWith(`${prefix}/`) || path.startsWith(`${prefix}?`));
-  if (isPublicCatalogRead) return config;
+  if (isPublicCatalogRead && !(Platform.OS === "ios" && reviewedCatalogRequested)) return config;
 
   try {
     const token = await SecureStore.getItemAsync(ACCESS_TOKEN_KEY);
     if (token && !config.headers.Authorization) config.headers.Authorization = `Bearer ${token}`;
+    if (token && Platform.OS === "ios" && reviewedCatalogRequested && path.startsWith("/api/app-store/")) config.headers["x-ka-reviewed-catalog"] = "reviewed-v1";
   } catch {}
   return config;
 });

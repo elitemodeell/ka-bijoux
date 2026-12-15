@@ -1,3 +1,5 @@
+import { isRestrictedProduct } from "@/lib/adult-policy";
+import { hasReviewedAppStoreAccess } from "@/lib/distribution-context";
 import { NextRequest } from "next/server";
 import { christmasCatalogWhere } from '@/lib/christmas-catalog';
 import { Prisma } from "@prisma/client";
@@ -27,6 +29,7 @@ const cardSelect = Prisma.validator<Prisma.ProductSelect>()({
   assortedColors: true,
   fixedColor: true,
   featured: true,
+  contentClassification: true,
   isNew: true,
   category: { select: { name: true, slug: true } },
   subcategory: { select: { name: true, slug: true } },
@@ -54,7 +57,7 @@ const cardSelect = Prisma.validator<Prisma.ProductSelect>()({
 });
 
 function serializeProduct(product: Prisma.ProductGetPayload<{ select: typeof cardSelect }>) {
-  const { purchaseMode, ...card } = product;
+  const { purchaseMode, contentClassification: _classification, ...card } = product;
   const purchaseReviewRequired = catalogPurchaseBlocked(purchaseMode, product.variations.length);
   const images = card.images.filter(({ url }) => isOfficialCatalogPhoto(url, card.id, card.sku));
   const sharedSkuInventory = variationsShareSkuInventory(product.sharedVariationStock, card.variations);
@@ -101,6 +104,10 @@ export async function GET(req: NextRequest) {
     const maxPrice = params.get("maxPrice");
 
     const filters: Prisma.ProductWhereInput = {};
+    if (params.get("reviewedAdult") === "true") {
+      if (!hasReviewedAppStoreAccess()) return apiError("Comprove sua maioridade para acessar esta seleção.", 403);
+      filters.contentClassification = "ADULT_PRODUCT";
+    }
     if (category) filters.category = { slug: category };
     if (subcategory) filters.subcategory = { slug: subcategory };
     if (featured) filters.featured = true;
@@ -164,7 +171,7 @@ export async function GET(req: NextRequest) {
       if (!suggestionsOnly && skip >= 20_000) return apiError("CatÃ¡logo excede o limite seguro de leitura.", 503);
     }
 
-    const eligible = candidates.flatMap((product) => {
+    const eligible = candidates.filter(product => !isRestrictedProduct(product) || hasReviewedAppStoreAccess() && product.contentClassification !== "SEXUALLY_EXPLICIT").flatMap((product) => {
       const card = serializeProduct(product);
       const sale = saleReadyProduct(card);
       return sale ? [{ ...card, ...sale }] : [];

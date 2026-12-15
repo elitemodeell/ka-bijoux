@@ -1,0 +1,208 @@
+{
+  "at": "2026-12-15T18:44:07.347Z",
+  "readOnly": true,
+  "source": "Existing official KA Bling OAuth / current product detail / exact photo bytes",
+  "products": [
+    {
+      "sku": "3104000004711",
+      "blingId": "16665981972",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "a065eb68cf2112715f85a3b2851669a31e1665392e040985432bf1467721d31a",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004694",
+      "blingId": "16665843407",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "2180668a28aad64e5459d5d23f8aaeb8b58180c6fdd8ee22e1a54e14d32a0e2d",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004713",
+      "blingId": "16665984372",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "78d8f8fcb72af898d76557da0822f39d81f17417581b8840362c3fad498c6cc9",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004723",
+      "blingId": "16666185629",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "44dc162fc48544a33a68e576a47daf35cc4460b17e1c5b1240bf2038c5e27c65",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004708",
+      "blingId": "16665979397",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "61725c403ae0c4515a35a4c702ce91d34c6d45e7630035d17b7c39dd99f0fe8e",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004710",
+      "blingId": "16665981290",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "127ce3a0452e72afdcc635f249a34fe5d9eb593faec711d6e1975e325015e1fe",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004310",
+      "blingId": "16649309650",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "7985e29efae1714124b20bf89e75405bf62eee8a2bd728ba9a3886661359bafa",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000001491",
+      "blingId": "16527790733",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "301304a89cd8f1f1642b0a5a3308ac7b7703913e80dda42d386c8e25b10f2135",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000002208",
+      "blingId": "16557118840",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "6a91eeabf7af877f03217a796034637cc7e0db252c83a00b925c32bdd3016d54",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004804",
+      "blingId": "16667028193",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "01c94abf85f0259ad791b885d275c3dc6678ab5c1add58352bf4e88a35c0192f",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004380",
+      "blingId": "16652961369",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "0f86e834fe78ac32ca7f22d91d511dd51abe7fcdf04d741842fb14f53237d867",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004794",
+      "blingId": "16666997658",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "c4c0a6df69ec96c419607a26801dc81e6e5c972015d17a6b5408ad6bb3f6ebce",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004792",
+      "blingId": "16666997656",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "d78d093e3301b421b131213e825214be164aefd21f6475b36ca9e0adeb72437f",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004311",
+      "blingId": "16649314550",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "a6df18d77e44f543bad2864fa18b7ce310454a93feaba158b3b94e3421e8e2e8",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004707",
+      "blingId": "16665978375",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "436ce6c379717bffbd16a1feab70f24ba63b3d271d4da6cad5e2dfc410b56146",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004712",
+      "blingId": "16665983308",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "7b2b78951be5dd75d618fbdf62431c03174b59c486d0cfa4175499534919fee1",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004703",
+      "blingId": "16665973621",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "54958dbf6e1f1575537a7625f770c89e673785822a92815a806e020d9912619b",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004705",
+      "blingId": "16665975869",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "fb6e5b28f9bbb24bc2c873bfcfd67dcbe3ad4e551a875425bb2e78c67911e879",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004688",
+      "blingId": "16665484981",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "95280ea253d6e3d555c80682cc74ca7f936a47d37f6cd8b6ec167b7db2f67d8d",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004704",
+      "blingId": "16665975199",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "655469efff7f6855be1d7febaa3471a23e3ce4e739b2c1bc58eb2882958b6fda",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000003408",
+      "blingId": "16595860325",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "c971a4bce5051eacdd3c650eaabda7cfd9006815e9fb808fa70b28437a7631fe",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    },
+    {
+      "sku": "3104000004392",
+      "blingId": "16653033366",
+      "currentPhotos": 1,
+      "downloaded": 1,
+      "originalSha256": "7da34571e5601336f90d11cedc159402c27e2cb4223e8e91fbaca6a1f6437e86",
+      "matchesCurrentErpPhoto": true,
+      "status": "COMPARED"
+    }
+  ],
+  "matched": 22,
+  "assetsReplaced": 0,
+  "approvalsChanged": 0
+}
