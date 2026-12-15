@@ -13,6 +13,27 @@ export default function AdultCommercialReviewPage() {
     setReview(body.data); setSelected([]);
   }
   useEffect(() => { void refresh().catch(e => setError(e.message)); }, []);
+  const [manufacturerEvidence, setManufacturerEvidence] = useState("");
+  const [regulatoryEvidence, setRegulatoryEvidence] = useState("");
+  const [imageRightsEvidence, setImageRightsEvidence] = useState("");
+  const [nonExplicitPurpose, setNonExplicitPurpose] = useState(false);
+  async function approveIos(category?: Category) {
+    const item = category ?? review?.products.find(p => selected.includes(p.id));
+    if (!item || (!category && selected.length !== 1)) { setError("Selecione um produto por decisão iOS."); return; }
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const response = await fetch("/api/admin/app-store-distribution", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+        entity: category ? "CATEGORY" : "PRODUCT", id: item.id, action: "APPROVE", classification: "ADULT_PRODUCT",
+        reviewedImages: imagesChecked, reviewedDescription: descriptionChecked, notes,
+        adultReview: { fingerprint: item.fingerprint, nonExplicitPurpose, reviewedPackaging: imagesChecked, manufacturerEvidence, regulatoryEvidence, imageRightsEvidence },
+      }) });
+      const result = await response.json(); if (!response.ok) throw Error(result.error ?? "Não foi possível registrar a decisão iOS.");
+      setMessage("Decisão iOS registrada para este cadastro. Publicação, estoque, categorias e revisão comercial continuam sendo verificados separadamente.");
+      await refresh(); setNonExplicitPurpose(false);
+    } catch(e) { setError(e instanceof Error ? e.message : "Falha ao registrar a decisão iOS."); }
+    finally { setBusy(false); }
+  }
+  const iosReviewReady = imagesChecked && descriptionChecked && nonExplicitPurpose && notes.trim().length >= 20 && [manufacturerEvidence, regulatoryEvidence, imageRightsEvidence].every(s => s.trim().length >= 20);
   async function decide(action: "APPROVE" | "BLOCK" | "REVIEW_REQUIRED", category?: Category) {
     if (!review) return;
     const rows = category ? [category] : review.products.filter(p => selected.includes(p.id));
@@ -48,6 +69,14 @@ export default function AdultCommercialReviewPage() {
       </article>)}</section>
       <section className="space-y-4 rounded-3xl border border-pink-100 bg-white p-5" aria-labelledby="decision-title"><h2 id="decision-title" className="text-xl font-bold text-[#59082d]">Registrar decisão · {selected.length} selecionado(s)</h2><label className="block text-sm font-semibold">Justificativa<textarea value={notes} onChange={e => setNotes(e.target.value)} minLength={20} maxLength={2000} className="mt-2 min-h-28 w-full rounded-xl border border-pink-200 p-3 font-normal" placeholder="Descreva sua conferência e a decisão comercial (mínimo 20 caracteres)." /></label><label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={imagesChecked} onChange={e => setImagesChecked(e.target.checked)} />Conferi as fotos e a correspondência dos produtos/embalagens.</label><label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={descriptionChecked} onChange={e => setDescriptionChecked(e.target.checked)} />Conferi descrições e informações comerciais dos itens selecionados.</label><label className="flex min-h-11 items-center gap-3 text-sm text-red-800"><input type="checkbox" checked={acknowledgeBlocked} onChange={e => setAcknowledgeBlocked(e.target.checked)} />Estou tomando uma decisão específica sobre bloqueio anterior. Exige administrador e justificativa de pelo menos 80 caracteres.</label><div className="flex flex-wrap gap-3"><button disabled={busy || !selected.length} onClick={() => void decide("APPROVE")} className="min-h-12 rounded-xl bg-[#900b42] px-5 font-bold text-white disabled:opacity-50">Aprovar selecionados para web</button><button disabled={busy || !selected.length} onClick={() => void decide("BLOCK")} className="min-h-12 rounded-xl border border-red-200 px-5 font-bold text-red-800 disabled:opacity-50">Manter / registrar bloqueio</button><button disabled={busy || !selected.length} onClick={() => void decide("REVIEW_REQUIRED")} className="min-h-12 rounded-xl border border-pink-200 px-5 font-semibold text-[#900b42] disabled:opacity-50">Deixar em revisão</button></div></section>
       <section className="space-y-4 rounded-3xl border border-pink-100 bg-white p-5"><h2 className="text-xl font-bold text-[#59082d]">Categorias existentes</h2><p className="text-sm text-gray-600">A aprovação de categoria é separada e exige ao menos um produto aprovado e apto. Use a justificativa e as confirmações acima. Nenhuma decisão habilita os canais dos aplicativos.</p><div className="grid gap-3 sm:grid-cols-2">{review.categories.map(c => <div key={c.id} className="space-y-2 rounded-2xl border border-pink-100 p-4"><h3 className="font-bold">{c.name}</h3><p className="text-sm text-gray-600">{c.reviewProducts} em revisão · {c.activeProducts} ativo(s) · {c.approvedProducts} aprovado(s) · {status(c.status)}</p><button disabled={busy || !c.approvedProducts} onClick={() => void decide("APPROVE", c)} className="min-h-11 rounded-xl border border-pink-200 px-3 text-sm font-semibold text-[#900b42] disabled:opacity-50">Aprovar esta categoria para web</button><button disabled={busy} onClick={() => void decide("BLOCK", c)} className="ml-2 min-h-11 px-2 text-sm text-red-800">Bloquear</button></div>)}</div></section>
+      <section className="space-y-4 rounded-3xl border border-pink-100 bg-white p-5" aria-labelledby="ios-review-title">
+        <h2 id="ios-review-title" className="text-xl font-bold text-[#59082d]">Distribuição individual no iPhone</h2>
+        <p className="text-sm leading-6 text-gray-600">Esta decisão é específica para iOS e não substitui a aprovação comercial. Registre as fontes verificadas, a justificativa e as confirmações de imagens e descrição acima. Conteúdo explícito e bloqueios pendentes continuam recusados. A seleção autorizada é consultada pelo aplicativo; alterações de catálogo não exigem recompilar a estrutura já disponível. A revisão da Apple deve receber acesso e informações completas sobre esta funcionalidade.</p>
+        {[["Fabricante e identidade do produto", manufacturerEvidence, setManufacturerEvidence], ["Regularidade e enquadramento aplicável", regulatoryEvidence, setRegulatoryEvidence], ["Origem e autorização das fotografias", imageRightsEvidence, setImageRightsEvidence]].map(([label, value, setter]) => <label key={label as string} className="block text-sm font-semibold">{label as string}<textarea value={value as string} onChange={e => (setter as (s:string)=>void)(e.target.value)} minLength={20} maxLength={2000} className="mt-2 min-h-24 w-full rounded-xl border border-pink-200 p-3 font-normal" placeholder="Identifique o documento ou registro comprovado; não inclua documentos pessoais nem credenciais." /></label>)}
+        <label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={nonExplicitPurpose} onChange={e => setNonExplicitPurpose(e.target.checked)} />Confirmei finalidade, embalagem e apresentação não explícitas para esta distribuição.</label>
+        <button disabled={busy || selected.length !== 1 || !iosReviewReady} onClick={() => void approveIos()} className="min-h-12 rounded-xl bg-[#900b42] px-5 font-bold text-white disabled:opacity-50">Registrar aprovação iOS do produto selecionado</button>
+        <div className="grid gap-3 sm:grid-cols-2">{review.categories.map(c => <div key={c.id} className="rounded-xl border border-pink-100 p-3"><p className="font-semibold">{c.name}</p><p className="my-2 text-sm text-gray-600">A categoria deve ter sua revisão de conteúdo resolvida antes da decisão por canal.</p><button disabled={busy || !iosReviewReady || c.status === "BLOCKED"} onClick={() => void approveIos(c)} className="min-h-11 rounded-xl border border-pink-200 px-3 text-sm font-semibold text-[#900b42] disabled:opacity-50">Registrar aprovação iOS desta categoria</button></div>)}</div>
+      </section>
     </>}
   </main>;
 }

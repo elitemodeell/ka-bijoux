@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-15T20:28:46.827Z",
+  "appId": "6798015933",
+  "appleBuildId": "51c615d9-4150-4a6d-b537-7a6ca4d6cb77",
+  "version": "1.1.4",
+  "build": "57",
+  "locale": "pt-BR",
+  "notes": "Teste interno KA Bijoux 1.1.4 (57). Nova tela nativa Sex Shop +18: testar login, retorno após comprovação documental, atualização de status, carregamento, tentativa novamente e acesso ao carrinho. O servidor consulta uma seleção individual por produto, categoria e subcategoria para iOS. No momento não existem produtos adultos com aprovação iOS registrada; a seleção vazia é esperada. Produtos pendentes continuam inacessíveis. Não foram incluídos produtos de demonstração comercial nem imagens privadas no aplicativo. O fluxo com produtos foi validado localmente com dados controlados. A funcionalidade é declarada e permanece sujeita às regras da Apple; não há liberação indiscriminada após revisão. Preços, estoque, Didit, galerias e demais funções existentes preservados. Esta distribuição é somente para o grupo interno, sem publicação definitiva na App Store.",
+  "readbackConfirmed": true,
+  "publicMetadataChanged": false,
+  "appReviewSubmitted": false
+}

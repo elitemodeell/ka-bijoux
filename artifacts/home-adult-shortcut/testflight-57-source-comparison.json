@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-15T20:16:31.691Z",
+  "baselineBuild": "56",
+  "candidateBuild": "57",
+  "changes": [
+    {
+      "path": "mobile/app/produto/[id].tsx",
+      "added": false
+    },
+    {
+      "path": "mobile/app/sex-shop.tsx",
+      "added": false
+    },
+    {
+      "path": "mobile/components/product/ResilientProductImage.tsx",
+      "added": false
+    },
+    {
+      "path": "mobile/eas.json",
+      "added": false
+    },
+    {
+      "path": "mobile/hooks/useAgeVerification.ts",
+      "added": false
+    },
+    {
+      "path": "mobile/lib/product-media-policy.ts",
+      "added": false
+    },
+    {
+      "path": "mobile/scripts/assign-build-56-existing-internal-group.cjs",
+      "added": true
+    },
+    {
+      "path": "mobile/scripts/inspect-submission-56.cjs",
+      "added": true
+    },
+    {
+      "path": "mobile/scripts/submit-official-testflight-56.cjs",
+      "added": true
+    },
+    {
+      "path": "mobile/scripts/verify-age-access-ui.cjs",
+      "added": false
+    },
+    {
+      "path": "mobile/scripts/verify-storefront-cascade.cjs",
+      "added": false
+    },
+    {
+      "path": "mobile/services/api.ts",
+      "added": false
+    },
+    {
+      "path": "mobile/stores/authStore.ts",
+      "added": false
+    }
+  ],
+  "removed": [],
+  "restrictedImagesIncluded": 0,
+  "projectCopyCreated": false
+}
