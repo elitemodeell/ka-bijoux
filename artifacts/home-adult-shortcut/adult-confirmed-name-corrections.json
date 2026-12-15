@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-15T08:24:20.588Z",
+  "apply": true,
+  "products": [
+    {
+      "sku": "3104000004708",
+      "productId": "cmr6dj4ha001713u7jqp118ls",
+      "before": "Janumete Gel",
+      "after": "Janumete Gel",
+      "blingId": "16665979397",
+      "sourceName": "JANUMETE GEL",
+      "originalPhotoSha256": "61725c403ae0c4515a35a4c702ce91d34c6d45e7630035d17b7c39dd99f0fe8e"
+    },
+    {
+      "sku": "3104000004722",
+      "productId": "cmr6dj5y6001y13u7m8zkgle2",
+      "before": "Lone Anel Gel",
+      "after": "Come Anel Gel",
+      "blingId": "16666182305",
+      "sourceName": "COME ANEL GEL",
+      "originalPhotoSha256": "ab4a2cb0ced5fba27ce726cad98f60ff644b0cbee7841be41a03e9d9b1d55bb4"
+    },
+    {
+      "sku": "3104000004726",
+      "productId": "cmr6dj5aq001m13u7esvupwv5",
+      "before": "Anosex Gel",
+      "after": "Amoxsex Gel",
+      "blingId": "16666189191",
+      "sourceName": "AMOXSEX GEL",
+      "originalPhotoSha256": "09842a6189a72a5d491d80fa946e93ee87df2119da3a56dbaaf6a55f2f3ce09f"
+    }
+  ],
+  "saleReleased": false,
+  "commercialRulesChanged": false
+}

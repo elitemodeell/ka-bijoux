@@ -1,0 +1,216 @@
+{
+  "at": "2026-12-15T08:17:02.088Z",
+  "products": [
+    {
+      "sku": "3104000004694",
+      "reason": "Built-in image generator moderation_blocked sexual at output",
+      "requestId": "54eba3bd-0da6-4262-8ed7-b08841420171"
+    },
+    {
+      "sku": "3104000004915",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION"
+    },
+    {
+      "sku": "3104000004748",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION"
+    },
+    {
+      "sku": "3104000004751",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION"
+    },
+    {
+      "sku": "3104000004755",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION"
+    },
+    {
+      "sku": "3104000004928",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:53:53.476Z"
+    },
+    {
+      "sku": "3104000004916",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:53:53.491Z"
+    },
+    {
+      "sku": "3104000004930",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:53:53.491Z"
+    },
+    {
+      "sku": "3104000004917",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:53:53.491Z"
+    },
+    {
+      "sku": "3104000004922",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:53:53.491Z"
+    },
+    {
+      "sku": "3104000004923",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:53:53.491Z"
+    },
+    {
+      "sku": "3104000004744",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:53:53.491Z"
+    },
+    {
+      "sku": "3104000004793",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:53:53.491Z"
+    },
+    {
+      "sku": "3104000004742",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:55:20.160Z"
+    },
+    {
+      "sku": "3104000004741",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:55:38.965Z"
+    },
+    {
+      "sku": "3104000004743",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:56:55.076Z"
+    },
+    {
+      "sku": "3104000004926",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:57:14.903Z"
+    },
+    {
+      "sku": "3104000004918",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:57:33.987Z"
+    },
+    {
+      "sku": "3104000004925",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:58:04.897Z"
+    },
+    {
+      "sku": "3104000004695",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:58:32.120Z"
+    },
+    {
+      "sku": "3104000004760",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:58:52.641Z"
+    },
+    {
+      "sku": "3104000004920",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T01:59:14.052Z"
+    },
+    {
+      "sku": "3104000004752",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T02:00:11.972Z"
+    },
+    {
+      "sku": "3104000004758",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T02:00:56.739Z"
+    },
+    {
+      "sku": "3104000004759",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T02:01:20.872Z"
+    },
+    {
+      "sku": "3104000004929",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T02:01:47.114Z"
+    },
+    {
+      "sku": "3104000004924",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T02:02:11.948Z"
+    },
+    {
+      "sku": "3104000004919",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T02:04:51.439Z"
+    },
+    {
+      "sku": "3104000004921",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T02:05:10.160Z"
+    },
+    {
+      "sku": "3104000004745",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T02:06:00.830Z"
+    },
+    {
+      "sku": "3104000000080",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T02:09:20.840Z"
+    },
+    {
+      "sku": "3104000004795",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T02:11:08.309Z"
+    },
+    {
+      "sku": "3104000004746",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T02:11:28.036Z"
+    },
+    {
+      "sku": "3104000004747",
+      "reason": "IMAGE_TOOL_SAFETY_REJECTION",
+      "at": "2026-12-15T02:11:54.865Z"
+    },
+    {
+      "sku": "3104000004796",
+      "reason": "IMAGE_CONTENT_RESTRICTION",
+      "at": "2026-12-15T08:17:02.086Z"
+    },
+    {
+      "sku": "3104000004931",
+      "reason": "IMAGE_CONTENT_RESTRICTION",
+      "at": "2026-12-15T08:17:02.088Z"
+    },
+    {
+      "sku": "3104000004927",
+      "reason": "IMAGE_CONTENT_RESTRICTION",
+      "at": "2026-12-15T08:17:02.088Z"
+    },
+    {
+      "sku": "3104000004753",
+      "reason": "IMAGE_CONTENT_RESTRICTION",
+      "at": "2026-12-15T08:17:02.088Z"
+    },
+    {
+      "sku": "3104000004757",
+      "reason": "IMAGE_CONTENT_RESTRICTION",
+      "at": "2026-12-15T08:17:02.088Z"
+    },
+    {
+      "sku": "3104000004800",
+      "reason": "IMAGE_CONTENT_RESTRICTION",
+      "at": "2026-12-15T08:17:02.088Z"
+    },
+    {
+      "sku": "3104000004943",
+      "reason": "IMAGE_CONTENT_RESTRICTION",
+      "at": "2026-12-15T08:17:02.088Z"
+    },
+    {
+      "sku": "3104000004938",
+      "reason": "IMAGE_CONTENT_RESTRICTION",
+      "at": "2026-12-15T08:17:02.088Z"
+    },
+    {
+      "sku": "3104000004754",
+      "reason": "IMAGE_CONTENT_RESTRICTION",
+      "at": "2026-12-15T08:17:02.088Z"
+    }
+  ]
+}

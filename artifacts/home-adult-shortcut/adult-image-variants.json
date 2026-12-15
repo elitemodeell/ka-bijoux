@@ -1,0 +1,136 @@
+{
+  "at": "2026-12-15T01:36:05.252Z",
+  "readOnly": true,
+  "variants": [
+    {
+      "parentSku": "3104000000802",
+      "sku": "3104000004989",
+      "blingId": "16669117853",
+      "name": "PERFUME DE CALCINHA APINIL UVA",
+      "stock": 1,
+      "price": 12,
+      "originalPhotos": 0,
+      "status": "ERP_ORIGINAL_PHOTO_MISSING"
+    },
+    {
+      "parentSku": "3104000000802",
+      "sku": "3104000004990",
+      "blingId": "16669117855",
+      "name": "PERFUME DE CALCINHA APINIL MORANGO",
+      "stock": 0,
+      "price": 12,
+      "originalPhotos": 0,
+      "status": "ERP_ORIGINAL_PHOTO_MISSING"
+    },
+    {
+      "parentSku": "3104000000802",
+      "sku": "3104000004991",
+      "blingId": "16669117859",
+      "name": "PERFUME DE CALCINHA APINIL MELANCIA",
+      "stock": -1,
+      "price": 12,
+      "originalPhotos": 0,
+      "status": "ERP_ORIGINAL_PHOTO_MISSING"
+    },
+    {
+      "parentSku": "3104000000802",
+      "sku": "3104000004992",
+      "blingId": "16669117862",
+      "name": "PERFUME DE CALCINHA APINIL MENTA",
+      "stock": 6,
+      "price": 12,
+      "originalPhotos": 0,
+      "status": "ERP_ORIGINAL_PHOTO_MISSING"
+    },
+    {
+      "parentSku": "3104000000802",
+      "sku": "3104000004993",
+      "blingId": "16669117866",
+      "name": "PERFUME DE CALCINHA APINIL BAUNILHA",
+      "stock": 8,
+      "price": 12,
+      "originalPhotos": 0,
+      "status": "ERP_ORIGINAL_PHOTO_MISSING"
+    },
+    {
+      "parentSku": "3104000000802",
+      "sku": "3104000004994",
+      "blingId": "16669117872",
+      "name": "PERFUME DE CALCINHA APINIL CARAMELO",
+      "stock": 3,
+      "price": 12,
+      "originalPhotos": 0,
+      "status": "ERP_ORIGINAL_PHOTO_MISSING"
+    },
+    {
+      "parentSku": "3104000000802",
+      "sku": "3104000004995",
+      "blingId": "16669117882",
+      "name": "PERFUME DE CALCINHA SEXY UVA",
+      "stock": 3,
+      "price": 12,
+      "originalPhotos": 0,
+      "status": "ERP_ORIGINAL_PHOTO_MISSING"
+    },
+    {
+      "parentSku": "3104000000802",
+      "sku": "3104000004996",
+      "blingId": "16669117888",
+      "name": "PERFUME DE CALCINHA BG HOT MENTA",
+      "stock": 4,
+      "price": 12,
+      "originalPhotos": 0,
+      "status": "ERP_ORIGINAL_PHOTO_MISSING"
+    },
+    {
+      "parentSku": "3104000000802",
+      "sku": "3104000004997",
+      "blingId": "16669117890",
+      "name": "PERFUME DE CALCINHA BG HOT CHOCO MENTA",
+      "stock": 3,
+      "price": 12,
+      "originalPhotos": 0,
+      "status": "ERP_ORIGINAL_PHOTO_MISSING"
+    },
+    {
+      "parentSku": "3104000000802",
+      "sku": "3104000004998",
+      "blingId": "16669117894",
+      "name": "PERFUME DE CALCINHA GARJI SINTONIA",
+      "stock": 1,
+      "price": 12,
+      "originalPhotos": 0,
+      "status": "ERP_ORIGINAL_PHOTO_MISSING"
+    },
+    {
+      "parentSku": "3104000000802",
+      "sku": "3104000004999",
+      "blingId": "16669117897",
+      "name": "PERFUME DE CALCINHA GARJI TERNURA",
+      "stock": 2,
+      "price": 12,
+      "originalPhotos": 0,
+      "status": "ERP_ORIGINAL_PHOTO_MISSING"
+    },
+    {
+      "parentSku": "3104000004810",
+      "sku": "3104000004811",
+      "blingId": "16667062428",
+      "name": "BEIJO FRESH UVA",
+      "stock": 0,
+      "price": 12,
+      "originalPhotos": 0,
+      "status": "ERP_ORIGINAL_PHOTO_MISSING"
+    },
+    {
+      "parentSku": "3104000004810",
+      "sku": "3104000004812",
+      "blingId": "16667062437",
+      "name": "BEIJO FRESH MORANGO C/ CANELA",
+      "stock": 0,
+      "price": 12,
+      "originalPhotos": 0,
+      "status": "ERP_ORIGINAL_PHOTO_MISSING"
+    }
+  ]
+}

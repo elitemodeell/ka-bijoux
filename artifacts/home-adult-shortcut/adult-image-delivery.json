@@ -1,0 +1,5643 @@
+{
+  "at": "2026-12-15T08:26:46.580Z",
+  "project": "sxohqngzypmxtmuulfoa",
+  "officialRepository": "https://github.com/elitemodeell/ka-bijoux.git",
+  "storefront": "https://kabijoux.com.br/categoria/sex-shop",
+  "adminReview": "https://kabijoux.com.br/admin/produtos/revisao-18",
+  "total": 198,
+  "generated": 62,
+  "correctedPrivateGalleries": 58,
+  "pending": 140,
+  "customerAvailable": 0,
+  "sourceBlocked": 93,
+  "imageToolBlocked": 43,
+  "visualHeld": 4,
+  "variantsChecked": 13,
+  "variantsWithOriginalPhoto": 0,
+  "sourceBlockGroups": {
+    "missingOriginal": 49,
+    "missingSku": 41,
+    "skuNotFound": 3
+  },
+  "commercialCounts": {
+    "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED": 154,
+    "LOCAL_STOCK_DIFFERS_FROM_ERP": 120,
+    "LOCAL_ERP_ID_NOT_LINKED": 122,
+    "ERP_STOCK_NOT_POSITIVE": 81,
+    "EXACT_ERP_IDENTITY_UNPROVEN": 44
+  },
+  "tests": {
+    "passed": 207,
+    "failed": 0,
+    "success": true
+  },
+  "productionNavigation": {
+    "passed": true,
+    "httpChecks": 7,
+    "mobileWidths": [
+      320,
+      390,
+      430
+    ]
+  },
+  "privateStorage": {
+    "checkedAt": "2026-12-15T08:23:19.530Z",
+    "readOnly": true,
+    "buckets": [
+      {
+        "id": "adult-products-private",
+        "public": false
+      }
+    ],
+    "roleVisibility": [
+      {
+        "role": "anon",
+        "visibleObjects": 0
+      },
+      {
+        "role": "authenticated",
+        "visibleObjects": 0
+      },
+      {
+        "role": "service_role",
+        "visibleObjects": 325
+      }
+    ],
+    "mappedObjects": 294,
+    "objectsFound": 294,
+    "passed": true
+  },
+  "publicOriginalsChecked": 178,
+  "publicOriginalsAccessible": 0,
+  "livePurchaseExecuted": false,
+  "securityFlagsChanged": false,
+  "ageVerificationChanged": false,
+  "erpWrites": 0,
+  "priceWrites": 0,
+  "stockWrites": 0,
+  "commercialApprovals": 0,
+  "policyApprovals": 0,
+  "testflight": {
+    "existingVersion": "1.1.4",
+    "existingBuild": "55",
+    "newBuildSubmitted": false,
+    "nativeCodeChanged": false
+  },
+  "products": [
+    {
+      "productId": "cmr6dj45f001113u7bod9kjqr",
+      "sku": "3104000004711",
+      "name": "Paracetaduro Sexy Gel",
+      "erpName": "PARACETADURO SEXY",
+      "blingId": "16665981972",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 1,
+      "erpPrice": 12,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj45f001113u7bod9kjqr~gallery~36efd9087f9fcbe43de25083d5dcd63c39a755eec85e0e791b73d6b909d421f9"
+    },
+    {
+      "productId": "cmr6dj7xc002y13u771n1og3a",
+      "sku": "3104000004694",
+      "name": "Masturbador EGG Stepper Rosa",
+      "erpName": "MASTURBADOR EGG ROSA SEXY",
+      "blingId": "16665843407",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 7,
+      "erpPrice": 12,
+      "erpStock": 7,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e18v0001n3i4zifwmqhr",
+      "sku": "3104000004915",
+      "name": "Vibrador Premium 1 - Rosa",
+      "erpName": "VIBRADOR PREMIUM 1 - ROSA",
+      "blingId": "16668048710",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 5,
+      "erpPrice": 27,
+      "erpStock": 4,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i1ooa000grhf88o8zohg0",
+      "sku": "3104000000321",
+      "name": "SABONETE INTIMO",
+      "erpName": "SABONETE INTIMO",
+      "blingId": "16440936860",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 14,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i1uy5005drhf8shlwohot",
+      "sku": "3104000004692",
+      "name": "CREME DESSENSIBILIZANTE",
+      "erpName": "CREME DESSENSIBILIZANTE",
+      "blingId": "16665811415",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 5,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1uy5005drhf8shlwohot~gallery~edd5108cbc1273ddb0199aeba9323a80bfd86fc5033f9e4cd50f08d9a030f1b7"
+    },
+    {
+      "productId": "cmr6dj4n4001a13u7mus14h9e",
+      "sku": "3104000004706",
+      "name": "Anis Sex Gel",
+      "erpName": "ANIS SEX GEL",
+      "blingId": "16665977809",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 2,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj4n4001a13u7mus14h9e~gallery~7ba04d9a2968b67d8317688a0b4da615b19c842dae164b8a42b00cebcf898da8"
+    },
+    {
+      "productId": "cmr6dj644002113u7u6kzmh1y",
+      "sku": "3104000004715",
+      "name": "Mete Ficha Gel",
+      "erpName": "METE FICHA GEL",
+      "blingId": "16666180138",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 2,
+      "erpPrice": 12,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj644002113u7u6kzmh1y~gallery~044a13b68ac40814a9806822517f0845a918821ce07cf6973deeac36426eff12"
+    },
+    {
+      "productId": "cmr6evdfy000ay09whzqmw1pl",
+      "sku": "3104000004748",
+      "name": "Anel Peniano Sexy Ursinho Transp.",
+      "erpName": "ANEL PENIANO SEXY URSINHO TRANSP.",
+      "blingId": "16666344667",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 2,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj6lv002a13u7whp6jri1",
+      "sku": "3104000004751",
+      "name": "Vibrador Golfinho Rosa",
+      "erpName": "VIBRADOR GOLFINHO ROSA",
+      "blingId": "16666349946",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 1,
+      "erpPrice": 12,
+      "erpStock": 2,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj6g2002713u7y2kxa3fd",
+      "sku": "3104000004755",
+      "name": "Vibrador Sexy com Controle Rosa",
+      "erpName": "VIBRADOR SEXY CONTROLE ROSA",
+      "blingId": "16666351572",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 4,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i1v5u005jrhf8ch7tyxhc",
+      "sku": "3104000004690",
+      "name": "CREME FEMININO SEXY",
+      "erpName": "CREME FEMININO SEXY",
+      "blingId": "16665809574",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1v5u005jrhf8ch7tyxhc~gallery~1984e9b3bb290086dcc68649d3d8f2b87e01738b7e98e0d533c2b1c9308ff2a0"
+    },
+    {
+      "productId": "cmr6i1v9q005mrhf8204u59sv",
+      "sku": "3104000004691",
+      "name": "CREME MULTIFUNÇÕES SEXY",
+      "erpName": "CREME MULTIFUNÇÕES SEXY",
+      "blingId": "16665810318",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1v9q005mrhf8204u59sv~gallery~abcabf2eaca5adcd413864e605bcc77c05bff104deeda5b0b0eeb3b360e69fe5"
+    },
+    {
+      "productId": "cmr6i1xp2007jrhf8hfngckb0",
+      "sku": "3104000004386",
+      "name": "LENÇO UMEDECIDO INTIMO",
+      "erpName": "LENÇO UMEDECIDO INTIMO",
+      "blingId": "16652979695",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 10,
+      "erpPrice": 17,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1xp2007jrhf8hfngckb0~gallery~764b88340a3f270b51d992b817d3c89ffc1dc86c959efd01b6e1206db6a80295"
+    },
+    {
+      "productId": "cmr6i229q00b1rhf8ucu8atf2",
+      "sku": "3104000000064",
+      "name": "TAPA MAMILO SILICONE",
+      "erpName": "TAPA MAMILO SILICONE",
+      "blingId": "16440935666",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": -1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i229q00b1rhf8ucu8atf2~gallery~3cd6ee5c4147d3dde451b08c2a9a66a9bbc7df5cff6510297e4550ebe38f7f5e"
+    },
+    {
+      "productId": "cmrc5e24l000dn3i4bc6nclzg",
+      "sku": "3104000004928",
+      "name": "Vibrador Premium 6 - Vermelho",
+      "erpName": "VIBRADOR PREMIUM 6 - VERMELHO",
+      "blingId": "16668048718",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 1,
+      "erpPrice": 27,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e51h0017n3i4i7kn26q4",
+      "sku": "3104000004699",
+      "name": "Lub-Plus Gel 100ml",
+      "erpName": "LUB-PLUS GEL 100ML",
+      "blingId": "16665916691",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 10,
+      "erpPrice": 17,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrcj4dy5000avrcclqwej53d",
+      "sku": "3104000004916",
+      "name": "Vibrador Premium 10 - Rosa",
+      "erpName": "VIBRADOR PREMIUM 10- ROSA",
+      "blingId": "16668048726",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 2,
+      "erpPrice": 27,
+      "erpStock": 2,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrcj4drq0007vrccyhc724px",
+      "sku": "3104000004930",
+      "name": "Vibrador Premium 8 - Rosa",
+      "erpName": "VIBRADOR PREMIUM 8- ROSA",
+      "blingId": "16668048722",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 6,
+      "erpPrice": 27,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e2hv000jn3i43a1tazds",
+      "sku": "3104000004917",
+      "name": "Vibrador Premium 11 - Roxo",
+      "erpName": "VIBRADOR PREMIUM 11 - ROXO",
+      "blingId": "16668048728",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 1,
+      "erpPrice": 27,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e2vi000pn3i4nry0ndqe",
+      "sku": "3104000004922",
+      "name": "Vibrador Premium 16 - Rosa",
+      "erpName": "VIBRADOR PREMIUM 16 - ROSA",
+      "blingId": "16668048736",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 1,
+      "erpPrice": 27,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e325000sn3i415nd8r8v",
+      "sku": "3104000004923",
+      "name": "Vibrador Premium 17 - Roxo",
+      "erpName": "VIBRADOR PREMIUM 17 - ROXO",
+      "blingId": "16668048737",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 2,
+      "erpPrice": 27,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i1yn4008arhf81kn3sfpv",
+      "sku": "3104000004750",
+      "name": "MINI VIBRADOR SEXY",
+      "erpName": "MINI VIBRADOR SEXY",
+      "blingId": "16666345310",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1yn4008arhf81kn3sfpv~gallery~6f700a5a3a79a1206bc7b27cb05a31a81d43a8a74bf3a80929628d577bbdb6a4"
+    },
+    {
+      "productId": "cmr6dj6a4002413u7jyd5rj85",
+      "sku": "3104000004723",
+      "name": "Dando uma Gostoso Gel",
+      "erpName": "DANDO UMA GOSTOSO GEL",
+      "blingId": "16666185629",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 2,
+      "erpPrice": 12,
+      "erpStock": 2,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj6a4002413u7jyd5rj85~gallery~1b8761d49974bccdb5754886a39f77cc8e51fc752c2806fae133b99e477fd03f"
+    },
+    {
+      "productId": "cmr6dj4ha001713u7jqp118ls",
+      "sku": "3104000004708",
+      "name": "Janumete Gel",
+      "erpName": "JANUMETE GEL",
+      "blingId": "16665979397",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 3,
+      "erpPrice": 12,
+      "erpStock": 3,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj4ha001713u7jqp118ls~gallery~0ef3fcc28ba2be297c301d6b08136bf430ac8acecbbc72bc3b548c8e3b39888a"
+    },
+    {
+      "productId": "cmr6dj5y6001y13u7m8zkgle2",
+      "sku": "3104000004722",
+      "name": "Come Anel Gel",
+      "erpName": "COME ANEL GEL",
+      "blingId": "16666182305",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 3,
+      "erpPrice": 12,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj5y6001y13u7m8zkgle2~gallery~9616045c4be054989790156c43ce69444b61ff5856f4e12ab3e9209d081bac7c"
+    },
+    {
+      "productId": "cmr6i20q5009srhf8c4mlnoej",
+      "sku": "3104000001499",
+      "name": "PLUG METAL PREMIUM SEXY",
+      "erpName": "PLUG METAL PREMIUM SEXY",
+      "blingId": "16527796028",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 48,
+      "localStock": 10,
+      "erpPrice": 48,
+      "erpStock": 46,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6hgmp90035s34hla6kb5en",
+      "sku": "3104000000812",
+      "name": "caneta comestivel sexy",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "SKU não encontrado no Bling"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj4bd001413u7um20uxu4",
+      "sku": "3104000004710",
+      "name": "Pirocaxona Gel",
+      "erpName": "PIROCAXONA GEL",
+      "blingId": "16665981290",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 5,
+      "erpPrice": 12,
+      "erpStock": 5,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj4bd001413u7um20uxu4~gallery~8714151a3a23ada9b1ef14f5bf54d0f2d85f2b8f19059eee75e8be5bbb3317f1"
+    },
+    {
+      "productId": "cmr6dj3bg000m13u77oowvfdd",
+      "sku": "3104000004713",
+      "name": "Vamos Ser Feliz Gel",
+      "erpName": "VAMOS SER FELIZ GEL",
+      "blingId": "16665984372",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 10,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj3bg000m13u77oowvfdd~gallery~119077d29c43e7188a18b0f2636c71b5739e02e9a756f990923b68fb2faaa139"
+    },
+    {
+      "productId": "cmr6dj8qu003d13u7fh5ibtbc",
+      "sku": "3104000004310",
+      "name": "Desodorante Íntimo Doce Paixão",
+      "erpName": "DESODORANTE ÍNTIMO DOCE PAIXÃO",
+      "blingId": "16649309650",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 1,
+      "erpPrice": 17,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj8qu003d13u7fh5ibtbc~gallery~35e6030d4e0e27c69ec04295c9a0a653eb4a6ce6c7f98df9a6b09b72d1fe96a2"
+    },
+    {
+      "productId": "cmr6eve5y000my09wuim861qt",
+      "sku": "3104000004744",
+      "name": "Dedeira com Textura Sexy Roxo",
+      "erpName": "DEDEIRA COM TEXTURA SEXY ROXO",
+      "blingId": "16666342904",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i1qkm001yrhf8lx08rior",
+      "sku": "3104000004737",
+      "name": "ALGEMA BRANCA VELUDO",
+      "erpName": "ALGEMA BRANCA VELUDO",
+      "blingId": "16666339307",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 10,
+      "erpPrice": 17,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1qkm001yrhf8lx08rior~gallery~da470465f0fa6d8ed53e0cb458d94215687ba2a6cb19014d3799000172b85edb"
+    },
+    {
+      "productId": "cmr6dj8f4003713u71lhcyct2",
+      "sku": "3104000001491",
+      "name": "Nabucetim Sex 18ml",
+      "erpName": "NABUCETIM SEX",
+      "blingId": "16527790733",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 3,
+      "erpPrice": 12,
+      "erpStock": 3,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj8f4003713u71lhcyct2~gallery~746e6995a5b65b55841bfa2631f98b8d21b5fd6276938966d7ffc8c187660dd3"
+    },
+    {
+      "productId": "cmr6i1wem006jrhf8879yldkf",
+      "sku": "3104000004725",
+      "name": "GEL CHINÊS SEXY",
+      "erpName": "GEL CHINÊS SEXY",
+      "blingId": "16666188473",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": -1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1wem006jrhf8879yldkf~gallery~c5011284a0f4b49acbd2f58c4d35636dff8a48cc66f6079f34ac0aa08871e214"
+    },
+    {
+      "productId": "cmr6i1wic006mrhf8fg8drpmn",
+      "sku": "3104000004720",
+      "name": "GEL SENSUAL",
+      "erpName": "GEL SENSUAL",
+      "blingId": "16666181502",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 3,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1wic006mrhf8fg8drpmn~gallery~ff9ce032485d9537c01380f410995e882a2f23fcccb56ea81c84805828a4e2c4"
+    },
+    {
+      "productId": "cmr6i1y0h007srhf8n5p14twu",
+      "sku": "3104000004717",
+      "name": "MAIS BUMBUM GEL",
+      "erpName": "MAIS BUMBUM GEL",
+      "blingId": "16666180810",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 11,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1y0h007srhf8n5p14twu~gallery~98b13e98e855a70446a373fb46d1602de080aa8ebc4e35d3d2424e034208afcc"
+    },
+    {
+      "productId": "cmr6i222b00avrhf82hm1w39v",
+      "sku": "3104000004664",
+      "name": "SABONETE ÍNTIMO MORANGO",
+      "erpName": "SABONETE ÍNTIMO MORANGO",
+      "blingId": "16662509277",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 5,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i222b00avrhf82hm1w39v~gallery~ccb62cce0491e0895e0cc224c14dd7e70b4ae19ab04fa917bdb300dbe46ddcb6"
+    },
+    {
+      "productId": "cmr6kdgh5001i76siaup2gcmz",
+      "sku": "3104000002208",
+      "name": "GEL KU LOKO SEXY",
+      "erpName": "GEL KU LOKO SEXY",
+      "blingId": "16557118840",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 5,
+      "erpPrice": 17,
+      "erpStock": 5,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdgh5001i76siaup2gcmz~gallery~fc6273e37c155221e472fff6194853bbf1f00936dc1f45f75c965b412c7c898c"
+    },
+    {
+      "productId": "cmr6kdnoj005c76si072f5l8b",
+      "sku": "3104000004802",
+      "name": "BOLINHAS SEXY LOVE LIVRE",
+      "erpName": "BOLINHAS SEXY LOVE LIVRE",
+      "blingId": "16667028189",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 3,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdnoj005c76si072f5l8b~gallery~781c3640c96f8df7ea44a2924a4eee69d0528f4866553a78545ecad26b37001d"
+    },
+    {
+      "productId": "cmr6kdmcz004i76sil55g7wq3",
+      "sku": "3104000004793",
+      "name": "BOLINHAS SEXY POP SENSAÇÃO",
+      "erpName": "BOLINHAS SEXY POP SENSAÇÃO",
+      "blingId": "16666997657",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdn1q004x76sirxuklxo6",
+      "sku": "3104000004804",
+      "name": "BOLINHAS SEXY BABALUU MORANGO",
+      "erpName": "BOLINHAS SEXY BABALUU MORANGO",
+      "blingId": "16667028193",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 1,
+      "erpPrice": 12,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdn1q004x76sirxuklxo6~gallery~1743889871844b313a59a5fdbed99a7ca810ca36a8134a0115b4cca00abdaf7c"
+    },
+    {
+      "productId": "cmrc5e4d50011n3i4j40msu1s",
+      "sku": "3104000004832",
+      "name": "Gel For Sexy Leite Condensado",
+      "erpName": "GEL FOR SEXY LEITE CONDENSADO",
+      "blingId": "16667109943",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 1,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmrc5e4d50011n3i4j40msu1s~gallery~00adbd414fb880d1ca953291a4245196f113cccec393a845104f75b136b2e045"
+    },
+    {
+      "productId": "cmr6kdodo005r76si6000w8lq",
+      "sku": "3104000004380",
+      "name": "SEXY DRINK",
+      "erpName": "SEXY DRINK",
+      "blingId": "16652961369",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 6,
+      "localStock": 6,
+      "erpPrice": 6,
+      "erpStock": 6,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdodo005r76si6000w8lq~gallery~1d2115f5a4faf9f6d55c862bd42a4a739d1e0a8007c61221a3f6f3c7bcc98cf7"
+    },
+    {
+      "productId": "cmrc5e4jo0014n3i4w0hkgowd",
+      "sku": "3104000004831",
+      "name": "Gel For Sexy Hot Caramelo",
+      "erpName": "GEL FOR SEXY HOT CARAMELO",
+      "blingId": "16667109939",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 2,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmrc5e4jo0014n3i4w0hkgowd~gallery~4ca3e4b49c4e1873c941195471a6ac906a774bd8d6300007dab0e4373bcb1e2a"
+    },
+    {
+      "productId": "cmr6kdmx4004u76siobm4tgho",
+      "sku": "3104000004801",
+      "name": "BOLINHAS SEXY ANAL LOVE",
+      "erpName": "BOLINHAS SEXY ANAL LOVE",
+      "blingId": "16667028188",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 3,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdmx4004u76siobm4tgho~gallery~0c56b65b07f1bd1119cf9c7478648702b50ca73eee215e9015cb8cf6c7eda857"
+    },
+    {
+      "productId": "cmr6kdm42004c76sisrcb4zan",
+      "sku": "3104000004794",
+      "name": "BOLINHAS SEXY POP MORANGO C/ CHAMPANHE",
+      "erpName": "BOLINHAS SEXY POP MORANGO C/ CHAMPANHE",
+      "blingId": "16666997658",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 1,
+      "erpPrice": 12,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdm42004c76sisrcb4zan~gallery~e10aadbd928e9136442c6c763d11036c26d8c136ced676c2bd0f691c4f820b57"
+    },
+    {
+      "productId": "cmr6kdmhd004l76sic83id6x6",
+      "sku": "3104000004792",
+      "name": "BOLINHAS SEXY POP UVA",
+      "erpName": "BOLINHAS SEXY POP UVA",
+      "blingId": "16666997656",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 0,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdmhd004l76sic83id6x6~gallery~575beb8f2c47d208cbe3fbb3710763a87caf221d7ded46f70c73d275781bf5f7"
+    },
+    {
+      "productId": "cmr6i20tx009vrhf8qk0jtm4e",
+      "sku": "3104000000804",
+      "name": "PLUG METAL SEXY",
+      "erpName": "PLUG METAL SEXY",
+      "blingId": "16516507925",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 24,
+      "localStock": 10,
+      "erpPrice": 24,
+      "erpStock": 11,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj7lo002s13u70kq0pghm",
+      "sku": "3104000004742",
+      "name": "Anel Peniano Rosa de Orelha",
+      "erpName": "ANEL PENIANO ROSA DE ORELHA",
+      "blingId": "16666342377",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 16,
+      "erpPrice": 12,
+      "erpStock": 3,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj7fs002p13u7zlbkcy4e",
+      "sku": "3104000004741",
+      "name": "Anel Peniano Roxo de Orelha",
+      "erpName": "ANEL PENIANO ROXO DE ORELHA",
+      "blingId": "16666342223",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 9,
+      "erpPrice": 12,
+      "erpStock": 3,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj8ww003g13u76vcoeioj",
+      "sku": "3104000004311",
+      "name": "Desodorante Íntimo Tutti Frutti",
+      "erpName": "DESODORANTE ÍNTIMO TUTTI-FRUIT",
+      "blingId": "16649314550",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 1,
+      "erpPrice": 17,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj8ww003g13u76vcoeioj~gallery~94ef8a0c24864be1aa1bc7a13a80fa908e5fc9db32302bd8aadaef28d28987ec"
+    },
+    {
+      "productId": "cmr6dj3zm000y13u7txdqemis",
+      "sku": "3104000004707",
+      "name": "Beijo Grego Gel",
+      "erpName": "BEIJO GREGO GEL",
+      "blingId": "16665978375",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 1,
+      "erpPrice": 12,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj3zm000y13u7txdqemis~gallery~84c48152673b45a6cfd261813a2ab9fc517fd4fdec3cffe7e6c527931acb0957"
+    },
+    {
+      "productId": "cmr6dj4t2001d13u77rpmwbfz",
+      "sku": "3104000004712",
+      "name": "Fofatoba Gel",
+      "erpName": "FOFATOBA GEL",
+      "blingId": "16665983308",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 5,
+      "erpPrice": 12,
+      "erpStock": 5,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj4t2001d13u77rpmwbfz~gallery~5193a9e2b48632e1cf519ce87c738a18b8cb8b91b1b6c8792ee32cb1803e0fbe"
+    },
+    {
+      "productId": "cmr6dj4yw001g13u7nu3fxpxt",
+      "sku": "3104000004703",
+      "name": "Kama Sutra Gel",
+      "erpName": "KAMA SUTRA GEL",
+      "blingId": "16665973621",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 4,
+      "erpPrice": 12,
+      "erpStock": 4,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj4yw001g13u7nu3fxpxt~gallery~9b9c2f315c1e6163e22bdb1fee582a5e0d3d3cdc0f8a0ddde5461361b88f610a"
+    },
+    {
+      "productId": "cmr6dj5sd001v13u71ouo89t2",
+      "sku": "3104000004705",
+      "name": "Metioulate Gel",
+      "erpName": "METIOULATE GEL",
+      "blingId": "16665975869",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 2,
+      "erpPrice": 12,
+      "erpStock": 2,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj5sd001v13u71ouo89t2~gallery~d8b5510dca980bf02d754c21201c23e8f15231e218e48de0dd8f17157e37b1dc"
+    },
+    {
+      "productId": "cmr6kdlcc003x76sixogn0sfq",
+      "sku": "3104000004688",
+      "name": "PAU DE CAVALO SPRAY 40ML SEXY",
+      "erpName": "PAU DE CAVALO SPRAY 40ML SEXY",
+      "blingId": "16665484981",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 1,
+      "erpPrice": 12,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdlcc003x76sixogn0sfq~gallery~188f7ddc6c0c9badf19c826ba4b4227627eb6b8b09cc12d4d2b9fdcff577546f"
+    },
+    {
+      "productId": "cmr6dj3hb000p13u7gfk720lc",
+      "sku": "3104000004704",
+      "name": "Rivosex Gel",
+      "erpName": "RIVOSEX GEL",
+      "blingId": "16665975199",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 5,
+      "erpPrice": 12,
+      "erpStock": 5,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj3hb000p13u7gfk720lc~gallery~af2f1b037cd384a2c735fe01b4871ded02629f1b188bf83c26219af738495250"
+    },
+    {
+      "productId": "cmr6dj3n7000s13u7wj6l6n5y",
+      "sku": "3104000004714",
+      "name": "Pererecard Gel",
+      "erpName": "PERERECARD",
+      "blingId": "16665984866",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 6,
+      "erpPrice": 12,
+      "erpStock": 6,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj3n7000s13u7wj6l6n5y~gallery~9ddaab9b93eedb330fdc00371a526db94cc03e0fefea80ae160a81cfd536b030"
+    },
+    {
+      "productId": "cmr6kdoi3005u76si0xt4u8tt",
+      "sku": "3104000003408",
+      "name": "TESAO DE EGUA 10ML SEX",
+      "erpName": "TESAO DE EGUA 10ML SEX",
+      "blingId": "16595860325",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 3,
+      "erpPrice": 12,
+      "erpStock": 3,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdoi3005u76si0xt4u8tt~gallery~fa637cca2cf5ff63b6453557947731595dbb028b288504907c1ab20a695ba6c3"
+    },
+    {
+      "productId": "cmr6eve06000jy09w599ocmof",
+      "sku": "3104000004743",
+      "name": "Dedeira com Textura Sexy Rosa",
+      "erpName": "DEDEIRA COM TEXTURA SEXY ROSA",
+      "blingId": "16666342654",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 2,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdovb006376sihbejgewr",
+      "sku": "3104000004392",
+      "name": "TESAO DE VACA 10ML SEX",
+      "erpName": "TESAO DE VACA 10ML SEX",
+      "blingId": "16653033366",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 2,
+      "erpPrice": 12,
+      "erpStock": 2,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdovb006376sihbejgewr~gallery~e8938492fb21d20e5030e3dd82ada4f09d4b7d0bde9c92f99d8d4cd4aebbe651"
+    },
+    {
+      "productId": "cmrc5e5z7001mn3i4mqumqxy4",
+      "sku": "3104000004953",
+      "name": "Duelo do Prazer — 36 Posições",
+      "erpName": "DUELO DO PRAZER 36 POSICOES",
+      "blingId": "16668699789",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 3,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrcj4dej0001vrccfvbagw2q",
+      "sku": "3104000004926",
+      "name": "Vibrador Premium 4 - Rosa",
+      "erpName": "VIBRADOR PREMIUM 4- ROSA",
+      "blingId": "16668048715",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 5,
+      "erpPrice": 27,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrcj4e4e000dvrccxdiezx7o",
+      "sku": "3104000004918",
+      "name": "Vibrador Premium 12 - Rosa",
+      "erpName": "VIBRADOR PREMIUM 12 - ROSA",
+      "blingId": "16668048729",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 3,
+      "erpPrice": 27,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e1rm0007n3i4syuftwge",
+      "sku": "3104000004925",
+      "name": "Vibrador Premium 3 - Rosa",
+      "erpName": "VIBRADOR PREMIUM 3- ROSA",
+      "blingId": "16668048714",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 1,
+      "erpPrice": 27,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj896003413u73q3alhq7",
+      "sku": "3104000004695",
+      "name": "Masturbador EGG Wavy Roxo",
+      "erpName": "MASTURBADOR EGG ROXO SEXY",
+      "blingId": "16665844281",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 7,
+      "erpPrice": 12,
+      "erpStock": 11,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj6ry002d13u7lpq4ytz5",
+      "sku": "3104000004760",
+      "name": "Mini Bullet Duplo Rosa Ponta Fina",
+      "erpName": "MINI BULLET DUPLO ROSA PONTA FINA",
+      "blingId": "16666357069",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 24,
+      "localStock": 12,
+      "erpPrice": 24,
+      "erpStock": 12,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e2ou000mn3i4p8bau1d6",
+      "sku": "3104000004920",
+      "name": "Vibrador Premium 14 - Roxo",
+      "erpName": "VIBRADOR PREMIUM 14 - ROXO",
+      "blingId": "16668048732",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 1,
+      "erpPrice": 27,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i1y7x007yrhf8ygscgug2",
+      "sku": "3104000004697",
+      "name": "MASTURBADOR EGG VERDE SEXY",
+      "erpName": "MASTURBADOR EGG VERDE SEXY",
+      "blingId": "16665846287",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 3,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1y7x007yrhf8ygscgug2~gallery~d4b2e6c6e986e79a0428db2ffe19901b666148444072243725e026fed0d0c8c4"
+    },
+    {
+      "productId": "cmr6i23m700c1rhf80cbea0gh",
+      "sku": "3104000004752",
+      "name": "VIBRADOR SEXY CONTROLE VERMELHO",
+      "erpName": "VIBRADOR SEXY CONTROLE VERMELHO",
+      "blingId": "16666350309",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj83a003113u7ij88xiv1",
+      "sku": "3104000000801",
+      "name": "Masturbador EGG Twister Laranja",
+      "erpName": "MASTURBADOR EGG LARANJA SEXY",
+      "blingId": "16516507187",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 13,
+      "erpPrice": 12,
+      "erpStock": 3,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj83a003113u7ij88xiv1~gallery~cd8d3458281d80fd82fa12c042e7e0a10d3a3298ff98224629981e37531bde22"
+    },
+    {
+      "productId": "cmr6dj6y5002g13u7m90op64y",
+      "sku": "3104000004758",
+      "name": "Mini Bullet Duplo Linguinha Roxo",
+      "erpName": "MINI BULLET DUPLO LINGUINHA ROXO",
+      "blingId": "16666355912",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 24,
+      "localStock": 11,
+      "erpPrice": 24,
+      "erpStock": 4,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj741002j13u7epq3c6pc",
+      "sku": "3104000004759",
+      "name": "Mini Bullet Duplo Vibrador Rosa",
+      "erpName": "MINI BULLET DUPLO VIBRADOR ROSA",
+      "blingId": "16666356242",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 24,
+      "localStock": 13,
+      "erpPrice": 24,
+      "erpStock": 6,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e5s9001jn3i4d3e8eeym",
+      "sku": "3104000004954",
+      "name": "Duelo do Prazer — Fetiches",
+      "erpName": "DUELO DO PRAZER FETICHES",
+      "blingId": "16668699792",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 7,
+      "erpPrice": 12,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrcj4dlf0004vrcc83ff52ba",
+      "sku": "3104000004929",
+      "name": "Vibrador Premium 7 - Roxo",
+      "erpName": "VIBRADOR PREMIUM 7 - ROXO",
+      "blingId": "16668048719",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 3,
+      "erpPrice": 27,
+      "erpStock": 3,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e1l30004n3i482th2tdc",
+      "sku": "3104000004924",
+      "name": "Vibrador Premium 2 - Rosa",
+      "erpName": "VIBRADOR PREMIUM 2- ROSA",
+      "blingId": "16668048712",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 1,
+      "erpPrice": 27,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrcj4eag000gvrccitv82313",
+      "sku": "3104000004919",
+      "name": "Vibrador Premium 13 - Roxo",
+      "erpName": "VIBRADOR PREMIUM 13 - ROXO",
+      "blingId": "16668048731",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 5,
+      "erpPrice": 27,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrcj4egp000jvrcct508cxqt",
+      "sku": "3104000004921",
+      "name": "Vibrador Premium 15 - Rosa",
+      "erpName": "VIBRADOR PREMIUM 15 - ROSA",
+      "blingId": "16668048734",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 1,
+      "erpPrice": 27,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj5aq001m13u7esvupwv5",
+      "sku": "3104000004726",
+      "name": "Amoxsex Gel",
+      "erpName": "AMOXSEX GEL",
+      "blingId": "16666189191",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 1,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj5aq001m13u7esvupwv5~gallery~ddb6df34c57d787e57b38cdc2f455f7ed091885b34462d42dc9a64969ff67af5"
+    },
+    {
+      "productId": "cmr6evdm0000dy09whrimxq18",
+      "sku": "3104000004745",
+      "name": "Anel Peniano Sexy Bolinha Preto",
+      "erpName": "ANEL PENIANO SEXY BOLINHA PRETO",
+      "blingId": "16666343091",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96mbxp001v5zirh371ov0d",
+      "sku": null,
+      "name": "FORSEXY ICE CEREJA 15ML",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 30,
+      "localStock": 5,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6evd9h0007y09wjqk960vj",
+      "sku": "3104000004749",
+      "name": "Anel Peniano Sexy Ursinho Preto",
+      "erpName": "ANEL PENIANO SEXY URSINHO PRETO",
+      "blingId": "16666344865",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": -1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6evd9h0007y09wjqk960vj~gallery~460cee0971642c4236b3c2d840e6a0f32150f5cadf13e9f1bd8f58a50db4e642"
+    },
+    {
+      "productId": "cmr6i1qo70021rhf8nr5k2bg7",
+      "sku": "3104000004735",
+      "name": "ALGEMA ONÇA VELUDO",
+      "erpName": "ALGEMA ONÇA VELUDO",
+      "blingId": "16666338734",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 10,
+      "erpPrice": 17,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1qo70021rhf8nr5k2bg7~gallery~099fc75702912d6da5ccde14349cccd545605cf5c236e6bc4e6b0395468b6432"
+    },
+    {
+      "productId": "cmr6i1qs00024rhf8epg7l24e",
+      "sku": "3104000004740",
+      "name": "ALGEMA PRATA TRADICIONAL",
+      "erpName": "ALGEMA PRATA TRADICIONAL",
+      "blingId": "16666340000",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": -20,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1qs00024rhf8epg7l24e~gallery~61831ac6287e4bab244f2fc55f0f1fd4fd902fa9767ae00e7db919925066b3e6"
+    },
+    {
+      "productId": "cmr6i1qvn0027rhf8ix73t0yi",
+      "sku": "3104000004739",
+      "name": "ALGEMA PRETA VELUDO",
+      "erpName": "ALGEMA PRETA VELUDO",
+      "blingId": "16666339674",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 10,
+      "erpPrice": 17,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1qvn0027rhf8ix73t0yi~gallery~a5a6f2c8aa09bbf0f75340cb147b175039bacd78fa8a7846ee4bc836d9a2732f"
+    },
+    {
+      "productId": "cmr6i1qzj002arhf8uirbwycf",
+      "sku": "3104000004736",
+      "name": "ALGEMA ROSA VELUDO",
+      "erpName": "ALGEMA ROSA VELUDO",
+      "blingId": "16666339092",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 10,
+      "erpPrice": 17,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1qzj002arhf8uirbwycf~gallery~f68663389c56d532e91c30e3e92e01768b8a760f02f2e345092d7b12a58dd280"
+    },
+    {
+      "productId": "cmr6i1r3c002drhf80fp86z4e",
+      "sku": "3104000004738",
+      "name": "ALGEMA VERMELHA VELUDO",
+      "erpName": "ALGEMA VERMELHA VELUDO",
+      "blingId": "16666339520",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 10,
+      "erpPrice": 17,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1r3c002drhf80fp86z4e~gallery~f701a9e5b892e50527758a4c4abbb745db07b704681d6894fb6a18391da2130a"
+    },
+    {
+      "productId": "cmr6i1wy3006yrhf8jyn5q8y7",
+      "sku": "3104000004391",
+      "name": "JOGO DUELO DO PRAZER SEXY",
+      "erpName": "JOGO DUELO DO PRAZER SEXY",
+      "blingId": "16653024561",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 35,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i1xde007arhf8yb25ic92",
+      "sku": "3104000000080",
+      "name": "KIT TAPA MAMILO DESCARTAVEL",
+      "erpName": "KIT TAPA MAMILO DESCARTAVEL",
+      "blingId": "16440935729",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": -31,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i1yyf008jrhf8dsw8wxli",
+      "sku": "3104000004716",
+      "name": "NABUCETÃO GEL",
+      "erpName": "NABUCETÃO GEL",
+      "blingId": "16666180492",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i1zo8008yrhf8g2city8q",
+      "sku": "3104000004724",
+      "name": "PAU ERGUIDO SEXY",
+      "erpName": "PAU ERGUIDO SEXY",
+      "blingId": "16666186258",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6i1zo8008yrhf8g2city8q~gallery~dfa4eb1738551557f0f7f537e333f3bf528d22d4ecc1441c769838fe1b1c832f"
+    },
+    {
+      "productId": "cmr6i21yk00asrhf85bsmt3bs",
+      "sku": "3104000001682",
+      "name": "ROLETA SEXY",
+      "erpName": "ROLETA SEXY",
+      "blingId": "16543909026",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 24,
+      "localStock": 10,
+      "erpPrice": 24,
+      "erpStock": 10,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i22dg00b4rhf8aytkq1gu",
+      "sku": "3104000004402",
+      "name": "TAPA MAMILO PREMIUM SEXY",
+      "erpName": "TAPA MAMILO PREMIUM SEXY",
+      "blingId": "16653274018",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 24,
+      "localStock": 10,
+      "erpPrice": 24,
+      "erpStock": 4,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i22h700b7rhf8ghsztrqj",
+      "sku": "3104000001688",
+      "name": "TAPA MAMILO SEXY",
+      "erpName": "TAPA MAMILO SEXY",
+      "blingId": "16543926929",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 21,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6k8485000d5qx7k4jl2b51",
+      "sku": null,
+      "name": "Bolinhas Excitantes 50 Unidades",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e5eo001dn3i4kwmn7ftb",
+      "sku": "3104000004949",
+      "name": "Jogo Sedução Sexy",
+      "erpName": "JOGO SEDUCAO",
+      "blingId": "16668688883",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 36,
+      "localStock": 8,
+      "erpPrice": 36,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6k83rl00045qx7mhp2zv21",
+      "sku": null,
+      "name": "Beijo Adormecida Loka Sensacao",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdfuj001376si7wo9u97r",
+      "sku": "3104000004702",
+      "name": "GARGANTA PROFUNDA MAÇA VERDE",
+      "erpName": "GARGANTA PROFUNDA MAÇA VERDE",
+      "blingId": "16665920073",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 10,
+      "erpPrice": 17,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96me8w00255zir7s1pwvs5",
+      "sku": null,
+      "name": "FORSEXY ICE MENTA 15ML",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 30,
+      "localStock": 5,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdgq1001o76sia38gelrf",
+      "sku": null,
+      "name": "Hot Ball Plus Conforto",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdh1c001t76si1qopngov",
+      "sku": null,
+      "name": "In Dolor Gel",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdihb002j76sip3kguxrg",
+      "sku": null,
+      "name": "Love Lub Lubrificante Hot",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdfhz000x76si41p5lkz9",
+      "sku": null,
+      "name": "Exotic Honey Mel Feminino",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdnf7005676sie3ojnf9h",
+      "sku": null,
+      "name": "Satisfaction Caps Caipirinha",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdnt0005f76simvxgd5s8",
+      "sku": null,
+      "name": "Satisfaction Caps Smirnfuck",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdklb003j76silp84rhvb",
+      "sku": "3104000003960",
+      "name": "GEL NAPEPEX SEXY",
+      "erpName": "GEL NAPEPEX SEXY",
+      "blingId": "16622720743",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdl10003s76si0j8aghin",
+      "sku": "3104000003403",
+      "name": "PAU DE CAVALO GEL 40ML SEXY",
+      "erpName": "PAU DE CAVALO GEL 40ML SEXY",
+      "blingId": "16595841314",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdl10003s76si0j8aghin~gallery~4b9320f6d3064f0fc0355119ca832013d7af8228b497c9e36ebdfe4ff3d5ae71"
+    },
+    {
+      "productId": "cmr6kdlv6004676sijcxe1ww4",
+      "sku": null,
+      "name": "Pocao Do Amor",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdmq9004r76si79wbndag",
+      "sku": null,
+      "name": "Rala Loka Mel",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i1tzm004mrhf8v4hsd8uk",
+      "sku": "3104000004680",
+      "name": "CALCINHA COM CINTA",
+      "erpName": "CALCINHA COM CINTA",
+      "blingId": "16662984864",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 10,
+      "erpPrice": 17,
+      "erpStock": 38,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdpud006l76si98qekoz6",
+      "sku": "3104000004816",
+      "name": "GEL YUMMY CAIPIRINHA",
+      "erpName": "GEL YUMMY CAIPIRINHA",
+      "blingId": "16667066796",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdqaj006u76sillm541lt",
+      "sku": "3104000004815",
+      "name": "GEL YUMMY ICE MENTA",
+      "erpName": "GEL YUMMY ICE MENTA",
+      "blingId": "16667066790",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdoqx006076sib9tqgvsa",
+      "sku": "3104000003405",
+      "name": "TESAO DE TOURO 20ML SEX",
+      "erpName": "TESAO DE TOURO 20ML SEX",
+      "blingId": "16595848008",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 10,
+      "erpPrice": 17,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96mfv8002d5zirfy6vkto3",
+      "sku": "3104000004388",
+      "name": "PERFUME DE CUECA SEXY",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "SKU não encontrado no Bling"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 12,
+      "localStock": 6,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96mr40003p5zirdgatlmbs",
+      "sku": "3104000000802",
+      "name": "PERFUME DE CALCINHA SEXY",
+      "erpName": "PERFUME DE CALCINHA",
+      "blingId": "16516507412",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling",
+        "As variantes reais precisam de fotografia por variante"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 74,
+      "erpPrice": 12,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96lwam00015ziru3tkwxhb",
+      "sku": null,
+      "name": "FORSEXY HOT LEITE CONDENSADO 30ML",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 30,
+      "localStock": 5,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96m02y000b5zirq25hnt5f",
+      "sku": "3104000000814",
+      "name": "TATTOO TEMPORARIA SEXY",
+      "erpName": "TATTOO TEMPORARIA SEXY",
+      "blingId": "16516511297",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 8,
+      "localStock": 0,
+      "erpPrice": 8,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96mluo00315zir77xclzqx",
+      "sku": "3104000000393",
+      "name": "MEIA ARRASTAO ADULTO",
+      "erpName": "MEIA ARRASTAO ADULTO",
+      "blingId": "16440937080",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 24,
+      "localStock": 174,
+      "erpPrice": 24,
+      "erpStock": 121,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96modb003d5zirku6szjek",
+      "sku": null,
+      "name": "MASCARA SENSUAL PRETA",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 25,
+      "localStock": 5,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96mtrt00415zir9dwn4994",
+      "sku": "3104000001603",
+      "name": "DESODORANTE INTIMO BABASOUL",
+      "erpName": "DESODORANTE INTIMO BABASOUL",
+      "blingId": "16539822514",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 24,
+      "localStock": 4,
+      "erpPrice": 24,
+      "erpStock": 4,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdix4002r76siha9cfmpj",
+      "sku": "3104000004788",
+      "name": "GEL MASSAGEM SEMPRE VIRGEM",
+      "erpName": "GEL MASSAGEM SEMPRE VIRGEM",
+      "blingId": "16666992748",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdppw006i76si7exjo4p6",
+      "sku": "3104000004819",
+      "name": "GEL YUMMY CHICLETE",
+      "erpName": "GEL YUMMY CHICLETE",
+      "blingId": "16667066803",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdq3d006r76si7hqmk02o",
+      "sku": "3104000004820",
+      "name": "GEL YUMMY FRAMBOESA",
+      "erpName": "GEL YUMMY FRAMBOESA",
+      "blingId": "16667066805",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdqlu006z76si1wo25cpr",
+      "sku": "3104000004817",
+      "name": "GEL YUMMY MORANGO",
+      "erpName": "GEL YUMMY MORANGO",
+      "blingId": "16667066799",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdpyu006o76si6ftgu7ja",
+      "sku": "3104000004818",
+      "name": "GEL YUMMY VINHO TINTO",
+      "erpName": "GEL YUMMY VINHO TINTO",
+      "blingId": "16667066801",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdi8a002d76si29sj7vw6",
+      "sku": "3104000004821",
+      "name": "GEL LAMB HORTELÃ",
+      "erpName": "GEL LAMB HORTELÃ",
+      "blingId": "16667090739",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdi3r002a76sibloomisq",
+      "sku": "3104000004823",
+      "name": "GEL LAMB PÊSSEGO E CHANTILLY",
+      "erpName": "GEL LAMB PÊSSEGO E CHANTILLY",
+      "blingId": "16667090745",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdics002g76sielt8s7j7",
+      "sku": "3104000004822",
+      "name": "GEL LAMB YOGURTE",
+      "erpName": "GEL LAMB YOGURTE",
+      "blingId": "16667090741",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdfyy001676si49nkiell",
+      "sku": "3104000004701",
+      "name": "GARGANTA PROFUNDA MORANGO COM LICHIA",
+      "erpName": "GARGANTA PROFUNDA MORANGO COM LICHIA",
+      "blingId": "16665919468",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 10,
+      "erpPrice": 17,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdg3r001976sifamjkvxj",
+      "sku": "3104000003967",
+      "name": "GARGANTA PROFUNDA SEX ON THE BEACH",
+      "erpName": "GARGANTA PROFUNDA SEX ON THE BEACH",
+      "blingId": "16622751943",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 10,
+      "erpPrice": 17,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e585001an3i4beecwa64",
+      "sku": "3104000000789",
+      "name": "Lubrificante Íntimo Sexy",
+      "erpName": "LUBRIFICANTE INTIMO SEXY",
+      "blingId": "16516499068",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 53,
+      "erpPrice": 12,
+      "erpStock": 50,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdfmo001076siebdpsabf",
+      "sku": null,
+      "name": "Exotic Honey Mel Masculino",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdnaq005376si93pk7uu5",
+      "sku": "3104000004803",
+      "name": "BOLINHAS SEXY BABALUU TUTTI-FRUTTI",
+      "erpName": "BOLINHAS SEXY BABALUU TUTTI-FRUTTI",
+      "blingId": "16667028191",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdnaq005376si93pk7uu5~gallery~474a83488c3ecf0e3367e0cc57232a73c3972a4db80e28d2a8285187bb203492"
+    },
+    {
+      "productId": "cmr6kdlzp004976sifb3ivolj",
+      "sku": "3104000004795",
+      "name": "BOLINHAS SEXY POP FRUTAS VERMELHAS",
+      "erpName": "BOLINHAS SEXY POP FRUTAS VERMELHAS",
+      "blingId": "16666997659",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdn67005076siv8a8675z",
+      "sku": null,
+      "name": "Satisfaction Caps Babaluu Moranguinho",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdnk2005976sio6nqeimg",
+      "sku": null,
+      "name": "Satisfaction Caps Hot Redbull",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdnxw005i76sisxtdnsw8",
+      "sku": null,
+      "name": "Satisfaction Caps Tequila",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdo2d005l76sive60ssvs",
+      "sku": null,
+      "name": "Satisfaction Caps Viber Chocolate Avela",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6evdt4000gy09wvqhfa679",
+      "sku": "3104000004746",
+      "name": "Anel Peniano Sexy Bolinha Rosa",
+      "erpName": "ANEL PENIANO SEXY BOLINHA ROSA",
+      "blingId": "16666344004",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj79u002m13u756t7jys9",
+      "sku": "3104000004747",
+      "name": "Anel Peniano Sexy Bolinha Transparente",
+      "erpName": "ANEL PENIANO SEXY BOLINHA TRANSP.",
+      "blingId": "16666344242",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Geração recusada pela ferramenta de imagem por restrição de conteúdo"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 2,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj92t003j13u76uuai9uy",
+      "sku": "3104000004313",
+      "name": "Desodorante Íntimo Morango",
+      "erpName": "DESODORANTE ÍNTIMO MORANGO",
+      "blingId": "16649327202",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 14,
+      "erpPrice": 17,
+      "erpStock": -1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj92t003j13u76uuai9uy~gallery~da13637c5780e8c8b8cd5c01292cd332ac7354ca84deb9874e1ef63eadfaac0a"
+    },
+    {
+      "productId": "cmr6kdg89001c76sia91jwe8v",
+      "sku": "3104000004810",
+      "name": "BEIJO FRESH",
+      "erpName": "BEIJO FRESH",
+      "blingId": "16667060383",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling",
+        "As variantes reais precisam de fotografia por variante"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdgcq001f76sihqn1ma9d",
+      "sku": "3104000004811",
+      "name": "BEIJO FRESH UVA",
+      "erpName": "BEIJO FRESH UVA",
+      "blingId": "16667062428",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6k83yy00075qx77zl9l7gz",
+      "sku": null,
+      "name": "Bg Hot Baba Loob Bala Gel",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj2zb000g13u7lw9zadfs",
+      "sku": "3104000004693",
+      "name": "Creme Adstringente Sexy — Close Love 15g",
+      "erpName": "CREME ADSTRINGENTE SEXY",
+      "blingId": "16665820670",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 2,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdfdf000u76sixgqs2spv",
+      "sku": null,
+      "name": "Excita Femme Cream Lub",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdpgu006c76si7s64bi50",
+      "sku": "3104000000811",
+      "name": "GEL BABBALLO FEMININO",
+      "erpName": "GEL BABBALLO FEMININO",
+      "blingId": "16516510721",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e5le001gn3i409j9l092",
+      "sku": "3104000004955",
+      "name": "Duelo do Prazer — Namoro",
+      "erpName": "DUELO DO PRAZER NAMORO",
+      "blingId": "16668699794",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 7,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdglh001l76silmr5ykkg",
+      "sku": "3104000002207",
+      "name": "GEL XANA LOKA SEXY",
+      "erpName": "GEL XANA LOKA SEXY",
+      "blingId": "16557114208",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 10,
+      "erpPrice": 17,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdglh001l76silmr5ykkg~gallery~8f2b1028bb4b329007f7cd074959d2c350aa77e99500ec3dcdff6b27a5f52fe0"
+    },
+    {
+      "productId": "cmr6k843i000a5qx7wgwr9u04",
+      "sku": "3104000001466",
+      "name": "HIDRATANTE CORPORAL MORANGO NORDESTE",
+      "erpName": "HIDRATANTE CORPORAL MORANGO NORDESTE",
+      "blingId": "16527190533",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": -7,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj54s001j13u7inzci53v",
+      "sku": "3104000004719",
+      "name": "Hot Ice Gel",
+      "erpName": "HOT ICE GEL",
+      "blingId": "16666181276",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "A v2 preserva a posição da etiqueta, mas reconstrói números de lote/validade que não podem ser confirmados com segurança pela referência."
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 3,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdh61001w76simki9ibeg",
+      "sku": null,
+      "name": "Intt Lis In Sete Gel Anal",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdhax001z76sij1vggaau",
+      "sku": null,
+      "name": "Intt Ooh Delicia Tutti Frutti",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj35n000j13u7t2wkk0cm",
+      "sku": "3104000004698",
+      "name": "K-Med Gel Íntimo",
+      "erpName": "K-MED GEL INTIMO",
+      "blingId": "16665874523",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Etiqueta de preço removida na v2, mas os textos legais pequenos foram reconstruídos. Não há prova suficiente da fidelidade desses dados."
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 8,
+      "erpPrice": 17,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdilq002m76sixl74ciri",
+      "sku": "3104000004700",
+      "name": "LUB-PLUS GEL15ML",
+      "erpName": "LUB-PLUS GEL15ML",
+      "blingId": "16665917438",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 11,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdjod003976si0rgbgt45",
+      "sku": null,
+      "name": "Max Men Intense",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdjsr003c76sic0dw0d9l",
+      "sku": null,
+      "name": "Melzinho Arabe Chillies",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj8l3003a13u78f72vogb",
+      "sku": "3104000001500",
+      "name": "Nocucedim Sex 18ml",
+      "erpName": "NOCUCEDIM SEX",
+      "blingId": "16527797757",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "A foto original mostra duas apresentações distintas; cadastro simples UN não comprova kit nem qual embalagem corresponde à unidade em estoque."
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 27,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdks6003m76sifegb9bcg",
+      "sku": "3104000004400",
+      "name": "ÓLEO PARA MASSAGEM MORANGO SEXY",
+      "erpName": "ÓLEO PARA MASSAGEM MORANGO SEXY",
+      "blingId": "16653262108",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdks6003m76sifegb9bcg~gallery~d15286943b0bed4269d72f35c3874461477fbdcdbb58ced6daa2e1b5c49d878e"
+    },
+    {
+      "productId": "cmr6kdlgs004076sianjarfr3",
+      "sku": null,
+      "name": "Pepper Ball Beijavel Morango",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj3t9000v13u7d6t74u65",
+      "sku": "3104000004709",
+      "name": "Pirocadura Gel",
+      "erpName": "PIROCADURA GEL",
+      "blingId": "16665980303",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 3,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj3t9000v13u7d6t74u65~gallery~1ead00ed2b25cbdeb6bc8a548942f38cf69f6e0a7dfc2d6e3ea78c7260868846"
+    },
+    {
+      "productId": "cmr6kdmlv004o76sivd6mqfei",
+      "sku": null,
+      "name": "Prazer Ste Pico Pulse Gel",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj5mf001s13u75u62awpt",
+      "sku": "3104000004718",
+      "name": "Sempre Virgem Gel",
+      "erpName": "SEMPRE VIRGEM GEL",
+      "blingId": "16666181025",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 3,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6dj5mf001s13u75u62awpt~gallery~63066f2f24dcabe3ddc9dd2c68eb8ff54be3a400fd429a73b6f9bfe88b112248"
+    },
+    {
+      "productId": "cmr6kdomh005x76sizysv8rzo",
+      "sku": "3104000003407",
+      "name": "TESAO DE JEGUE 10ML SEX",
+      "erpName": "TESAO DE JEGUE 10ML SEX",
+      "blingId": "16595859340",
+      "imageStatus": "CORRECTED_PRIVATE_GALLERY",
+      "imageBlockers": [],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": "/api/adult/media/cmr6kdomh005x76sizysv8rzo~gallery~e32a43dfbc27098686847c2f4b13ddb9c4fb1065205e213bdb1da2c986d505de"
+    },
+    {
+      "productId": "cmr6kdozp006676si3do90fx5",
+      "sku": null,
+      "name": "Tesao Sexy Energy",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj5gk001p13u799ivssb9",
+      "sku": "3104000004727",
+      "name": "Virginite Gel",
+      "erpName": "VIRGINITE GEL",
+      "blingId": "16666189653",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Arte gerada, porém a etiqueta de lote/validade pequena foi reconstruída e não pode ser confirmada pela referência."
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 2,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdhum002476siedfu6527",
+      "sku": null,
+      "name": "Kit Completo 45 Itens",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdhz6002776silx6jlh21",
+      "sku": null,
+      "name": "Kit Lubrificantes Intimos 10 Sabores",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdm8g004f76siwyz7iasc",
+      "sku": "3104000004796",
+      "name": "BOLINHAS SEXY POP MORANGO",
+      "erpName": "BOLINHAS SEXY POP MORANGO",
+      "blingId": "16666997660",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Imagem não gerada por restrição de conteúdo da ferramenta"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i1wuh006vrhf8t4dpnupu",
+      "sku": "3104000001671",
+      "name": "JOGO DE SEDUCÃO SEXY",
+      "erpName": "JOGO DE SEDUCÃO SEXY",
+      "blingId": "16543533646",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 36,
+      "localStock": 10,
+      "erpPrice": 36,
+      "erpStock": 11,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e3ep000yn3i40gh1dsy5",
+      "sku": "3104000003540",
+      "name": "Vibrador Golfinho Sexy",
+      "erpName": "VIBRADOR GOLFINHO SEXY",
+      "blingId": "16602132978",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 4,
+      "erpPrice": 12,
+      "erpStock": 4,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e2bg000gn3i4ir318ibj",
+      "sku": "3104000004931",
+      "name": "Vibrador Premium 9 - Roxo",
+      "erpName": "VIBRADOR PREMIUM 9 - ROXO",
+      "blingId": "16668048725",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Imagem não gerada por restrição de conteúdo da ferramenta"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 2,
+      "erpPrice": 27,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e1y4000an3i475p6zuuv",
+      "sku": "3104000004927",
+      "name": "Vibrador Premium 5 - Roxo",
+      "erpName": "VIBRADOR PREMIUM 5 - ROXO",
+      "blingId": "16668048716",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Imagem não gerada por restrição de conteúdo da ferramenta"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 27,
+      "localStock": 1,
+      "erpPrice": 27,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i23av00bsrhf8wc9yzvsj",
+      "sku": "3104000004753",
+      "name": "VIBRADOR SEXY CONTROLE BRANCO",
+      "erpName": "VIBRADOR SEXY CONTROLE BRANCO",
+      "blingId": "16666351227",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Imagem não gerada por restrição de conteúdo da ferramenta"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmrc5e38d000vn3i4ik9q71xw",
+      "sku": "3104000004757",
+      "name": "Mini Bullet Duplo Sugador Rosa",
+      "erpName": "MINI BULLET DUPLO SUGADOR ROSA",
+      "blingId": "16666355542",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Imagem não gerada por restrição de conteúdo da ferramenta"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 24,
+      "localStock": 6,
+      "erpPrice": 24,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdjat003076si64hjzjz4",
+      "sku": null,
+      "name": "Magical Kiss Capsule Stepper",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdjjz003676siyf43cw70",
+      "sku": null,
+      "name": "Magical Kiss Capsule Wavy",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdo6o005o76si3biqqlkx",
+      "sku": "3104000004800",
+      "name": "BOLINHAS SEXY VIBER MORANGO",
+      "erpName": "BOLINHAS SEXY VIBER MORANGO",
+      "blingId": "16667028186",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Imagem não gerada por restrição de conteúdo da ferramenta"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96m333000n5zirxd7bxdah",
+      "sku": null,
+      "name": "SEXY BALLS OLHO DE TANDERA",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 25,
+      "localStock": 5,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96m9x3001l5zirl3tefk76",
+      "sku": null,
+      "name": "SEXY BALLS 100 DOR 6X1",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 25,
+      "localStock": 5,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96n2ap00535zirg5gkkibp",
+      "sku": "3104000005008",
+      "name": "PLUG M CORACAO ROXO",
+      "erpName": "PLUG M CORACAO ROXO",
+      "blingId": "16669030335",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 36,
+      "localStock": 2,
+      "erpPrice": 36,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96nawc00655zirigwdg336",
+      "sku": "3104000004943",
+      "name": "PROTESE P SEXY NUDE",
+      "erpName": "PROTESE P SEXY NUDE",
+      "blingId": "16668642258",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Imagem não gerada por restrição de conteúdo da ferramenta"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 24,
+      "localStock": 1,
+      "erpPrice": 24,
+      "erpStock": -1,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96m55v000x5zirx0efdude",
+      "sku": null,
+      "name": "SEXY BALLS LOOPING FORSEXY",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 25,
+      "localStock": 5,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96m7ky00195zirk7xd4nal",
+      "sku": "3104000000796",
+      "name": "BOLINHA TAILANDESA SEXY",
+      "erpName": "BOLINHA TAILANDESA SEXY",
+      "blingId": "16516505900",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 17,
+      "localStock": 7,
+      "erpPrice": 17,
+      "erpStock": 7,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96miy6002p5zir10h72p9x",
+      "sku": null,
+      "name": "QUERO MAIS GEL SEGRED LOVE 20ML",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 20,
+      "localStock": 5,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96mw6c004d5zirquma2giq",
+      "sku": "3104000001672",
+      "name": "CHICOTE SEXY",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "SKU não encontrado no Bling"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96n53t005f5zirr0ij0jsg",
+      "sku": "3104000005006",
+      "name": "PLUG M CORACAO CRISTAL",
+      "erpName": "PLUG M CORACAO CRISTAL",
+      "blingId": "16669030333",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 36,
+      "localStock": 2,
+      "erpPrice": 36,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96naa200615zird9qrqgc7",
+      "sku": "3104000004938",
+      "name": "MYDICK PROTESE COM ESCROTO",
+      "erpName": "MYDICK PROTESE COM ESCROTO",
+      "blingId": "16668617563",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Imagem não gerada por restrição de conteúdo da ferramenta"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 48,
+      "localStock": 3,
+      "erpPrice": 48,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr96nbnq00695zira1fw8heu",
+      "sku": "3104000004945",
+      "name": "PROTESE PP COM ESCROTO",
+      "erpName": "PROTESE PP COM ESCROTO",
+      "blingId": "16668647240",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 24,
+      "localStock": 1,
+      "erpPrice": 24,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6dj7rk002v13u792cjcc0j",
+      "sku": null,
+      "name": "EGG Silky",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 12,
+      "localStock": 5,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdeh6000j76siv8kly4tu",
+      "sku": "3104000000627",
+      "name": "UMIDIFICADOR EGG",
+      "erpName": "UMIDIFICADOR EGG AZUL",
+      "blingId": "16676754737",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 24,
+      "localStock": 10,
+      "erpPrice": 24,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdj1m002u76simmbq3wvy",
+      "sku": null,
+      "name": "Magical Kiss Capsule Silky",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdj6a002x76sitq66wrtn",
+      "sku": null,
+      "name": "Magical Kiss Capsule Spider",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdjfc003376si9m5vkluj",
+      "sku": null,
+      "name": "Magical Kiss Capsule Twister",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdplh006f76sia00b0wcz",
+      "sku": null,
+      "name": "Xana Eletrica Vibrador Liquido",
+      "erpName": null,
+      "blingId": null,
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem SKU e sem correspondência exata comprovada na busca por nome"
+      ],
+      "commercialPending": [
+        "EXACT_ERP_IDENTITY_UNPROVEN"
+      ],
+      "localPrice": 15,
+      "localStock": 10,
+      "erpPrice": null,
+      "erpStock": null,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6kdp9f006976sir06ae1lq",
+      "sku": "3104000000809",
+      "name": "VIBRADOR SEXY",
+      "erpName": "VIBRADOR SEXY",
+      "blingId": "16516509432",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 42,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i23en00bvrhf82bck2p97",
+      "sku": "3104000004754",
+      "name": "VIBRADOR SEXY CONTROLE MARROM",
+      "erpName": "VIBRADOR SEXY CONTROLE MARROM",
+      "blingId": "16666351358",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Imagem não gerada por restrição de conteúdo da ferramenta"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    },
+    {
+      "productId": "cmr6i23id00byrhf8b2wd1eny",
+      "sku": "3104000004756",
+      "name": "VIBRADOR SEXY CONTROLE PRETO",
+      "erpName": "VIBRADOR SEXY CONTROLE PRETO",
+      "blingId": "16666351847",
+      "imageStatus": "BLOCKED",
+      "imageBlockers": [
+        "Sem fotografia original adequada no Bling"
+      ],
+      "commercialPending": [
+        "ERP_STOCK_NOT_POSITIVE",
+        "LOCAL_STOCK_DIFFERS_FROM_ERP",
+        "LOCAL_ERP_ID_NOT_LINKED",
+        "ERP_SHIPPING_DIMENSIONS_NOT_CONFIRMED"
+      ],
+      "localPrice": 12,
+      "localStock": 10,
+      "erpPrice": 12,
+      "erpStock": 0,
+      "erpCheckedAt": "2026-12-15T01:29:11.235Z",
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "privateGalleryUrl": null
+    }
+  ]
+}
