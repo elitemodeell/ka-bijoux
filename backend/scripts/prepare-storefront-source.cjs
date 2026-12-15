@@ -12,6 +12,7 @@ const overlay=[
  'backend/app/api/products/route.ts','backend/app/api/products/[id]/route.ts','backend/app/api/cart/route.ts',
  'backend/app/api/adult/media/[id]/route.ts','backend/app/(loja)/produto/[slug]/page.tsx',
  'backend/lib/adult-commercial.ts','backend/lib/adult-bling-stock.ts','backend/lib/adult-purchase-stock.ts',
+ 'backend/lib/bling-oauth.ts',
  'backend/app/api/admin/adult-commercial/route.ts','backend/app/api/admin/adult-commercial/stock/route.ts',
  'backend/app/admin/produtos/revisao-18/page.tsx','backend/lib/admin-permissions.ts','backend/components/admin/admin-navigation.ts',
 ];

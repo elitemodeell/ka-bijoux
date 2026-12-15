@@ -1,10 +1,11 @@
 import { CommercialReviewError, type StockProof } from "./adult-commercial";
 import { z } from "zod";
-const productSchema = z.array(z.object({ id: z.number().int().positive(), codigo: z.string(), preco: z.number().finite().positive(), formato: z.string(), situacao: z.string() }));
+import { blingOAuthConfigured, currentBlingEnvironment, getBlingAccessToken, type BlingOAuthEnvironment } from "./bling-oauth";
+const productSchema = z.array(z.object({ id: z.number().int().positive(), codigo: z.string(), preco: z.number().finite().positive(), formato: z.string(), situacao: z.string(), estoque: z.object({ saldoVirtualTotal: z.number().int().nonnegative().optional() }).optional() }));
 const balanceSchema = z.array(z.object({ produto: z.object({ id: z.number().int().positive(), codigo: z.string() }), saldoVirtualTotal: z.number().int().nonnegative() }));
-export async function readAdultBlingStock(products: { sku: string | null; blingId: string | null }[], request = fetch, env: { BLING_ACCESS_TOKEN?: string } = { BLING_ACCESS_TOKEN: process.env.BLING_ACCESS_TOKEN }): Promise<StockProof[]> {
+export async function readAdultBlingStock(products: { sku: string | null; blingId: string | null }[], request = fetch, env: BlingOAuthEnvironment & { BLING_ACCESS_TOKEN?: string } = { ...currentBlingEnvironment(), BLING_ACCESS_TOKEN: process.env.BLING_ACCESS_TOKEN }): Promise<StockProof[]> {
   if (!products.length || products.length > 22 || products.some(p => !p.sku || !/^310400\d{7}$/.test(p.sku))) throw new CommercialReviewError("Seleção de estoque inválida.", 422);
-  const token = env.BLING_ACCESS_TOKEN;
+  const token = env.BLING_ACCESS_TOKEN || (blingOAuthConfigured(env) ? await getBlingAccessToken(env, request) : undefined);
   if (!token) throw new CommercialReviewError("A conexão Bling do backend precisa ser autorizada para atualizar o estoque automaticamente.", 503);
   const get = async (path: string, params: URLSearchParams) => {
     const url = new URL(`https://api.bling.com.br/Api/v3${path}`); url.search = params.toString();
@@ -14,7 +15,12 @@ export async function readAdultBlingStock(products: { sku: string | null; blingI
   };
   const list = productSchema.parse(await get("/produtos", new URLSearchParams([["limite", "100"], ["criterio", "5"], ...products.map(p => ["codigos[]", p.sku!] as [string, string])])));
   if (list.length !== products.length || new Set(list.map(p => p.codigo)).size !== products.length || list.some(p => !products.some(expected => expected.sku === p.codigo && (!expected.blingId || expected.blingId === String(p.id))))) throw new CommercialReviewError("A identidade dos produtos do Bling precisa de conferência.");
-  const balances = balanceSchema.parse(await get("/estoques/saldos", new URLSearchParams(list.map(p => ["idsProdutos[]", String(p.id)]))));
+  // The existing authorized product API supplies aggregate virtual stock. Use
+  // this real field when complete, without adding inventory scopes to the app.
+  // Never infer a missing balance, use stale snapshots or hide an API error.
+  const balances = list.every(p => p.estoque?.saldoVirtualTotal !== undefined)
+    ? list.map(p => ({ produto: { id: p.id, codigo: p.codigo }, saldoVirtualTotal: p.estoque!.saldoVirtualTotal! }))
+    : balanceSchema.parse(await get("/estoques/saldos", new URLSearchParams(list.map(p => ["idsProdutos[]", String(p.id)]))));
   if (balances.length !== list.length || new Set(balances.map(b => b.produto.id)).size !== list.length || balances.some(b => !list.some(p => p.id === b.produto.id && p.codigo === b.produto.codigo))) throw new CommercialReviewError("O lote de saldos do Bling não corresponde à seleção.");
   const now = new Date().toISOString();
   return list.map(p => {

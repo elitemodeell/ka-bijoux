@@ -1,18 +1,9 @@
 // Existing official database/storage only. A single local report with embedded
 // registered photos is protected with explicit NTFS ACL before private bytes.
-const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process'),{createClient}=require('@supabase/supabase-js');
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{createClient}=require('@supabase/supabase-js');
 const {context}=require('./adult-commercial-context.cjs');
 const hash=value=>crypto.createHash('sha256').update(value).digest('hex'),esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])),money=value=>Number(value).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-function protect(file){
- if(!fs.existsSync(file))fs.closeSync(fs.openSync(file,'wx'));
- const sid=JSON.parse(execFileSync('whoami.exe',['/user','/fo','csv','/nh'],{windowsHide:true,encoding:'utf8'}).trim().split(',').map(s=>JSON.stringify(s.replace(/^"|"$/g,''))).join(',').replace(/^/,'[').replace(/$/,']'))[1];
- if(!/^S-1-5-/.test(sid))throw Error('Current Windows identity unavailable');
- // Change only the DACL; Set-Acl also requests audit privileges on this host.
- execFileSync('icacls.exe',[file,'/inheritance:r','/grant:r',`*${sid}:(F)`,'*S-1-5-18:(F)','*S-1-5-32-544:(F)'],{windowsHide:true,stdio:['ignore','pipe','pipe']});
- const literal=file.replace(/'/g,"''");
- const script=`$ErrorActionPreference='Stop'; $sid=[System.Security.Principal.WindowsIdentity]::GetCurrent().User;; $actual=Get-Acl -LiteralPath '${literal}'; if(!$actual.AreAccessRulesProtected){throw 'Private file ACL not protected'}; foreach($entry in $actual.Access){$entrySid=$entry.IdentityReference.Translate([System.Security.Principal.SecurityIdentifier]).Value; if($entrySid -notin @($sid.Value,'S-1-5-18','S-1-5-32-544')){throw 'Unexpected private report permission'}}`;
- execFileSync('powershell.exe',['-NoProfile','-EncodedCommand',Buffer.from(script,'utf16le').toString('base64')],{windowsHide:true,stdio:['ignore','pipe','pipe']});
-}
+const {protect}=require('./lib/private-local-file.cjs');
 async function main(){
  const {root,out,env,db}=context(),proof=JSON.parse(fs.readFileSync(path.join(out,'adult-commercial-erp-proof.json'))),prior=JSON.parse(fs.readFileSync(path.join(out,'active-adult-products-individual.json')));
  const expected=new Map(prior.products.map(p=>[p.sku,p]));if(proof.project!=='sxohqngzypmxtmuulfoa'||proof.products.length!==22||new Set(proof.products.map(p=>p.sku)).size!==22)throw Error('Official 22-product proof missing');

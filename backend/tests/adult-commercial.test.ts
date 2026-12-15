@@ -39,6 +39,7 @@ describe("stock reconciliation from the official ERP",()=>{
   const request=vi.fn().mockResolvedValueOnce({ok:true,json:async()=>({data:[{id:16665979397,codigo:"3104000004708",preco:12,formato:"S",situacao:"A"}]})}).mockResolvedValueOnce({ok:true,json:async()=>({data:[{produto:{id:16665979397,codigo:"3104000004708"},saldoVirtualTotal:0}]})});
   const result=await readAdultBlingStock([product()],request,{BLING_ACCESS_TOKEN:"synthetic-test"});expect(result[0]).toMatchObject({stock:0,source:"official-backend-Bling"});expect(request.mock.calls.every(([,options])=>options.redirect==="error")).toBe(true);
  });
+ it("uses the real virtual balance already supplied by the authorized product API without extra inventory scopes",async()=>{const request=vi.fn().mockResolvedValue({ok:true,json:async()=>({data:[{id:16665979397,codigo:"3104000004708",preco:12,formato:"S",situacao:"A",estoque:{saldoVirtualTotal:0}}]})});const result=await readAdultBlingStock([product()],request,{BLING_ACCESS_TOKEN:"synthetic-test"});expect(result[0].stock).toBe(0);expect(request).toHaveBeenCalledOnce()});
 });
 describe("explicit commercial approval",()=>{
  it("approves only the selected product and records the real administrator, leaving categories/flags unchanged",async()=>{
