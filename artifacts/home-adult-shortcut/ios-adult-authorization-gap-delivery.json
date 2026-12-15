@@ -1,0 +1,1146 @@
+{
+  "at": "2026-12-15T18:09:04.940Z",
+  "readOnly": true,
+  "project": "sxohqngzypmxtmuulfoa",
+  "batch": 22,
+  "iosAuthorized": 0,
+  "allAdultIosAuthorized": 0,
+  "decisionHistoryCount": 0,
+  "customerEvidence": "User-provided physical iPhone screenshot: VERIFIED; current native source displays unconditional unavailable message",
+  "appleMessage": {
+    "messageId": "1a279c39ad3cad72",
+    "date": "2026-12-15",
+    "build": "56",
+    "code": "ITMS-90725",
+    "topic": "Future SDK requirement, not an adult catalogue rejection",
+    "gmailUrl": "https://mail.google.com/mail/u/?authuser=brunorochalp3%40gmail.com#all/1a279c39ad3cad72",
+    "rejectionSearchFound": 0,
+    "limitation": "No matching Apple rejection found in the connected mailbox. Resolution Center history not independently audited."
+  },
+  "nativeBuild": "1.1.4 (56)",
+  "nativeSourceHashMatchesBuiltInventory": true,
+  "staticMessage": true,
+  "nativeCatalogRequestImplemented": false,
+  "blanketIosCategoryDenialIsLocal": true,
+  "webApprovalDoesNotGrantAppStore": true,
+  "flagsClosed": true,
+  "nativePrivateGalleryPathsRejected": true,
+  "newProductsReleased": 0,
+  "imagesChanged": 0,
+  "realVerifiedCustomerPurchaseExecuted": false,
+  "noPositiveCatalogEvidenceClaimed": true,
+  "remainingWork": "A product-level review and supporting commercial/regulatory evidence, followed by native/API policy-aware implementation. No broad category exception or global flag activation is justified by the prior batch.",
+  "products": [
+    {
+      "id": "cmr6dj45f001113u7bod9kjqr",
+      "sku": "3104000004711",
+      "name": "Paracetaduro Sexy Gel",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 1,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [
+        "GEL PARA MASSAGEM CORPORAL PARACETADURO"
+      ],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6dj7xc002y13u771n1og3a",
+      "sku": "3104000004694",
+      "name": "Masturbador EGG Stepper Rosa",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "BLOCKED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "ADULT_PRODUCT",
+      "stock": 7,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-masturbadores",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "C",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6dj3bg000m13u77oowvfdd",
+      "sku": "3104000004713",
+      "name": "Vamos Ser Feliz Gel",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 10,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [
+        "GEL PARA MASSAGEM CORPORAL VAMOS SER FELIZ"
+      ],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6dj6a4002413u7jyd5rj85",
+      "sku": "3104000004723",
+      "name": "Dando uma Gostoso Gel",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 2,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6dj4ha001713u7jqp118ls",
+      "sku": "3104000004708",
+      "name": "Janumete Gel",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 3,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6dj4bd001413u7um20uxu4",
+      "sku": "3104000004710",
+      "name": "Pirocaxona Gel",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 5,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6dj8qu003d13u7fh5ibtbc",
+      "sku": "3104000004310",
+      "name": "Desodorante Íntimo Doce Paixão",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 1,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-desodorantes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": true,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6dj8f4003713u71lhcyct2",
+      "sku": "3104000001491",
+      "name": "Nabucetim Sex 18ml",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 3,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-lubrificantes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [
+        "GEL PARA MASSAGEM CORPORAL NABUCETIM"
+      ],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6kdgh5001i76siaup2gcmz",
+      "sku": "3104000002208",
+      "name": "GEL KU LOKO SEXY",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 5,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6kdn1q004x76sirxuklxo6",
+      "sku": "3104000004804",
+      "name": "BOLINHAS SEXY BABALUU MORANGO",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 1,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6kdodo005r76si6000w8lq",
+      "sku": "3104000004380",
+      "name": "SEXY DRINK",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 6,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6kdm42004c76sisrcb4zan",
+      "sku": "3104000004794",
+      "name": "BOLINHAS SEXY POP MORANGO C/ CHAMPANHE",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 1,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6kdmhd004l76sic83id6x6",
+      "sku": "3104000004792",
+      "name": "BOLINHAS SEXY POP UVA",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 0,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "C",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ERP_OUT_OF_STOCK",
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6dj8ww003g13u76vcoeioj",
+      "sku": "3104000004311",
+      "name": "Desodorante Íntimo Tutti Frutti",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 1,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-desodorantes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": true,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6dj3zm000y13u7txdqemis",
+      "sku": "3104000004707",
+      "name": "Beijo Grego Gel",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 1,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6dj4t2001d13u77rpmwbfz",
+      "sku": "3104000004712",
+      "name": "Fofatoba Gel",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 5,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6dj4yw001g13u7nu3fxpxt",
+      "sku": "3104000004703",
+      "name": "Kama Sutra Gel",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 4,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6dj5sd001v13u71ouo89t2",
+      "sku": "3104000004705",
+      "name": "Metioulate Gel",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 2,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [
+        "GEL PARA MASSAGEM CORPORAL METIOULATE"
+      ],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6kdlcc003x76sixogn0sfq",
+      "sku": "3104000004688",
+      "name": "PAU DE CAVALO SPRAY 40ML SEXY",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 1,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6dj3hb000p13u7gfk720lc",
+      "sku": "3104000004704",
+      "name": "Rivosex Gel",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 5,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [
+        "GEL PARA MASSAGEM CORPORAL RIVOSEX"
+      ],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6kdoi3005u76si0xt4u8tt",
+      "sku": "3104000003408",
+      "name": "TESAO DE EGUA 10ML SEX",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 3,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    },
+    {
+      "id": "cmr6kdovb006376sihbejgewr",
+      "sku": "3104000004392",
+      "name": "TESAO DE VACA 10ML SEX",
+      "brand": null,
+      "ean": null,
+      "composition": null,
+      "manufacturerTaxIdFoundInDescription": false,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "purchaseMode": "REVIEW",
+      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "contentClassification": "REVIEW_REQUIRED",
+      "stock": 2,
+      "images": 1,
+      "privateImageReferences": true,
+      "category": {
+        "slug": "sex-shop",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED",
+        "distributionChannels": [
+          "WEB_FULL",
+          "ADMIN"
+        ]
+      },
+      "subcategory": {
+        "slug": "sex-shop-geis-e-cremes",
+        "appStoreStatus": "PLAY_REVIEW_REQUIRED",
+        "policyReviewStatus": "BLOCKED"
+      },
+      "variants": 0,
+      "previousReviewGroup": "B",
+      "annexTradeNameLeads": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "currentCommercialTechnicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "neutralPresentationReviewCandidate": false,
+      "iosAuthorized": false,
+      "releasePrerequisites": [
+        "Revisão individual de texto, rótulo e imagem para APP_STORE; a categoria não substitui essa análise",
+        "Prova de identidade e regularidade aplicável do fabricante/produto; não inferir pela foto",
+        "Decisão comercial e por canal registrada, incluindo categoria/subcategoria",
+        "Integração nativa/API de catálogo restrito, imagens privadas, variantes, carrinho e checkout validada antes de ativação"
+      ]
+    }
+  ]
+}
