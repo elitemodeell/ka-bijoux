@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-15T12:40:23.192Z",
+  "readOnly": true,
+  "application": "ce89e5bd-d8a8-4689-a14f-6270c24abfbf",
+  "destination": "cea6411c-0c13-45f0-af57-53963bc04ea6",
+  "url": "https://kabijoux.com.br/api/webhooks/age-verification",
+  "enabled": true,
+  "version": "v3",
+  "events": [
+    "status.updated",
+    "data.updated"
+  ],
+  "secretMatchedBackend": true,
+  "environment": "live",
+  "documentary18WorkflowConfirmed": true,
+  "priceUSD": 0.33,
+  "adultCatalogueEnabled": false,
+  "privateMediaReady": false,
+  "sandboxWebhookKeptDisabled": true,
+  "realLiveChallengeStillRequired": true
+}

@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-15T12:57:34.346Z",
+  "version": "1.1.4",
+  "build": "56",
+  "easBuildId": "0dc803cf-4466-4d6f-907f-66e3295e26ed",
+  "easStatus": "FINISHED",
+  "appleCandidate": {
+    "id": "f97d0b37-5b1a-4b5a-a936-69d2844ecee2",
+    "processingState": "VALID",
+    "expired": false,
+    "uploadedDate": "2026-12-15T04:52:52-08:00",
+    "internalBuildState": "IN_BETA_TESTING",
+    "externalBuildState": "READY_FOR_BETA_SUBMISSION"
+  },
+  "readyForInternalTesting": true,
+  "internalGroup": {
+    "id": "e108b5d9-7a72-477f-bb32-321408ceb241",
+    "name": "Team (Expo)"
+  },
+  "identityConfirmed": true,
+  "appleTeam": "YF8JRZUL75",
+  "bundle": "com.kabijoux.app",
+  "ascAppId": "6798015933",
+  "tests": {
+    "fullSuitePassed": 1242,
+    "fullSuiteSkipped": 3,
+    "fullSuiteTiming": "Before increment; three build-number assertions subsequently updated and all24 release tests passed again",
+    "releaseTestsRerunPassed": 24,
+    "webTypeScript": true,
+    "mobileTypeScript": true,
+    "productionBuild": true,
+    "nativeAuthValidation": true,
+    "nativeCommerceAssertions": 32,
+    "nativeMasonry": true,
+    "ageUiLayouts": 48,
+    "liveHttpChecks": 7,
+    "liveMobileViewports": 3,
+    "cacheRevalidation": true,
+    "physicalIphone": false,
+    "livePaymentExecuted": false,
+    "realDocumentChallengeExecutedByAgent": false
+  },
+  "catalog": {
+    "products": 198,
+    "corrected": 107,
+    "pending": 91,
+    "newGalleriesApplied": 0,
+    "liveErpIdentityConfirmed": 76,
+    "technicalPrerequisitesSatisfied": 20,
+    "candidatesRequiringRegulatoryClarification": 5,
+    "remainingPreliminaryAdminReviewCandidates": 15,
+    "approved": 0,
+    "availableForSale": 0
+  },
+  "backendDeployRequired": false,
+  "backendCodeDeployedThisRun": false,
+  "sourceChanges": [
+    "mobile/eas.json",
+    "mobile/scripts/compare-build-56-source.cjs",
+    "mobile/scripts/eas-staging-check.cjs",
+    "mobile/scripts/read-official-eas-public-environment.cjs"
+  ],
+  "commercialFieldsUnchanged": true,
+  "appStoreRestrictionsPreserved": true,
+  "adultMediaPrivate": true,
+  "commitReceipt": "artifacts/home-adult-shortcut/testflight-56-commit.json",
+  "pushed": false
+}

@@ -1,0 +1,922 @@
+{
+  "at": "2026-12-15T12:45:59.350Z",
+  "readOnly": true,
+  "products": 198,
+  "corrected": 107,
+  "pending": 91,
+  "newGalleriesApplied": 0,
+  "liveErpIdentityConfirmed": 76,
+  "technicalPrerequisitesSatisfied": 20,
+  "candidatesWithNamedRegulatoryLeads": 5,
+  "commercialApproved": 0,
+  "readyForSale": 0,
+  "regulatoryNamedLeads": 17,
+  "notes": "Technical checks do not prove regulatory clearance, manufacturer identity or commercial approval. Full product-family variants and source documents still require review. No publication changes.",
+  "candidates": [
+    {
+      "id": "cmr6dj45f001113u7bod9kjqr",
+      "sku": "3104000004711",
+      "name": "Paracetaduro Sexy Gel",
+      "blingId": "16665981972",
+      "observedAt": "2026-12-15T12:35:15.900Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "PARACETADURO SEXY",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 1,
+      "localStock": 1,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [
+        "GEL PARA MASSAGEM CORPORAL PARACETADURO"
+      ],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6dj3bg000m13u77oowvfdd",
+      "sku": "3104000004713",
+      "name": "Vamos Ser Feliz Gel",
+      "blingId": "16665984372",
+      "observedAt": "2026-12-15T12:35:17.572Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "VAMOS SER FELIZ GEL",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 10,
+      "localStock": 10,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [
+        "GEL PARA MASSAGEM CORPORAL VAMOS SER FELIZ"
+      ],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6dj6a4002413u7jyd5rj85",
+      "sku": "3104000004723",
+      "name": "Dando uma Gostoso Gel",
+      "blingId": "16666185629",
+      "observedAt": "2026-12-15T12:35:20.311Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "DANDO UMA GOSTOSO GEL",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 2,
+      "localStock": 2,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6dj4ha001713u7jqp118ls",
+      "sku": "3104000004708",
+      "name": "Janumete Gel",
+      "blingId": "16665979397",
+      "observedAt": "2026-12-15T12:35:21.140Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "JANUMETE GEL",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 3,
+      "localStock": 3,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6dj4bd001413u7um20uxu4",
+      "sku": "3104000004710",
+      "name": "Pirocaxona Gel",
+      "blingId": "16665981290",
+      "observedAt": "2026-12-15T12:35:22.000Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "PIROCAXONA GEL",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 5,
+      "localStock": 5,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6dj8qu003d13u7fh5ibtbc",
+      "sku": "3104000004310",
+      "name": "Desodorante Íntimo Doce Paixão",
+      "blingId": "16649309650",
+      "observedAt": "2026-12-15T12:35:22.812Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "DESODORANTE ÍNTIMO DOCE PAIXÃO",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 17,
+      "localPrice": 17,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 1,
+      "localStock": 1,
+      "category": "Sex Shop",
+      "subcategory": "Desodorantes Íntimos",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6dj8f4003713u71lhcyct2",
+      "sku": "3104000001491",
+      "name": "Nabucetim Sex 18ml",
+      "blingId": "16527790733",
+      "observedAt": "2026-12-15T12:35:23.725Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "NABUCETIM SEX",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 3,
+      "localStock": 3,
+      "category": "Sex Shop",
+      "subcategory": "Lubrificantes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [
+        "GEL PARA MASSAGEM CORPORAL NABUCETIM"
+      ],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6kdgh5001i76siaup2gcmz",
+      "sku": "3104000002208",
+      "name": "GEL KU LOKO SEXY",
+      "blingId": "16557118840",
+      "observedAt": "2026-12-15T12:35:24.674Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "GEL KU LOKO SEXY",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 17,
+      "localPrice": 17,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 5,
+      "localStock": 5,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6kdn1q004x76sirxuklxo6",
+      "sku": "3104000004804",
+      "name": "BOLINHAS SEXY BABALUU MORANGO",
+      "blingId": "16667028193",
+      "observedAt": "2026-12-15T12:35:25.587Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "BOLINHAS SEXY BABALUU MORANGO",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 1,
+      "localStock": 1,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6kdodo005r76si6000w8lq",
+      "sku": "3104000004380",
+      "name": "SEXY DRINK",
+      "blingId": "16652961369",
+      "observedAt": "2026-12-15T12:35:26.535Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "SEXY DRINK",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 6,
+      "localPrice": 6,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 6,
+      "localStock": 6,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6kdm42004c76sisrcb4zan",
+      "sku": "3104000004794",
+      "name": "BOLINHAS SEXY POP MORANGO C/ CHAMPANHE",
+      "blingId": "16666997658",
+      "observedAt": "2026-12-15T12:35:27.746Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "BOLINHAS SEXY POP MORANGO C/ CHAMPANHE",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 1,
+      "localStock": 1,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6dj8ww003g13u76vcoeioj",
+      "sku": "3104000004311",
+      "name": "Desodorante Íntimo Tutti Frutti",
+      "blingId": "16649314550",
+      "observedAt": "2026-12-15T12:35:29.514Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "DESODORANTE ÍNTIMO TUTTI-FRUIT",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 17,
+      "localPrice": 17,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 1,
+      "localStock": 1,
+      "category": "Sex Shop",
+      "subcategory": "Desodorantes Íntimos",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6dj3zm000y13u7txdqemis",
+      "sku": "3104000004707",
+      "name": "Beijo Grego Gel",
+      "blingId": "16665978375",
+      "observedAt": "2026-12-15T12:35:30.375Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "BEIJO GREGO GEL",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 1,
+      "localStock": 1,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6dj4t2001d13u77rpmwbfz",
+      "sku": "3104000004712",
+      "name": "Fofatoba Gel",
+      "blingId": "16665983308",
+      "observedAt": "2026-12-15T12:35:31.186Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "FOFATOBA GEL",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 5,
+      "localStock": 5,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6dj4yw001g13u7nu3fxpxt",
+      "sku": "3104000004703",
+      "name": "Kama Sutra Gel",
+      "blingId": "16665973621",
+      "observedAt": "2026-12-15T12:35:32.031Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "KAMA SUTRA GEL",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 4,
+      "localStock": 4,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6dj5sd001v13u71ouo89t2",
+      "sku": "3104000004705",
+      "name": "Metioulate Gel",
+      "blingId": "16665975869",
+      "observedAt": "2026-12-15T12:35:32.961Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "METIOULATE GEL",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 2,
+      "localStock": 2,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [
+        "GEL PARA MASSAGEM CORPORAL METIOULATE"
+      ],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6kdlcc003x76sixogn0sfq",
+      "sku": "3104000004688",
+      "name": "PAU DE CAVALO SPRAY 40ML SEXY",
+      "blingId": "16665484981",
+      "observedAt": "2026-12-15T12:35:33.820Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "PAU DE CAVALO SPRAY 40ML SEXY",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 1,
+      "localStock": 1,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6dj3hb000p13u7gfk720lc",
+      "sku": "3104000004704",
+      "name": "Rivosex Gel",
+      "blingId": "16665975199",
+      "observedAt": "2026-12-15T12:35:34.647Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "RIVOSEX GEL",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 5,
+      "localStock": 5,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [
+        "GEL PARA MASSAGEM CORPORAL RIVOSEX"
+      ],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6kdoi3005u76si0xt4u8tt",
+      "sku": "3104000003408",
+      "name": "TESAO DE EGUA 10ML SEX",
+      "blingId": "16595860325",
+      "observedAt": "2026-12-15T12:35:35.523Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "TESAO DE EGUA 10ML SEX",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 3,
+      "localStock": 3,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    },
+    {
+      "id": "cmr6kdovb006376sihbejgewr",
+      "sku": "3104000004392",
+      "name": "TESAO DE VACA 10ML SEX",
+      "blingId": "16653033366",
+      "observedAt": "2026-12-15T12:35:36.506Z",
+      "erpReadError": null,
+      "identityConfirmed": true,
+      "erpName": "TESAO DE VACA 10ML SEX",
+      "erpFormat": "S",
+      "erpActive": "A",
+      "erpImageCount": 0,
+      "erpPrice": 12,
+      "localPrice": 12,
+      "pixPriceInvented": false,
+      "pixRule": "Existing checkout calculation unchanged; no inferred discount",
+      "erpStock": 2,
+      "localStock": 2,
+      "category": "Sex Shop",
+      "subcategory": "Géis & Cremes",
+      "correctedGallery": true,
+      "galleryImages": 1,
+      "active": false,
+      "publicationStatus": "HIDDEN",
+      "distributionChannels": [
+        "ADMIN"
+      ],
+      "purchaseMode": "REVIEW",
+      "policyReviewStatus": "REVIEW_REQUIRED",
+      "technicalBlockers": [
+        "ADMIN_COMMERCIAL_AND_REGULATORY_APPROVAL_REQUIRED"
+      ],
+      "technicalPrerequisites": [],
+      "potentialRegulatoryTradeNames": [],
+      "manufacturerApplicabilityConfirmed": false,
+      "commercialApprovalGranted": false
+    }
+  ],
+  "regulatoryLeads": [
+    {
+      "id": "cmr6dj45f001113u7bod9kjqr",
+      "sku": "3104000004711",
+      "name": "Paracetaduro Sexy Gel",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL PARACETADURO"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6dj3bg000m13u77oowvfdd",
+      "sku": "3104000004713",
+      "name": "Vamos Ser Feliz Gel",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL VAMOS SER FELIZ"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6dj5aq001m13u7esvupwv5",
+      "sku": "3104000004726",
+      "name": "Amoxsex Gel",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL AMOXSEX"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6dj644002113u7u6kzmh1y",
+      "sku": "3104000004715",
+      "name": "Mete Ficha Gel",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL METE FICHA"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6dj5y6001y13u7m8zkgle2",
+      "sku": "3104000004722",
+      "name": "Come Anel Gel",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL COMEANEL"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6dj8f4003713u71lhcyct2",
+      "sku": "3104000001491",
+      "name": "Nabucetim Sex 18ml",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL NABUCETIM"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6i1y0h007srhf8n5p14twu",
+      "sku": "3104000004717",
+      "name": "MAIS BUMBUM GEL",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL MAIS BUMBUM"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6dj5sd001v13u71ouo89t2",
+      "sku": "3104000004705",
+      "name": "Metioulate Gel",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL METIOULATE"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6dj3hb000p13u7gfk720lc",
+      "sku": "3104000004704",
+      "name": "Rivosex Gel",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL RIVOSEX"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6dj3n7000s13u7wj6l6n5y",
+      "sku": "3104000004714",
+      "name": "Pererecard Gel",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL PERERECARD"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6i1yyf008jrhf8dsw8wxli",
+      "sku": "3104000004716",
+      "name": "NABUCETÃO GEL",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL NABUCETÃO"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6i1zo8008yrhf8g2city8q",
+      "sku": "3104000004724",
+      "name": "PAU ERGUIDO SEXY",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL PAU ERGUIDO"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6kdihb002j76sip3kguxrg",
+      "sku": null,
+      "name": "Love Lub Lubrificante Hot",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL LOVE LUB"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6kdhax001z76sij1vggaau",
+      "sku": null,
+      "name": "Intt Ooh Delicia Tutti Frutti",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL DELICIA"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6dj8l3003a13u78f72vogb",
+      "sku": "3104000001500",
+      "name": "Nocucedim Sex 18ml",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL NOCUCEDIM"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr6dj3t9000v13u7d6t74u65",
+      "sku": "3104000004709",
+      "name": "Pirocadura Gel",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL PIROCADURA"
+      ],
+      "manufacturerMatch": false
+    },
+    {
+      "id": "cmr96miy6002p5zir10h72p9x",
+      "sku": null,
+      "name": "QUERO MAIS GEL SEGRED LOVE 20ML",
+      "annexNames": [
+        "GEL PARA MASSAGEM CORPORAL QUERO MAIS"
+      ],
+      "manufacturerMatch": false
+    }
+  ]
+}

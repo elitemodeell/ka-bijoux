@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-15T12:40:06.786Z",
+  "readOnly": true,
+  "project": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
+  "team": "team_9zGr0r3P83YZSymFbOArk88A",
+  "environmentTokenPresent": false,
+  "environmentTokenMatchesBrowserLogin": null,
+  "identity": {
+    "id": "kSVFUTgWg0JQJPt4vzN3rWi0",
+    "username": "elitemodeell",
+    "email": "elitemodeell@gmail.com"
+  },
+  "checks": [
+    {
+      "endpoint": "/v2/user",
+      "status": 200,
+      "matched": true
+    },
+    {
+      "endpoint": "/v2/teams/team_9zGr0r3P83YZSymFbOArk88A",
+      "status": 200,
+      "team": {
+        "id": "team_9zGr0r3P83YZSymFbOArk88A",
+        "slug": "elite-modell-s-projects",
+        "role": "OWNER"
+      },
+      "matched": true
+    },
+    {
+      "endpoint": "/v9/projects/prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG?teamId=team_9zGr0r3P83YZSymFbOArk88A",
+      "status": 200,
+      "project": {
+        "id": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
+        "name": "ka-bijoux-backend",
+        "accountId": "team_9zGr0r3P83YZSymFbOArk88A",
+        "rootDirectory": "backend"
+      },
+      "matched": true
+    }
+  ],
+  "authorized": true
+}

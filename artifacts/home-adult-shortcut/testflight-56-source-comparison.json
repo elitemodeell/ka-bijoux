@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-15T12:39:32.068Z",
+  "baselineBuild": "55",
+  "candidateBuild": "56",
+  "changes": [
+    {
+      "path": "mobile/eas.json",
+      "added": false
+    },
+    {
+      "path": "mobile/scripts/compare-build-56-source.cjs",
+      "added": true
+    },
+    {
+      "path": "mobile/scripts/eas-staging-check.cjs",
+      "added": false
+    },
+    {
+      "path": "mobile/scripts/read-official-eas-public-environment.cjs",
+      "added": true
+    }
+  ],
+  "removed": [],
+  "archive": {
+    "at": "2026-12-15T12:39:32.060Z",
+    "version": "1.1.4",
+    "buildNumber": "56",
+    "files": 283,
+    "totalBytes": 24353065,
+    "rasterFilesChecked": 60,
+    "restrictedImagesIncluded": 0,
+    "privateArtifactsIncluded": false,
+    "freeGiB": 9.51,
+    "projectCopyCreated": false,
+    "sourceListSha256": "85df86f5e5f7d8cd92b9811377475d67dde46ff717620ccca653215d20a5c3c0",
+    "requiredSourcesPresent": true
+  },
+  "projectCopied": false
+}

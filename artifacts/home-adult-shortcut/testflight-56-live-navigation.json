@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-15T12:32:43.537Z",
+  "origin": "https://kabijoux.com.br",
+  "passed": true,
+  "http": [
+    {
+      "route": "/api/age-verification/status",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "route": "/categoria/sex-shop",
+      "status": 307,
+      "passed": true
+    },
+    {
+      "route": "/api/products?line=adult&pageSize=1",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "route": "/api/cart",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "route": "/api/app-store/readiness",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "route": "/api/adult/media/cmr6dj3zm000y13u7txdqemis~gallery~84c48152673b45a6cfd261813a2ab9fc517fd4fdec3cffe7e6c527931acb0957",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "new private image rejects public URL",
+      "status": 400,
+      "passed": true
+    }
+  ],
+  "mobile": [
+    {
+      "width": 320,
+      "before": {
+        "shortcutText": "+18\nSex Shop",
+        "href": "/categoria/sex-shop",
+        "horizontalOverflow": false,
+        "cascade": true,
+        "pix": true,
+        "cepOnHome": false
+      },
+      "after": {
+        "path": "/maioridade",
+        "horizontalOverflow": false,
+        "adultTitle": "Sex Shop +18",
+        "loginReturn": "/entrar?next=/maioridade"
+      },
+      "screenshot": "artifacts\\home-adult-shortcut\\testflight-56-live-navigation-320.png"
+    },
+    {
+      "width": 390,
+      "before": {
+        "shortcutText": "+18\nSex Shop",
+        "href": "/categoria/sex-shop",
+        "horizontalOverflow": false,
+        "cascade": true,
+        "pix": true,
+        "cepOnHome": false
+      },
+      "after": {
+        "path": "/maioridade",
+        "horizontalOverflow": false,
+        "adultTitle": "Sex Shop +18",
+        "loginReturn": "/entrar?next=/maioridade"
+      },
+      "screenshot": "artifacts\\home-adult-shortcut\\testflight-56-live-navigation-390.png"
+    },
+    {
+      "width": 430,
+      "before": {
+        "shortcutText": "+18\nSex Shop",
+        "href": "/categoria/sex-shop",
+        "horizontalOverflow": false,
+        "cascade": true,
+        "pix": true,
+        "cepOnHome": false
+      },
+      "after": {
+        "path": "/maioridade",
+        "horizontalOverflow": false,
+        "adultTitle": "Sex Shop +18",
+        "loginReturn": "/entrar?next=/maioridade"
+      },
+      "screenshot": "artifacts\\home-adult-shortcut\\testflight-56-live-navigation-430.png"
+    }
+  ],
+  "liveCustomerImpersonated": false,
+  "livePurchaseExecuted": false
+}
