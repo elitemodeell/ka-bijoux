@@ -1,0 +1,1030 @@
+{
+  "3104000004915": {
+    "rect": [
+      0.38,
+      0.18,
+      0.68,
+      0.77
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v4",
+    "strategy": "REVIEWED_MANUAL_PHOTOGRAPHIC_MASK",
+    "padding": 0.035,
+    "silhouettePixels": [
+      [
+        501,
+        340
+      ],
+      [
+        520,
+        338
+      ],
+      [
+        537,
+        347
+      ],
+      [
+        550,
+        369
+      ],
+      [
+        558,
+        399
+      ],
+      [
+        563,
+        448
+      ],
+      [
+        561,
+        506
+      ],
+      [
+        551,
+        598
+      ],
+      [
+        520,
+        774
+      ],
+      [
+        495,
+        911
+      ],
+      [
+        460,
+        1116
+      ],
+      [
+        449,
+        1195
+      ],
+      [
+        434,
+        1223
+      ],
+      [
+        415,
+        1230
+      ],
+      [
+        379,
+        1226
+      ],
+      [
+        343,
+        1217
+      ],
+      [
+        322,
+        1206
+      ],
+      [
+        313,
+        1191
+      ],
+      [
+        318,
+        1144
+      ],
+      [
+        329,
+        1089
+      ],
+      [
+        356,
+        935
+      ],
+      [
+        387,
+        756
+      ],
+      [
+        413,
+        611
+      ],
+      [
+        433,
+        507
+      ],
+      [
+        447,
+        456
+      ],
+      [
+        465,
+        401
+      ],
+      [
+        485,
+        360
+      ]
+    ],
+    "safetyDilation": 4
+  },
+  "3104000004748": {
+    "rect": [
+      0.28,
+      0.28,
+      0.65,
+      0.74
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004751": {
+    "rect": [
+      0.13,
+      0.4,
+      0.83,
+      0.68
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004755": {
+    "rect": [
+      0.17,
+      0.32,
+      0.88,
+      0.7
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004928": {
+    "rect": [
+      0.37,
+      0.2,
+      0.72,
+      0.83
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004916": {
+    "rect": [
+      0.2,
+      0.17,
+      0.8,
+      0.86
+    ],
+    "version": "v2",
+    "outputVersion": "v5",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.02
+  },
+  "3104000004930": {
+    "rect": [
+      0.24,
+      0.1,
+      0.82,
+      0.86
+    ],
+    "version": "v2",
+    "outputVersion": "v5",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.02
+  },
+  "3104000004917": {
+    "rect": [
+      0.18,
+      0.08,
+      0.83,
+      0.83
+    ],
+    "version": "v2",
+    "outputVersion": "v5",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.02
+  },
+  "3104000004922": {
+    "rect": [
+      0.37,
+      0.2,
+      0.68,
+      0.84
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.1
+  },
+  "3104000004923": {
+    "rect": [
+      0.37,
+      0.17,
+      0.72,
+      0.84
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.1
+  },
+  "3104000004744": {
+    "rect": [
+      0.22,
+      0.16,
+      0.8,
+      0.81
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "REVIEWED_PACKAGE_MASK",
+    "padding": 0.035
+  },
+  "3104000004793": {
+    "rect": [
+      0.29,
+      0.32,
+      0.68,
+      0.75
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004742": {
+    "rect": [
+      0.17,
+      0.3,
+      0.75,
+      0.74
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004741": {
+    "rect": [
+      0.23,
+      0.26,
+      0.83,
+      0.73
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004743": {
+    "rect": [
+      0.1,
+      0.16,
+      0.81,
+      0.86
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "REVIEWED_PACKAGE_MASK",
+    "padding": 0.035
+  },
+  "3104000004926": {
+    "rect": [
+      0.4,
+      0.21,
+      0.68,
+      0.85
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.1
+  },
+  "3104000004918": {
+    "rect": [
+      0.36,
+      0.16,
+      0.68,
+      0.87
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.1
+  },
+  "3104000004925": {
+    "rect": [
+      0.48,
+      0.46,
+      0.84,
+      0.94
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v4",
+    "strategy": "REVIEWED_MANUAL_PHOTOGRAPHIC_MASK",
+    "padding": 0.035,
+    "silhouettePixels": [
+      [
+        700,
+        728
+      ],
+      [
+        737,
+        743
+      ],
+      [
+        750,
+        789
+      ],
+      [
+        740,
+        857
+      ],
+      [
+        548,
+        1434
+      ],
+      [
+        521,
+        1500
+      ],
+      [
+        486,
+        1532
+      ],
+      [
+        438,
+        1535
+      ],
+      [
+        378,
+        1516
+      ],
+      [
+        330,
+        1475
+      ],
+      [
+        321,
+        1445
+      ],
+      [
+        342,
+        1370
+      ],
+      [
+        562,
+        902
+      ],
+      [
+        642,
+        765
+      ]
+    ],
+    "safetyDilation": 4
+  },
+  "3104000004760": {
+    "rect": [
+      0,
+      0.23,
+      1,
+      0.93
+    ],
+    "version": "v2",
+    "outputVersion": "v5",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.02
+  },
+  "3104000004920": {
+    "rect": [
+      0.31,
+      0.16,
+      0.73,
+      0.87
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.1
+  },
+  "3104000004752": {
+    "rect": [
+      0.02,
+      0.3,
+      0.99,
+      0.91
+    ],
+    "version": "v2",
+    "outputVersion": "v5",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.02
+  },
+  "3104000004758": {
+    "rect": [
+      0,
+      0.25,
+      1,
+      0.98
+    ],
+    "version": "v2",
+    "outputVersion": "v5",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.02
+  },
+  "3104000004759": {
+    "rect": [
+      0.1,
+      0.34,
+      0.94,
+      0.74
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004929": {
+    "rect": [
+      0.37,
+      0.16,
+      0.7,
+      0.87
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.1
+  },
+  "3104000004924": {
+    "rect": [
+      0.53,
+      0.34,
+      0.78,
+      0.8
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v4",
+    "strategy": "REVIEWED_MANUAL_PHOTOGRAPHIC_MASK",
+    "padding": 0.035,
+    "silhouettePixels": [
+      [
+        503,
+        500
+      ],
+      [
+        530,
+        495
+      ],
+      [
+        549,
+        508
+      ],
+      [
+        561,
+        535
+      ],
+      [
+        570,
+        575
+      ],
+      [
+        573,
+        624
+      ],
+      [
+        570,
+        716
+      ],
+      [
+        560,
+        904
+      ],
+      [
+        548,
+        1085
+      ],
+      [
+        539,
+        1167
+      ],
+      [
+        536,
+        1250
+      ],
+      [
+        525,
+        1296
+      ],
+      [
+        506,
+        1315
+      ],
+      [
+        471,
+        1320
+      ],
+      [
+        431,
+        1311
+      ],
+      [
+        401,
+        1293
+      ],
+      [
+        392,
+        1261
+      ],
+      [
+        398,
+        1180
+      ],
+      [
+        405,
+        1141
+      ],
+      [
+        422,
+        970
+      ],
+      [
+        440,
+        815
+      ],
+      [
+        462,
+        639
+      ],
+      [
+        481,
+        548
+      ]
+    ],
+    "safetyDilation": 4
+  },
+  "3104000004919": {
+    "rect": [
+      0.26,
+      0.15,
+      0.69,
+      0.92
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.1
+  },
+  "3104000004921": {
+    "rect": [
+      0.27,
+      0.19,
+      0.75,
+      0.9
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.1
+  },
+  "3104000000080": {
+    "rect": [
+      0.2,
+      0.26,
+      0.85,
+      0.81
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "REVIEWED_PACKAGE_MASK",
+    "padding": 0.035
+  },
+  "3104000004795": {
+    "rect": [
+      0.3,
+      0.33,
+      0.69,
+      0.75
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004796": {
+    "rect": [
+      0.28,
+      0.32,
+      0.76,
+      0.83
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004931": {
+    "rect": [
+      0.28,
+      0.19,
+      0.7,
+      0.85
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.1
+  },
+  "3104000004927": {
+    "rect": [
+      0.34,
+      0.28,
+      0.69,
+      0.86
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.1
+  },
+  "3104000004753": {
+    "rect": [
+      0.2,
+      0.33,
+      0.84,
+      0.76
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004757": {
+    "rect": [
+      0.06,
+      0.3,
+      0.94,
+      0.87
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004800": {
+    "rect": [
+      0.27,
+      0.22,
+      0.73,
+      0.77
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004943": {
+    "rect": [
+      0.25,
+      0.2,
+      0.77,
+      0.87
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004938": {
+    "rect": [
+      0.14,
+      0.1,
+      0.78,
+      0.93
+    ],
+    "background": [
+      [
+        [
+          0.7,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0.48
+        ],
+        [
+          0.7,
+          0.38
+        ]
+      ]
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v4",
+    "strategy": "REVIEWED_MANUAL_PHOTOGRAPHIC_MASK",
+    "padding": 0.035,
+    "silhouettePixels": [
+      [
+        405,
+        330
+      ],
+      [
+        420,
+        285
+      ],
+      [
+        452,
+        251
+      ],
+      [
+        485,
+        236
+      ],
+      [
+        520,
+        235
+      ],
+      [
+        570,
+        243
+      ],
+      [
+        607,
+        263
+      ],
+      [
+        634,
+        300
+      ],
+      [
+        646,
+        340
+      ],
+      [
+        649,
+        400
+      ],
+      [
+        651,
+        447
+      ],
+      [
+        664,
+        487
+      ],
+      [
+        676,
+        511
+      ],
+      [
+        676,
+        528
+      ],
+      [
+        666,
+        544
+      ],
+      [
+        644,
+        552
+      ],
+      [
+        630,
+        565
+      ],
+      [
+        641,
+        700
+      ],
+      [
+        637,
+        840
+      ],
+      [
+        631,
+        960
+      ],
+      [
+        631,
+        1050
+      ],
+      [
+        642,
+        1155
+      ],
+      [
+        657,
+        1228
+      ],
+      [
+        671,
+        1280
+      ],
+      [
+        686,
+        1322
+      ],
+      [
+        693,
+        1358
+      ],
+      [
+        682,
+        1387
+      ],
+      [
+        658,
+        1405
+      ],
+      [
+        620,
+        1418
+      ],
+      [
+        560,
+        1423
+      ],
+      [
+        491,
+        1419
+      ],
+      [
+        434,
+        1405
+      ],
+      [
+        398,
+        1393
+      ],
+      [
+        351,
+        1397
+      ],
+      [
+        298,
+        1401
+      ],
+      [
+        229,
+        1390
+      ],
+      [
+        184,
+        1368
+      ],
+      [
+        155,
+        1335
+      ],
+      [
+        141,
+        1287
+      ],
+      [
+        136,
+        1210
+      ],
+      [
+        144,
+        1143
+      ],
+      [
+        168,
+        1092
+      ],
+      [
+        203,
+        1054
+      ],
+      [
+        244,
+        1031
+      ],
+      [
+        285,
+        1028
+      ],
+      [
+        324,
+        1040
+      ],
+      [
+        350,
+        1070
+      ],
+      [
+        365,
+        1091
+      ],
+      [
+        372,
+        1033
+      ],
+      [
+        367,
+        985
+      ],
+      [
+        376,
+        940
+      ],
+      [
+        379,
+        820
+      ],
+      [
+        380,
+        710
+      ],
+      [
+        391,
+        560
+      ],
+      [
+        391,
+        480
+      ],
+      [
+        396,
+        405
+      ],
+      [
+        404,
+        360
+      ]
+    ],
+    "safetyDilation": 4
+  },
+  "3104000004754": {
+    "rect": [
+      0.12,
+      0.33,
+      0.91,
+      0.79
+    ],
+    "version": "v2",
+    "outputVersion": "v4",
+    "maskVersion": "v2",
+    "strategy": "PRESERVE_PHOTOGRAPHIC_CONTEXT",
+    "padding": 0.035
+  },
+  "3104000004778": {
+    "crop": {
+      "left": 235,
+      "top": 65,
+      "width": 730,
+      "height": 1380
+    },
+    "outputVersion": "v1"
+  },
+  "3104000004779": {
+    "crop": {
+      "left": 210,
+      "top": 60,
+      "width": 680,
+      "height": 1195
+    },
+    "outputVersion": "v1"
+  }
+}

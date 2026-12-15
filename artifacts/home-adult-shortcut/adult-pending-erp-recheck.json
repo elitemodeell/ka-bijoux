@@ -1,0 +1,2792 @@
+{
+  "at": "2026-12-15T08:36:27.757Z",
+  "project": "sxohqngzypmxtmuulfoa",
+  "readOnly": true,
+  "products": [
+    {
+      "productId": "cmr6i1ooa000grhf88o8zohg0",
+      "sku": "3104000000321",
+      "name": "SABONETE INTIMO",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16440936860",
+      "erpSku": "3104000000321",
+      "erpName": "SABONETE INTIMO",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmrc5e51h0017n3i4i7kn26q4",
+      "sku": "3104000004699",
+      "name": "Lub-Plus Gel 100ml",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16665916691",
+      "erpSku": "3104000004699",
+      "erpName": "LUB-PLUS GEL 100ML",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6i20q5009srhf8c4mlnoej",
+      "sku": "3104000001499",
+      "name": "PLUG METAL PREMIUM SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16527796028",
+      "erpSku": "3104000001499",
+      "erpName": "PLUG METAL PREMIUM SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6hgmp90035s34hla6kb5en",
+      "sku": "3104000000812",
+      "name": "caneta comestivel sexy",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 0
+        }
+      ],
+      "status": "SKU_NOT_FOUND",
+      "images": 0,
+      "variants": []
+    },
+    {
+      "productId": "cmr6i20tx009vrhf8qk0jtm4e",
+      "sku": "3104000000804",
+      "name": "PLUG METAL SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16516507925",
+      "erpSku": "3104000000804",
+      "erpName": "PLUG METAL SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmrc5e5z7001mn3i4mqumqxy4",
+      "sku": "3104000004953",
+      "name": "Duelo do Prazer — 36 Posições",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16668699789",
+      "erpSku": "3104000004953",
+      "erpName": "DUELO DO PRAZER 36 POSICOES",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmrc5e5s9001jn3i4d3e8eeym",
+      "sku": "3104000004954",
+      "name": "Duelo do Prazer — Fetiches",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16668699792",
+      "erpSku": "3104000004954",
+      "erpName": "DUELO DO PRAZER FETICHES",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr96mbxp001v5zirh371ov0d",
+      "sku": null,
+      "name": "FORSEXY ICE CEREJA 15ML",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "FORSEXY",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6i1wy3006yrhf8jyn5q8y7",
+      "sku": "3104000004391",
+      "name": "JOGO DUELO DO PRAZER SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16653024561",
+      "erpSku": "3104000004391",
+      "erpName": "JOGO DUELO DO PRAZER SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6i1yyf008jrhf8dsw8wxli",
+      "sku": "3104000004716",
+      "name": "NABUCETÃO GEL",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16666180492",
+      "erpSku": "3104000004716",
+      "erpName": "NABUCETÃO GEL",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6i21yk00asrhf85bsmt3bs",
+      "sku": "3104000001682",
+      "name": "ROLETA SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16543909026",
+      "erpSku": "3104000001682",
+      "erpName": "ROLETA SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6i22dg00b4rhf8aytkq1gu",
+      "sku": "3104000004402",
+      "name": "TAPA MAMILO PREMIUM SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16653274018",
+      "erpSku": "3104000004402",
+      "erpName": "TAPA MAMILO PREMIUM SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6i22h700b7rhf8ghsztrqj",
+      "sku": "3104000001688",
+      "name": "TAPA MAMILO SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16543926929",
+      "erpSku": "3104000001688",
+      "erpName": "TAPA MAMILO SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6k8485000d5qx7k4jl2b51",
+      "sku": null,
+      "name": "Bolinhas Excitantes 50 Unidades",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Bolinhas",
+          "returned": 41
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": [
+        {
+          "blingId": "16706174157",
+          "sku": "3104000010202",
+          "name": "BOLINHAS SEXY XANA HOT CRAZY",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16706173480",
+          "sku": "3104000010201",
+          "name": "BOLINHAS SEXY XXXPLODIU!",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16706170629",
+          "sku": "3104000010200",
+          "name": "BOLINHAS SEXY VIUVA NEGRA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16706166767",
+          "sku": "3104000010199",
+          "name": "BOLINHAS SEXY POP ICE",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16706164096",
+          "sku": "3104000010198",
+          "name": "BOLINHAS SEXY POP HOT E ICE",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16685276740",
+          "sku": "3104000008035",
+          "name": "BOLINHAS SEXY XANA LOKA DUPLA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667168307",
+          "sku": "3104000004862",
+          "name": "BOLINHAS SEXY TRIPLO-X",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667168298",
+          "sku": "3104000004861",
+          "name": "BOLINHAS SEXY CARAMELO",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667168290",
+          "sku": "3104000004860",
+          "name": "BOLINHAS SEXY COCA-COLA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667161283",
+          "sku": "3104000004859",
+          "name": "BOLINHAS SEXY OLHO DE TANDERA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667158268",
+          "sku": "3104000004858",
+          "name": "BOLINHAS SEXY BLACK ICE",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667158267",
+          "sku": "3104000004857",
+          "name": "BOLINHAS SEXY LEITE CONDENSADO",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667150020",
+          "sku": "3104000004856",
+          "name": "BOLINHAS SEXY GUARANÁ",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667150018",
+          "sku": "3104000004855",
+          "name": "BOLINHAS SEXY SKENTA SFRIA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667150015",
+          "sku": "3104000004854",
+          "name": "BOLINHAS SEXY CHERRY BOMB",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667150012",
+          "sku": "3104000004853",
+          "name": "BOLINHAS SEXY MAÇA VERDE",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667150008",
+          "sku": "3104000004852",
+          "name": "BOLINHAS SEXY TWISTER",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667150005",
+          "sku": "3104000004851",
+          "name": "BOLINHAS SEXY 100 DOR",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667150002",
+          "sku": "3104000004850",
+          "name": "BOLINHAS SEXY AH NOW",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667149996",
+          "sku": "3104000004849",
+          "name": "BOLINHAS SEXY TRIPLE SHOCK",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667149994",
+          "sku": "3104000004848",
+          "name": "BOLINHAS SEXY DOCE DE LEITE",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667149991",
+          "sku": "3104000004847",
+          "name": "BOLINHAS SEXY LOOPING",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667028202",
+          "sku": "3104000004808",
+          "name": "BOLINHAS SEXY TEQUILA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667028200",
+          "sku": "3104000004807",
+          "name": "BOLINHAS SEXY CAIPIRINHA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667028199",
+          "sku": "3104000004806",
+          "name": "BOLINHAS SEXY SMIRNFUCK",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667028196",
+          "sku": "3104000004805",
+          "name": "BOLINHAS SEXY BABALUU MELANCIA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667028193",
+          "sku": "3104000004804",
+          "name": "BOLINHAS SEXY BABALUU MORANGO",
+          "alreadyInCatalog": true
+        },
+        {
+          "blingId": "16667028191",
+          "sku": "3104000004803",
+          "name": "BOLINHAS SEXY BABALUU TUTTI-FRUTTI",
+          "alreadyInCatalog": true
+        },
+        {
+          "blingId": "16667028189",
+          "sku": "3104000004802",
+          "name": "BOLINHAS SEXY LOVE LIVRE",
+          "alreadyInCatalog": true
+        },
+        {
+          "blingId": "16667028188",
+          "sku": "3104000004801",
+          "name": "BOLINHAS SEXY ANAL LOVE",
+          "alreadyInCatalog": true
+        }
+      ]
+    },
+    {
+      "productId": "cmrc5e5eo001dn3i4kwmn7ftb",
+      "sku": "3104000004949",
+      "name": "Jogo Sedução Sexy",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16668688883",
+      "erpSku": "3104000004949",
+      "erpName": "JOGO SEDUCAO",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6k83rl00045qx7mhp2zv21",
+      "sku": null,
+      "name": "Beijo Adormecida Loka Sensacao",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Beijo",
+          "returned": 4
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": [
+        {
+          "blingId": "16667062437",
+          "sku": "3104000004812",
+          "name": "BEIJO FRESH MORANGO C/ CANELA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16667062428",
+          "sku": "3104000004811",
+          "name": "BEIJO FRESH UVA",
+          "alreadyInCatalog": true
+        },
+        {
+          "blingId": "16667060383",
+          "sku": "3104000004810",
+          "name": "BEIJO FRESH",
+          "alreadyInCatalog": true
+        },
+        {
+          "blingId": "16665978375",
+          "sku": "3104000004707",
+          "name": "BEIJO GREGO GEL",
+          "alreadyInCatalog": true
+        }
+      ]
+    },
+    {
+      "productId": "cmr6kdfuj001376si7wo9u97r",
+      "sku": "3104000004702",
+      "name": "GARGANTA PROFUNDA MAÇA VERDE",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16665920073",
+      "erpSku": "3104000004702",
+      "erpName": "GARGANTA PROFUNDA MAÇA VERDE",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr96me8w00255zir7s1pwvs5",
+      "sku": null,
+      "name": "FORSEXY ICE MENTA 15ML",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "FORSEXY",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdgq1001o76sia38gelrf",
+      "sku": null,
+      "name": "Hot Ball Plus Conforto",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Conforto",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdh1c001t76si1qopngov",
+      "sku": null,
+      "name": "In Dolor Gel",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Dolor",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdihb002j76sip3kguxrg",
+      "sku": null,
+      "name": "Love Lub Lubrificante Hot",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Lubrificante",
+          "returned": 11
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": [
+        {
+          "blingId": "16706189008",
+          "sku": "3104000010208",
+          "name": "LUBRIFICANTE INTIMO TRADICIONAL - KGEL",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16685449934",
+          "sku": "3104000008077",
+          "name": "LUBRIFICANTE CORPORAL LUBES 30ML",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16666565575",
+          "sku": "3104000004773",
+          "name": "LUBRIFICANTE BABBALOO MENTA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16666565571",
+          "sku": "3104000004772",
+          "name": "LUBRIFICANTE BABBALOO MENTA ICE",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16666565564",
+          "sku": "3104000004771",
+          "name": "LUBRIFICANTE BABBALOO MORANGO",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16666565558",
+          "sku": "3104000004770",
+          "name": "LUBRIFICANTE BABBALOO MELANCIA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16666565555",
+          "sku": "3104000004774",
+          "name": "LUBRIFICANTE BABBALOO TUTTI-FRUIT",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16666564297",
+          "sku": "",
+          "name": "LUBRIFICANTE BABBALOO",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16595896248",
+          "sku": "3104000003416",
+          "name": "LUBRIFICANTE INTIMO 60ML SEXY",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16527683245",
+          "sku": "3104000001480",
+          "name": "LUBRIFICANTE INTIMO PREMIUM SEXY",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16516499068",
+          "sku": "3104000000789",
+          "name": "LUBRIFICANTE INTIMO SEXY",
+          "alreadyInCatalog": true
+        }
+      ]
+    },
+    {
+      "productId": "cmr6kdfhz000x76si41p5lkz9",
+      "sku": null,
+      "name": "Exotic Honey Mel Feminino",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Exotic",
+          "returned": 3
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": [
+        {
+          "blingId": "16666940407",
+          "sku": "3104000004779",
+          "name": "EXOTIC HONEY MASCULINO",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16666940401",
+          "sku": "3104000004778",
+          "name": "EXOTIC HONEY FEMININO",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16666939146",
+          "sku": "",
+          "name": "EXOTIC HONEY",
+          "alreadyInCatalog": false
+        }
+      ]
+    },
+    {
+      "productId": "cmr6kdnf7005676sie3ojnf9h",
+      "sku": null,
+      "name": "Satisfaction Caps Caipirinha",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Satisfaction",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdnt0005f76simvxgd5s8",
+      "sku": null,
+      "name": "Satisfaction Caps Smirnfuck",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Satisfaction",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdklb003j76silp84rhvb",
+      "sku": "3104000003960",
+      "name": "GEL NAPEPEX SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16622720743",
+      "erpSku": "3104000003960",
+      "erpName": "GEL NAPEPEX SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdlv6004676sijcxe1ww4",
+      "sku": null,
+      "name": "Pocao Do Amor",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Pocao",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdmq9004r76si79wbndag",
+      "sku": null,
+      "name": "Rala Loka Mel",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Rala Loka Mel",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6i1tzm004mrhf8v4hsd8uk",
+      "sku": "3104000004680",
+      "name": "CALCINHA COM CINTA",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16662984864",
+      "erpSku": "3104000004680",
+      "erpName": "CALCINHA COM CINTA",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdpud006l76si98qekoz6",
+      "sku": "3104000004816",
+      "name": "GEL YUMMY CAIPIRINHA",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16667066796",
+      "erpSku": "3104000004816",
+      "erpName": "GEL YUMMY CAIPIRINHA",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdqaj006u76sillm541lt",
+      "sku": "3104000004815",
+      "name": "GEL YUMMY ICE MENTA",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16667066790",
+      "erpSku": "3104000004815",
+      "erpName": "GEL YUMMY ICE MENTA",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdoqx006076sib9tqgvsa",
+      "sku": "3104000003405",
+      "name": "TESAO DE TOURO 20ML SEX",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16595848008",
+      "erpSku": "3104000003405",
+      "erpName": "TESAO DE TOURO 20ML SEX",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr96mfv8002d5zirfy6vkto3",
+      "sku": "3104000004388",
+      "name": "PERFUME DE CUECA SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 0
+        }
+      ],
+      "status": "SKU_NOT_FOUND",
+      "images": 0,
+      "variants": []
+    },
+    {
+      "productId": "cmr96mr40003p5zirdgatlmbs",
+      "sku": "3104000000802",
+      "name": "PERFUME DE CALCINHA SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [
+        {
+          "sku": "3104000004989",
+          "blingId": "16669117853",
+          "name": "PERFUME DE CALCINHA APINIL UVA",
+          "images": 0
+        },
+        {
+          "sku": "3104000004990",
+          "blingId": "16669117855",
+          "name": "PERFUME DE CALCINHA APINIL MORANGO",
+          "images": 0
+        },
+        {
+          "sku": "3104000004991",
+          "blingId": "16669117859",
+          "name": "PERFUME DE CALCINHA APINIL MELANCIA",
+          "images": 0
+        },
+        {
+          "sku": "3104000004992",
+          "blingId": "16669117862",
+          "name": "PERFUME DE CALCINHA APINIL MENTA",
+          "images": 0
+        },
+        {
+          "sku": "3104000004993",
+          "blingId": "16669117866",
+          "name": "PERFUME DE CALCINHA APINIL BAUNILHA",
+          "images": 0
+        },
+        {
+          "sku": "3104000004994",
+          "blingId": "16669117872",
+          "name": "PERFUME DE CALCINHA APINIL CARAMELO",
+          "images": 0
+        },
+        {
+          "sku": "3104000004995",
+          "blingId": "16669117882",
+          "name": "PERFUME DE CALCINHA SEXY UVA",
+          "images": 0
+        },
+        {
+          "sku": "3104000004996",
+          "blingId": "16669117888",
+          "name": "PERFUME DE CALCINHA BG HOT MENTA",
+          "images": 0
+        },
+        {
+          "sku": "3104000004997",
+          "blingId": "16669117890",
+          "name": "PERFUME DE CALCINHA BG HOT CHOCO MENTA",
+          "images": 0
+        },
+        {
+          "sku": "3104000004998",
+          "blingId": "16669117894",
+          "name": "PERFUME DE CALCINHA GARJI SINTONIA",
+          "images": 0
+        },
+        {
+          "sku": "3104000004999",
+          "blingId": "16669117897",
+          "name": "PERFUME DE CALCINHA GARJI TERNURA",
+          "images": 0
+        }
+      ],
+      "blingId": "16516507412",
+      "erpSku": "3104000000802",
+      "erpName": "PERFUME DE CALCINHA",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr96lwam00015ziru3tkwxhb",
+      "sku": null,
+      "name": "FORSEXY HOT LEITE CONDENSADO 30ML",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "FORSEXY",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr96m02y000b5zirq25hnt5f",
+      "sku": "3104000000814",
+      "name": "TATTOO TEMPORARIA SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16516511297",
+      "erpSku": "3104000000814",
+      "erpName": "TATTOO TEMPORARIA SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr96mluo00315zir77xclzqx",
+      "sku": "3104000000393",
+      "name": "MEIA ARRASTAO ADULTO",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16440937080",
+      "erpSku": "3104000000393",
+      "erpName": "MEIA ARRASTAO ADULTO",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr96modb003d5zirku6szjek",
+      "sku": null,
+      "name": "MASCARA SENSUAL PRETA",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "MASCARA",
+          "returned": 65
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": [
+        {
+          "blingId": "16746680214",
+          "sku": "3104000011915",
+          "name": "MASCARA PARA CILIOS LOVÉ RAIN",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16746666201",
+          "sku": "3104000011913",
+          "name": "MÁSCARA LABIAL MEL",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16746645581",
+          "sku": "3104000011911",
+          "name": "MASCARA PARA CILIOS LOVÉ RAIN",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16746541820",
+          "sku": "3104000011894",
+          "name": "MASCARA PARA CILIOS CURL - LOVÉ RAIN",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16746498226",
+          "sku": "3104000011882",
+          "name": "MASCARA PARA CILIOS HUGE LASH - LOVÉ RAIN",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16745855287",
+          "sku": "3104000011837",
+          "name": "MÁSCARA PARA CILIOS INCOLOR FEBELLA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16745439064",
+          "sku": "3104000011815",
+          "name": "MÁSCARA DE CÍLIOS YOYOMAQUIAMOR",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16745433468",
+          "sku": "3104000011814",
+          "name": "MÁSCARA DE CÍLIOS FEBELLA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16744550945",
+          "sku": "3104000011761",
+          "name": "MASCARA PARA CILIOS VOLUME EXTREME",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16709109289",
+          "sku": "1736677225375368249",
+          "name": "Máscara Anti-Frizz para Cabelo com Aplicador – 8g",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16706971474",
+          "sku": "3104000010214",
+          "name": "MASCARA PARA CILIOS HUGE LASH - LOVÉ RAIN",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16706969418",
+          "sku": "3104000010213",
+          "name": "MASCARA HIDRATANTE LABIAL - CHEIRINHO DE MELANCIA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16706968567",
+          "sku": "3104000010212",
+          "name": "MASCARA HIDRATANTE LABIAL - CHEIRINHO DE MEL",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16700541310",
+          "sku": "3104000010018",
+          "name": "MASCARA SUPER VOLUME BELLE ANGEL",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16699999748",
+          "sku": "3104000009897",
+          "name": "MASCARA DE CILIOS - MOM BUT VOLUME - BOBBI RARA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16682308484",
+          "sku": "3104000007579",
+          "name": "MASCARA FACIAL ISIS - COLAGENO",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16682308482",
+          "sku": "3104000007578",
+          "name": "MASCARA FACIAL ISIS - ACIDO HIALURONICO",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16682308481",
+          "sku": "3104000007577",
+          "name": "MASCARA FACIAL ISIS - BLACK",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16682308479",
+          "sku": "3104000007576",
+          "name": "MASCARA FACIAL ISIS - ROSA MOSQUETA",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16682308477",
+          "sku": "3104000007575",
+          "name": "MASCARA FACIAL ISIS - OURO",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16682303923",
+          "sku": "",
+          "name": "MASCARA FACIAL ISIS -",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16671458903",
+          "sku": "3104000005808",
+          "name": "MASCARA DE CILIOS PROMO",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16657943298",
+          "sku": "3104000004567",
+          "name": "MÁSCARA FACIAL COLÁGENO - ISIS",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16657942599",
+          "sku": "3104000004566",
+          "name": "MÁSCARA FACIAL HIALURÔNICO - ISIS",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16654218555",
+          "sku": "3104000004450",
+          "name": "MASCARA TIAZINHA SEXY",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16645859320",
+          "sku": "3104000004251",
+          "name": "MASCARA CONTROLA OLEOSIDADE",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16645657956",
+          "sku": "3104000004224",
+          "name": "MASCARA ANTI-RUGAS",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16645294254",
+          "sku": "3104000004211",
+          "name": "MASCARA RELAXANTE",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16618589514",
+          "sku": "3104000003863",
+          "name": "MASCARA DE CILIOS MAX VOLUME",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16618505604",
+          "sku": "3104000003851",
+          "name": "MASCARA FANTASIA",
+          "alreadyInCatalog": false
+        }
+      ]
+    },
+    {
+      "productId": "cmr96mtrt00415zir9dwn4994",
+      "sku": "3104000001603",
+      "name": "DESODORANTE INTIMO BABASOUL",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16539822514",
+      "erpSku": "3104000001603",
+      "erpName": "DESODORANTE INTIMO BABASOUL",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdix4002r76siha9cfmpj",
+      "sku": "3104000004788",
+      "name": "GEL MASSAGEM SEMPRE VIRGEM",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16666992748",
+      "erpSku": "3104000004788",
+      "erpName": "GEL MASSAGEM SEMPRE VIRGEM",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdppw006i76si7exjo4p6",
+      "sku": "3104000004819",
+      "name": "GEL YUMMY CHICLETE",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16667066803",
+      "erpSku": "3104000004819",
+      "erpName": "GEL YUMMY CHICLETE",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdq3d006r76si7hqmk02o",
+      "sku": "3104000004820",
+      "name": "GEL YUMMY FRAMBOESA",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16667066805",
+      "erpSku": "3104000004820",
+      "erpName": "GEL YUMMY FRAMBOESA",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdqlu006z76si1wo25cpr",
+      "sku": "3104000004817",
+      "name": "GEL YUMMY MORANGO",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16667066799",
+      "erpSku": "3104000004817",
+      "erpName": "GEL YUMMY MORANGO",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdpyu006o76si6ftgu7ja",
+      "sku": "3104000004818",
+      "name": "GEL YUMMY VINHO TINTO",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16667066801",
+      "erpSku": "3104000004818",
+      "erpName": "GEL YUMMY VINHO TINTO",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdi8a002d76si29sj7vw6",
+      "sku": "3104000004821",
+      "name": "GEL LAMB HORTELÃ",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16667090739",
+      "erpSku": "3104000004821",
+      "erpName": "GEL LAMB HORTELÃ",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdi3r002a76sibloomisq",
+      "sku": "3104000004823",
+      "name": "GEL LAMB PÊSSEGO E CHANTILLY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16667090745",
+      "erpSku": "3104000004823",
+      "erpName": "GEL LAMB PÊSSEGO E CHANTILLY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdics002g76sielt8s7j7",
+      "sku": "3104000004822",
+      "name": "GEL LAMB YOGURTE",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16667090741",
+      "erpSku": "3104000004822",
+      "erpName": "GEL LAMB YOGURTE",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdfyy001676si49nkiell",
+      "sku": "3104000004701",
+      "name": "GARGANTA PROFUNDA MORANGO COM LICHIA",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16665919468",
+      "erpSku": "3104000004701",
+      "erpName": "GARGANTA PROFUNDA MORANGO COM LICHIA",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdg3r001976sifamjkvxj",
+      "sku": "3104000003967",
+      "name": "GARGANTA PROFUNDA SEX ON THE BEACH",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16622751943",
+      "erpSku": "3104000003967",
+      "erpName": "GARGANTA PROFUNDA SEX ON THE BEACH",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmrc5e585001an3i4beecwa64",
+      "sku": "3104000000789",
+      "name": "Lubrificante Íntimo Sexy",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16516499068",
+      "erpSku": "3104000000789",
+      "erpName": "LUBRIFICANTE INTIMO SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdfmo001076siebdpsabf",
+      "sku": null,
+      "name": "Exotic Honey Mel Masculino",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Exotic",
+          "returned": 3
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": [
+        {
+          "blingId": "16666940407",
+          "sku": "3104000004779",
+          "name": "EXOTIC HONEY MASCULINO",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16666940401",
+          "sku": "3104000004778",
+          "name": "EXOTIC HONEY FEMININO",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16666939146",
+          "sku": "",
+          "name": "EXOTIC HONEY",
+          "alreadyInCatalog": false
+        }
+      ]
+    },
+    {
+      "productId": "cmr6kdn67005076siv8a8675z",
+      "sku": null,
+      "name": "Satisfaction Caps Babaluu Moranguinho",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Satisfaction",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdnk2005976sio6nqeimg",
+      "sku": null,
+      "name": "Satisfaction Caps Hot Redbull",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Satisfaction",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdnxw005i76sisxtdnsw8",
+      "sku": null,
+      "name": "Satisfaction Caps Tequila",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Satisfaction",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdo2d005l76sive60ssvs",
+      "sku": null,
+      "name": "Satisfaction Caps Viber Chocolate Avela",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Satisfaction",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdg89001c76sia91jwe8v",
+      "sku": "3104000004810",
+      "name": "BEIJO FRESH",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [
+        {
+          "sku": "3104000004811",
+          "blingId": "16667062428",
+          "name": "BEIJO FRESH UVA",
+          "images": 0
+        },
+        {
+          "sku": "3104000004812",
+          "blingId": "16667062437",
+          "name": "BEIJO FRESH MORANGO C/ CANELA",
+          "images": 0
+        }
+      ],
+      "blingId": "16667060383",
+      "erpSku": "3104000004810",
+      "erpName": "BEIJO FRESH",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdgcq001f76sihqn1ma9d",
+      "sku": "3104000004811",
+      "name": "BEIJO FRESH UVA",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16667062428",
+      "erpSku": "3104000004811",
+      "erpName": "BEIJO FRESH UVA",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6k83yy00075qx77zl9l7gz",
+      "sku": null,
+      "name": "Bg Hot Baba Loob Bala Gel",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Bg Hot Baba Loob Bala Gel",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6dj2zb000g13u7lw9zadfs",
+      "sku": "3104000004693",
+      "name": "Creme Adstringente Sexy — Close Love 15g",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16665820670",
+      "erpSku": "3104000004693",
+      "erpName": "CREME ADSTRINGENTE SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdfdf000u76sixgqs2spv",
+      "sku": null,
+      "name": "Excita Femme Cream Lub",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Excita",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdpgu006c76si7s64bi50",
+      "sku": "3104000000811",
+      "name": "GEL BABBALLO FEMININO",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16516510721",
+      "erpSku": "3104000000811",
+      "erpName": "GEL BABBALLO FEMININO",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmrc5e5le001gn3i409j9l092",
+      "sku": "3104000004955",
+      "name": "Duelo do Prazer — Namoro",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16668699794",
+      "erpSku": "3104000004955",
+      "erpName": "DUELO DO PRAZER NAMORO",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6k843i000a5qx7wgwr9u04",
+      "sku": "3104000001466",
+      "name": "HIDRATANTE CORPORAL MORANGO NORDESTE",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16527190533",
+      "erpSku": "3104000001466",
+      "erpName": "HIDRATANTE CORPORAL MORANGO NORDESTE",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6dj54s001j13u7inzci53v",
+      "sku": "3104000004719",
+      "name": "Hot Ice Gel",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_PHOTO_FOUND",
+      "images": 2,
+      "variants": [],
+      "blingId": "16666181276",
+      "erpSku": "3104000004719",
+      "erpName": "HOT ICE GEL",
+      "imageFields": {
+        "internal": 1,
+        "external": 0,
+        "url": 0,
+        "list": 1
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdh61001w76simki9ibeg",
+      "sku": null,
+      "name": "Intt Lis In Sete Gel Anal",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Intt Lis In Sete Gel Anal",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdhax001z76sij1vggaau",
+      "sku": null,
+      "name": "Intt Ooh Delicia Tutti Frutti",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Delicia",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6dj35n000j13u7t2wkk0cm",
+      "sku": "3104000004698",
+      "name": "K-Med Gel Íntimo",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_PHOTO_FOUND",
+      "images": 2,
+      "variants": [],
+      "blingId": "16665874523",
+      "erpSku": "3104000004698",
+      "erpName": "K-MED GEL INTIMO",
+      "imageFields": {
+        "internal": 1,
+        "external": 0,
+        "url": 0,
+        "list": 1
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdilq002m76sixl74ciri",
+      "sku": "3104000004700",
+      "name": "LUB-PLUS GEL15ML",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16665917438",
+      "erpSku": "3104000004700",
+      "erpName": "LUB-PLUS GEL15ML",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdjod003976si0rgbgt45",
+      "sku": null,
+      "name": "Max Men Intense",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Intense",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdjsr003c76sic0dw0d9l",
+      "sku": null,
+      "name": "Melzinho Arabe Chillies",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Melzinho",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6dj8l3003a13u78f72vogb",
+      "sku": "3104000001500",
+      "name": "Nocucedim Sex 18ml",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_PHOTO_FOUND",
+      "images": 2,
+      "variants": [],
+      "blingId": "16527797757",
+      "erpSku": "3104000001500",
+      "erpName": "NOCUCEDIM SEX",
+      "imageFields": {
+        "internal": 1,
+        "external": 0,
+        "url": 0,
+        "list": 1
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdlgs004076sianjarfr3",
+      "sku": null,
+      "name": "Pepper Ball Beijavel Morango",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Pepper",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdmlv004o76sivd6mqfei",
+      "sku": null,
+      "name": "Prazer Ste Pico Pulse Gel",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Prazer",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdozp006676si3do90fx5",
+      "sku": null,
+      "name": "Tesao Sexy Energy",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Tesao",
+          "returned": 6
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": [
+        {
+          "blingId": "16653033366",
+          "sku": "3104000004392",
+          "name": "TESAO DE VACA 10ML SEX",
+          "alreadyInCatalog": true
+        },
+        {
+          "blingId": "16595860325",
+          "sku": "3104000003408",
+          "name": "TESAO DE EGUA 10ML SEX",
+          "alreadyInCatalog": true
+        },
+        {
+          "blingId": "16595859340",
+          "sku": "3104000003407",
+          "name": "TESAO DE JEGUE 10ML SEX",
+          "alreadyInCatalog": true
+        },
+        {
+          "blingId": "16595850096",
+          "sku": "3104000003406",
+          "name": "TESAO DE VACA 20ML SEX",
+          "alreadyInCatalog": false
+        },
+        {
+          "blingId": "16595848008",
+          "sku": "3104000003405",
+          "name": "TESAO DE TOURO 20ML SEX",
+          "alreadyInCatalog": true
+        },
+        {
+          "blingId": "16595847026",
+          "sku": "3104000003404",
+          "name": "TESAO DE TOURO 10ML SEX",
+          "alreadyInCatalog": false
+        }
+      ]
+    },
+    {
+      "productId": "cmr6dj5gk001p13u799ivssb9",
+      "sku": "3104000004727",
+      "name": "Virginite Gel",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_PHOTO_FOUND",
+      "images": 2,
+      "variants": [],
+      "blingId": "16666189653",
+      "erpSku": "3104000004727",
+      "erpName": "VIRGINITE GEL",
+      "imageFields": {
+        "internal": 1,
+        "external": 0,
+        "url": 0,
+        "list": 1
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdhum002476siedfu6527",
+      "sku": null,
+      "name": "Kit Completo 45 Itens",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Itens",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdhz6002776silx6jlh21",
+      "sku": null,
+      "name": "Kit Lubrificantes Intimos 10 Sabores",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Intimos",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6i1wuh006vrhf8t4dpnupu",
+      "sku": "3104000001671",
+      "name": "JOGO DE SEDUCÃO SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16543533646",
+      "erpSku": "3104000001671",
+      "erpName": "JOGO DE SEDUCÃO SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmrc5e3ep000yn3i40gh1dsy5",
+      "sku": "3104000003540",
+      "name": "Vibrador Golfinho Sexy",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16602132978",
+      "erpSku": "3104000003540",
+      "erpName": "VIBRADOR GOLFINHO SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdjat003076si64hjzjz4",
+      "sku": null,
+      "name": "Magical Kiss Capsule Stepper",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Magical",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdjjz003676siyf43cw70",
+      "sku": null,
+      "name": "Magical Kiss Capsule Wavy",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Magical",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr96m333000n5zirxd7bxdah",
+      "sku": null,
+      "name": "SEXY BALLS OLHO DE TANDERA",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "BALLS",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr96m9x3001l5zirl3tefk76",
+      "sku": null,
+      "name": "SEXY BALLS 100 DOR 6X1",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "BALLS",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr96n2ap00535zirg5gkkibp",
+      "sku": "3104000005008",
+      "name": "PLUG M CORACAO ROXO",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16669030335",
+      "erpSku": "3104000005008",
+      "erpName": "PLUG M CORACAO ROXO",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr96m55v000x5zirx0efdude",
+      "sku": null,
+      "name": "SEXY BALLS LOOPING FORSEXY",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "BALLS",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr96m7ky00195zirk7xd4nal",
+      "sku": "3104000000796",
+      "name": "BOLINHA TAILANDESA SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16516505900",
+      "erpSku": "3104000000796",
+      "erpName": "BOLINHA TAILANDESA SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr96miy6002p5zir10h72p9x",
+      "sku": null,
+      "name": "QUERO MAIS GEL SEGRED LOVE 20ML",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "QUERO",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr96mw6c004d5zirquma2giq",
+      "sku": "3104000001672",
+      "name": "CHICOTE SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 0
+        }
+      ],
+      "status": "SKU_NOT_FOUND",
+      "images": 0,
+      "variants": []
+    },
+    {
+      "productId": "cmr96n53t005f5zirr0ij0jsg",
+      "sku": "3104000005006",
+      "name": "PLUG M CORACAO CRISTAL",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16669030333",
+      "erpSku": "3104000005006",
+      "erpName": "PLUG M CORACAO CRISTAL",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr96nbnq00695zira1fw8heu",
+      "sku": "3104000004945",
+      "name": "PROTESE PP COM ESCROTO",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16668647240",
+      "erpSku": "3104000004945",
+      "erpName": "PROTESE PP COM ESCROTO",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6dj7rk002v13u792cjcc0j",
+      "sku": null,
+      "name": "EGG Silky",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Silky",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdeh6000j76siv8kly4tu",
+      "sku": "3104000000627",
+      "name": "UMIDIFICADOR EGG",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16676754737",
+      "erpSku": "3104000000627",
+      "erpName": "UMIDIFICADOR EGG AZUL",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6kdj1m002u76simmbq3wvy",
+      "sku": null,
+      "name": "Magical Kiss Capsule Silky",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Magical",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdj6a002x76sitq66wrtn",
+      "sku": null,
+      "name": "Magical Kiss Capsule Spider",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Magical",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdjfc003376si9m5vkluj",
+      "sku": null,
+      "name": "Magical Kiss Capsule Twister",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Magical",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdplh006f76sia00b0wcz",
+      "sku": null,
+      "name": "Xana Eletrica Vibrador Liquido",
+      "attempts": [
+        {
+          "kind": "NORMALIZED_NAME",
+          "returned": 0,
+          "exactMatches": 0
+        },
+        {
+          "kind": "BROAD_NAME",
+          "term": "Eletrica",
+          "returned": 0
+        }
+      ],
+      "status": "NO_EXACT_IDENTITY",
+      "images": 0,
+      "variants": [],
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdp9f006976sir06ae1lq",
+      "sku": "3104000000809",
+      "name": "VIBRADOR SEXY",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16516509432",
+      "erpSku": "3104000000809",
+      "erpName": "VIBRADOR SEXY",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    },
+    {
+      "productId": "cmr6i23id00byrhf8b2wd1eny",
+      "sku": "3104000004756",
+      "name": "VIBRADOR SEXY CONTROLE PRETO",
+      "attempts": [
+        {
+          "kind": "EXACT_SKU",
+          "matches": 1
+        }
+      ],
+      "status": "EXACT_IDENTITY_NO_PHOTO",
+      "images": 0,
+      "variants": [],
+      "blingId": "16666351847",
+      "erpSku": "3104000004756",
+      "erpName": "VIBRADOR SEXY CONTROLE PRETO",
+      "imageFields": {
+        "internal": 0,
+        "external": 0,
+        "url": 0,
+        "list": 0
+      },
+      "duplicateCatalogId": null
+    }
+  ],
+  "completedAt": "2026-12-15T08:38:59.322Z"
+}

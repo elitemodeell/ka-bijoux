@@ -1,0 +1,41 @@
+{
+  "readOnly": true,
+  "extractedFiles": 0,
+  "archives": [
+    {
+      "archive": "checkpoint-etapa4-android-antes.zip",
+      "skipped": "NATIVE_BUILD_NOT_PHOTO_ACERVO"
+    },
+    {
+      "archive": "backend\\data\\KA_Bijoux_Proximo_Lote_100_2026-12-03.zip",
+      "entries": 108,
+      "matches": []
+    },
+    {
+      "archive": "backend\\data\\KA_Bijoux_Acervo_Bling_2026-12-03.zip",
+      "entries": 3957,
+      "matches": [
+        {
+          "entry": "fotografias/3104000004694/original.jpg",
+          "skus": [
+            "3104000004694"
+          ],
+          "bytes": 1264,
+          "image": true
+        }
+      ]
+    },
+    {
+      "archive": "mobile\\android\\app\\build\\outputs\\native-debug-symbols\\release\\native-debug-symbols.zip",
+      "skipped": "NATIVE_BUILD_NOT_PHOTO_ACERVO"
+    },
+    {
+      "archive": "tmp\\codemagic-ios-65-artifacts.zip",
+      "skipped": "NATIVE_BUILD_NOT_PHOTO_ACERVO"
+    },
+    {
+      "archive": "mobile\\android\\app\\build\\intermediates\\module_bundle\\release\\buildReleasePreBundle\\base.zip",
+      "skipped": "NATIVE_BUILD_NOT_PHOTO_ACERVO"
+    }
+  ]
+}

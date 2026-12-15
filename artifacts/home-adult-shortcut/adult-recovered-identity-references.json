@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-15T09:09:32.453Z",
+  "project": "sxohqngzypmxtmuulfoa",
+  "products": [
+    {
+      "productId": "cmr6kdfhz000x76si41p5lkz9",
+      "sku": "3104000004778",
+      "blingId": "16666940401",
+      "erpName": "EXOTIC HONEY FEMININO",
+      "localName": "Exotic Honey Mel Feminino",
+      "format": "S",
+      "file": "artifacts/adult-media/recovered-original-3104000004778.jpg",
+      "sha256": "b03bd3d38f392aada5665304a07775f890f68c8e362300d147691e4f931da241",
+      "width": 1217,
+      "height": 1507,
+      "identityStatus": "CONFIRMED_TEXT_NAME_VARIANT_UNIT_AND_ORIGINAL_LABEL",
+      "status": "REFERENCE_AVAILABLE",
+      "identityApplied": true,
+      "labelObserved": {
+        "brand": "Sexy Fantasy",
+        "name": "Exotic Honey",
+        "variant": "FEMININO",
+        "quantity": "5g"
+      },
+      "legacyEvidence": {
+        "file": "backend/data/catalog-content-review-2026-12-02/catalog-before.json",
+        "pointer": "/products/274",
+        "filename": "exotic-honey-mel-feminino-5g.png"
+      }
+    },
+    {
+      "productId": "cmr6kdfmo001076siebdpsabf",
+      "sku": "3104000004779",
+      "blingId": "16666940407",
+      "erpName": "EXOTIC HONEY MASCULINO",
+      "localName": "Exotic Honey Mel Masculino",
+      "format": "S",
+      "file": "artifacts/adult-media/recovered-original-3104000004779.jpg",
+      "sha256": "4c64f682f9960086c42b14ba7c469c9fb11e3552d1403347c4b86897e875d902",
+      "width": 1080,
+      "height": 1350,
+      "identityStatus": "CONFIRMED_TEXT_NAME_VARIANT_UNIT_AND_ORIGINAL_LABEL",
+      "status": "REFERENCE_AVAILABLE",
+      "identityApplied": true,
+      "labelObserved": {
+        "brand": "Sexy Fantasy",
+        "name": "Exotic Honey",
+        "variant": "MASCULINO",
+        "quantity": "5g"
+      },
+      "legacyEvidence": {
+        "file": "backend/data/catalog-content-review-2026-12-02/catalog-before.json",
+        "pointer": "/products/375",
+        "filename": "exotic-honey-mel-masculino-5g.png"
+      }
+    }
+  ],
+  "confirmedAt": "2026-12-15T09:11:06.467Z"
+}

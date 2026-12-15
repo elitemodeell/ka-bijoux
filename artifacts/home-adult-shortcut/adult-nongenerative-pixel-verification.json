@@ -1,0 +1,448 @@
+{
+  "at": "2026-12-15T09:12:51.117Z",
+  "passed": true,
+  "generativeCalls": 0,
+  "products": [
+    {
+      "sku": "3104000004694",
+      "passed": true,
+      "originalPixels": 518094,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004915",
+      "passed": true,
+      "originalPixels": 121414,
+      "removedBackgroundPixels": 190281,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004748",
+      "passed": true,
+      "originalPixels": 448592,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004751",
+      "passed": true,
+      "originalPixels": 518364,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004755",
+      "passed": true,
+      "originalPixels": 673920,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004928",
+      "passed": true,
+      "originalPixels": 424480,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004916",
+      "passed": true,
+      "originalPixels": 672768,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004930",
+      "passed": true,
+      "originalPixels": 714240,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004917",
+      "passed": true,
+      "originalPixels": 784944,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004922",
+      "passed": true,
+      "originalPixels": 616896,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004923",
+      "passed": true,
+      "originalPixels": 689040,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004744",
+      "passed": true,
+      "originalPixels": 533696,
+      "removedBackgroundPixels": 185699,
+      "retailPricePixels": 5490,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004793",
+      "passed": true,
+      "originalPixels": 332000,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004742",
+      "passed": true,
+      "originalPixels": 478176,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004741",
+      "passed": true,
+      "originalPixels": 521856,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004743",
+      "passed": true,
+      "originalPixels": 571219,
+      "removedBackgroundPixels": 186983,
+      "retailPricePixels": 4608,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004926",
+      "passed": true,
+      "originalPixels": 581040,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004918",
+      "passed": true,
+      "originalPixels": 681408,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004925",
+      "passed": true,
+      "originalPixels": 153009,
+      "removedBackgroundPixels": 280495,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004695",
+      "passed": true,
+      "originalPixels": 672320,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004760",
+      "passed": true,
+      "originalPixels": 1065600,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004920",
+      "passed": true,
+      "originalPixels": 812448,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004752",
+      "passed": true,
+      "originalPixels": 936900,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004758",
+      "passed": true,
+      "originalPixels": 1108800,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004759",
+      "passed": true,
+      "originalPixels": 821184,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004929",
+      "passed": true,
+      "originalPixels": 694512,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004924",
+      "passed": true,
+      "originalPixels": 107850,
+      "removedBackgroundPixels": 115650,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004919",
+      "passed": true,
+      "originalPixels": 862407,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004921",
+      "passed": true,
+      "originalPixels": 891072,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004745",
+      "passed": true,
+      "originalPixels": 566030,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000000080",
+      "passed": true,
+      "originalPixels": 423834,
+      "removedBackgroundPixels": 103004,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004795",
+      "passed": true,
+      "originalPixels": 325360,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004746",
+      "passed": true,
+      "originalPixels": 437580,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004747",
+      "passed": true,
+      "originalPixels": 536486,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004796",
+      "passed": true,
+      "originalPixels": 460288,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004931",
+      "passed": true,
+      "originalPixels": 767808,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004927",
+      "passed": true,
+      "originalPixels": 617760,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004753",
+      "passed": true,
+      "originalPixels": 681600,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004757",
+      "passed": true,
+      "originalPixels": 876544,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004800",
+      "passed": true,
+      "originalPixels": 474176,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004943",
+      "passed": true,
+      "originalPixels": 629888,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004938",
+      "passed": true,
+      "originalPixels": 397282,
+      "removedBackgroundPixels": 435368,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004754",
+      "passed": true,
+      "originalPixels": 875984,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000001500",
+      "passed": true,
+      "originalPixels": 1117764,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004698",
+      "passed": true,
+      "originalPixels": 389652,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 2064,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004719",
+      "passed": true,
+      "originalPixels": 555632,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004727",
+      "passed": true,
+      "originalPixels": 594567,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004778",
+      "passed": true,
+      "originalPixels": 1007400,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    },
+    {
+      "sku": "3104000004779",
+      "passed": true,
+      "originalPixels": 812600,
+      "removedBackgroundPixels": 0,
+      "retailPricePixels": 0,
+      "labelsReconstructed": false,
+      "resampled": false
+    }
+  ]
+}

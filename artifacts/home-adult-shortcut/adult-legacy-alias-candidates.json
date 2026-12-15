@@ -1,0 +1,313 @@
+{
+  "at": "2026-12-15T09:04:46.527Z",
+  "readOnly": true,
+  "automaticIdentityAssignments": 0,
+  "products": [
+    {
+      "productId": "cmr96mbxp001v5zirh371ov0d",
+      "name": "FORSEXY ICE CEREJA 15ML",
+      "term": "CEREJA",
+      "identityConfirmed": false,
+      "candidates": [
+        {
+          "blingId": "16696650573",
+          "sku": "3104000009728",
+          "name": "CEREJA C/2 PARA CABELO MALUCO",
+          "hasPhoto": true,
+          "existingCatalogId": null
+        }
+      ]
+    },
+    {
+      "productId": "cmr96me8w00255zir7s1pwvs5",
+      "name": "FORSEXY ICE MENTA 15ML",
+      "term": "ICE MENTA",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdh1c001t76si1qopngov",
+      "name": "In Dolor Gel",
+      "term": "DOLOR",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdfhz000x76si41p5lkz9",
+      "name": "Exotic Honey Mel Feminino",
+      "term": "EXOTIC HONEY",
+      "identityConfirmed": false,
+      "candidates": [
+        {
+          "blingId": "16666940407",
+          "sku": "3104000004779",
+          "name": "EXOTIC HONEY MASCULINO",
+          "hasPhoto": true,
+          "existingCatalogId": null
+        },
+        {
+          "blingId": "16666940401",
+          "sku": "3104000004778",
+          "name": "EXOTIC HONEY FEMININO",
+          "hasPhoto": true,
+          "existingCatalogId": null
+        },
+        {
+          "blingId": "16666939146",
+          "sku": "",
+          "name": "EXOTIC HONEY",
+          "hasPhoto": false,
+          "existingCatalogId": null
+        }
+      ]
+    },
+    {
+      "productId": "cmr6kdnf7005676sie3ojnf9h",
+      "name": "Satisfaction Caps Caipirinha",
+      "term": "CAIPIRINHA",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdnt0005f76simvxgd5s8",
+      "name": "Satisfaction Caps Smirnfuck",
+      "term": "SMIRNFUCK",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdmq9004r76si79wbndag",
+      "name": "Rala Loka Mel",
+      "term": "RALA",
+      "identityConfirmed": false,
+      "candidates": [
+        {
+          "blingId": "16518650649",
+          "sku": "3104000001018",
+          "name": "RALADOR DE ALIMENTO C/RECIPIENTE",
+          "hasPhoto": false,
+          "existingCatalogId": null
+        },
+        {
+          "blingId": "16440935970",
+          "sku": "3104000000123",
+          "name": "RALADOR DE ALIMENT.",
+          "hasPhoto": false,
+          "existingCatalogId": null
+        }
+      ]
+    },
+    {
+      "productId": "cmr96lwam00015ziru3tkwxhb",
+      "name": "FORSEXY HOT LEITE CONDENSADO 30ML",
+      "term": "LEITE CONDENSADO",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdfmo001076siebdpsabf",
+      "name": "Exotic Honey Mel Masculino",
+      "term": "EXOTIC HONEY",
+      "identityConfirmed": false,
+      "candidates": [
+        {
+          "blingId": "16666940407",
+          "sku": "3104000004779",
+          "name": "EXOTIC HONEY MASCULINO",
+          "hasPhoto": true,
+          "existingCatalogId": null
+        },
+        {
+          "blingId": "16666940401",
+          "sku": "3104000004778",
+          "name": "EXOTIC HONEY FEMININO",
+          "hasPhoto": true,
+          "existingCatalogId": null
+        },
+        {
+          "blingId": "16666939146",
+          "sku": "",
+          "name": "EXOTIC HONEY",
+          "hasPhoto": false,
+          "existingCatalogId": null
+        }
+      ]
+    },
+    {
+      "productId": "cmr6kdn67005076siv8a8675z",
+      "name": "Satisfaction Caps Babaluu Moranguinho",
+      "term": "BABALUU MORANGO",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdnk2005976sio6nqeimg",
+      "name": "Satisfaction Caps Hot Redbull",
+      "term": "REDBULL",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdnxw005i76sisxtdnsw8",
+      "name": "Satisfaction Caps Tequila",
+      "term": "TEQUILA",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdo2d005l76sive60ssvs",
+      "name": "Satisfaction Caps Viber Chocolate Avela",
+      "term": "VIBER",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6k83yy00075qx77zl9l7gz",
+      "name": "Bg Hot Baba Loob Bala Gel",
+      "term": "BABA",
+      "identityConfirmed": false,
+      "candidates": [
+        {
+          "blingId": "16715153721",
+          "sku": "3104000010659",
+          "name": "BABADOR PARA PET DE NATAL - VERMELHO",
+          "hasPhoto": true,
+          "existingCatalogId": null
+        },
+        {
+          "blingId": "16715150976",
+          "sku": "3104000010658",
+          "name": "BABADOR PARA PET DE NATAL - VERDE",
+          "hasPhoto": true,
+          "existingCatalogId": null
+        },
+        {
+          "blingId": "16617947328",
+          "sku": "3104000003783",
+          "name": "BABADOR",
+          "hasPhoto": true,
+          "existingCatalogId": null
+        },
+        {
+          "blingId": "16617944622",
+          "sku": "3104000003782",
+          "name": "BABADOR COM COLETOR",
+          "hasPhoto": true,
+          "existingCatalogId": null
+        }
+      ]
+    },
+    {
+      "productId": "cmr6kdfdf000u76sixgqs2spv",
+      "name": "Excita Femme Cream Lub",
+      "term": "EXCITA",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdh61001w76simki9ibeg",
+      "name": "Intt Lis In Sete Gel Anal",
+      "term": "LIS",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdhax001z76sij1vggaau",
+      "name": "Intt Ooh Delicia Tutti Frutti",
+      "term": "DELICIA",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdjsr003c76sic0dw0d9l",
+      "name": "Melzinho Arabe Chillies",
+      "term": "MELZINHO",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdmlv004o76sivd6mqfei",
+      "name": "Prazer Ste Pico Pulse Gel",
+      "term": "PICO",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdjat003076si64hjzjz4",
+      "name": "Magical Kiss Capsule Stepper",
+      "term": "EGG",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdjjz003676siyf43cw70",
+      "name": "Magical Kiss Capsule Wavy",
+      "term": "EGG",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr96m333000n5zirxd7bxdah",
+      "name": "SEXY BALLS OLHO DE TANDERA",
+      "term": "OLHO DE TANDERA",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr96m9x3001l5zirl3tefk76",
+      "name": "SEXY BALLS 100 DOR 6X1",
+      "term": "100 DOR",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr96m55v000x5zirx0efdude",
+      "name": "SEXY BALLS LOOPING FORSEXY",
+      "term": "LOOPING",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr96miy6002p5zir10h72p9x",
+      "name": "QUERO MAIS GEL SEGRED LOVE 20ML",
+      "term": "QUERO MAIS",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6dj7rk002v13u792cjcc0j",
+      "name": "EGG Silky",
+      "term": "EGG",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdj1m002u76simmbq3wvy",
+      "name": "Magical Kiss Capsule Silky",
+      "term": "EGG",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdj6a002x76sitq66wrtn",
+      "name": "Magical Kiss Capsule Spider",
+      "term": "EGG",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdjfc003376si9m5vkluj",
+      "name": "Magical Kiss Capsule Twister",
+      "term": "EGG",
+      "identityConfirmed": false,
+      "candidates": []
+    },
+    {
+      "productId": "cmr6kdplh006f76sia00b0wcz",
+      "name": "Xana Eletrica Vibrador Liquido",
+      "term": "XANA",
+      "identityConfirmed": false,
+      "candidates": []
+    }
+  ]
+}
