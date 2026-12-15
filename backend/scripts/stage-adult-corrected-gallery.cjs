@@ -56,4 +56,5 @@ async function main(){const {root,out,env,db}=context(),dir=path.join(root,'arti
  receipt.completedAt=new Date().toISOString();receipt.completed=receipt.products.length;fs.writeFileSync(safeFile,JSON.stringify(receipt,null,2));console.log(JSON.stringify({completed:receipt.completed,privateOnly:true,saleReleased:false,commercialFieldsPreserved:true}));
  }finally{await db.$disconnect()}
 }
-main().catch(e=>{console.error('Private gallery operation stopped: '+e.name+'; '+(e.code??'guard/error')+'; completed rows remain recorded; no sale release.');process.exitCode=2});
+if(require.main===module)main().catch(e=>{console.error('Private gallery operation stopped: '+e.name+'; '+(e.code??'guard/error')+'; completed rows remain recorded; no sale release.');process.exitCode=2});
+module.exports={core,retained,hash,json};

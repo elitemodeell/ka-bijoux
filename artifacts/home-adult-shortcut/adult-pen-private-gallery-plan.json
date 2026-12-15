@@ -1,0 +1,86 @@
+{
+  "at": "2026-12-15T11:55:07.845Z",
+  "project": "sxohqngzypmxtmuulfoa",
+  "bucket": "adult-products-private",
+  "productId": "cmr6hgmp90035s34hla6kb5en",
+  "sku": "3104000000812",
+  "parentId": "16516510904",
+  "evidence": {
+    "kind": "PHOTOGRAPHED_KA_LEGACY_SKU_AND_EXPLICIT_ERP_PARENT",
+    "observedLabel": "3104000000812",
+    "labelPhotoVariantSku": "3104000004867",
+    "labelImageSha256": "33fb18f140b73ae7ddf5643936c22e99807411db740fc82fcad51166356a64ee",
+    "sourcePhotoSha256": "3665aaec4c4cb4e358155e9acf26803126ddd02f175db8577d5c44f01c91ee7f",
+    "parentBlingId": "16516510904",
+    "commercialPermission": "USER_AUTHORIZED_EXISTING_KA_BLING_PHOTOGRAPHS",
+    "externalThirdPartyPhotosUsed": false,
+    "notASevenUnitKit": true,
+    "variantAvailabilityApproved": false
+  },
+  "apply": false,
+  "plannedImages": 7,
+  "galleryApplied": false,
+  "previous106Preserved": true,
+  "missingVariantSku": "3104000004869",
+  "commercialApproval": false,
+  "photoPublicationApprovalChanged": false,
+  "saleReleased": false,
+  "products": [
+    {
+      "sku": "3104000004865",
+      "blingId": "16667199060",
+      "id": "cmr6hgmp90035s34hla6kb5en~gallery~50813e2cfb472e60e7673181ea45a9225ed4b79a853baf42d4e7c7d00def9e0f",
+      "url": "/api/adult/media/cmr6hgmp90035s34hla6kb5en~gallery~50813e2cfb472e60e7673181ea45a9225ed4b79a853baf42d4e7c7d00def9e0f",
+      "objectPath": "catalog/products/cmr6hgmp90035s34hla6kb5en/gallery/50813e2cfb472e60e7673181ea45a9225ed4b79a853baf42d4e7c7d00def9e0f.png",
+      "sha256": "50813e2cfb472e60e7673181ea45a9225ed4b79a853baf42d4e7c7d00def9e0f"
+    },
+    {
+      "sku": "3104000004866",
+      "blingId": "16667199069",
+      "id": "cmr6hgmp90035s34hla6kb5en~gallery~5aafb6a9c3109306b732929e07abf2f6bdfa6e77011584d26b24b766f6157075",
+      "url": "/api/adult/media/cmr6hgmp90035s34hla6kb5en~gallery~5aafb6a9c3109306b732929e07abf2f6bdfa6e77011584d26b24b766f6157075",
+      "objectPath": "catalog/products/cmr6hgmp90035s34hla6kb5en/gallery/5aafb6a9c3109306b732929e07abf2f6bdfa6e77011584d26b24b766f6157075.png",
+      "sha256": "5aafb6a9c3109306b732929e07abf2f6bdfa6e77011584d26b24b766f6157075"
+    },
+    {
+      "sku": "3104000004867",
+      "blingId": "16667199078",
+      "id": "cmr6hgmp90035s34hla6kb5en~gallery~ea0a35d494cb1bac462ea2753b4a40a98cb1b87f5fa3b88522584736b7246426",
+      "url": "/api/adult/media/cmr6hgmp90035s34hla6kb5en~gallery~ea0a35d494cb1bac462ea2753b4a40a98cb1b87f5fa3b88522584736b7246426",
+      "objectPath": "catalog/products/cmr6hgmp90035s34hla6kb5en/gallery/ea0a35d494cb1bac462ea2753b4a40a98cb1b87f5fa3b88522584736b7246426.png",
+      "sha256": "ea0a35d494cb1bac462ea2753b4a40a98cb1b87f5fa3b88522584736b7246426"
+    },
+    {
+      "sku": "3104000004868",
+      "blingId": "16667199086",
+      "id": "cmr6hgmp90035s34hla6kb5en~gallery~9f86271c5333e72e35bb54b944bb8c8def718bf392959528da2f32c47b638887",
+      "url": "/api/adult/media/cmr6hgmp90035s34hla6kb5en~gallery~9f86271c5333e72e35bb54b944bb8c8def718bf392959528da2f32c47b638887",
+      "objectPath": "catalog/products/cmr6hgmp90035s34hla6kb5en/gallery/9f86271c5333e72e35bb54b944bb8c8def718bf392959528da2f32c47b638887.png",
+      "sha256": "9f86271c5333e72e35bb54b944bb8c8def718bf392959528da2f32c47b638887"
+    },
+    {
+      "sku": "3104000004872",
+      "blingId": "16667199102",
+      "id": "cmr6hgmp90035s34hla6kb5en~gallery~a75ed558e5de54879552fa97555a17fe8be7cf631341b5c7246b2e4098c6f8d5",
+      "url": "/api/adult/media/cmr6hgmp90035s34hla6kb5en~gallery~a75ed558e5de54879552fa97555a17fe8be7cf631341b5c7246b2e4098c6f8d5",
+      "objectPath": "catalog/products/cmr6hgmp90035s34hla6kb5en/gallery/a75ed558e5de54879552fa97555a17fe8be7cf631341b5c7246b2e4098c6f8d5.png",
+      "sha256": "a75ed558e5de54879552fa97555a17fe8be7cf631341b5c7246b2e4098c6f8d5"
+    },
+    {
+      "sku": "3104000004870",
+      "blingId": "16667199111",
+      "id": "cmr6hgmp90035s34hla6kb5en~gallery~a69a0ccaa6ae45746d5a1081189962c3a0714b3aa12a12a4dafc0faab5f5d882",
+      "url": "/api/adult/media/cmr6hgmp90035s34hla6kb5en~gallery~a69a0ccaa6ae45746d5a1081189962c3a0714b3aa12a12a4dafc0faab5f5d882",
+      "objectPath": "catalog/products/cmr6hgmp90035s34hla6kb5en/gallery/a69a0ccaa6ae45746d5a1081189962c3a0714b3aa12a12a4dafc0faab5f5d882.png",
+      "sha256": "a69a0ccaa6ae45746d5a1081189962c3a0714b3aa12a12a4dafc0faab5f5d882"
+    },
+    {
+      "sku": "3104000004871",
+      "blingId": "16667199125",
+      "id": "cmr6hgmp90035s34hla6kb5en~gallery~1fd60a1bbd29f3081f6fc91dd26bcd9e41916da13e8149dec2cd6551042eb9c2",
+      "url": "/api/adult/media/cmr6hgmp90035s34hla6kb5en~gallery~1fd60a1bbd29f3081f6fc91dd26bcd9e41916da13e8149dec2cd6551042eb9c2",
+      "objectPath": "catalog/products/cmr6hgmp90035s34hla6kb5en/gallery/1fd60a1bbd29f3081f6fc91dd26bcd9e41916da13e8149dec2cd6551042eb9c2.png",
+      "sha256": "1fd60a1bbd29f3081f6fc91dd26bcd9e41916da13e8149dec2cd6551042eb9c2"
+    }
+  ]
+}
