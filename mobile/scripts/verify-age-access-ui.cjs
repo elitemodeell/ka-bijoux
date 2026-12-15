@@ -2,7 +2,7 @@
 // Offline layout evidence, not a simulator or physical-iPhone certification.
 const fs = require("node:fs"), path = require("node:path"), Module = require("node:module"), assert = require("node:assert/strict");
 const { spawn } = require("node:child_process"), { pathToFileURL } = require("node:url");
-const root = path.resolve(__dirname, "../.."), privateSelection = process.argv.includes("--selection-fixture"), output = path.join(root, privateSelection ? "artifacts/adult-media" : "artifacts/home-adult-shortcut");
+const root = path.resolve(__dirname, "../.."), officialData = process.argv.includes("--official-data"), privateSelection = officialData || process.argv.includes("--selection-fixture"), output = path.join(root, privateSelection ? "artifacts/adult-media" : "artifacts/home-adult-shortcut");
 const {protect}=require('../../backend/scripts/lib/private-local-file.cjs');
 const local = Module.createRequire(path.join(root, "mobile/package.json"));
 const React = local("react"), server = local("react-dom/server"), native = local("react-native-web"), ts = local("typescript");
@@ -19,7 +19,11 @@ const assurance = load("mobile/lib/age-assurance.ts", {}), returns = load("mobil
 const Colors = { primaryDark: "#C8274A", textSecondary: "#6B5B60" };
 let current, textScale = 1;
 const selection=[], photoMap={};
-if(privateSelection){
+if(officialData){
+  const evidence=JSON.parse(fs.readFileSync(path.join(root,'artifacts/home-adult-shortcut/ios-official-hygiene-handler-evidence.json')));
+  assert(evidence.realCatalogueAndPrivateStorage && evidence.products.length===2);
+  for(const p of evidence.cards){for(const image of p.images){const url=new URL(image.url,'https://kabijoux.com.br').href;photoMap[url]=pathToFileURL(path.join(root,'artifacts/adult-media/corrected-'+p.sku+'-v1.png')).href;}selection.push(p);}
+}else if(privateSelection){
   const audit=JSON.parse(fs.readFileSync(path.join(root,'artifacts/home-adult-shortcut/ios-adult-authorization-gap.json'))),proof=JSON.parse(fs.readFileSync(path.join(root,'artifacts/home-adult-shortcut/adult-commercial-erp-proof.json')));
   for(const sku of ['3104000004310','3104000004311']){const p=audit.products.find(x=>x.sku===sku),erp=proof.products.find(x=>x.sku===sku),url=`https://kabijoux.com.br/api/app-store/adult-media/${p.id}~gallery~${'a'.repeat(64)}`;photoMap[url]=pathToFileURL(path.join(root,'artifacts/adult-media/corrected-'+sku+'-v1.png')).href;selection.push({id:p.id,name:p.name,price:erp.price,stock:erp.stock,images:[{url}],variations:[]});}
 }
@@ -88,12 +92,12 @@ async function main() {
       if (page.name === "unavailable") assert(metrics.text.includes(assurance.AGE_UNAVAILABLE_MESSAGE));
       if (page.name === "verified") assert(!metrics.text.includes("Verificar minha idade"));
       if(privateSelection){const height=await evaluate('Math.min(4096,Math.max(...[...document.querySelectorAll("div")].map(e=>e.scrollHeight))+150)');await command("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:true});await pause(100);}
-      const filename = `age-${page.name}-${width}-${page.scale}.png`, capture = await command("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
+      const filename = `${officialData?'official-':''}age-${page.name}-${width}-${page.scale}.png`, capture = await command("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
       if(privateSelection)protect(path.join(output,filename)); fs.writeFileSync(path.join(output, filename), Buffer.from(capture.data, "base64"));
       results.push({ width, state: page.name, fontScale: page.scale, screenshot: filename, ...metrics, text: undefined });
     }
-    const report = { at: new Date().toISOString(), passed: true, actualScreenRendered: true, renderer: "React Native Web / offline Chromium", selectionFixtureOnly:privateSelection, productsAuthorizedOrPublished:false, simulatorOrPhysicalDevice: false, results };
-    fs.writeFileSync(path.join(output, "age-ui-validation.json"), JSON.stringify(report, null, 2)); console.log(JSON.stringify({ passed: true, layouts: results.length, physicalDeviceTest: false }));
+    const report = { at: new Date().toISOString(), passed: true, actualScreenRendered: true, renderer: "React Native Web / offline Chromium", selectionFixtureOnly:privateSelection&&!officialData, officialCatalogueData:officialData, authorizationBoundaryControlled:true, productsAuthorizedOrPublished:officialData, simulatorOrPhysicalDevice: false, results };
+    fs.writeFileSync(path.join(output, officialData?"official-age-ui-validation.json":"age-ui-validation.json"), JSON.stringify(report, null, 2)); console.log(JSON.stringify({ passed: true, layouts: results.length, officialCatalogueData:officialData, physicalDeviceTest: false }));
   } finally { socket?.close(); chrome.kill(); }
 }
 main().catch(error => { console.error(error.stack); process.exitCode = 2; });

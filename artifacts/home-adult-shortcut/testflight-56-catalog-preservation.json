@@ -1,12 +1,14 @@
 {
-  "at": "2026-12-15T12:44:17.649Z",
+  "at": "2026-12-15T20:48:54.186Z",
   "passed": true,
   "readOnly": true,
   "galleriesPreserved": 107,
   "previousAssetsHashVerified": 106,
   "penDraftAssetsHashVerified": 7,
-  "allOriginalCommercialFieldsPreserved": true,
-  "adultRecordsClosed": 198,
+  "allOriginalPricesStocksAndVariationsPreserved": true,
+  "documentedIndividualReleases": 2,
+  "otherProductFieldsPreserved": true,
+  "adultRecordsClosed": 196,
   "privateBucket": true,
   "newGalleriesApplied": 0
 }

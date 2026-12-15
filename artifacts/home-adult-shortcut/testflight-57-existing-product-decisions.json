@@ -1,12 +1,23 @@
 {
-  "at": "2026-12-15T20:09:58.760Z",
+  "at": "2026-12-15T20:48:55.787Z",
   "readOnly": true,
   "project": "sxohqngzypmxtmuulfoa",
   "allAdultRecords": 198,
-  "existingIosApprovals": 0,
-  "saleEligible": 0,
-  "decisionCount": 0,
-  "decisions": [],
+  "existingIosApprovals": 2,
+  "saleEligible": 2,
+  "decisionCount": 2,
+  "decisions": [
+    {
+      "action": "APP_STORE_COMPATIBILITY_RELEASE",
+      "resourceId": "cmr6dj8ww003g13u76vcoeioj",
+      "createdAt": "2026-12-15T20:42:06.447Z"
+    },
+    {
+      "action": "APP_STORE_COMPATIBILITY_RELEASE",
+      "resourceId": "cmr6dj8qu003d13u7fh5ibtbc",
+      "createdAt": "2026-12-15T20:42:05.970Z"
+    }
+  ],
   "priorReviewFiles": [
     {
       "file": "adult-commercial-review-commit.json",
@@ -454,18 +465,6 @@
       "images": 1
     },
     {
-      "id": "cmr6dj8qu003d13u7fh5ibtbc",
-      "sku": "3104000004310",
-      "name": "Desodorante Íntimo Doce Paixão",
-      "existingIosApproval": false,
-      "saleEligible": false,
-      "reviewStatus": "REVIEW_REQUIRED",
-      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
-      "active": false,
-      "publicationStatus": "HIDDEN",
-      "images": 1
-    },
-    {
       "id": "cmr6dj8f4003713u71lhcyct2",
       "sku": "3104000001491",
       "name": "Nabucetim Sex 18ml",
@@ -475,6 +474,18 @@
       "appStoreStatus": "PLAY_REVIEW_REQUIRED",
       "active": false,
       "publicationStatus": "HIDDEN",
+      "images": 1
+    },
+    {
+      "id": "cmr6dj8qu003d13u7fh5ibtbc",
+      "sku": "3104000004310",
+      "name": "Desodorante Íntimo Doce Paixão",
+      "existingIosApproval": true,
+      "saleEligible": true,
+      "reviewStatus": "APPROVED",
+      "appStoreStatus": "PLAY_ALLOWED",
+      "active": true,
+      "publicationStatus": "PUBLISHED",
       "images": 1
     },
     {
@@ -685,12 +696,12 @@
       "id": "cmr6dj8ww003g13u76vcoeioj",
       "sku": "3104000004311",
       "name": "Desodorante Íntimo Tutti Frutti",
-      "existingIosApproval": false,
-      "saleEligible": false,
-      "reviewStatus": "REVIEW_REQUIRED",
-      "appStoreStatus": "PLAY_REVIEW_REQUIRED",
-      "active": false,
-      "publicationStatus": "HIDDEN",
+      "existingIosApproval": true,
+      "saleEligible": true,
+      "reviewStatus": "APPROVED",
+      "appStoreStatus": "PLAY_ALLOWED",
+      "active": true,
+      "publicationStatus": "PUBLISHED",
       "images": 1
     },
     {

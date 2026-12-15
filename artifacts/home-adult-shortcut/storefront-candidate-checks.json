@@ -1,0 +1,105 @@
+{
+  "at": "2026-12-15T20:49:38.676Z",
+  "deployment": "dpl_4n4xSXjnVF9LHKK9mn8EDJqL4684",
+  "project": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
+  "manifestSha256": "249e85bc0926ec28083aa0cd9219a4d3f12ae4a52c28a9473d2490e36606c2a9",
+  "productionTarget": true,
+  "protectionKeptEnabled": true,
+  "passed": true,
+  "tests": [
+    {
+      "name": "anonymous age status denies access; Live service available",
+      "passed": true
+    },
+    {
+      "name": "invalid native authentication denied",
+      "passed": true
+    },
+    {
+      "name": "foreign browser origin denied",
+      "passed": true
+    },
+    {
+      "name": "invalid webhook signature denied",
+      "passed": true
+    },
+    {
+      "name": "callback ignores URL approval and external destination",
+      "passed": true
+    },
+    {
+      "name": "compact age page renders",
+      "passed": true
+    },
+    {
+      "name": "documentary privacy disclosure retained",
+      "passed": true
+    },
+    {
+      "name": "unverified storefront denied /categoria/sex-shop",
+      "passed": true
+    },
+    {
+      "name": "unverified storefront denied /categoria/sex-shop/lubrificantes",
+      "passed": true
+    },
+    {
+      "name": "adult catalogue remains closed",
+      "passed": true
+    },
+    {
+      "name": "private media denied without proof",
+      "passed": true
+    },
+    {
+      "name": "native reviewed selection denies a spoofed preference header without proof",
+      "passed": true
+    },
+    {
+      "name": "native reviewed selection denies an invalid bearer",
+      "passed": true
+    },
+    {
+      "name": "native private media denies missing proof",
+      "passed": true
+    },
+    {
+      "name": "existing cart requires authentication",
+      "passed": true
+    },
+    {
+      "name": "APP_STORE readiness remains safe",
+      "passed": true
+    },
+    {
+      "name": "APP_STORE retains reviewed general products only",
+      "passed": true
+    },
+    {
+      "name": "home cascade and commercial presentation render",
+      "passed": true
+    },
+    {
+      "name": "commercial review requires an authenticated administrator",
+      "passed": true
+    },
+    {
+      "name": "commercial review metadata denied anonymously",
+      "passed": true
+    },
+    {
+      "name": "commercial decisions denied anonymously",
+      "passed": true
+    },
+    {
+      "name": "stock reconciliation denied anonymously",
+      "passed": true
+    },
+    {
+      "name": "commercial decisions reject foreign origin",
+      "passed": true
+    }
+  ],
+  "liveCustomerImpersonated": false,
+  "livePurchasesExecuted": false
+}

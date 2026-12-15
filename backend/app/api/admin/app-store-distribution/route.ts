@@ -16,8 +16,9 @@ const schema = z.object({
   adultReview: z.object({
     fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
     nonExplicitPurpose: z.literal(true), reviewedPackaging: z.literal(true),
-    manufacturerEvidence: z.string().trim().min(20).max(2000),
-    regulatoryEvidence: z.string().trim().min(20).max(2000),
+    // Supporting references when applicable, not universal Apple prerequisites.
+    manufacturerEvidence: z.string().trim().max(2000).optional(),
+    regulatoryEvidence: z.string().trim().max(2000).optional(),
     imageRightsEvidence: z.string().trim().min(20).max(2000),
   }).strict().optional(),
   reviewedImages: z.literal(true), reviewedDescription: z.literal(true), notes: z.string().trim().min(20).max(2000),

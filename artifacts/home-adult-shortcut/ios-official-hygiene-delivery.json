@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-15T20:52:11.864Z",
+  "catalogue": "OFFICIAL",
+  "released": [
+    {
+      "id": "cmr6dj8qu003d13u7fh5ibtbc",
+      "sku": "3104000004310",
+      "name": "Desodorante Íntimo Doce Paixão",
+      "price": 17,
+      "stock": 1,
+      "originalSha256": "7985e29efae1714124b20bf89e75405bf62eee8a2bd728ba9a3886661359bafa",
+      "officialPhotoSha256": "35e6030d4e0e27c69ec04295c9a0a653eb4a6ce6c7f98df9a6b09b72d1fe96a2",
+      "privatePhotoVerified": true
+    },
+    {
+      "id": "cmr6dj8ww003g13u76vcoeioj",
+      "sku": "3104000004311",
+      "name": "Desodorante Íntimo Tutti Frutti",
+      "price": 17,
+      "stock": 1,
+      "originalSha256": "a6df18d77e44f543bad2864fa18b7ce310454a93feaba158b3b94e3421e8e2e8",
+      "officialPhotoSha256": "94ef8a0c24864be1aa1bc7a13a80fa908e5fc9db32302bd8aadaef28d28987ec",
+      "privatePhotoVerified": true
+    }
+  ],
+  "remainingAdultRecords": 196,
+  "remainingInPrior22": 20,
+  "version": "1.1.4",
+  "build": 57,
+  "newBuildNeededForTheseProducts": false,
+  "appleState": "IN_BETA_TESTING",
+  "backendDeployment": "dpl_4n4xSXjnVF9LHKK9mn8EDJqL4684",
+  "url": "https://kabijoux.com.br",
+  "tests": {
+    "passed": 1275,
+    "failed": 0,
+    "officialReadonlyHandlerTests": 2,
+    "visualLayouts": 8,
+    "typescriptPassed": true,
+    "candidateChecks": 23
+  },
+  "galleriesPreserved": 107,
+  "draftsPreserved": 7,
+  "userAllowlistCreated": false,
+  "parallelCatalogueCreated": false,
+  "physicalIPhoneTested": false,
+  "livePaymentCreated": false
+}
