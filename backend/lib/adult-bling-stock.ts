@@ -1,8 +1,8 @@
 import { CommercialReviewError, type StockProof } from "./adult-commercial";
 import { z } from "zod";
 import { blingOAuthConfigured, currentBlingEnvironment, getBlingAccessToken, type BlingOAuthEnvironment } from "./bling-oauth";
-const productSchema = z.array(z.object({ id: z.number().int().positive(), codigo: z.string(), preco: z.number().finite().positive(), formato: z.string(), situacao: z.string(), estoque: z.object({ saldoVirtualTotal: z.number().int().nonnegative().optional() }).optional() }));
-const balanceSchema = z.array(z.object({ produto: z.object({ id: z.number().int().positive(), codigo: z.string() }), saldoVirtualTotal: z.number().int().nonnegative() }));
+const productSchema = z.array(z.object({ id: z.number().int().positive(), codigo: z.string(), preco: z.number().finite().nonnegative(), formato: z.string(), situacao: z.string(), estoque: z.object({ saldoVirtualTotal: z.number().int().optional() }).optional() }));
+const balanceSchema = z.array(z.object({ produto: z.object({ id: z.number().int().positive(), codigo: z.string() }), saldoVirtualTotal: z.number().int() }));
 export async function readAdultBlingStock(products: { sku: string | null; blingId: string | null }[], request = fetch, env: BlingOAuthEnvironment & { BLING_ACCESS_TOKEN?: string } = { ...currentBlingEnvironment(), BLING_ACCESS_TOKEN: process.env.BLING_ACCESS_TOKEN }): Promise<StockProof[]> {
   if (!products.length || products.length > 22 || products.some(p => !p.sku || !/^310400\d{7}$/.test(p.sku))) throw new CommercialReviewError("Seleção de estoque inválida.", 422);
   const token = env.BLING_ACCESS_TOKEN || (blingOAuthConfigured(env) ? await getBlingAccessToken(env, request) : undefined);
@@ -25,7 +25,7 @@ export async function readAdultBlingStock(products: { sku: string | null; blingI
   const now = new Date().toISOString();
   return list.map(p => {
     const matches = balances.filter(b => String(b.produto?.id) === String(p.id) && b.produto?.codigo === p.codigo);
-    if (matches.length !== 1 || !Number.isSafeInteger(matches[0].saldoVirtualTotal) || matches[0].saldoVirtualTotal < 0 || !Number.isFinite(Number(p.preco)) || Number(p.preco) <= 0 || p.formato !== "S") throw new CommercialReviewError("O saldo ou formato do produto exige conferência.");
+    if (matches.length !== 1 || !Number.isSafeInteger(matches[0].saldoVirtualTotal) || !Number.isFinite(Number(p.preco)) || Number(p.preco) < 0 || p.formato !== "S") throw new CommercialReviewError("O saldo ou formato do produto exige conferência.");
     return { sku: p.codigo, blingId: String(p.id), price: Number(p.preco), stock: matches[0].saldoVirtualTotal, active: p.situacao === "A", format: p.formato, observedAt: now, source: "official-backend-Bling" };
   });
 }

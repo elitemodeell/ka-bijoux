@@ -895,11 +895,21 @@ async function getLiveProducts(params: LiveProductParams & { page: number }) {
     const where = buildProductWhere(params);
     const orderBy = buildProductOrder(params.sort);
     const requestedPage = Math.max(1, params.page);
+    const adultListing = params.catalogLine === "adult";
+    if (params.catalogLine === 'adult') {
+      const total = await withTimeout(prisma.product.count({ where }), LISTING_DB_TIMEOUT_MS);
+      const totalPages = Math.max(1, Math.ceil(total / LISTING_PAGE_SIZE));
+      const page = Math.min(requestedPage, totalPages);
+      const rows = await withTimeout(prisma.product.findMany({ where, select: productSelect, orderBy,
+        skip: (page - 1) * LISTING_PAGE_SIZE, take: LISTING_PAGE_SIZE }), LISTING_DB_TIMEOUT_MS);
+      const reviewed = await privateAdultMedia(rows);
+      const products = reviewed.map(mapDbProductToCard).filter((p): p is ProductCardProduct => Boolean(p?.image) && !p?.purchaseReviewRequired && Number(p?.stock)>0);
+      return { products, total, page, totalPages };
+    }
     const candidates = await withTimeout(
       prisma.product.findMany({ where, select: productSelect, orderBy, take: 20_000 }),
       LISTING_DB_TIMEOUT_MS
     );
-    const adultListing = params.catalogLine === "adult";
     const rawEligibleProducts = candidates
       .filter(product => adultListing || !isRestrictedProduct(product))
       .map((product) => mapDbProductToCard(product))

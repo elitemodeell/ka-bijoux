@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-16T01:57:31.082Z",
+  "completed": true,
+  "count": 8,
+  "added": 6,
+  "products": [
+    {
+      "id": "cmr6dj8qu003d13u7fh5ibtbc",
+      "sku": "3104000004310",
+      "name": "Desodorante Íntimo Doce Paixão",
+      "previousIos": true,
+      "price": 17,
+      "stock": 1
+    },
+    {
+      "id": "cmr6dj8ww003g13u76vcoeioj",
+      "sku": "3104000004311",
+      "name": "Desodorante Íntimo Tutti Frutti",
+      "previousIos": true,
+      "price": 17,
+      "stock": 1
+    },
+    {
+      "id": "cmr6i222b00avrhf82hm1w39v",
+      "sku": "3104000004664",
+      "name": "SABONETE ÍNTIMO MORANGO",
+      "previousIos": false,
+      "price": 12,
+      "stock": 5
+    },
+    {
+      "id": "ka-bling-16667117384",
+      "sku": "3104000004835",
+      "name": "Aromatizante Bucal Moranguete",
+      "previousIos": false,
+      "price": 17,
+      "stock": 3
+    },
+    {
+      "id": "ka-bling-16667117388",
+      "sku": "3104000004836",
+      "name": "Aromatizante Bucal Uva",
+      "previousIos": false,
+      "price": 17,
+      "stock": 4
+    },
+    {
+      "id": "ka-bling-16667117394",
+      "sku": "3104000004837",
+      "name": "Aromatizante Bucal Liete Condensado",
+      "previousIos": false,
+      "price": 17,
+      "stock": 3
+    },
+    {
+      "id": "ka-bling-16667117397",
+      "sku": "3104000004838",
+      "name": "Aromatizante Bucal Cereja",
+      "previousIos": false,
+      "price": 17,
+      "stock": 5
+    },
+    {
+      "id": "ka-bling-16685480402",
+      "sku": "3104000008087",
+      "name": "Aromatizante Bucal Morango C/ Champanhe",
+      "previousIos": false,
+      "price": 17,
+      "stock": 1
+    }
+  ],
+  "compatibleWith": "1.1.4 (59)",
+  "backendDeployment": "dpl_BQVF2rwbus7vFvUTL3MLbJGTpQ1e",
+  "priceStockAndImagesPreserved": true,
+  "androidChanged": false,
+  "newNativeBuildRequired": false,
+  "appleIndividualApprovalClaimed": false
+}

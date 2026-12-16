@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import sharp from "sharp";
 const m = vi.hoisted(() => ({ customer: vi.fn(), db: { ageVerification: { findUnique: vi.fn() }, product: { findFirst: vi.fn() }, adultMedia: { findUnique: vi.fn() } }, download: vi.fn() }));
 vi.mock("@/lib/prisma", () => ({ prisma: m.db }));
+vi.mock('@/lib/adult-gallery-approval',()=>({approvedAdultPhoto:async()=>true}));
 vi.mock("@/lib/auth", () => ({ getCustomerFromRequest: m.customer }));
 vi.mock("@/lib/supabase", () => ({ supabaseAdmin: { storage: { from: () => ({ download: m.download }) } } }));
 import { GET } from "../app/api/app-store/adult-media/[id]/route";

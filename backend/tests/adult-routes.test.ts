@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   customer: vi.fn(), download: vi.fn(),
 }));
 vi.mock("@/lib/prisma", () => ({ prisma: mocks.prisma }));
+vi.mock('@/lib/adult-gallery-approval',()=>({approvedAdultGalleryUrls:async()=>new Set(['/api/adult/media/private']),approvedAdultPhoto:async(_p:string,id:string)=>id==='private'}));
 vi.mock("@/lib/auth", () => ({ getCustomerFromRequest: mocks.customer, requireAdminPermission: vi.fn().mockRejectedValue(new Error("denied")), requireAdmin: vi.fn().mockRejectedValue(new Error("denied")) }));
 vi.mock("@/lib/supabase", () => ({ supabaseAdmin: { storage: { from: () => ({ download: mocks.download }) } } }));
 vi.mock("@/lib/catalog-photo", () => ({ belongsToCatalogGallery: vi.fn() }));
@@ -38,14 +39,14 @@ describe("direct APIs and restricted media", () => {
   });
   it("serves a retired-origin private image to a verified adult without public caching", async () => {
     mocks.prisma.ageVerification.findUnique.mockResolvedValue({status:"VERIFIED",verifiedAt:new Date(Date.now()-1000),validUntil:new Date(Date.now()+60_000)});
-    mocks.prisma.adultMedia.findUnique.mockResolvedValue({productId:"known",bucket:"adult-products-private",objectPath:"safe.webp",sourceRetiredAt:new Date()});
+    mocks.prisma.adultMedia.findUnique.mockResolvedValue({id:'private',productId:"known",bucket:"adult-products-private",objectPath:"safe.webp",sourceRetiredAt:new Date()});
     mocks.download.mockResolvedValue({data:new Blob([new Uint8Array([1,2])],{type:"image/webp"}),error:null});
     const response=await media(req(),params);expect(response.status).toBe(200);expect(response.headers.get("Cache-Control")).toContain("no-store");expect(response.headers.get("Content-Type")).toBe("image/webp");
   });
   it("never forwards legacy public URLs or unmigrated variant filenames", async () => {
     mocks.prisma.adultMedia.findMany.mockResolvedValue([{id:"private",sourceHash:hashSecret("https://storage.test/private.webp")}]);
     const data=await privateAdultMedia({name:"Produto",image:"https://storage.test/private.webp",variants:[{imageFile:"legacy.png"}],images:[{url:"https://storage.test/unmigrated.png"}]});
-    expect(data.image).toBe("/api/adult/media/private");expect(data.variants[0].imageFile).toBeNull();expect(data.images[0].url).toBeNull();
+    expect(data.image).toBe("/api/adult/media/private");expect(data.variants[0].imageFile).toBeNull();expect(data.images).toEqual([]);
   });
   it("denies private bytes when a verified customer requests a pending/withdrawn product", async () => {
     mocks.prisma.ageVerification.findUnique.mockResolvedValue({status:"VERIFIED",verifiedAt:new Date(Date.now()-1000),validUntil:new Date(Date.now()+60_000)});

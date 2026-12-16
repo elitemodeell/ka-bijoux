@@ -21,7 +21,9 @@ function isQuarantinedOwnPhoto(url, productId) {
 function approvedOwnPhotoUrls(images, productId) {
   return (images ?? [])
     .map((image) => (typeof image === "string" ? image : image?.url))
-    .filter((url) => Boolean(url) && isKaCatalogAsset(url) && !isQuarantinedOwnPhoto(url, productId));
+    .filter((url) => Boolean(url) && (isKaCatalogAsset(url) || Boolean(productId &&
+      url.startsWith('/api/adult/media/' + productId + '~gallery~') &&
+      /^[a-f0-9]{64}$/.test(url.split('~').at(-1)))) && !isQuarantinedOwnPhoto(url, productId));
 }
 
 function pick(fields, source) {

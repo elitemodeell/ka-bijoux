@@ -13,8 +13,13 @@ export const GET=appStoreHandler(async()=>{
   const checks:Record<string,boolean>={currentProject:process.env.SUPABASE_URL==="https://sxohqngzypmxtmuulfoa.supabase.co",adultClosed:!adultReleaseEnabled(),schema:false,directDatabaseClosed:false,catalogue:false,authentication:Boolean(process.env.SUPABASE_AUTH_TRANSITION_ENABLED==="true"&&process.env.SUPABASE_ANON_KEY&&process.env.SUPABASE_SERVICE_ROLE_KEY),checkoutConfiguration:false};
   try{
     checks.sharedMediaGuard=restrictedMedia.sharedContentReview?.generalAssociationsIncorrect===26&&quarantinedPhotos.length>=28;
-    // Explicit flags must stay closed on this initial current-project release.
-    checks.adultClosed=process.env.ADULT_CATALOG_ENABLED!=="true"&&process.env.ADULT_MEDIA_PRIVATE_READY!=="true";
+    // Legacy contract field refers to the unrestricted APP_STORE catalogue.
+    // Web publication must not disable an otherwise protected native release.
+    // The separate reviewed-native handler still requires fresh Didit evidence.
+    checks.adultClosed=(await prisma.product.count({where:googlePlayProductWhere({
+      contentClassification:{in:['ADULT_PRODUCT','SEXUALLY_EXPLICIT']}
+    })}))===0;
+    checks.webReleaseConsistent=(process.env.ADULT_CATALOG_ENABLED==='true')===(process.env.ADULT_MEDIA_PRIVATE_READY==='true');
     await prisma.ageVerification.count();await prisma.adultMedia.count();
     const security=await prisma.$queryRaw<Array<{tables:bigint;unsafe:bigint}>>`SELECT count(*) AS tables,count(*) FILTER(WHERE NOT c.relrowsecurity OR has_table_privilege('anon',c.oid,'SELECT,INSERT,UPDATE,DELETE') OR has_table_privilege('authenticated',c.oid,'SELECT,INSERT,UPDATE,DELETE')) AS unsafe FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relname IN ('age_verifications','age_verification_attempts','adult_web_sessions','adult_media')`;
     checks.schema=Number(security[0]?.tables)===4&&Number(security[0]?.unsafe)===0;

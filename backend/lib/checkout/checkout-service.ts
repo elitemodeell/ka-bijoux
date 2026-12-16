@@ -180,7 +180,7 @@ const orderInclude = Prisma.validator<Prisma.OrderInclude>()({
 export type CheckoutOrder = Prisma.OrderGetPayload<{ include: typeof orderInclude }>;
 type CheckoutDb = Pick<
   Prisma.TransactionClient,
-  "address" | "cart" | "coupon" | "customer" | "product" | "storeSettings"
+  "address" | "cart" | "coupon" | "customer" | "product" | "storeSettings" | '$queryRaw'
 >;
 
 function normalizedOptionId(input: CheckoutInput): string | null {

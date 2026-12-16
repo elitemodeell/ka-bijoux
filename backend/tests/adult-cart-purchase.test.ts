@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 const mocks=vi.hoisted(()=>({db:{cart:{upsert:vi.fn(),findUnique:vi.fn()},product:{findFirst:vi.fn()},ageVerification:{findUnique:vi.fn()},$transaction:vi.fn()},tx:{product:{findFirst:vi.fn()},cartItem:{findMany:vi.fn(),aggregate:vi.fn(),create:vi.fn()},$queryRaw:vi.fn()}}));
 vi.mock("@/lib/prisma",()=>({prisma:mocks.db}));
+vi.mock('@/lib/adult-gallery-approval',()=>({approvedAdultGalleryUrls:async()=>new Set([`/api/adult/media/product~gallery~${'a'.repeat(64)}`])}));
 vi.mock("@/lib/auth",()=>({requireCustomer:async()=>({id:"customer"}),getCustomerFromRequest:async()=>({id:"customer"})}));
 import { POST,GET } from "../app/api/cart/route";
 

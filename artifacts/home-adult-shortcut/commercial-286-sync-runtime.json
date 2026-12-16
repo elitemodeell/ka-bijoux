@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-16T01:59:30.879Z",
+  "officialProject": "sxohqngzypmxtmuulfoa",
+  "authorizedStockAndPriceWrites": true,
+  "erpWrites": false,
+  "existingOAuthUsed": true,
+  "cronSecretReadOrChanged": false,
+  "result": {
+    "scoped": 173,
+    "updated": 173,
+    "failed": 0,
+    "approvalsChanged": false,
+    "photosChanged": false,
+    "erpWrites": false
+  },
+  "ms": 14216,
+  "mainStorePreserved": true,
+  "allImagesAndVariationsPreserved": true,
+  "allDistributionPoliciesPreserved": true,
+  "diditEvidencePreserved": true
+}

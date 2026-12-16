@@ -52,7 +52,7 @@ function serializeCart(cart: Prisma.CartGetPayload<{ include: typeof cartInclude
     selectedPhotoUrl: catalogCartPhoto(item.selectedPhotoUrl, item.product, item.variation),
     product: {
       ...item.product,
-      images: item.product.images.filter(({ url }) => isOfficialCatalogPhoto(url, item.productId, item.product.sku)).slice(0, 1),
+      images: item.product.images.filter(({ url }) => isOfficialCatalogPhoto(url, item.productId, item.product.sku)).slice(0, isRestrictedProduct(item.product)?undefined:1),
     },
     variation: item.variation ? {
       ...item.variation,

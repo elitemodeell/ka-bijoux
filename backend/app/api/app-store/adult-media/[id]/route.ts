@@ -4,6 +4,7 @@ import { appStoreHandler, hasReviewedAppStoreAccess } from "@/lib/distribution-c
 import { adultDenied, privateResponse } from "@/lib/adult-access";
 import { supabaseAdmin } from "@/lib/supabase";
 import { findApprovedNativeMedia, privateThumbnail } from '@/lib/native-private-thumbnail';
+import { approvedAdultPhoto } from '@/lib/adult-gallery-approval';
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -15,7 +16,7 @@ export const GET = appStoreHandler(async (req: NextRequest, props: { params: Pro
   const { id } = await props.params;
   const encoded = /^[A-Za-z0-9_-]+~[A-Za-z0-9_-]+~[a-f0-9]{64}$/.test(id);
   const media = encoded ? await findApprovedNativeMedia(id) : await prisma.adultMedia.findUnique({ where: { id } });
-  if (!media || !media.sourceRetiredAt || media.bucket !== "adult-products-private" || !encoded && !await approvedAdultProduct(media.productId)) return adultDenied(404);
+  if (!media || !media.sourceRetiredAt || media.bucket !== "adult-products-private" || !encoded && (!await approvedAdultProduct(media.productId) || !await approvedAdultPhoto(media.productId,media.id))) return adultDenied(404);
   try {
     const requested = Number(req.nextUrl.searchParams.get("w") ?? 512);
     const width = requested <= 256 ? 256 : requested <= 512 ? 512 : 768;

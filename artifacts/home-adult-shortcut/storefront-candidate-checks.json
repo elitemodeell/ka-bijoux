@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-16T01:00:48.105Z",
-  "deployment": "dpl_5RcEeCMPUGYcbGuLRx4Nm3JA3GBq",
+  "at": "2026-12-16T01:55:53.809Z",
+  "deployment": "dpl_BQVF2rwbus7vFvUTL3MLbJGTpQ1e",
   "project": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
-  "manifestSha256": "4d4dca1fbd8e4f6f98c3337bd314dc77c030c0cde6648c724135674cfd19b258",
+  "manifestSha256": "94aa9cf98d83f97234b9007b7b9fc3d43531e7d798b00bf962a6ba4586203212",
   "productionTarget": true,
   "protectionKeptEnabled": true,
   "regions": [
@@ -47,7 +47,7 @@
       "passed": true
     },
     {
-      "name": "adult catalogue remains closed",
+      "name": "adult catalogue denies requests without current documentary proof",
       "passed": true
     },
     {

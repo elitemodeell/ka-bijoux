@@ -8,6 +8,9 @@ export async function findApprovedNativeMedia(id: string): Promise<AdultMedia | 
     JOIN public.categories c ON c.id=p."categoryId"
     LEFT JOIN public.categories s ON s.id=p."subcategoryId"
     WHERE m.id=${id} AND m.bucket='adult-products-private' AND m."sourceRetiredAt" IS NOT NULL
+    AND EXISTS (SELECT 1 FROM ka_catalog_private.photo_publication_approvals a WHERE a.product_id=p.id
+      AND a.bling_id=p."blingId" AND a.sku IS NOT DISTINCT FROM p.sku AND a.revoked_at IS NULL
+      AND '/api/adult/media/'||m.id=ANY(a.approved_image_urls))
     AND p.active AND p."publicationStatus"='PUBLISHED' AND (p."purchaseMode" IS NULL OR p."purchaseMode"<>'REVIEW')
     AND p.price>0 AND p.stock>0 AND p."contentClassification"='ADULT_PRODUCT'
     AND p."appStoreStatus"='PLAY_ALLOWED' AND p."policyReviewStatus"='APPROVED' AND 'APP_STORE'=ANY(p."distributionChannels")

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { prisma } from "./prisma";
+import { approvedAdultGalleryUrls } from './adult-gallery-approval';
 
 export const ADULT_STOCK_AUDIT = "ADULT_BLING_RECONCILED";
 // Findings from the registered images inspected on 2026-12-14. These are
@@ -49,9 +50,8 @@ export async function stockProofs(ids: string[], tx: Pick<Prisma.TransactionClie
   const rows = await tx.adminAuditLog.findMany({ where: { action: ADULT_STOCK_AUDIT, resource: "PRODUCT", resourceId: { in: ids } }, orderBy: { createdAt: "desc" }, distinct: ["resourceId"], select: { resourceId: true, metadata: true } });
   return new Map(rows.filter(row => row.resourceId).map(row => [row.resourceId!, (row.metadata as unknown as { proof?: StockProof })?.proof]));
 }
-export function technicalBlockers(p: ReviewProduct, proof: StockProof | undefined, privateMediaReady: boolean) {
+export function technicalBlockers(p: ReviewProduct, proof: StockProof | undefined, privateMediaReady: boolean, localFulfilment = false) {
   const reasons: string[] = [];
-  if (!p.active || p.publicationStatus !== "PUBLISHED") reasons.push("Publicação retida: conferir aprovação de origem/fidelidade da foto original no cadastro");
   if (!proof || !validateStockProof(proof) || !proof.active || p.sku !== proof.sku || p.blingId !== proof.blingId) reasons.push("Conferência recente do Bling pendente");
   if (proof && Number(p.price) !== proof.price) reasons.push("Preço diverge do Bling");
   if (p.stock <= 0 || proof && proof.stock <= 0) reasons.push("Sem estoque confirmado");
@@ -59,17 +59,19 @@ export function technicalBlockers(p: ReviewProduct, proof: StockProof | undefine
   if (!privateMediaReady) reasons.push("Imagem privada incompleta ou origem ainda pública");
   if (!p.category.active || p.category.slug !== "sex-shop" || p.subcategory && (!p.subcategory.active || p.subcategory.parentId !== p.categoryId)) reasons.push("Vínculo de categoria exige correção");
   if (!["ADULT_PRODUCT", "SEXUALLY_EXPLICIT"].includes(p.contentClassification)) reasons.push("Classificação adulta exige revisão");
-  if (!p.description.trim() || p.purchaseMode === "REVIEW") reasons.push("Cadastro comercial exige revisão");
-  if ([p.weight, p.height, p.width, p.length].some(value => !(Number(value) > 0))) reasons.push("Dados de frete incompletos");
+  if (!p.description.trim()) reasons.push("Cadastro comercial exige revisão");
+  if (!localFulfilment && [p.weight, p.height, p.width, p.length].some(value => !(Number(value) > 0))) reasons.push("Dados de frete incompletos");
   return reasons;
 }
-export async function privateReviewMedia(products: ReviewProduct[], tx: Pick<Prisma.TransactionClient, "adultMedia"> = prisma) {
+export async function privateReviewMedia(products: ReviewProduct[], tx: Pick<Prisma.TransactionClient, "adultMedia" | '$queryRaw'> = prisma) {
   const rows = await tx.adultMedia.findMany({ where: { productId: { in: products.map(p => p.id) }, bucket: "adult-products-private", sourceRetiredAt: { not: null } } });
   const byHash = new Map(rows.map(m => [m.sourceHash, m]));
+  const approved = await approvedAdultGalleryUrls(products.map(p=>p.id), tx);
   return new Map(products.map(p => {
     const urls = [...p.images.map(i => i.url), ...p.variations.map(v => v.imageUrl).filter((url): url is string => !!url)];
     const media = urls.map(url => { const mapped = byHash.get(sha(url)); return mapped?.productId === p.id ? mapped : rows.find(m => url === `/api/adult/media/${m.id}` && m.productId === p.id); });
-    return [p.id, { ready: urls.length > 0 && media.every(Boolean), images: media.filter((m): m is NonNullable<typeof m> => !!m).map(m => `/api/adult/media/${m.id}`) }];
+    const images = media.filter((m): m is NonNullable<typeof m> => !!m).map(m => `/api/adult/media/${m.id}`).filter(url=>approved.has(url));
+    return [p.id, { ready: images.length > 0 && p.variations.every(v=>!!v.imageUrl && images.includes(v.imageUrl)), images }];
   }));
 }
 
@@ -109,6 +111,8 @@ export async function decideAdultReview(input: Decision, actor: { id: string; em
     const products = input.entity === "PRODUCT" ? records as ReviewProduct[] : [];
     const proofs = products.length ? await stockProofs(ids, tx) : new Map<string, StockProof>();
     const media = products.length ? await privateReviewMedia(products, tx) : new Map();
+    const fulfilment = input.action==='APPROVE' ? await tx.storeSettings.findFirst({select:{storePickupEnabled:true,mototaxiEnabled:true}}) : null;
+    const localFulfilment = Boolean(fulfilment?.storePickupEnabled || fulfilment?.mototaxiEnabled);
     // Validate the entire selection before any write; an invalid row rolls back
     // the batch, including its audit trail. No client field controls stock/flags.
     for (const record of records) {
@@ -117,18 +121,22 @@ export async function decideAdultReview(input: Decision, actor: { id: string; em
       if (record.policyReviewStatus === "BLOCKED" && input.action !== "BLOCK" && !(input.acknowledgeBlocked && ["SUPER_ADMIN", "ADMIN"].includes(actor.role) && input.notes.trim().length >= 80)) throw new CommercialReviewError("Este bloqueio exige decisão específica de um administrador e justificativa detalhada.", 403);
       if (input.action !== "APPROVE") continue;
       if (input.entity === "PRODUCT") {
-        const reasons = technicalBlockers(record as ReviewProduct, proofs.get(record.id), media.get(record.id)?.ready === true);
+        const reasons = technicalBlockers(record as ReviewProduct, proofs.get(record.id), media.get(record.id)?.ready === true, localFulfilment);
         if (reasons.length) throw new CommercialReviewError(`${(record as ReviewProduct).sku}: ${reasons.join("; ")}`);
       } else {
         const candidates = await tx.product.findMany({ where: { AND: [adultReviewWhere, { policyReviewStatus: "APPROVED", OR: [{ categoryId: record.id }, { subcategoryId: record.id }] }] }, include: adultReviewInclude });
         const candidateProofs = await stockProofs(candidates.map(p => p.id), tx), candidateMedia = await privateReviewMedia(candidates, tx);
-        if (!candidates.some(p => technicalBlockers(p, candidateProofs.get(p.id), candidateMedia.get(p.id)?.ready === true).length === 0)) throw new CommercialReviewError("A categoria precisa ter um produto individualmente aprovado e tecnicamente apto.");
+        if (!candidates.some(p => technicalBlockers(p, candidateProofs.get(p.id), candidateMedia.get(p.id)?.ready === true, localFulfilment).length === 0)) throw new CommercialReviewError("A categoria precisa ter um produto individualmente aprovado e tecnicamente apto.");
       }
     }
     const now = new Date(), status = input.action === "APPROVE" ? "APPROVED" : input.action === "BLOCK" ? "BLOCKED" : "REVIEW_REQUIRED";
     for (const record of records) {
-      const data = { policyReviewStatus: status as "APPROVED" | "BLOCKED" | "REVIEW_REQUIRED", policyReviewedAt: now, policyReviewedBy: actor.id, policyReviewNotes: input.notes };
-      if (input.entity === "PRODUCT") await tx.product.update({ where: { id: record.id }, data });
+      const data = { policyReviewStatus: status as "APPROVED" | "BLOCKED" | "REVIEW_REQUIRED", policyReviewedAt: now, policyReviewedBy: actor.id, policyReviewNotes: input.notes,
+        ...(input.action==='APPROVE'?{distributionChannels:[...new Set([...(record.distributionChannels??[]),'WEB_FULL' as const])]}:{}) };
+      if (input.entity === "PRODUCT") {
+        const updated = await tx.product.update({ where: { id: record.id }, data: {...data,...(input.action==='APPROVE'?{active:true,publicationStatus:'PUBLISHED' as const,purchaseMode:(record as ReviewProduct).variations.length?'OPTIONS':'SINGLE'}:{})} });
+        if(input.action==='APPROVE' && (!updated.active || updated.publicationStatus!=='PUBLISHED')) throw new CommercialReviewError('A fotografia original ainda precisa de aprovação comprovada.');
+      }
       else await tx.category.update({ where: { id: record.id }, data });
       await tx.adminAuditLog.create({ data: { actorId: actor.id, actorEmail: actor.email, action: `ADULT_WEB_${input.action}`, resource: input.entity, resourceId: record.id, metadata: { notes: input.notes, reviewedImages: input.reviewedImages, reviewedDescription: input.reviewedDescription, previousStatus: record.policyReviewStatus, status, distribution: "WEB_FULL", appChannelsUnchanged: true, flagsChanged: false } } });
     }

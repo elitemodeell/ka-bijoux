@@ -9,6 +9,7 @@ import { isOfficialCatalogPhoto, visibleCatalogPhotos } from "@/lib/catalog-phot
 import { catalogGalleryForPurchase, catalogPurchaseBlocked } from "@/lib/catalog-purchase-mode";
 import { linkedCatalogOptions } from "@/lib/linked-catalog-options";
 import { catalogVariantsForSelection, saleReadyProduct, variationsShareSkuInventory } from "@/lib/catalog-storefront-eligibility";
+import { adultDatabaseSales } from '@/lib/adult-database-sale';
 
 const detailInclude = Prisma.validator<Prisma.ProductInclude>()({
   category: true,
@@ -79,6 +80,12 @@ export async function GET(_req: NextRequest, props: { params: Promise<{ id: stri
     const currentLinkedOption = linkedOptions.find((option) => option.id === product.id);
     const missingConfirmedPhoto = Boolean(currentLinkedOption && !currentLinkedOption.imageUrl);
     const serializedProduct = serialize(product);
+    if(isRestrictedProduct(product)) {
+      const current = await adultDatabaseSales([serializedProduct]);
+      if(!current.length) return apiError('Produto não encontrado.',404);
+      const eligibleRelated = await adultDatabaseSales(related.filter(isRestrictedProduct).map(serialize));
+      return apiSuccess(toGooglePlayPublicData({product:{...current[0],linkedOptions:[]},related:eligibleRelated.slice(0,6)}));
+    }
     const selectionVariations = catalogVariantsForSelection(serializedProduct);
     const sale = saleReadyProduct({ ...serializedProduct, variations: selectionVariations });
     if (!sale || missingConfirmedPhoto) return apiError("Produto nÃ£o encontrado.", 404);

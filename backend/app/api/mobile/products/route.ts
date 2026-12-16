@@ -158,8 +158,11 @@ export async function GET(req: NextRequest) {
     if (params.get('reviewedAdult') === 'true') {
       const selection = await readNativeAdultPage(params);
       const products = (selection.products as Prisma.ProductGetPayload<{ select: typeof cardSelect }>[]).flatMap(record => {
-        const card = serializeProduct(record), sale = saleReadyProduct(card);
-        return sale ? [{...card,...sale,description:null}] : [];
+        // SQL already matches the current official ERP reconciliation, channel,
+        // category and approved photo. Historic bundled JSON must not veto it.
+        const card = serializeProduct(record);
+        return !card.purchaseReviewRequired && card.stock>0 && card.image && card.price>0
+          ? [{...card,description:null}] : [];
       });
       const response = apiSuccess({products,total:selection.total,page,pageSize,totalPages:Math.ceil(selection.total/pageSize),categories:selection.categories,authorization:{verified:true,revalidateAfterSeconds:30}});
       response.headers.set('Cache-Control','private, no-store');

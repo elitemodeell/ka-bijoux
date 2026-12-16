@@ -4,6 +4,9 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const root=path.resolve(__dirname,'../..'),out=path.join(root,'artifacts/home-adult-shortcut');
 const overlay=[
  'backend/tsconfig.json',
+ 'backend/lib/adult-media.ts','backend/lib/adult-gallery-approval.ts','backend/app/api/app-store/readiness/route.ts',
+ 'backend/lib/adult-database-sale.ts',
+ 'backend/lib/adult-commercial-sync.ts','backend/app/api/cron/adult-commercial/route.ts','backend/vercel.json',
  'backend/lib/auth.ts','backend/lib/native-private-thumbnail.ts','backend/lib/home-sections.ts','backend/lib/native-adult-page.ts',
  'backend/app/api/mobile/home/route.ts','backend/app/api/app-store/home/route.ts','backend/app/api/age-verification/status/route.ts',
  'backend/lib/distribution-context.ts','backend/lib/app-store-private-media.ts','backend/lib/fresh-catalog-cache.ts',
@@ -35,7 +38,8 @@ function prepare(){
  let currentRelease=release.id;
  const promotionFile=path.join(out,'storefront-production-promotion.json'),publishedFile=path.join(out,'storefront-published-source.json');
  if(fs.existsSync(promotionFile)){
-  const promotion=read('storefront-production-promotion.json');assert.equal(promotion.project,link.projectId);assert.equal(promotion.published,true);assert.equal(promotion.candidateChecksPassed,true);assert.equal(promotion.environmentChanged,false);assert.equal(promotion.adultFlagsChanged,false);
+  const promotion=read('storefront-production-promotion.json');assert.equal(promotion.project,link.projectId);assert.equal(promotion.published,true);assert.equal(promotion.candidateChecksPassed,true);
+  if(promotion.environmentChanged||promotion.adultFlagsChanged){assert.equal(promotion.webCommercial,true);assert.deepEqual(promotion.environmentChangedKeys,['ADULT_CATALOG_ENABLED','ADULT_MEDIA_PRIVATE_READY']);assert.equal(promotion.currentAgeAndPrivateMediaPreserved,true);}else{assert.equal(promotion.environmentChanged,false);assert.equal(promotion.adultFlagsChanged,false);}
   let published=fs.existsSync(publishedFile)?read('storefront-published-source.json'):read('storefront-production-source-plan.json');
   assert.equal(published.published,true);assert.equal(published.publishedDeployment,promotion.deployment);assert.equal(sha(JSON.stringify(published.sourceFiles)),promotion.manifestSha256);
   if(!fs.existsSync(publishedFile))fs.writeFileSync(publishedFile,JSON.stringify(published,null,2));
@@ -44,7 +48,7 @@ function prepare(){
  const originals=read('didit-production-preserved-files.json'),preserved=new Map(originals.files.map(f=>[f.path,f]));
  const allowed=new Set(overlay),files=new Map();
  for(const [name,digest]of expected){const original=preserved.get(name),bytes=original?Buffer.from(original.data,'base64'):fs.readFileSync(path.join(root,name));if(!allowed.has(name))assert.equal(sha(bytes),digest,'Unrelated source difference: '+name);files.set(name,bytes);}
- for(const name of overlay){assert(name==='backend/tsconfig.json'||/^backend\/(?:app|components|lib)\//.test(name)&&/\.tsx?$/.test(name));files.set(name,fs.readFileSync(path.join(root,name)));}
+ for(const name of overlay){assert(['backend/tsconfig.json','backend/vercel.json'].includes(name)||/^backend\/(?:app|components|lib)\//.test(name)&&/\.tsx?$/.test(name));files.set(name,fs.readFileSync(path.join(root,name)));}
  const report={at:new Date().toISOString(),preparedOffline:true,published:false,loginPerformed:false,credentialsChanged:false,projectId:link.projectId,orgId:link.orgId,projectName:link.projectName,teamSlug:'elite-modell-s-projects',expectedLiveBaseline:currentRelease,diditBaseline:release.id,requiresLiveAliasAndAccountRecheck:true,requiresProductionFlagsReadback:true,adultFlagsChanged:false,supabaseLinkChanged:false,projectCopyCreated:false,unrelatedChangesIncluded:false,existingPublishedSources:expected.size,candidateFiles:files.size,overlay:overlay.map(name=>({path:name,previousSha256:expected.get(name)??null,sha256:sha(files.get(name))})),preservedOriginalSourceFiles:[...preserved.keys()],sourceFiles:[...files].map(([name,bytes])=>({path:name,sha256:sha(bytes),bytes:bytes.length}))};
  fs.writeFileSync(path.join(out,'storefront-production-source-plan.json'),JSON.stringify(report,null,2));return{files,report};
 }

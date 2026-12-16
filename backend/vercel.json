@@ -6,6 +6,9 @@
   "regions": [
     "gru1"
   ],
+  "crons": [
+    { "path": "/api/cron/adult-commercial", "schedule": "17 8 * * *" }
+  ],
   "git": {
     "deploymentEnabled": {
       "codex/catalog-variations-homologation": false,

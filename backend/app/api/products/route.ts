@@ -130,6 +130,19 @@ export async function GET(req: NextRequest) {
             ? { soldCount: "desc" }
             : { createdAt: "desc" };
 
+    // Age authorization above always precedes this private, bounded query.
+    if (catalogLine === 'adult') {
+      const total = await prisma.product.count({ where });
+      const rows = await prisma.product.findMany({ where,
+        select: { ...productListSelect, images: { ...productListSelect.images, take: undefined } },
+        orderBy: [orderBy, { id: 'asc' }], skip: (page - 1) * pageSize, take: pageSize });
+      const reviewed = await privateAdultMedia(rows);
+      const products = reviewed.map(mapDbProductToCard).filter((p): p is ProductCardProduct => Boolean(p?.image) && !p?.purchaseReviewRequired && Number(p?.stock)>0);
+      const metrics = await catalogCardMetrics(products.map(p => p.id));
+      return privateResponse(apiSuccess({ products: products.map(p => ({ ...p, description: null, cardMetrics: metrics.get(p.id) })),
+        total, page, pageSize, totalPages: Math.ceil(total / pageSize), hasMoreCandidates: false }));
+    }
+
     const candidates = await withTimeout((async () => {
       const all = [];
       let skip = 0;

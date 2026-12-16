@@ -328,6 +328,9 @@ export default async function ProdutoPage(props: PageProps) {
   if (isRestrictedProduct(dbProduct)) {
     await requireAdultPage();
     if (!await approvedAdultProduct(dbProduct.id)) notFound();
+    // Filter before selecting the lead photo, keeping historical media stored.
+    const reviewed = await privateAdultMedia({images:dbProduct.images});
+    dbProduct.images = reviewed.images;
   }
   if (params.slug !== canonicalSlug) redirect(`/produto/${canonicalSlug}`);
 

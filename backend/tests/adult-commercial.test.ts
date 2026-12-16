@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createHash } from "node:crypto";
 const db=vi.hoisted(()=>({product:{findMany:vi.fn(),findUniqueOrThrow:vi.fn(),count:vi.fn(),updateMany:vi.fn(),update:vi.fn()},category:{findMany:vi.fn(),update:vi.fn()},adultMedia:{findMany:vi.fn()},orderItem:{count:vi.fn()},adminAuditLog:{findMany:vi.fn(),create:vi.fn()},$transaction:vi.fn()}));
 vi.mock("@/lib/prisma",()=>({prisma:db}));
+vi.mock('@/lib/adult-gallery-approval',()=>({approvedAdultGalleryUrls:async()=>new Set(['/api/adult/media/private'])}));
 import { categoryReviewFingerprint, decideAdultReview, productReviewFingerprint, reconcileAdultStock, stockReconciliation, technicalBlockers, validateStockProof } from "../lib/adult-commercial";
 import { readAdultBlingStock } from "../lib/adult-bling-stock";
 const url="https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/old.webp";
@@ -10,7 +11,8 @@ const proof=(patch:any={})=>({sku:"3104000004708",blingId:"16665979397",price:12
 const actor={id:"admin",email:"reviewer@example.test",role:"ADMIN"};
 const decision=(p:any,patch:any={})=>({entity:"PRODUCT" as const,action:"APPROVE" as const,items:[{id:p.id,fingerprint:productReviewFingerprint(p)}],notes:"Conferi as fotos e o cadastro comercial deste produto.",reviewedImages:true,reviewedDescription:true,...patch});
 beforeEach(()=>{
- db.$transaction.mockImplementation(async(fn:any)=>fn(db));db.product.findMany.mockResolvedValue([product()]);db.product.count.mockResolvedValue(0);db.product.updateMany.mockResolvedValue({count:1});db.product.update.mockResolvedValue({});db.orderItem.count.mockResolvedValue(0);
+ db.$transaction.mockImplementation(async(fn:any)=>fn(db));db.product.findMany.mockResolvedValue([product()]);db.product.count.mockResolvedValue(0);db.product.updateMany.mockResolvedValue({count:1});db.product.update.mockResolvedValue({active:true,publicationStatus:'PUBLISHED'});db.orderItem.count.mockResolvedValue(0);
+ (db as any).storeSettings={findFirst:vi.fn().mockResolvedValue({storePickupEnabled:true,mototaxiEnabled:true})};
  db.adultMedia.findMany.mockResolvedValue([{id:"private",productId:"one",bucket:"adult-products-private",sourceRetiredAt:new Date(),sourceHash:createHash("sha256").update(url).digest("hex")}]);
  db.product.findUniqueOrThrow.mockResolvedValue(product());
  db.adminAuditLog.findMany.mockResolvedValue([{resourceId:"one",metadata:{proof:proof()}}]);db.adminAuditLog.create.mockResolvedValue({});
@@ -47,9 +49,10 @@ describe("explicit commercial approval",()=>{
   expect(db.product.update.mock.calls[0][0]).toMatchObject({where:{id:"one"},data:{policyReviewStatus:"APPROVED",policyReviewedBy:"admin"}});
   expect(db.category.update).not.toHaveBeenCalled();expect(db.adminAuditLog.create.mock.calls[0][0].data).toMatchObject({actorId:"admin",action:"ADULT_WEB_APPROVE",metadata:{flagsChanged:false,appChannelsUnchanged:true}});
  });
- it.each([{stock:0},{price:99},{description:""},{purchaseMode:"REVIEW"},{subcategory:{active:true,parentId:"wrong"}}])("denies a technically invalid product %j",async patch=>{
+ it.each([{stock:0},{price:99},{description:""},{subcategory:{active:true,parentId:"wrong"}}])("denies a technically invalid product %j",async patch=>{
   const p={...product(),...patch};db.product.findMany.mockResolvedValue([p]);await expect(decideAdultReview(decision(p),actor)).rejects.toThrow();expect(db.product.update).not.toHaveBeenCalled();
  });
+ it('publishes a reviewed private draft without requiring publication beforehand',async()=>{const p={...product(),active:false,publicationStatus:'HIDDEN',purchaseMode:'REVIEW',weight:0,height:0,width:0,length:0};db.product.findMany.mockResolvedValue([p]);await decideAdultReview(decision(p),actor);expect(db.product.update.mock.calls[0][0].data).toMatchObject({active:true,publicationStatus:'PUBLISHED',purchaseMode:'SINGLE',distributionChannels:['WEB_FULL']});});
  it("does not let a stale frontend fingerprint authorize a changed photo or stock",async()=>{
   const p=product(),input=decision(p);db.product.findMany.mockResolvedValue([{...p,stock:2}]);await expect(decideAdultReview(input,actor)).rejects.toThrow("cadastro mudou");expect(db.product.update).not.toHaveBeenCalled();
  });

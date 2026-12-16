@@ -7,7 +7,9 @@ const digest=(bytes,algorithm='sha256')=>crypto.createHash(algorithm).update(byt
 async function assertOfficialBaseline(expected){
  const identity=await auditBrowserAccount();assert(identity.authorized,'Browser login does not have access to the official KA team/project');
  const remote=await readCurrentVercel();assert.equal(remote.project.id,PROJECT);assert.equal(remote.project.accountId,TEAM);assert.equal(remote.project.name,'ka-bijoux-backend');assert.equal(remote.project.rootDirectory,'backend');assert.equal(remote.alias.deploymentId,expected,'Production changed; re-audit required');
- for(const key of ['ADULT_CATALOG_ENABLED','ADULT_MEDIA_PRIVATE_READY'])assert(!remote.productionKeys.includes(key)||['','false'].includes(remote.environment[key]),'Closed production flag cannot be confirmed: '+key);
+ const commercialReceipt=path.join(out,'storefront-production-promotion.json'),publishedCommercial=fs.existsSync(commercialReceipt)?JSON.parse(fs.readFileSync(commercialReceipt)):null;
+ const webOpen=publishedCommercial?.deployment===expected&&publishedCommercial?.webCommercial===true&&publishedCommercial?.currentAgeAndPrivateMediaPreserved===true;
+ for(const key of ['ADULT_CATALOG_ENABLED','ADULT_MEDIA_PRIVATE_READY'])assert(webOpen?remote.environment[key]==='true':!remote.productionKeys.includes(key)||['','false'].includes(remote.environment[key]),'Expected web publication flag cannot be confirmed: '+key);
  assert(!remote.duplicate.length,'Duplicate production environment entries');
  const storage=remote.environment.SUPABASE_URL||remote.environment.NEXT_PUBLIC_SUPABASE_URL;assert.equal(storage,'https://sxohqngzypmxtmuulfoa.supabase.co');
  const readinessResponse=await fetch('https://kabijoux.com.br/api/app-store/readiness',{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)});assert(readinessResponse.ok,'Official runtime readiness unavailable');const readiness=await readinessResponse.json();
@@ -23,7 +25,7 @@ async function assertOfficialBaseline(expected){
  return remote;
 }
 async function main(){
- const prepared=prepare(),{files,report}=prepared;
+ const prepared=prepare(),{files,report}=prepared,webCommercial=process.argv.includes('--web-commercial');
  if(!process.argv.includes('--deploy')){console.log(JSON.stringify({offline:true,files:files.size,overlay:report.overlay.length,published:false}));return;}
  const remote=await assertOfficialBaseline(report.expectedLiveBaseline);
  const regions=JSON.parse(files.get('backend/vercel.json').toString('utf8')).regions;assert.deepEqual(regions,['gru1'],'Existing KA Sao Paulo region must be preserved');assert.deepEqual(remote.project.resourceConfig?.functionDefaultRegions,regions,'Official Fluid compute region differs from existing repository configuration');
@@ -38,8 +40,10 @@ async function main(){
  for(const row of report.overlay)assert.equal(digest(fs.readFileSync(path.join(root,row.path))),row.sha256,'Reviewed source changed');
  await assertOfficialBaseline(report.expectedLiveBaseline);
  const manifestSha256=digest(JSON.stringify(report.sourceFiles));
- const deployment=await request('/v13/deployments',{body:{name:remote.project.name,project:PROJECT,target:'production',autoAssignCustomDomains:false,source:'cli',files:references,projectSettings:{rootDirectory:'backend',sourceFilesOutsideRootDirectory:true,framework:'nextjs',buildCommand:remote.project.buildCommand,installCommand:remote.project.installCommand,outputDirectory:remote.project.outputDirectory,nodeVersion:remote.project.nodeVersion},meta:{kaRelease:'protected-storefront-cascade',kaBaseline:report.expectedLiveBaseline,kaSourcePlanSha256:manifestSha256}},headers:{'Content-Type':'application/json'}});
+ if(webCommercial){const verified=JSON.parse(fs.readFileSync(path.join(out,'commercial-286-assets-verified.json')));assert(verified.privateBucket&&verified.ready===173&&verified.blocked.length===0,'Commercial photographic evidence incomplete');}
+ const deployment=await request('/v13/deployments',{body:{name:remote.project.name,project:PROJECT,target:'production',autoAssignCustomDomains:false,source:'cli',files:references,...(webCommercial?{env:{ADULT_CATALOG_ENABLED:'true',ADULT_MEDIA_PRIVATE_READY:'true'}}:{}),projectSettings:{rootDirectory:'backend',sourceFilesOutsideRootDirectory:true,framework:'nextjs',buildCommand:remote.project.buildCommand,installCommand:remote.project.installCommand,outputDirectory:remote.project.outputDirectory,nodeVersion:remote.project.nodeVersion},meta:{kaRelease:webCommercial?'verified-commercial-adult-web':'protected-storefront-cascade',kaBaseline:report.expectedLiveBaseline,kaSourcePlanSha256:manifestSha256}},headers:{'Content-Type':'application/json'}});
  const result={at:new Date().toISOString(),id:deployment.id,url:deployment.url,readyState:deployment.readyState,project:PROJECT,team:TEAM,target:deployment.target,baseline:report.expectedLiveBaseline,manifestSha256,sourceFiles:references.length,overlay:report.overlay.length,regions,adultFlagsChanged:false,environmentChanged:false,projectLinksChanged:false,customDomainsAssigned:false,accountCheckConfirmed:true};
+ result.webCommercial=webCommercial;result.candidateWebFlagsEnabled=webCommercial;
  fs.writeFileSync(path.join(out,'storefront-official-deployment.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 }
 if(require.main===module)main().catch(error=>{console.error(error.message);process.exitCode=2});module.exports={assertOfficialBaseline,digest};

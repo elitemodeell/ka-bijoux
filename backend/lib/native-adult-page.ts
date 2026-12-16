@@ -1,7 +1,6 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from './prisma';
 import { hasReviewedAppStoreAccess } from './distribution-context';
-import { getBlingCatalogProducts } from './bling-catalog';
 
 export type AdultPage = { ids: string[]; products: unknown[]; total: number; categories: Array<{id:string; name:string; slug:string; count:number; image:string|null}> };
 // Only scalar commercial references enter SQL; photos and full cards are fetched
@@ -9,7 +8,6 @@ export type AdultPage = { ids: string[]; products: unknown[]; total: number; cat
 export function nativeAdultPageQuery(params: URLSearchParams) {
   const page = Math.max(1, Math.floor(Number(params.get('page')) || 1));
   const size = Math.min(50, Math.max(1, Math.floor(Number(params.get('pageSize')) || 20)));
-  const source = getBlingCatalogProducts({ requireImage: false, catalogLine:'adult' }).map(p => ({ sku:p.sku, blingId:p.blingId, price:p.price, stock:p.stock }));
   const search = params.get('q')?.trim() ?? '';
   const searchTokens=search.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/\s+/).filter(Boolean);
   const searchable=Prisma.sql`translate(lower(concat_ws(' ',name,sku,brand,product_slug,ean,description,category_name,sname)), 'áàâãäéèêëíìîïóòôõöúùûüç-', 'aaaaaeeeeiiiiooooouuuuc ')`;
@@ -21,7 +19,17 @@ export function nativeAdultPageQuery(params: URLSearchParams) {
   const sort = params.get('sort');
   const order = sort === 'price_asc' ? Prisma.sql`price ASC, id ASC` : sort === 'price_desc' ? Prisma.sql`price DESC, id ASC` : sort === 'best_sellers' ? Prisma.sql`"soldCount" DESC, id ASC` : Prisma.sql`"createdAt" DESC, id ASC`;
   return Prisma.sql`WITH source AS MATERIALIZED (
-    SELECT * FROM jsonb_to_recordset(${JSON.stringify(source)}::jsonb) AS x(sku text, "blingId" text, price numeric, stock int)
+    SELECT a.metadata->'proof'->>'sku' AS sku, a.metadata->'proof'->>'blingId' AS "blingId",
+      CASE WHEN jsonb_typeof(a.metadata->'proof'->'price')='number' THEN (a.metadata->'proof'->>'price')::numeric END AS price,
+      CASE WHEN jsonb_typeof(a.metadata->'proof'->'stock')='number' THEN (a.metadata->'proof'->>'stock')::numeric END AS stock
+    FROM public.products p JOIN LATERAL (
+      SELECT metadata FROM public.admin_audit_logs WHERE resource='PRODUCT' AND "resourceId"=p.id
+        AND action='ADULT_BLING_RECONCILED' ORDER BY "createdAt" DESC,id DESC LIMIT 1
+    ) a ON true
+    WHERE p."categoryId"='cat-sex-shop' AND p.active AND 'APP_STORE'=ANY(p."distributionChannels")
+      AND a.metadata->'proof'->>'source'='official-backend-Bling' AND a.metadata->'proof'->>'active'='true'
+      AND a.metadata->'proof'->>'format'='S'
+      AND a.metadata->'proof'->>'sku'=p.sku AND a.metadata->'proof'->>'blingId'=p."blingId"
   ), eligible AS MATERIALIZED (
     SELECT p.id, p.name, p.sku, p.brand, p.slug AS product_slug,p.ean,p.description,c.name AS category_name,
       p.price, p."createdAt", p."soldCount", p.featured, p."isNew", c.slug AS category, s.id AS sid, s.slug, s.name AS sname, photo.url
@@ -31,6 +39,8 @@ export function nativeAdultPageQuery(params: URLSearchParams) {
       ON m.id=substring(i.url from length('/api/adult/media/')+1) AND m."productId"=p.id
       AND m.bucket='adult-products-private' AND m."sourceRetiredAt" IS NOT NULL
       WHERE i."productId"=p.id AND i.url LIKE '/api/adult/media/' || p.id || '~gallery~%'
+        AND EXISTS (SELECT 1 FROM ka_catalog_private.photo_publication_approvals a WHERE a.product_id=p.id
+          AND a.bling_id=p."blingId" AND a.sku IS NOT DISTINCT FROM p.sku AND a.revoked_at IS NULL AND i.url=ANY(a.approved_image_urls))
       ORDER BY i."order", i.id LIMIT 1) photo ON true
     WHERE p.active AND p."contentClassification"='ADULT_PRODUCT' AND p."publicationStatus"='PUBLISHED'
       AND p."appStoreStatus"='PLAY_ALLOWED' AND p."policyReviewStatus"='APPROVED' AND 'APP_STORE'=ANY(p."distributionChannels")

@@ -1,0 +1,19 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const {createClient}=require('@supabase/supabase-js'),{context}=require('./adult-commercial-context.cjs'),{protect}=require('./lib/private-local-file.cjs');
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+async function main(){const {root,out,env,db}=context(),dir=path.join(root,'artifacts/adult-media'),privateFile=path.join(dir,'commercial-286-assets-verified.json');try{
+ const plan=JSON.parse(fs.readFileSync(path.join(dir,'commercial-286-publication-plan-private.json'))),erp=JSON.parse(fs.readFileSync(path.join(dir,'commercial-286-live-bling.json')));
+ const storage=createClient(env.SUPABASE_URL,env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}}).storage;const bucket=await storage.getBucket('adult-products-private');assert(!bucket.error&&!bucket.data.public);
+ const report=fs.existsSync(privateFile)?JSON.parse(fs.readFileSync(privateFile)):{at:new Date().toISOString(),project:'sxohqngzypmxtmuulfoa',rows:[]};protect(privateFile);
+ const chosen=plan.rows.filter(p=>p.webApproved);let cursor=0;
+ await Promise.all(Array.from({length:3},async()=>{while(cursor<chosen.length){const p=chosen[cursor++];if(report.rows.some(r=>r.id===p.id&&r.ready))continue;const row={id:p.id,sku:p.sku,ready:false,errors:[],galleries:[]};try{
+   const d=erp.records.find(r=>r.id===p.id).bling;assert(d.codigo===p.sku&&String(d.id)===p.blingId);
+   const sources=[];for(const item of (d.midia?.imagens?.internas??[]).slice(0,8)){const u=new URL(item.link);assert.equal(u.protocol,'https:');assert(['orgbling.s3.amazonaws.com','orgbling.s3.sa-east-1.amazonaws.com'].includes(u.hostname));const response=await fetch(u,{redirect:'error',signal:AbortSignal.timeout(25000)});if(!response.ok)continue;const bytes=Buffer.from(await response.arrayBuffer());assert(bytes.length<8*1024*1024);sources.push({url:item.link,sha256:hash(bytes)});}
+   for(const g of p.galleryEvidence){const original=sources.find(s=>s.sha256===g.originalSha256);if(!original)continue;const id=g.url.slice('/api/adult/media/'.length),m=await db.adultMedia.findUniqueOrThrow({where:{id}});assert(m.productId===p.id&&m.bucket==='adult-products-private'&&m.sourceRetiredAt);const read=await storage.from(m.bucket).download(m.objectPath);assert(!read.error);assert.equal(hash(Buffer.from(await read.data.arrayBuffer())),g.sha256);row.galleries.push({...g,originalSourceUrl:original.url,privateReadbackVerified:true});}
+   if(!row.galleries.length)row.errors.push('CURRENT_ORIGINAL_PHOTO_HASH_DOES_NOT_MATCH_VALIDATED_GALLERY_SOURCE');row.ready=row.galleries.length>0;
+  }catch(e){row.errors.push(e.name==='AssertionError'?'SOURCE_OR_PRIVATE_BYTE_MISMATCH':'SOURCE_OR_STORAGE_READ_UNAVAILABLE');}
+  const i=report.rows.findIndex(r=>r.id===p.id);if(i>=0)report.rows[i]=row;else report.rows.push(row);fs.writeFileSync(privateFile,JSON.stringify(report,null,2));if(report.rows.length%10===0)console.log(JSON.stringify({verified:report.rows.length,total:chosen.length,ready:report.rows.filter(r=>r.ready).length}));
+ }}));
+ report.completedAt=new Date().toISOString();report.privateBucket=true;fs.writeFileSync(privateFile,JSON.stringify(report,null,2));const safe={at:report.completedAt,privateBucket:true,expected:chosen.length,verified:report.rows.length,ready:report.rows.filter(r=>r.ready).length,blocked:report.rows.filter(r=>!r.ready).map(r=>({id:r.id,sku:r.sku,reasons:r.errors})),sourceAndPrivateHashesMatched:true};fs.writeFileSync(path.join(out,'commercial-286-assets-verified.json'),JSON.stringify(safe,null,2));console.log(JSON.stringify(safe));
+}finally{await db.$disconnect();}}
+main().catch(e=>{console.error(JSON.stringify({error:e.name,message:'Official private photographic verification stopped'}));process.exitCode=2;});
