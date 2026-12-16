@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-16T13:09:58.526Z",
+  "source": "https://apps.apple.com/br/app/ka-bijoux/id6798015933",
+  "httpStatus": 200,
+  "dataTypes": [
+    "Histórico de compras",
+    "Endereço físico",
+    "Endereço de e-mail",
+    "Nome",
+    "Número de telefone",
+    "Fotos ou vídeos",
+    "ID de usuário",
+    "Informações confidenciais",
+    "Outros tipos de dados"
+  ],
+  "requiredForObservedCollection": [
+    "Histórico de compras",
+    "Endereço físico",
+    "Endereço de e-mail",
+    "Nome",
+    "Número de telefone",
+    "Fotos ou vídeos",
+    "ID de usuário",
+    "Informações confidenciais",
+    "Outros tipos de dados",
+    "ID do dispositivo",
+    "Outro conteúdo do usuário"
+  ],
+  "missing": [
+    "ID do dispositivo",
+    "Outro conteúdo do usuário"
+  ],
+  "diditTypesPublished": true,
+  "userConfirmedPurposes": "App functionality; linked to identity; no advertising tracking",
+  "sourceCodeEvidence": [
+    "backend/lib/age-verification/didit-service.ts",
+    "mobile/lib/pushNotifications.ts",
+    "backend/app/api/customers/me/push-token/route.ts",
+    "backend/app/api/products/[id]/reviews/route.ts",
+    "backend/app/api/customers/me/avatar/route.ts"
+  ],
+  "thirdPartyDocumentsStoredByMerchant": false
+}

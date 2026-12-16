@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-16T13:06:50.762Z",
+  "deployment": "dpl_5okSpYSar7icNAZpRK88a5sswuTE",
+  "policyVersion": "2026-12-16 (v3.3)",
+  "candidateReadbackPassed": true,
+  "documentaryProcessingRetained": true,
+  "pushDeclarationCorrected": true,
+  "profilePhotoDeclarationPresent": true,
+  "runtimeChangedFiles": [
+    "backend/app/(loja)/privacidade/page.tsx"
+  ],
+  "sourceFiles": 760,
+  "environmentChanged": false,
+  "securityFlagsChanged": false,
+  "productionPublished": true,
+  "productionReadbackAt": "2026-12-16T13:10:59.314Z",
+  "officialUrl": "https://kabijoux.com.br/privacidade",
+  "httpStatus": 200
+}

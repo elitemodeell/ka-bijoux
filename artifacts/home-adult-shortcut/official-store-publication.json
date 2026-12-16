@@ -1,29 +1,83 @@
 {
-  "at": "2026-12-16T12:49:24.204Z",
+  "at": "2026-12-16T13:15:21.980Z",
   "officialRepository": "https://github.com/elitemodeell/ka-bijoux",
   "officialRoot": "C:\\projeto\\KA Bijoux",
+  "workingBranch": "main",
+  "releaseBranch": "codex/ka-bijoux-storefront-20261214",
   "noProjectCopy": true,
   "apple": {
-    "app": "6798015933",
-    "bundle": "com.kabijoux.app",
+    "at": "2026-12-16T13:09:56.517Z",
+    "appId": "6798015933",
     "version": "1.1.4",
     "build": "59",
-    "status": "READY_FOR_REVIEW",
+    "buildProcessingState": "VALID",
+    "buildAudience": "APP_STORE_ELIGIBLE",
     "submissionId": "9979e863-463b-4bab-8654-1b9b1b516e1b",
+    "state": "READY_FOR_REVIEW",
+    "versionState": "READY_FOR_REVIEW",
+    "submittedDate": null,
     "submitted": false,
-    "metadataPrepared": true,
-    "ageRating": "18+",
-    "ageAssuranceDeclared": true,
+    "ageRating": "EIGHTEEN_PLUS",
+    "ageAssurance": true,
     "releaseType": "AFTER_APPROVAL",
+    "reviewNotesPresent": true,
+    "localizationMetadataPresent": true,
+    "metadataPrepared": true,
+    "testFlightBuild": "1.1.4 (59)",
+    "newIosBinaryRequired": false,
+    "reviewAccessReady": false,
+    "privacy": {
+      "at": "2026-12-16T13:09:58.526Z",
+      "source": "https://apps.apple.com/br/app/ka-bijoux/id6798015933",
+      "httpStatus": 200,
+      "dataTypes": [
+        "Histórico de compras",
+        "Endereço físico",
+        "Endereço de e-mail",
+        "Nome",
+        "Número de telefone",
+        "Fotos ou vídeos",
+        "ID de usuário",
+        "Informações confidenciais",
+        "Outros tipos de dados"
+      ],
+      "requiredForObservedCollection": [
+        "Histórico de compras",
+        "Endereço físico",
+        "Endereço de e-mail",
+        "Nome",
+        "Número de telefone",
+        "Fotos ou vídeos",
+        "ID de usuário",
+        "Informações confidenciais",
+        "Outros tipos de dados",
+        "ID do dispositivo",
+        "Outro conteúdo do usuário"
+      ],
+      "missing": [
+        "ID do dispositivo",
+        "Outro conteúdo do usuário"
+      ],
+      "diditTypesPublished": true,
+      "userConfirmedPurposes": "App functionality; linked to identity; no advertising tracking",
+      "sourceCodeEvidence": [
+        "backend/lib/age-verification/didit-service.ts",
+        "mobile/lib/pushNotifications.ts",
+        "backend/app/api/customers/me/push-token/route.ts",
+        "backend/app/api/products/[id]/reviews/route.ts",
+        "backend/app/api/customers/me/avatar/route.ts"
+      ],
+      "thirdPartyDocumentsStoredByMerchant": false
+    },
     "pending": [
-      "Genuine Didit verification of the existing review account",
-      "Apple privacy label update through the existing official Console"
+      "Reconciliar a conta de revisão: a conta configurada autentica, mas a comprovação Didit válida pertence a outro cliente. Nenhuma prova pode ser transferida.",
+      "Completar os tipos no rótulo Apple: ID do dispositivo, Outro conteúdo do usuário"
     ]
   },
   "android": {
-    "at": "2026-12-16T12:49:07.804Z",
+    "at": "2026-12-16T13:14:58.224Z",
     "id": "1c481c9c-cd58-493f-9fa2-23d1324284cb",
-    "status": "IN_QUEUE",
+    "status": "IN_PROGRESS",
     "platform": "ANDROID",
     "version": "1.1.4",
     "versionCode": 15,
@@ -33,6 +87,8 @@
     "url": "https://expo.dev/accounts/ka-bijoux/projects/ka-bijoux/builds/1c481c9c-cd58-493f-9fa2-23d1324284cb",
     "errorCode": null,
     "submittedToGoogle": false,
+    "publicationDeferredByUser": true,
+    "noPlaySubmissionAttemptedThisContinuation": true,
     "existingProductionVersion": "1.1.2",
     "existingProductionVersionCode": 14,
     "existingProductionVerifiedPublished": true,
@@ -40,35 +96,127 @@
     "newGoogleSigningKey": false,
     "dataSafetyApiAccepted": true,
     "sourceFrozen": true,
-    "pending": [
-      "EAS remote compilation and actual AAB verification",
-      "Existing Google App access instructions must disclose the reviewed care flow; same genuine review account",
-      "Final production submission after required review access and declarations are ready"
-    ],
     "fcmConfigured": false,
-    "physicalDeviceTested": false
+    "physicalDeviceTested": false,
+    "pending": [
+      "Concluir a compilação EAS e verificar o AAB real",
+      "Retomar Play Console quando a responsável estiver disponível",
+      "Conferir classificação etária/IARC: a ficha pública anterior indicava Livre",
+      "Conferir público-alvo real no painel; não foi possível lê-lo via API",
+      "Conferir Segurança dos dados no painel: atualização API já aceita",
+      "Atualizar Acesso ao app com conta utilizável e instruções do fluxo real",
+      "Validar em Android físico e concluir submissão quando o Console estiver disponível"
+    ]
+  },
+  "catalogue": {
+    "counts": {
+      "WEB_FULL": {
+        "approved": 187,
+        "inStock": 90
+      },
+      "APP_STORE": {
+        "approved": 136,
+        "inStock": 67
+      },
+      "GOOGLE_PLAY": {
+        "approved": 22,
+        "inStock": 15
+      }
+    },
+    "liveBlingProductsChecked": 90,
+    "webProducts": 90,
+    "iosProducts": 67,
+    "androidBackendProducts": 15,
+    "privatePhotos": {
+      "approvedBytesRead": true,
+      "historicalUnapprovedDenied": true,
+      "unverifiedDenied": true
+    },
+    "nativeSubcategoriesTested": 10,
+    "authenticationBoundary": "CONTROLLED_LOCAL_ONLY",
+    "newProductsApprovedThisContinuation": 0
   },
   "validation": {
-    "regressionPassed": 1324,
-    "regressionFailed": 0,
-    "regressionSkipped": 16,
+    "previousRegressionPassed": 1324,
+    "previousRegressionFailed": 0,
+    "previousRegressionSkipped": 16,
+    "currentTargetedPassed": 170,
+    "currentTargetedFailed": 0,
+    "currentIntegrationPassed": 7,
+    "currentIntegrationFailed": 0,
+    "backendTypeScriptPassed": true,
     "mobileTypeScriptPassed": true,
-    "commerceChecks": 32,
-    "privacyChecks": 28,
-    "pushClientChecks": 13,
-    "mergedNativeAabNotYetVerified": true,
     "iphoneCatalogueConfirmedByUser": true,
-    "physicalPaymentNotExecuted": true
+    "physicalIPhoneTestedByAgent": false,
+    "physicalAndroidTested": false,
+    "paidOrderCreated": false,
+    "pushDeliveredToPhysicalDevice": false,
+    "productionSmokePassed": true,
+    "productionSmokeChecks": 8
   },
   "preservation": {
-    "galleries": 208,
-    "canetaDrafts": 7,
-    "commercialProductsPreserved": true,
-    "blingIntegrationPreserved": true,
-    "diditPreserved": true,
-    "privateMediaPreserved": true,
-    "backendEligibilityUpdatesWithoutPerProductBuild": true
+    "at": "2026-12-16T13:02:35.408Z",
+    "passed": true,
+    "project": "sxohqngzypmxtmuulfoa",
+    "productsCompared": 786,
+    "priceStockSkuErpIdentityImagesAndVariationsUnchanged": true,
+    "mainShopRecordsUnchanged": true,
+    "allCataloguePhotoRecordsPreserved": true,
+    "correctedGalleriesPreserved": 208,
+    "penDraftPhotosPreserved": 7,
+    "privateBucket": true,
+    "directTableAccessClosed": true,
+    "roles": [
+      {
+        "relname": "adult_media",
+        "relrowsecurity": true,
+        "anon_select": false,
+        "auth_select": false
+      },
+      {
+        "relname": "adult_web_sessions",
+        "relrowsecurity": true,
+        "anon_select": false,
+        "auth_select": false
+      },
+      {
+        "relname": "age_verifications",
+        "relrowsecurity": true,
+        "anon_select": false,
+        "auth_select": false
+      },
+      {
+        "relname": "categories",
+        "relrowsecurity": true,
+        "anon_select": true,
+        "auth_select": true
+      },
+      {
+        "relname": "products",
+        "relrowsecurity": true,
+        "anon_select": true,
+        "auth_select": true
+      }
+    ]
   },
-  "gitPreviousWorkPushed": true,
+  "privacyPolicy": {
+    "at": "2026-12-16T13:06:50.762Z",
+    "deployment": "dpl_5okSpYSar7icNAZpRK88a5sswuTE",
+    "policyVersion": "2026-12-16 (v3.3)",
+    "candidateReadbackPassed": true,
+    "documentaryProcessingRetained": true,
+    "pushDeclarationCorrected": true,
+    "profilePhotoDeclarationPresent": true,
+    "runtimeChangedFiles": [
+      "backend/app/(loja)/privacidade/page.tsx"
+    ],
+    "sourceFiles": 760,
+    "environmentChanged": false,
+    "securityFlagsChanged": false,
+    "productionPublished": true,
+    "productionReadbackAt": "2026-12-16T13:10:59.314Z",
+    "officialUrl": "https://kabijoux.com.br/privacidade",
+    "httpStatus": 200
+  },
   "browserControlRejectedByExecutorPolicy": true
 }

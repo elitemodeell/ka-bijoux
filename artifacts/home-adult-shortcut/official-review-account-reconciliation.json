@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-16T13:06:11.869Z",
+  "officialDatabase": "sxohqngzypmxtmuulfoa",
+  "readOnly": true,
+  "existingReviewCustomerFound": true,
+  "existingReviewCustomerActive": true,
+  "existingReviewCustomerAuthLinked": true,
+  "caseInsensitiveDuplicateCustomers": 0,
+  "existingReviewAgeRecordPresent": false,
+  "existingReviewAttemptCount": 0,
+  "appleHistoricalVersionsUsingSameAccount": 6,
+  "testflightReviewAccountMatches": false,
+  "testflightReviewCustomerFound": false,
+  "validLiveProofsElsewhere": 1,
+  "existingValidProofBelongsToReviewCustomer": false,
+  "existingProofValidUntil": "2027-01-13T22:00:11.297Z",
+  "existingProofRevoked": false,
+  "proofTransferred": false,
+  "identityOrAuthorizationChanged": false,
+  "pending": "Resolve the difference between the verified customer account and the credentials configured for Apple review; no repeat verification requested until identity is clarified",
+  "existingReviewAccountConfigured": true
+}

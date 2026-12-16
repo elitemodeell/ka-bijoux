@@ -1,13 +1,18 @@
 {
-  "at": "2026-12-16T12:12:47.035Z",
+  "at": "2026-12-16T13:09:56.517Z",
   "appId": "6798015933",
   "version": "1.1.4",
   "build": "59",
+  "buildProcessingState": "VALID",
+  "buildAudience": "APP_STORE_ELIGIBLE",
   "submissionId": "9979e863-463b-4bab-8654-1b9b1b516e1b",
-  "itemId": "OTk3OWU4NjMtNDYzYi00YmFiLTg2NTQtMWI5YjFiNTE2ZTFifDZ8ODk3NDk4NTc1",
   "state": "READY_FOR_REVIEW",
   "versionState": "READY_FOR_REVIEW",
   "submittedDate": null,
   "submitted": false,
-  "reason": "Genuine reviewer age verification and accurate privacy declaration remain pending; no bypass introduced"
+  "ageRating": "EIGHTEEN_PLUS",
+  "ageAssurance": true,
+  "releaseType": "AFTER_APPROVAL",
+  "reviewNotesPresent": true,
+  "localizationMetadataPresent": true
 }

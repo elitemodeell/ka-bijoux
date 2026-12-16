@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..'),out=path.join(root,'artifacts/home-adult-shortcut');
 const overlay=[
+ 'backend/app/(loja)/privacidade/page.tsx',
  "backend/lib/native-adult-media-route.ts","backend/app/api/mobile/adult-catalog/route.ts","backend/app/api/mobile/adult-media/[id]/route.ts","backend/app/api/mobile/cart/route.ts","backend/app/api/mobile/cart/[itemId]/route.ts","backend/app/api/mobile/favorites/route.ts","backend/app/api/mobile/favorites/[id]/route.ts","backend/app/api/mobile/shipping/estimate/route.ts","backend/app/api/mobile/shipping/calculate/route.ts","backend/app/api/mobile/orders/route.ts","backend/app/api/mobile/orders/[id]/route.ts",
  'backend/tsconfig.json',
  'backend/lib/adult-media.ts','backend/lib/adult-gallery-approval.ts','backend/app/api/app-store/readiness/route.ts',

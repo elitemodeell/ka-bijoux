@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-16T13:02:41.399Z",
+  "readOnly": true,
+  "organization": "KA Bijoux",
+  "application": "ce89e5bd-d8a8-4689-a14f-6270c24abfbf",
+  "environment": "live",
+  "configurationSource": "existing-official-local-backend-credentials",
+  "states": {
+    "VERIFIED": 1
+  },
+  "freshDocumentaryProofsValidated": 1,
+  "realDocumentaryChallengeCompleted": true,
+  "liveWebhookConfirmed": true,
+  "adultCatalogueEnabled": null,
+  "privateMediaReady": null,
+  "personalDataStoredInReport": false
+}

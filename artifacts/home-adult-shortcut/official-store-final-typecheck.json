@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-16T13:08:14.204Z",
+  "backendTypeScript": {
+    "passed": true,
+    "command": "node node_modules/typescript/lib/tsc.js --noEmit --incremental false",
+    "exitCode": 0
+  },
+  "mobileTypeScript": {
+    "passed": true,
+    "command": "node node_modules/typescript/lib/tsc.js --noEmit --incremental false",
+    "exitCode": 0
+  },
+  "physicalIPhoneTestedByAgent": false,
+  "physicalAndroidTested": false,
+  "paidOrderCreated": false
+}

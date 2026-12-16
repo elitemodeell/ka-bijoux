@@ -17,13 +17,14 @@ Representante legal: **${LEGAL_IDENTITY.legalRepresentative}**. Canal para atend
 
 A empresa não designou publicamente um encarregado separado nesta versão. As solicitações LGPD são recebidas diretamente pelo canal oficial acima.
 
-Versão: **2026-12-14 (v3.2)**.`,
+Versão: **2026-12-16 (v3.3)**.`,
   },
   {
     title: "2. Dados que tratamos",
     content: `Dependendo da função utilizada, tratamos:
 
 • **Conta:** nome, e-mail, telefone opcional, CPF quando necessário ao checkout, senha protegida por hash, estado da conta e datas de criação/alteração.
+• **Foto de perfil, quando escolhida:** imagem selecionada no dispositivo ou capturada pela câmera, enviada para o armazenamento da KA Bijoux e vinculada à conta. A seleção não concede acesso contínuo à biblioteca de fotografias.
 • **Verificação de maioridade, quando utilizada:** resultado da condição 18+, estado, identificador opaco do fornecedor e da tentativa, datas de verificação/validade/revogação, versão da política e tokens de sessão protegidos por hash. O documento e a selfie são enviados diretamente à **Didit**, que realiza validação documental, prova de vida e correspondência facial. O backend da KA Bijoux recebe o relatório autenticado e calcula a idade a partir da data de nascimento apenas durante o processamento; não baixa imagens nem persiste documentos, selfies, biometria ou data de nascimento. O resultado positivo tem validade de 30 dias e pode ser revogado antes disso. A comprovação não altera a seleção de produtos permitida em cada distribuição.
 • **Entrega:** rótulo do endereço, rua, número, complemento, bairro, cidade, estado e CEP.
 • **Compras:** carrinho, itens, favoritos, avaliações, pedidos, valores, descontos, modalidade de entrega, histórico de status e atendimento.
@@ -39,9 +40,9 @@ O aplicativo distribuído pela Google Play consulta uma seleção de catálogo s
   },
   {
     title: "3. Notificações e dados do dispositivo",
-    content: `O registro de notificações push está **inativo no aplicativo nesta versão**. O código móvel não obtém nem envia token push atualmente. Portanto, não declaramos coleta ativa de token de notificação.
+    content: `Os avisos de pedidos são opcionais. Ao escolher **Ativar avisos**, o aplicativo solicita a permissão do sistema. Com a permissão concedida e o serviço disponível, obtém um token de notificação do Expo, envia esse identificador ao backend e o vincula à conta para encaminhar atualizações dos pedidos ao dispositivo.
 
-O banco e o backend conservam estrutura preparada para token push, mas ela só poderá ser ativada após configuração, consentimento/permissão aplicável e atualização desta política e da declaração de Segurança dos dados.
+O token não é usado para publicidade ou rastreamento. O aplicativo verifica a permissão, remove o vínculo ao sair da conta e permite desativar os avisos nos ajustes do sistema. A entrega depende das credenciais de notificação da plataforma; a configuração remota FCM do Android ainda não está disponível. Avisos dentro do aplicativo continuam separados da entrega push.
 
 O aplicativo usa **Expo/EAS Update** para entregar atualizações. Para essa finalidade técnica, o serviço pode processar versão do sistema operacional, versão do aplicativo e um identificador aleatório da instalação, além de registros técnicos de entrega, erro e desempenho. Esses dados não são usados pela KA Bijoux para publicidade ou rastreamento comportamental e devem constar da declaração de Segurança dos dados da Google Play.`,
   },
