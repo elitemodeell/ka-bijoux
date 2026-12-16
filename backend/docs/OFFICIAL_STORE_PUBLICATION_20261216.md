@@ -1,10 +1,10 @@
 # KA Bijoux — continuidade da publicação oficial — 16/12/2026
 
-Estado registrado: 2026-12-16T13:15:21.980Z. Raiz original: C:\projeto\KA Bijoux. Branch de trabalho main; branch de release existente codex/ka-bijoux-storefront-20261214. Sem clone, worktree, pasta raiz ou projeto novo. Preservados o índice normal e as alterações locais.
+Estado registrado: 2026-12-16T14:06:47.722Z. Raiz original: C:\projeto\KA Bijoux. Branch de trabalho main; branch de release existente codex/ka-bijoux-storefront-20261214. Sem clone, worktree, pasta raiz ou projeto novo. Preservados o índice normal e as alterações locais.
 
 ## Apple: estado real
 
-Versão **1.1.4 (59)**, estado **READY_FOR_REVIEW**, versão READY_FOR_REVIEW, submittedDate=null. Envio efetivado: **não**. Rascunho 9979e863-463b-4bab-8654-1b9b1b516e1b. App 6798015933 / com.kabijoux.app.
+Versão **1.1.4 (59)**, estado **WAITING_FOR_REVIEW**, versão WAITING_FOR_REVIEW, submittedDate=2026-12-16T14:05:30.259Z. Envio efetivado: **sim**. Rascunho 9979e863-463b-4bab-8654-1b9b1b516e1b. App 6798015933 / com.kabijoux.app.
 
 A build 59 existente está selecionada, VALID e APP_STORE_ELIGIBLE; continua no TestFlight. Nenhuma nova build iOS foi gerada nesta continuidade. Metadados e notas declaram Sex Shop +18, Didit e o catálogo permitido para iOS. Preservadas 10 capturas de iPhone, seis de iPad e o contato de revisão. Classificação 18+, temas maduros frequentes, comprovação de idade declarada e publicação após aprovação.
 
@@ -12,21 +12,22 @@ A build 59 existente está selecionada, VALID e APP_STORE_ELIGIBLE; continua no 
 
 Conferência real: login HTTP 200; maioridade UNVERIFIED; catálogo iOS HTTP 403. A conta é a já cadastrada nas Informações para revisão da Apple. O cliente existe, está ativo e vinculado ao Auth; o login retorna esse mesmo cliente. Não há registro nem tentativa Didit para ele, nem e-mail duplicado. As seis versões históricas consultadas usam essa conta. A conta separada de revisão do TestFlight não corresponde a cliente existente.
 
-Existe outra conta com comprovação documental Live válida até 13/01/2027, com webhook confirmado. Ela não pertence ao cliente de revisão. Após o usuário informar que já estava comprovada, foi solicitada a identificação dessa diferença, sem pedir repetição automática. Nenhuma prova, credencial ou estado de autorização foi alterado ou transferido. Não existe exceção de revisor.
+Existe outra conta com comprovação documental Live válida até 13/01/2027, com webhook confirmado. Ela não pertence ao cliente de revisão. O usuário confirmou que havia verificado sua conta pessoal e autorizou expressamente o envio da versão selecionada. A limitação da conta de revisão foi declarada nas notas da Apple, sem apresentar o acesso como já comprovado. Nenhuma prova, credencial ou estado de autorização foi alterado ou transferido. Não existe exceção de revisor.
 
 ### Privacidade
 
 A página pública confirma Informações confidenciais e Outros dados adicionados pelo usuário; Fotos ou vídeos já constavam. Os tipos correspondem ao processamento documental/biométrico Didit e ao resultado vinculado à conta. A KA conserva estado, referência opaca e validade; não persiste documentos, selfies, biometria ou data de nascimento.
 
-Tipos ainda ausentes na leitura pública: **ID do dispositivo, Outro conteúdo do usuário**. O código existente registra token por dispositivo quando o cliente ativa avisos e permite comentários vinculados à conta. Finalidade: funcionalidade do app, vinculados à identidade, sem rastreamento. A API pública não edita esse formulário; o executor rejeitou o controle do Chrome por política. O ajuste solicitado é no painel oficial.
+Tipos ainda ausentes nas fontes oficiais consultadas: **nenhum**. O código existente registra token por dispositivo quando o cliente ativa avisos e permite comentários vinculados à conta. Finalidade: funcionalidade do app, vinculados à identidade, sem rastreamento. A API pública não edita esse formulário; o executor rejeitou o controle do Chrome por política. O usuário publicou os campos no painel oficial; ambos foram confirmados na listagem dos EUA.
 
 Política v3.3: corrigida a afirmação antiga de push inativo e incluída a fotografia opcional de perfil. Publicada: **sim**. Deployment dpl_5okSpYSar7icNAZpRK88a5sswuTE. Apenas backend/app/(loja)/privacidade/page.tsx mudou no runtime; preservados os demais 759 arquivos. Ambiente, flags, catálogo e Didit sem alteração.
 
-Pendências para concluir envio:
+Pendências de acesso para acompanhamento da revisão:
 - Reconciliar a conta de revisão: a conta configurada autentica, mas a comprovação Didit válida pertence a outro cliente. Nenhuma prova pode ser transferida.
-- Completar os tipos no rótulo Apple: ID do dispositivo, Outro conteúdo do usuário
 
 Versão: https://appstoreconnect.apple.com/apps/6798015933/distribution/ios/version/inflight . Privacidade: https://appstoreconnect.apple.com/apps/6798015933/distribution/privacy . Maioridade: https://kabijoux.com.br/maioridade . Não enviar senhas, documentos ou selfies ao chat.
+
+A lista oficial dos EUA confirmou Device ID e Other User Content publicados. A listagem brasileira ainda mostrava a versão anterior na conferência. O comprovante registra ambas as fontes, sem confundir propagação regional com falta de declaração.
 
 ## Catálogo e validação desta continuidade
 
@@ -44,7 +45,7 @@ O usuário confirmou o catálogo na build 59. O agente não executou câmera, re
 
 Produção confirmada: **1.1.2 (14)**, release PUBLISHED. Build ed255711-110e-4b25-aac8-cecc20c65e23 e submissão 14e17bf0-14b4-4986-9721-e933d3c1f3cd FINISHED. Recuperados procedimento e credencial originais, reutilizados no EAS da KA. Ausência de google-service-account.json resolvida sem criar conta, projeto ou chave. Preservado keystore af1d4ed7-ae96-4a37-9f95-bba96a06f420.
 
-Nova build **1.1.4 (15)**: 1c481c9c-cd58-493f-9fa2-23d1324284cb, estado **IN_PROGRESS**, AAB verificado: **não**. https://expo.dev/accounts/ka-bijoux/projects/ka-bijoux/builds/1c481c9c-cd58-493f-9fa2-23d1324284cb . Nenhum envio ao Google nesta continuidade. Dois jobs anteriores cancelados na fila antes de compilar para corrigir permissões nativas e seletor de fotos em Androids antigos. Transporte direto do projeto existente; 185 fontes de runtime conferidas.
+Nova build **1.1.4 (15)**: 1c481c9c-cd58-493f-9fa2-23d1324284cb, último estado registrado em 2026-12-16T13:20:02.202Z: **IN_PROGRESS**, AAB verificado: **não**. https://expo.dev/accounts/ka-bijoux/projects/ka-bijoux/builds/1c481c9c-cd58-493f-9fa2-23d1324284cb . Nenhum envio ao Google nesta continuidade. Dois jobs anteriores cancelados na fila antes de compilar para corrigir permissões nativas e seletor de fotos em Androids antigos. Transporte direto do projeto existente; 185 fontes de runtime conferidas.
 
 Segurança dos dados aceita pela API oficial em 2026-12-16T12:20:56.854Z. Preservados 12 tipos anteriores e acrescentados fotos/documentos. Aceitação do formulário não é aprovação da versão.
 
@@ -61,6 +62,7 @@ FCM Android não configurado, push remoto não validado. APNs iOS existente conf
 
 ## Evidências
 
+- artifacts/home-adult-shortcut/official-apple-submission.json
 - artifacts/home-adult-shortcut/official-apple-review-draft.json
 - artifacts/home-adult-shortcut/official-review-access.json
 - artifacts/home-adult-shortcut/official-review-account-reconciliation.json

@@ -37,8 +37,46 @@ async function inspect(){
  const response=await fetch('https://apps.apple.com/br/app/ka-bijoux/id'+APP,{signal:AbortSignal.timeout(30000)});assert(response.ok,'Public Apple privacy page unavailable');const html=await response.text();
  const dataTypes=[...new Set([...html.matchAll(/"dataTypes":\s*\[([^\]]+)\]/g)].flatMap(m=>JSON.parse('['+m[1]+']')))];
  const required=['Histórico de compras','Endereço físico','Endereço de e-mail','Nome','Número de telefone','Fotos ou vídeos','ID de usuário','Informações confidenciais','Outros tipos de dados','ID do dispositivo','Outro conteúdo do usuário'];
- const privacy={at:new Date().toISOString(),source:response.url,httpStatus:response.status,dataTypes,requiredForObservedCollection:required,missing:required.filter(x=>!dataTypes.includes(x)),diditTypesPublished:['Informações confidenciais','Outros tipos de dados','Fotos ou vídeos'].every(x=>dataTypes.includes(x)),userConfirmedPurposes:'App functionality; linked to identity; no advertising tracking',sourceCodeEvidence:['backend/lib/age-verification/didit-service.ts','mobile/lib/pushNotifications.ts','backend/app/api/customers/me/push-token/route.ts','backend/app/api/products/[id]/reviews/route.ts','backend/app/api/customers/me/avatar/route.ts'],thirdPartyDocumentsStoredByMerchant:false};
+ const sources=[{url:response.url,dataTypes}];
+ const confirmed=new Set(dataTypes);
+ if(required.some(x=>!confirmed.has(x))){
+  const us=await fetch('https://apps.apple.com/us/app/ka-bijoux/id'+APP,{headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(30000)});assert(us.ok,'Secondary official Apple privacy page unavailable');const body=await us.text();
+  const english=[...new Set([...body.matchAll(/"dataTypes":\s*\[([^\]]+)\]/g)].flatMap(m=>JSON.parse('['+m[1]+']')))];sources.push({url:us.url,dataTypes:english});
+  const translation={'Purchase History':'Histórico de compras','Physical Address':'Endereço físico','Email Address':'Endereço de e-mail','Name':'Nome','Phone Number':'Número de telefone','Photos or Videos':'Fotos ou vídeos','User ID':'ID de usuário','Sensitive Info':'Informações confidenciais','Other Data Types':'Outros tipos de dados','Device ID':'ID do dispositivo','Other User Content':'Outro conteúdo do usuário'};
+  for(const value of english)if(translation[value])confirmed.add(translation[value]);
+ }
+ const privacy={at:new Date().toISOString(),source:response.url,httpStatus:response.status,dataTypes,officialSources:sources,confirmedDataTypes:[...confirmed],brazilianListingMissing:required.filter(x=>!dataTypes.includes(x)),requiredForObservedCollection:required,missing:required.filter(x=>!confirmed.has(x)),diditTypesPublished:['Informações confidenciais','Outros tipos de dados','Fotos ou vídeos'].every(x=>confirmed.has(x)),userConfirmedPurposes:'App functionality; linked to identity; no advertising tracking',sourceCodeEvidence:['backend/lib/age-verification/didit-service.ts','mobile/lib/pushNotifications.ts','backend/app/api/customers/me/push-token/route.ts','backend/app/api/products/[id]/reviews/route.ts','backend/app/api/customers/me/avatar/route.ts'],thirdPartyDocumentsStoredByMerchant:false};
  fs.writeFileSync(path.join(OUT,'official-apple-privacy-verification.json'),JSON.stringify(privacy,null,2));
  console.log(JSON.stringify({apple:state,access,privacy}));return{state,access,privacy};
 }
-if(require.main===module)(process.argv.includes('--inspect')?inspect():process.argv.includes('--stage-review')?stageReview():prepare()).catch(e=>{console.error(e.name+': '+e.message);process.exitCode=2});module.exports={client,prepare,stageReview,inspect};
+// The owner explicitly authorized submitting the selected existing build. The
+// unresolved review-account proof is disclosed, never bypassed or represented
+// as completed. Apple evaluates the submitted app through its normal process.
+async function submitAuthorized(){
+ const api=await client(),id='9979e863-463b-4bab-8654-1b9b1b516e1b';
+ const [app,version,build,submissions,submission,review]=await Promise.all([
+  api('GET','apps/'+APP),api('GET','appStoreVersions/'+VERSION),api('GET','appStoreVersions/'+VERSION+'/build'),
+  api('GET','reviewSubmissions?filter[app]='+APP+'&limit=200'),api('GET','reviewSubmissions/'+id),
+  api('GET','appStoreReviewDetails/5360b8d6-e923-4d49-b673-070eb3ef7969')]);
+ assert.equal(app.data.attributes.bundleId,'com.kabijoux.app');assert.equal(version.data.attributes.versionString,'1.1.4');
+ assert.equal(build.data.id,BUILD);assert.equal(build.data.attributes.version,'59');assert.equal(build.data.attributes.processingState,'VALID');
+ assert(submissions.data.some(s=>s.id===id),'Review draft must belong to the original KA app');
+ if(['WAITING_FOR_REVIEW','IN_REVIEW','COMPLETE'].includes(submission.data.attributes.state)){console.log(JSON.stringify({existingSubmissionPreserved:true,state:submission.data.attributes.state,submittedDate:submission.data.attributes.submittedDate}));return;}
+ assert.equal(submission.data.attributes.state,'READY_FOR_REVIEW');assert.equal(version.data.attributes.appStoreState,'READY_FOR_REVIEW');
+ const privacy=JSON.parse(fs.readFileSync(path.join(OUT,'official-apple-privacy-verification.json')));assert.equal(privacy.missing.length,0);assert(Date.now()-Date.parse(privacy.at)<600000,'Refresh published privacy evidence first');
+ const access=JSON.parse(fs.readFileSync(path.join(OUT,'official-review-access.json')));assert(access.loginPassed&&access.reviewContactPresent);assert(Date.now()-Date.parse(access.at)<600000,'Refresh the actual review access first');
+ const disclosure='REVIEW ACCESS STATUS — 16 December 2026: The supplied review account successfully signs in and can use the main shop. Documentary age verification has not been completed for this account; its current age state is UNVERIFIED, and the +18 catalogue remains protected. Access to that section requires the real hosted Didit document/selfie verification to succeed for the same account. A verification completed on a different customer account is not transferred. There is no review bypass or reviewer-specific catalogue. Please contact the listed review contact for assistance with this requirement.';
+ const positiveDisclosure='REVIEW ACCESS STATUS — 16 December 2026: The supplied review account signs in and its documentary age authorization was confirmed valid by the production backend before submission. The +18 section uses the same verified-account and per-product eligibility rules as every customer. No proof is transferred from another account and no reviewer-specific catalogue exists.';
+ const marker='\n\nREVIEW ACCESS STATUS — 16 December 2026:';
+ const notes=review.data.attributes.notes.split(marker)[0]+'\n\n'+(access.age?.data?.allowed===true?positiveDisclosure:disclosure);
+ await api('PATCH','appStoreReviewDetails/5360b8d6-e923-4d49-b673-070eb3ef7969',{data:{type:'appStoreReviewDetails',id:'5360b8d6-e923-4d49-b673-070eb3ef7969',attributes:{notes}}});
+ const readback=await api('GET','appStoreReviewDetails/5360b8d6-e923-4d49-b673-070eb3ef7969');assert.equal(readback.data.attributes.notes,notes);
+ const requestedAt=new Date().toISOString();
+ await api('PATCH','reviewSubmissions/'+id,{data:{type:'reviewSubmissions',id,attributes:{submitted:true}}});
+ const [confirmed,currentVersion,currentBuild]=await Promise.all([api('GET','reviewSubmissions/'+id),api('GET','appStoreVersions/'+VERSION),api('GET','appStoreVersions/'+VERSION+'/build')]);assert.equal(currentBuild.data.id,BUILD);
+ const result={at:new Date().toISOString(),requestedAt,appId:APP,bundle:'com.kabijoux.app',version:'1.1.4',build:'59',appleBuildId:BUILD,submissionId:id,state:confirmed.data.attributes.state,versionState:currentVersion.data.attributes.appStoreState,submittedDate:confirmed.data.attributes.submittedDate,submitted:!!confirmed.data.attributes.submittedDate||['WAITING_FOR_REVIEW','IN_REVIEW','COMPLETE'].includes(confirmed.data.attributes.state),selectedBuildPreserved:true,newBinaryGenerated:false,privacyTypesConfirmedPublished:true,reviewAccountAgeVerified:access.age?.data?.allowed===true,reviewAccessLimitationDisclosed:true,reviewNotesReadbackConfirmed:true,ageProofTransferred:false,googlePlayTouched:false};
+ fs.writeFileSync(path.join(OUT,'official-apple-submission.json'),JSON.stringify(result,null,2));
+ const prior=JSON.parse(fs.readFileSync(path.join(OUT,'official-apple-review-draft.json')));fs.writeFileSync(path.join(OUT,'official-apple-review-draft.json'),JSON.stringify({...prior,...result},null,2));
+ console.log(JSON.stringify(result));
+}
+if(require.main===module)(process.argv.includes('--submit-authorized')?submitAuthorized():process.argv.includes('--inspect')?inspect():process.argv.includes('--stage-review')?stageReview():prepare()).catch(e=>{console.error(e.name+': '+e.message);process.exitCode=2});module.exports={client,prepare,stageReview,inspect,submitAuthorized};

@@ -1,33 +1,66 @@
 {
-  "at": "2026-12-16T13:15:21.980Z",
+  "at": "2026-12-16T14:06:47.722Z",
   "officialRepository": "https://github.com/elitemodeell/ka-bijoux",
   "officialRoot": "C:\\projeto\\KA Bijoux",
   "workingBranch": "main",
   "releaseBranch": "codex/ka-bijoux-storefront-20261214",
   "noProjectCopy": true,
   "apple": {
-    "at": "2026-12-16T13:09:56.517Z",
+    "at": "2026-12-16T14:05:34.065Z",
     "appId": "6798015933",
     "version": "1.1.4",
     "build": "59",
     "buildProcessingState": "VALID",
     "buildAudience": "APP_STORE_ELIGIBLE",
     "submissionId": "9979e863-463b-4bab-8654-1b9b1b516e1b",
-    "state": "READY_FOR_REVIEW",
-    "versionState": "READY_FOR_REVIEW",
-    "submittedDate": null,
-    "submitted": false,
+    "state": "WAITING_FOR_REVIEW",
+    "versionState": "WAITING_FOR_REVIEW",
+    "submittedDate": "2026-12-16T14:05:30.259Z",
+    "submitted": true,
     "ageRating": "EIGHTEEN_PLUS",
     "ageAssurance": true,
     "releaseType": "AFTER_APPROVAL",
     "reviewNotesPresent": true,
     "localizationMetadataPresent": true,
+    "requestedAt": "2026-12-16T14:05:27.810Z",
+    "bundle": "com.kabijoux.app",
+    "appleBuildId": "170659f1-6c59-4761-98df-bd3da128486b",
+    "selectedBuildPreserved": true,
+    "newBinaryGenerated": false,
+    "privacyTypesConfirmedPublished": true,
+    "reviewAccountAgeVerified": false,
+    "reviewAccessLimitationDisclosed": true,
+    "reviewNotesReadbackConfirmed": true,
+    "ageProofTransferred": false,
+    "googlePlayTouched": false,
     "metadataPrepared": true,
     "testFlightBuild": "1.1.4 (59)",
     "newIosBinaryRequired": false,
+    "submissionReceipt": {
+      "at": "2026-12-16T14:05:34.065Z",
+      "requestedAt": "2026-12-16T14:05:27.810Z",
+      "appId": "6798015933",
+      "bundle": "com.kabijoux.app",
+      "version": "1.1.4",
+      "build": "59",
+      "appleBuildId": "170659f1-6c59-4761-98df-bd3da128486b",
+      "submissionId": "9979e863-463b-4bab-8654-1b9b1b516e1b",
+      "state": "WAITING_FOR_REVIEW",
+      "versionState": "WAITING_FOR_REVIEW",
+      "submittedDate": "2026-12-16T14:05:30.259Z",
+      "submitted": true,
+      "selectedBuildPreserved": true,
+      "newBinaryGenerated": false,
+      "privacyTypesConfirmedPublished": true,
+      "reviewAccountAgeVerified": false,
+      "reviewAccessLimitationDisclosed": true,
+      "reviewNotesReadbackConfirmed": true,
+      "ageProofTransferred": false,
+      "googlePlayTouched": false
+    },
     "reviewAccessReady": false,
     "privacy": {
-      "at": "2026-12-16T13:09:58.526Z",
+      "at": "2026-12-16T14:04:38.938Z",
       "source": "https://apps.apple.com/br/app/ka-bijoux/id6798015933",
       "httpStatus": 200,
       "dataTypes": [
@@ -40,6 +73,55 @@
         "ID de usuário",
         "Informações confidenciais",
         "Outros tipos de dados"
+      ],
+      "officialSources": [
+        {
+          "url": "https://apps.apple.com/br/app/ka-bijoux/id6798015933",
+          "dataTypes": [
+            "Histórico de compras",
+            "Endereço físico",
+            "Endereço de e-mail",
+            "Nome",
+            "Número de telefone",
+            "Fotos ou vídeos",
+            "ID de usuário",
+            "Informações confidenciais",
+            "Outros tipos de dados"
+          ]
+        },
+        {
+          "url": "https://apps.apple.com/us/app/ka-bijoux/id6798015933",
+          "dataTypes": [
+            "Purchase History",
+            "Physical Address",
+            "Email Address",
+            "Name",
+            "Phone Number",
+            "Photos or Videos",
+            "Other User Content",
+            "User ID",
+            "Device ID",
+            "Sensitive Info",
+            "Other Data Types"
+          ]
+        }
+      ],
+      "confirmedDataTypes": [
+        "Histórico de compras",
+        "Endereço físico",
+        "Endereço de e-mail",
+        "Nome",
+        "Número de telefone",
+        "Fotos ou vídeos",
+        "ID de usuário",
+        "Informações confidenciais",
+        "Outros tipos de dados",
+        "Outro conteúdo do usuário",
+        "ID do dispositivo"
+      ],
+      "brazilianListingMissing": [
+        "ID do dispositivo",
+        "Outro conteúdo do usuário"
       ],
       "requiredForObservedCollection": [
         "Histórico de compras",
@@ -54,10 +136,7 @@
         "ID do dispositivo",
         "Outro conteúdo do usuário"
       ],
-      "missing": [
-        "ID do dispositivo",
-        "Outro conteúdo do usuário"
-      ],
+      "missing": [],
       "diditTypesPublished": true,
       "userConfirmedPurposes": "App functionality; linked to identity; no advertising tracking",
       "sourceCodeEvidence": [
@@ -70,12 +149,11 @@
       "thirdPartyDocumentsStoredByMerchant": false
     },
     "pending": [
-      "Reconciliar a conta de revisão: a conta configurada autentica, mas a comprovação Didit válida pertence a outro cliente. Nenhuma prova pode ser transferida.",
-      "Completar os tipos no rótulo Apple: ID do dispositivo, Outro conteúdo do usuário"
+      "Reconciliar a conta de revisão: a conta configurada autentica, mas a comprovação Didit válida pertence a outro cliente. Nenhuma prova pode ser transferida."
     ]
   },
   "android": {
-    "at": "2026-12-16T13:14:58.224Z",
+    "at": "2026-12-16T13:20:02.202Z",
     "id": "1c481c9c-cd58-493f-9fa2-23d1324284cb",
     "status": "IN_PROGRESS",
     "platform": "ANDROID",

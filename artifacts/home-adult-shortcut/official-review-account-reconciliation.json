@@ -17,6 +17,8 @@
   "existingProofRevoked": false,
   "proofTransferred": false,
   "identityOrAuthorizationChanged": false,
-  "pending": "Resolve the difference between the verified customer account and the credentials configured for Apple review; no repeat verification requested until identity is clarified",
-  "existingReviewAccountConfigured": true
+  "pending": "The existing review account still requires its own genuine proof; owner authorized official submission with that limitation disclosed",
+  "existingReviewAccountConfigured": true,
+  "ownerConfirmedPersonalAccountWasVerified": true,
+  "reviewLimitationDisclosedToApple": true
 }

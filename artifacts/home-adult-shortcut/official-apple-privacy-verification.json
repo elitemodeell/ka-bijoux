@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T13:09:58.526Z",
+  "at": "2026-12-16T14:04:38.938Z",
   "source": "https://apps.apple.com/br/app/ka-bijoux/id6798015933",
   "httpStatus": 200,
   "dataTypes": [
@@ -12,6 +12,55 @@
     "ID de usuário",
     "Informações confidenciais",
     "Outros tipos de dados"
+  ],
+  "officialSources": [
+    {
+      "url": "https://apps.apple.com/br/app/ka-bijoux/id6798015933",
+      "dataTypes": [
+        "Histórico de compras",
+        "Endereço físico",
+        "Endereço de e-mail",
+        "Nome",
+        "Número de telefone",
+        "Fotos ou vídeos",
+        "ID de usuário",
+        "Informações confidenciais",
+        "Outros tipos de dados"
+      ]
+    },
+    {
+      "url": "https://apps.apple.com/us/app/ka-bijoux/id6798015933",
+      "dataTypes": [
+        "Purchase History",
+        "Physical Address",
+        "Email Address",
+        "Name",
+        "Phone Number",
+        "Photos or Videos",
+        "Other User Content",
+        "User ID",
+        "Device ID",
+        "Sensitive Info",
+        "Other Data Types"
+      ]
+    }
+  ],
+  "confirmedDataTypes": [
+    "Histórico de compras",
+    "Endereço físico",
+    "Endereço de e-mail",
+    "Nome",
+    "Número de telefone",
+    "Fotos ou vídeos",
+    "ID de usuário",
+    "Informações confidenciais",
+    "Outros tipos de dados",
+    "Outro conteúdo do usuário",
+    "ID do dispositivo"
+  ],
+  "brazilianListingMissing": [
+    "ID do dispositivo",
+    "Outro conteúdo do usuário"
   ],
   "requiredForObservedCollection": [
     "Histórico de compras",
@@ -26,10 +75,7 @@
     "ID do dispositivo",
     "Outro conteúdo do usuário"
   ],
-  "missing": [
-    "ID do dispositivo",
-    "Outro conteúdo do usuário"
-  ],
+  "missing": [],
   "diditTypesPublished": true,
   "userConfirmedPurposes": "App functionality; linked to identity; no advertising tracking",
   "sourceCodeEvidence": [
