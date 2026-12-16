@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T12:43:03.077Z",
+  "at": "2026-12-16T12:45:40.641Z",
   "officialRepository": "https://github.com/elitemodeell/ka-bijoux",
   "officialRoot": "C:\\projeto\\KA Bijoux",
   "noProjectCopy": true,
@@ -21,7 +21,7 @@
     ]
   },
   "android": {
-    "at": "2026-12-16T12:43:02.642Z",
+    "at": "2026-12-16T12:45:34.801Z",
     "id": "1c481c9c-cd58-493f-9fa2-23d1324284cb",
     "status": "IN_QUEUE",
     "platform": "ANDROID",

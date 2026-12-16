@@ -1,6 +1,6 @@
 # KA Bijoux — publicação oficial das lojas — 16/12/2026
 
-Estado registrado: 2026-12-16T12:43:03.077Z. Trabalhos exclusivos no repositório original; sem clone, worktree, pasta raiz ou projeto novo.
+Estado registrado: 2026-12-16T12:45:40.641Z. Trabalhos exclusivos no repositório original; sem clone, worktree, pasta raiz ou projeto novo.
 
 ## Apple
 
@@ -30,7 +30,7 @@ O formulário App access é exclusivo do painel Google; precisa permitir ao revi
 
 Texto preparado para as instruções de Acesso ao app, após concluir a comprovação real na conta fornecida:
 
-> A KA Bijoux é uma loja de produtos físicos. Use a conta de revisão informada nos campos de credenciais. Para avaliar a área restrita, entre na conta e acesse Início → Cuidados íntimos +18. O aplicativo reconhece a comprovação de maioridade válida da conta pela Didit e apresenta a seleção permitida para Android. As regras são iguais para clientes e revisores. É possível navegar por categorias, abrir fotografias e detalhes, selecionar variações disponíveis e adicionar produtos ao carrinho. O checkout usa Pix/cartão para produtos físicos; concluir o pagamento cria uma compra real. As notificações são opcionais e podem ser ativadas na área de avisos. A conta não possui exceção à comprovação de idade e não existe ativação oculta de outro catálogo. Privacidade: https://kabijoux.com.br/privacidade . Exclusão: https://kabijoux.com.br/excluir-conta .
+> A KA Bijoux é uma loja de produtos físicos. Use a conta de revisão informada nos campos de credenciais. Para avaliar a área restrita, entre na conta e acesse Início → Cuidados íntimos +18. O aplicativo reconhece a comprovação de maioridade válida da conta pela Didit e apresenta a seleção permitida para Android. As regras são iguais para clientes e revisores. É possível navegar por categorias, abrir fotografias e detalhes, selecionar variações disponíveis e adicionar produtos ao carrinho. O checkout usa Pix/cartão para produtos físicos; concluir o pagamento cria uma compra real. As preferências de avisos ficam na área de notificações; a entrega push remota no Android permanece pendente da configuração FCM. A conta não possui exceção à comprovação de idade e não existe ativação oculta de outro catálogo. Privacidade: https://kabijoux.com.br/privacidade . Exclusão: https://kabijoux.com.br/excluir-conta .
 
 Não há configuração Firebase/FCM no projeto ou na conta EAS oficial. O hook novo que impedia qualquer build por essa ausência foi corrigido para preservar o estado do aplicativo publicado. Nenhuma configuração existente foi descartada. Entrega push Android não foi validada. Credencial APNs iOS existente confirmada; entrega física iOS também não foi medida nesta etapa.
 
