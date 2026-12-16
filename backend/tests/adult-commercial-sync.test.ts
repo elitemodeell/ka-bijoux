@@ -1,6 +1,7 @@
 import {beforeEach,describe,expect,it,vi} from 'vitest';
 const m=vi.hoisted(()=>({db:{product:{findMany:vi.fn()},$transaction:vi.fn(),$executeRaw:vi.fn(),adminAuditLog:{createMany:vi.fn()}},read:vi.fn(),sync:vi.fn()}));
 vi.mock('@/lib/prisma',()=>({prisma:m.db}));
+vi.mock('@/lib/adult-commercial',()=>({stockProofs:async()=>new Map()}));
 vi.mock('@/lib/adult-bling-stock',()=>({readAdultBlingStock:m.read}));
 import {syncApprovedAdultCommerce} from '@/lib/adult-commercial-sync';
 const p={id:'official',sku:'3104000004310',blingId:'16649309650',price:17,stock:1,active:true,updatedAt:new Date(0)};

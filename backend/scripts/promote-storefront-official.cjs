@@ -17,7 +17,8 @@ async function main(){
   assert(evidence.native.revokedCachedRequestDenied&&evidence.native.timings.every(r=>r.queries===1));
  }
  if(!process.argv.includes('--promote')){console.log(JSON.stringify({readyToPromote:true,id:candidate.id}));return;}
- if(webCommercial){
+ const flagsAlreadyEnabled=['ADULT_CATALOG_ENABLED','ADULT_MEDIA_PRIVATE_READY'].every(key=>remote.environment[key]==='true');
+ if(webCommercial&&!flagsAlreadyEnabled){
   const request=require('./official-vercel-write.cjs').officialVercelWriter();
   // Only the two existing web publication flags change. KYC/provider/bucket,
   // native distribution policies and all other environment bindings stay put.
@@ -28,7 +29,7 @@ async function main(){
  if(promotion.status!==0)throw Error('Official Vercel promotion failed; output suppressed. Inspect the existing project before retry.');
  const alias=await remote.get('/v4/aliases/kabijoux.com.br');assert.equal(alias.deploymentId,candidate.id,'Production alias not confirmed');
  const receipt={at:new Date().toISOString(),project:PROJECT,team:TEAM,deployment:candidate.id,previousDeployment:candidate.baseline,diditBaseline:report.diditBaseline||'dpl_5CecQVGjPQeVzX7kHRAWZ4mPrQCV',manifestSha256:candidate.manifestSha256,url:'https://kabijoux.com.br',storefront:'https://kabijoux.com.br/categoria/sex-shop',candidateChecksPassed:true,testsPassed:tests.numPassedTests,regions:deployment.regions,adultFlagsChanged:false,environmentChanged:false,projectLinksChanged:false,published:true};
- if(webCommercial)Object.assign(receipt,{webCommercial:true,adultFlagsChanged:true,environmentChanged:true,environmentChangedKeys:['ADULT_CATALOG_ENABLED','ADULT_MEDIA_PRIVATE_READY'],currentAgeAndPrivateMediaPreserved:true});
+ if(webCommercial)Object.assign(receipt,{webCommercial:true,adultFlagsChanged:!flagsAlreadyEnabled,environmentChanged:!flagsAlreadyEnabled,environmentChangedKeys:flagsAlreadyEnabled?[]:['ADULT_CATALOG_ENABLED','ADULT_MEDIA_PRIVATE_READY'],currentAgeAndPrivateMediaPreserved:true});
  const previousReceipt=path.join(out,'storefront-production-promotion.json');if(fs.existsSync(previousReceipt)){const previous=JSON.parse(fs.readFileSync(previousReceipt));fs.writeFileSync(path.join(out,`storefront-production-promotion-${previous.deployment}.json`),JSON.stringify(previous,null,2));}
  const published={...report,published:true,publishedDeployment:candidate.id,loginPerformed:true};
  fs.writeFileSync(path.join(out,'storefront-production-promotion.json'),JSON.stringify(receipt,null,2));fs.writeFileSync(path.join(out,'storefront-production-source-plan.json'),JSON.stringify(published,null,2));fs.writeFileSync(path.join(out,'storefront-published-source.json'),JSON.stringify(published,null,2));console.log(JSON.stringify(receipt));

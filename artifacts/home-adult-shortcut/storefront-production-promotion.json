@@ -1,26 +1,23 @@
 {
-  "at": "2026-12-16T01:56:36.608Z",
+  "at": "2026-12-16T02:22:42.038Z",
   "project": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
   "team": "team_9zGr0r3P83YZSymFbOArk88A",
-  "deployment": "dpl_BQVF2rwbus7vFvUTL3MLbJGTpQ1e",
-  "previousDeployment": "dpl_5RcEeCMPUGYcbGuLRx4Nm3JA3GBq",
+  "deployment": "dpl_CM1idBAmPhS7cby8d3rCmUZ2NhQD",
+  "previousDeployment": "dpl_BQVF2rwbus7vFvUTL3MLbJGTpQ1e",
   "diditBaseline": "dpl_5CecQVGjPQeVzX7kHRAWZ4mPrQCV",
-  "manifestSha256": "94aa9cf98d83f97234b9007b7b9fc3d43531e7d798b00bf962a6ba4586203212",
+  "manifestSha256": "2e9eec4c20154dfc5c022ceb7fe12e2c9dd27304465f4791cb914da350a1d0b4",
   "url": "https://kabijoux.com.br",
   "storefront": "https://kabijoux.com.br/categoria/sex-shop",
   "candidateChecksPassed": true,
-  "testsPassed": 1301,
+  "testsPassed": 1313,
   "regions": [
     "gru1"
   ],
-  "adultFlagsChanged": true,
-  "environmentChanged": true,
+  "adultFlagsChanged": false,
+  "environmentChanged": false,
   "projectLinksChanged": false,
   "published": true,
   "webCommercial": true,
-  "environmentChangedKeys": [
-    "ADULT_CATALOG_ENABLED",
-    "ADULT_MEDIA_PRIVATE_READY"
-  ],
+  "environmentChangedKeys": [],
   "currentAgeAndPrivateMediaPreserved": true
 }

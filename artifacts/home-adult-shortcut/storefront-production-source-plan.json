@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T01:56:21.000Z",
+  "at": "2026-12-16T02:22:29.181Z",
   "preparedOffline": true,
   "published": true,
   "loginPerformed": true,
@@ -8,7 +8,7 @@
   "orgId": "team_9zGr0r3P83YZSymFbOArk88A",
   "projectName": "ka-bijoux-backend",
   "teamSlug": "elite-modell-s-projects",
-  "expectedLiveBaseline": "dpl_5RcEeCMPUGYcbGuLRx4Nm3JA3GBq",
+  "expectedLiveBaseline": "dpl_BQVF2rwbus7vFvUTL3MLbJGTpQ1e",
   "diditBaseline": "dpl_5CecQVGjPQeVzX7kHRAWZ4mPrQCV",
   "requiresLiveAliasAndAccountRecheck": true,
   "requiresProductionFlagsReadback": true,
@@ -16,8 +16,8 @@
   "supabaseLinkChanged": false,
   "projectCopyCreated": false,
   "unrelatedChangesIncluded": false,
-  "existingPublishedSources": 752,
-  "candidateFiles": 756,
+  "existingPublishedSources": 756,
+  "candidateFiles": 757,
   "overlay": [
     {
       "path": "backend/tsconfig.json",
@@ -26,37 +26,42 @@
     },
     {
       "path": "backend/lib/adult-media.ts",
-      "previousSha256": "aee0a4cacba956b713c83905e0cbe60d1179b8c110bf0d7113d30f2ab9d21e05",
+      "previousSha256": "8e1e5b23893607c8114fa3976b03decf33664c5b1ab1da10aab5fbbe49c21651",
       "sha256": "8e1e5b23893607c8114fa3976b03decf33664c5b1ab1da10aab5fbbe49c21651"
     },
     {
       "path": "backend/lib/adult-gallery-approval.ts",
-      "previousSha256": null,
+      "previousSha256": "40d8416cbeb50192ae4d9a93529843cc8a0d24b6deb3741348f2a4d1e3a014c4",
       "sha256": "40d8416cbeb50192ae4d9a93529843cc8a0d24b6deb3741348f2a4d1e3a014c4"
     },
     {
       "path": "backend/app/api/app-store/readiness/route.ts",
-      "previousSha256": "d53cfd7a8b1c43ad1b965e6c5908a97246d01b1b6f8bf185a3e3ee098826751d",
+      "previousSha256": "50f238c18da457a73c8b328f272a89a84fdd41515eeaba4c308dd9e182d83bcf",
       "sha256": "50f238c18da457a73c8b328f272a89a84fdd41515eeaba4c308dd9e182d83bcf"
     },
     {
       "path": "backend/lib/adult-database-sale.ts",
-      "previousSha256": null,
+      "previousSha256": "c63ba33141fb1dc1b9ea6231a0adc6c0928c2af13e0302fb6172388f7996b3f0",
       "sha256": "c63ba33141fb1dc1b9ea6231a0adc6c0928c2af13e0302fb6172388f7996b3f0"
     },
     {
-      "path": "backend/lib/adult-commercial-sync.ts",
+      "path": "backend/lib/adult-inventory-balance.ts",
       "previousSha256": null,
-      "sha256": "96191ee94b80a9c60b5ad693fb74b92038cfd24a0501516bbd466965928a4b0c"
+      "sha256": "04d2ee94a349012dae2d41d7449ad0d1c5f25534fb23e0a1e1404d5fed6f5efb"
+    },
+    {
+      "path": "backend/lib/adult-commercial-sync.ts",
+      "previousSha256": "96191ee94b80a9c60b5ad693fb74b92038cfd24a0501516bbd466965928a4b0c",
+      "sha256": "49b6a2cce607f6d2ef3866b9bfea4886449c84318495046f2998c17a45864b05"
     },
     {
       "path": "backend/app/api/cron/adult-commercial/route.ts",
-      "previousSha256": null,
+      "previousSha256": "f3d65ff5b03eb884c10aa28a2de21ffa8158917502b54b879dfe4eca090e1d7e",
       "sha256": "f3d65ff5b03eb884c10aa28a2de21ffa8158917502b54b879dfe4eca090e1d7e"
     },
     {
       "path": "backend/vercel.json",
-      "previousSha256": "04201abaf34dcca103ff60347083c91d4e0372a400341942acfbd8dfc8afc17c",
+      "previousSha256": "b9479f3752a6497da6f668fc94cd200bf6ca0a4ee2ba020e26070d7175d9920b",
       "sha256": "b9479f3752a6497da6f668fc94cd200bf6ca0a4ee2ba020e26070d7175d9920b"
     },
     {
@@ -66,7 +71,7 @@
     },
     {
       "path": "backend/lib/native-private-thumbnail.ts",
-      "previousSha256": "df73f751a982a4148cf13a2128094030267551ecc66288267f59e9e0fbdbd284",
+      "previousSha256": "b3a8ed57a51af17f77615845b5c9366843d7dbe55c337b4f4626dfd83d9c4b38",
       "sha256": "b3a8ed57a51af17f77615845b5c9366843d7dbe55c337b4f4626dfd83d9c4b38"
     },
     {
@@ -76,7 +81,7 @@
     },
     {
       "path": "backend/lib/native-adult-page.ts",
-      "previousSha256": "37073ea928a4fee9c40c7dec6093b38b13779db3c151804455438cb80ab532f2",
+      "previousSha256": "c06318b650289ff61b71ef96461a08376ac7941c7abe4eb4d5b377c00192c308",
       "sha256": "c06318b650289ff61b71ef96461a08376ac7941c7abe4eb4d5b377c00192c308"
     },
     {
@@ -121,17 +126,17 @@
     },
     {
       "path": "backend/lib/checkout/direct-selection.ts",
-      "previousSha256": "9e54c5cf4d6443efa05e6990b0577e630013a890e7e02da21ae57409680364f0",
+      "previousSha256": "410b50e122651d59be41366d8bed2d3ab102a527aecf29e30c54795c5a9b2ff4",
       "sha256": "410b50e122651d59be41366d8bed2d3ab102a527aecf29e30c54795c5a9b2ff4"
     },
     {
       "path": "backend/app/api/mobile/products/route.ts",
-      "previousSha256": "ee7cf001cd1b90903c4b0edb4db1f8bd638ca961549111f819f8260399685f01",
+      "previousSha256": "ea5bcbc04018fbbc9b3e75c8741e49aa8707f91782616d0c604c91ccd8ad5911",
       "sha256": "ea5bcbc04018fbbc9b3e75c8741e49aa8707f91782616d0c604c91ccd8ad5911"
     },
     {
       "path": "backend/app/api/mobile/products/[id]/route.ts",
-      "previousSha256": "a70232531b53e0cceb170b52362f10c502ec5b49ff9aa9c2ef95012757c4cdc8",
+      "previousSha256": "4e5d8947d06a413cbd5048c83af5a9c3ede973ecf1f999d407158afc8076c0b0",
       "sha256": "4e5d8947d06a413cbd5048c83af5a9c3ede973ecf1f999d407158afc8076c0b0"
     },
     {
@@ -151,7 +156,7 @@
     },
     {
       "path": "backend/app/api/app-store/adult-media/[id]/route.ts",
-      "previousSha256": "871c05068d73f79e5feebbf30a721dc9e35a97ac6996eaabd65064be80715e9e",
+      "previousSha256": "f529915f10fc5a60618e1c99f84b8f5b3fbba28636f255b467e99a3f90b4c81e",
       "sha256": "f529915f10fc5a60618e1c99f84b8f5b3fbba28636f255b467e99a3f90b4c81e"
     },
     {
@@ -196,7 +201,7 @@
     },
     {
       "path": "backend/components/loja/ProductListingPage.tsx",
-      "previousSha256": "a301ba3ddab8e9816b5ee2d473ee10401a697d86f182ceef8dfb631672139c5e",
+      "previousSha256": "8cf03169b36778bc8731b162143ab082fdb91d9b2c343421bdb44d5873f1b926",
       "sha256": "8cf03169b36778bc8731b162143ab082fdb91d9b2c343421bdb44d5873f1b926"
     },
     {
@@ -221,12 +226,12 @@
     },
     {
       "path": "backend/lib/checkout/checkout-service.ts",
-      "previousSha256": "3550ef82034d81962b5f14902b7685f9fbfb032544c3c681085575caaabc11fc",
+      "previousSha256": "4a4bc5353a991b4451c6d68e94953a0cf7cff27bd5e4e1a6713a26eaf04e71f1",
       "sha256": "4a4bc5353a991b4451c6d68e94953a0cf7cff27bd5e4e1a6713a26eaf04e71f1"
     },
     {
       "path": "backend/app/api/products/route.ts",
-      "previousSha256": "a12e3cbff8bdd0309b1940b5a6829cbc15203b2b8ac5abb1c3456c9f8a42e7b5",
+      "previousSha256": "daf5050592bbf4367c033e968690da78f9ee414515ae02616be45a62fd070392",
       "sha256": "daf5050592bbf4367c033e968690da78f9ee414515ae02616be45a62fd070392"
     },
     {
@@ -236,33 +241,33 @@
     },
     {
       "path": "backend/app/api/cart/route.ts",
-      "previousSha256": "14083cac47511373483250ddda1ccb22c95ea6489b24d22df66cf48cfe60b4c4",
+      "previousSha256": "edb20e16fb319b632c4f8b4bdcb64de9071740f06f3b4434c1e8451433e9643d",
       "sha256": "edb20e16fb319b632c4f8b4bdcb64de9071740f06f3b4434c1e8451433e9643d"
     },
     {
       "path": "backend/app/api/adult/media/[id]/route.ts",
-      "previousSha256": "3398c7c2c62c3e8d73c61f8b3c3382f740c023ff2cacb490cca7fa3399a9e06f",
+      "previousSha256": "c0c566c8807178eedcdc1518b54dc97c8548da1a901d9a950270adaf895140e5",
       "sha256": "c0c566c8807178eedcdc1518b54dc97c8548da1a901d9a950270adaf895140e5"
     },
     {
       "path": "backend/app/(loja)/produto/[slug]/page.tsx",
-      "previousSha256": "ffa23f873ea91a4e010b63e8b33cd29f62403141cd328b46cbdd49f79074ddff",
+      "previousSha256": "d8578bd0c30bae473435e6f2ba1bf7e6efcb902d346169bdc9ca30072997c07c",
       "sha256": "d8578bd0c30bae473435e6f2ba1bf7e6efcb902d346169bdc9ca30072997c07c"
     },
     {
       "path": "backend/lib/adult-commercial.ts",
-      "previousSha256": "80207f0d934ba29e3600b1b69959805db851d23ceb73fe6de89a811a50bce0bb",
-      "sha256": "db9b5153d9697e0731380871672ff6b40d664f639dc37c5acffe8b919273be6e"
+      "previousSha256": "db9b5153d9697e0731380871672ff6b40d664f639dc37c5acffe8b919273be6e",
+      "sha256": "f80d6dce72b3a2c6e01e140389d5b4bc55b6b205cec1d65898a86a45c698a3ce"
     },
     {
       "path": "backend/lib/adult-bling-stock.ts",
-      "previousSha256": "1a071ca2bdfa453da0b894f74834c607357fd5e9438087e9dc85da27613a657c",
+      "previousSha256": "c2c1d06a5bdcc66f7a4a4fdea9fbd95b95b6a3acbd61d7155184ba175906911a",
       "sha256": "c2c1d06a5bdcc66f7a4a4fdea9fbd95b95b6a3acbd61d7155184ba175906911a"
     },
     {
       "path": "backend/lib/adult-purchase-stock.ts",
       "previousSha256": "aa6a77f7a1652e3012dc3f2f911dc9ed59af6ce68d43a7a4432e07d94f68a113",
-      "sha256": "aa6a77f7a1652e3012dc3f2f911dc9ed59af6ce68d43a7a4432e07d94f68a113"
+      "sha256": "921ffba9037b601cdd2e660b488bc07b0525f3836803fed46eaf8df7c904db15"
     },
     {
       "path": "backend/lib/bling-oauth.ts",
@@ -4005,8 +4010,8 @@
     },
     {
       "path": "backend/lib/adult-commercial.ts",
-      "sha256": "db9b5153d9697e0731380871672ff6b40d664f639dc37c5acffe8b919273be6e",
-      "bytes": 15820
+      "sha256": "f80d6dce72b3a2c6e01e140389d5b4bc55b6b205cec1d65898a86a45c698a3ce",
+      "bytes": 16241
     },
     {
       "path": "backend/lib/adult-bling-stock.ts",
@@ -4015,8 +4020,8 @@
     },
     {
       "path": "backend/lib/adult-purchase-stock.ts",
-      "sha256": "aa6a77f7a1652e3012dc3f2f911dc9ed59af6ce68d43a7a4432e07d94f68a113",
-      "bytes": 1875
+      "sha256": "921ffba9037b601cdd2e660b488bc07b0525f3836803fed46eaf8df7c904db15",
+      "bytes": 2338
     },
     {
       "path": "backend/app/api/admin/adult-commercial/route.ts",
@@ -4075,14 +4080,19 @@
     },
     {
       "path": "backend/lib/adult-commercial-sync.ts",
-      "sha256": "96191ee94b80a9c60b5ad693fb74b92038cfd24a0501516bbd466965928a4b0c",
-      "bytes": 2944
+      "sha256": "49b6a2cce607f6d2ef3866b9bfea4886449c84318495046f2998c17a45864b05",
+      "bytes": 3411
     },
     {
       "path": "backend/app/api/cron/adult-commercial/route.ts",
       "sha256": "f3d65ff5b03eb884c10aa28a2de21ffa8158917502b54b879dfe4eca090e1d7e",
       "bytes": 715
+    },
+    {
+      "path": "backend/lib/adult-inventory-balance.ts",
+      "sha256": "04d2ee94a349012dae2d41d7449ad0d1c5f25534fb23e0a1e1404d5fed6f5efb",
+      "bytes": 712
     }
   ],
-  "publishedDeployment": "dpl_BQVF2rwbus7vFvUTL3MLbJGTpQ1e"
+  "publishedDeployment": "dpl_CM1idBAmPhS7cby8d3rCmUZ2NhQD"
 }

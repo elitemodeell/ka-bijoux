@@ -1,6 +1,6 @@
 # KA Bijoux — implantação comercial +18 — 15/12/2026
 
-Vitrine oficial publicada: https://kabijoux.com.br/categoria/sex-shop. Backend dpl_BQVF2rwbus7vFvUTL3MLbJGTpQ1e. Compatível com TestFlight **1.1.4 (59)**; nenhuma nova build necessária.
+Vitrine oficial publicada: https://kabijoux.com.br/categoria/sex-shop. Backend dpl_CM1idBAmPhS7cby8d3rCmUZ2NhQD. Compatível com TestFlight **1.1.4 (59)**; nenhuma nova build necessária.
 
 ## Resultado aplicado
 
@@ -58,15 +58,15 @@ A distribuição existente continua excluindo a seção Sex Shop, conforme a ori
 
 ## Sincronização e entrega
 
-Rotina registrada na Vercel oficial às **05:17 de São Paulo**, usando o OAuth Bling e o CRON_SECRET existentes. Atualiza somente preço/saldo de cadastros já aprovados, sem aprovar produtos nem publicar fotografias. A mesma rotina foi executada pelo acesso autorizado ao banco/OAuth: **173 atualizados, zero falhas**, em 14216 ms. Preservação de políticas, fotografias, variações, provas Didit e produtos da loja principal conferida por comparação antes/depois. O segredo sensível do agendador não foi lido nem substituído; a primeira execução pelo agendador ainda não foi observada. O checkout reconfirma o Bling ao gerar ou retomar pagamento.
+Rotina registrada na Vercel oficial às **05:17 de São Paulo**, usando o OAuth Bling e o CRON_SECRET existentes. Atualiza somente preço/saldo de cadastros já aprovados, sem aprovar produtos nem publicar fotografias. A mesma rotina foi executada pelo acesso autorizado ao banco/OAuth: **173 atualizados, zero falhas**, em 14108 ms. Preservação de políticas, fotografias, variações, provas Didit e produtos da loja principal conferida por comparação antes/depois. O segredo sensível do agendador não foi lido nem substituído; a primeira execução pelo agendador ainda não foi observada. O checkout reconfirma o Bling ao gerar ou retomar pagamento.
 
 Cadastros sem medidas reais continuam com frete nacional indisponível quando necessário; retirada e entrega local já configuradas permanecem utilizáveis. Isso não impediu sua publicação comercial.
 
 ## Evidências e limites dos testes
 
-- TypeScript e build Vercel: aprovados. Suíte: **1301 testes, zero falhas**.
+- TypeScript e build Vercel: aprovados. Suíte: **1313 testes, zero falhas**.
 - Cinco testes adicionais com catálogo/banco/Storage/Bling oficiais: 83 cards paginados, dez subcategorias em detalhe/seleção, proteção dos bytes, reconferência comercial e oito cards iOS. Autenticação controlada somente no teste local, sem criar ou personificar conta de cliente.
-- Consulta nativa: uma SQL, 255 ms, 260 ms, 230 ms; plano real no JSON de evidências.
+- Consulta nativa: uma SQL, 243 ms, 239 ms, 245 ms; plano real no JSON de evidências.
 - Prévia privada dos oito produtos com FlashList/ProductCard existentes e fotografias reais: larguras 320/390/430, navegação e carrinho simulados na prévia, sem overflow observado. Renderizador Chromium/React Native Web, adaptador de imagem web; não é medição nativa do expo-image.
 - Não foram criadas cobranças nem concluídos pedidos reais. Não foi executada nova sessão documental Didit nem teste físico no iPhone/Android; esses itens não foram declarados validados.
 
@@ -364,3 +364,9 @@ Saldo negativo é preservado como dado do ERP, nunca convertido em disponibilida
 | cmr6kdplh006f76sia00b0wcz | Xana Eletrica Vibrador Liquido | Não confirmado | Pendente | Retido | Retido | Sem SKU/ID confiável para relacionar o cadastro ao estoque Bling; Falta galeria com origem e correspondência exata validadas para este cadastro; Bloqueio cadastral anterior: Sem correspondência única e válida de ID/SKU no Bling. |
 | 3104000000809 | VIBRADOR SEXY | 42 | Pendente | Retido | Retido | Falta galeria com origem e correspondência exata validadas para este cadastro; Bloqueio cadastral anterior: Imagem comercial sem fotografia original verificável no histórico Bling e sem validação física documentada. |
 | 3104000004756 | VIBRADOR SEXY CONTROLE PRETO | 0 | Pendente | Retido | Retido | Falta galeria com origem e correspondência exata validadas para este cadastro; Saldo Bling não positivo; venda indisponível até reposição; Bloqueio cadastral anterior: Saldo disponível no Bling não positivo; aguardar reposição. |
+
+## Reposicao e preservacao do espaco de trabalho
+
+A reposicao soma somente a variacao comprovada do saldo Bling ao saldo local remanescente. Isso permite voltar a vender apos entrada real de estoque sem devolver unidades ja consumidas localmente. Movimentos negativos do ERP tambem sao considerados no controle antes do pagamento. Sem prova anterior, os saldos com pedidos locais continuam conservadores ate reconciliacao. Essa integracao nao cria pedidos nem baixa estoque no Bling.
+
+Nenhuma worktree temporaria foi criada. Foram preservadas as preexistentes C:/projeto/KA Bijoux iOS 11 e os registros antigos C:/projeto/ka-bijoux-production-release-20261014 e C:/projeto/ka-bijoux-security-audit-20261013 (caminhos ausentes no registro Git). Nenhuma exclusao foi executada ou recomendada sem comparar os respectivos commits e arquivos.

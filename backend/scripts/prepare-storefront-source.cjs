@@ -6,6 +6,7 @@ const overlay=[
  'backend/tsconfig.json',
  'backend/lib/adult-media.ts','backend/lib/adult-gallery-approval.ts','backend/app/api/app-store/readiness/route.ts',
  'backend/lib/adult-database-sale.ts',
+ 'backend/lib/adult-inventory-balance.ts',
  'backend/lib/adult-commercial-sync.ts','backend/app/api/cron/adult-commercial/route.ts','backend/vercel.json',
  'backend/lib/auth.ts','backend/lib/native-private-thumbnail.ts','backend/lib/home-sections.ts','backend/lib/native-adult-page.ts',
  'backend/app/api/mobile/home/route.ts','backend/app/api/app-store/home/route.ts','backend/app/api/age-verification/status/route.ts',

@@ -22,6 +22,7 @@ describe("stock reconciliation from the official ERP",()=>{
   expect(stockReconciliation({...product(),blingId:null,stock:10},proof({stock:0}),false)).toEqual({stock:0,blingId:"16665979397"});
  });
  it("does not restore stock consumed by local orders",()=>expect(stockReconciliation({...product(),stock:1},proof({stock:7}),true)).toEqual({stock:1,blingId:"16665979397"}));
+ it('recognizes an evidenced replenishment without returning an already sold unit',()=>expect(stockReconciliation({...product(),stock:0},proof({stock:6}),true,Date.now(),1)).toEqual({stock:5,blingId:'16665979397'}));
  it.each([{stock:-1},{stock:1.5},{price:99},{blingId:"16665979999"},{format:"V"},{active:false},{observedAt:new Date(0).toISOString()}])("rejects untrusted/incompatible evidence %j",patch=>expect(()=>stockReconciliation(product(),proof(patch),false)).toThrow());
  it("rejects future, unknown-source and invalid SKU evidence",()=>{
   for(const patch of [{observedAt:new Date(Date.now()+60000).toISOString()},{source:"frontend"},{sku:"invented"}])expect(validateStockProof(proof(patch))).toBe(false);

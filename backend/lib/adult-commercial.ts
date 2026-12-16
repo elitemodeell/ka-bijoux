@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { prisma } from "./prisma";
 import { approvedAdultGalleryUrls } from './adult-gallery-approval';
+import {adultInventoryBalance} from './adult-inventory-balance';
 
 export const ADULT_STOCK_AUDIT = "ADULT_BLING_RECONCILED";
 // Findings from the registered images inspected on 2026-12-14. These are
@@ -39,11 +40,11 @@ export function validateStockProof(proof: StockProof, now = Date.now(), maxAge =
   const time = Date.parse(proof.observedAt);
   return ["authorized-connected-Bling", "official-backend-Bling"].includes(proof.source) && /^310400\d{7}$/.test(proof.sku) && /^\d{8,16}$/.test(proof.blingId) && Number.isFinite(proof.price) && proof.price > 0 && Number.isSafeInteger(proof.stock) && proof.stock >= 0 && proof.format === "S" && Number.isFinite(time) && time <= now && now - time <= maxAge;
 }
-export function stockReconciliation(p: { sku: string | null; blingId: string | null; stock: number; price: unknown; variations: unknown[] }, proof: StockProof, hasOrders: boolean, now = Date.now()) {
+export function stockReconciliation(p: { sku: string | null; blingId: string | null; stock: number; price: unknown; variations: unknown[] }, proof: StockProof, hasOrders: boolean, now = Date.now(), previousErpStock?: number) {
   if (!validateStockProof(proof, now, 15 * 60 * 1000) || !proof.active || p.sku !== proof.sku || p.blingId && p.blingId !== proof.blingId || Math.round(Number(p.price) * 100) !== Math.round(proof.price * 100) || p.variations.length) throw new CommercialReviewError("Identidade, preço ou formato do estoque exige conferência.");
   // The first reconciliation can mirror ERP when no local orders exist. Later
   // refreshes never restore units already consumed locally without review.
-  return { stock: hasOrders ? Math.min(p.stock, proof.stock) : proof.stock, blingId: proof.blingId };
+  return { stock: adultInventoryBalance(p.stock,proof.stock,previousErpStock,hasOrders), blingId: proof.blingId };
 }
 
 export async function stockProofs(ids: string[], tx: Pick<Prisma.TransactionClient, "adminAuditLog"> = prisma) {
@@ -82,11 +83,13 @@ export async function reconcileAdultStock(records: StockProof[], actor: { id: st
     if (products.length !== records.length) throw new CommercialReviewError("O lote mudou. Refaça a conferência.");
     const collisions = await tx.product.count({ where: { blingId: { in: records.map(r => r.blingId) }, id: { notIn: products.map(p => p.id) } } });
     if (collisions) throw new CommercialReviewError("Identificador do Bling já vinculado a outro produto.");
+    const previousProofs=await stockProofs(products.map(p=>p.id),tx);
     const results = [];
     for (const p of products) {
       const proof = records.find(r => r.sku === p.sku)!;
       const hasOrders = await tx.orderItem.count({ where: { productId: p.id } }) > 0;
-      const data = stockReconciliation(p, proof, hasOrders);
+      const previous=previousProofs.get(p.id), previousStock=previous?.source==='official-backend-Bling'&&previous.sku===p.sku&&previous.blingId===p.blingId&&Number.isSafeInteger(previous.stock)?previous.stock:undefined;
+      const data = stockReconciliation(p, proof, hasOrders,Date.now(),previousStock);
       const changed = await tx.product.updateMany({ where: { id: p.id, stock: p.stock, updatedAt: p.updatedAt }, data });
       if (changed.count !== 1) throw new CommercialReviewError("Estoque mudou durante a conferência.");
       const actual = await tx.product.findUniqueOrThrow({ where: { id: p.id }, select: { stock: true, blingId: true, active: true, publicationStatus: true, distributionChannels: true, purchaseMode: true, policyReviewStatus: true, price: true, promotionalPrice: true } });

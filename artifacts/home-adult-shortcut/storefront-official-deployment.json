@@ -1,15 +1,15 @@
 {
-  "at": "2026-12-16T01:52:07.875Z",
-  "id": "dpl_BQVF2rwbus7vFvUTL3MLbJGTpQ1e",
-  "url": "ka-bijoux-backend-cpkwrp8iq-elite-modell-s-projects.vercel.app",
+  "at": "2026-12-16T02:18:18.895Z",
+  "id": "dpl_CM1idBAmPhS7cby8d3rCmUZ2NhQD",
+  "url": "ka-bijoux-backend-j5sy4je1j-elite-modell-s-projects.vercel.app",
   "readyState": "INITIALIZING",
   "project": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
   "team": "team_9zGr0r3P83YZSymFbOArk88A",
   "target": "production",
-  "baseline": "dpl_5RcEeCMPUGYcbGuLRx4Nm3JA3GBq",
-  "manifestSha256": "94aa9cf98d83f97234b9007b7b9fc3d43531e7d798b00bf962a6ba4586203212",
-  "sourceFiles": 756,
-  "overlay": 55,
+  "baseline": "dpl_BQVF2rwbus7vFvUTL3MLbJGTpQ1e",
+  "manifestSha256": "2e9eec4c20154dfc5c022ceb7fe12e2c9dd27304465f4791cb914da350a1d0b4",
+  "sourceFiles": 757,
+  "overlay": 56,
   "regions": [
     "gru1"
   ],

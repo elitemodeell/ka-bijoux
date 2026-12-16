@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-16T02:07:43.968Z",
+  "at": "2026-12-16T02:24:11.818Z",
   "officialRepository": "https://github.com/elitemodeell/ka-bijoux.git",
   "officialDirectory": "C:\\projeto\\KA Bijoux",
   "vercel": {
     "project": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
     "team": "team_9zGr0r3P83YZSymFbOArk88A",
     "projectName": "ka-bijoux-backend",
-    "deployment": "dpl_BQVF2rwbus7vFvUTL3MLbJGTpQ1e"
+    "deployment": "dpl_CM1idBAmPhS7cby8d3rCmUZ2NhQD"
   },
   "supabaseProject": "sxohqngzypmxtmuulfoa",
   "url": "https://kabijoux.com.br/categoria/sex-shop",
@@ -58,26 +58,27 @@
       "photosChanged": false,
       "erpWrites": false
     },
-    "manualRuntimeMs": 14216,
+    "manualRuntimeMs": 14108,
     "scheduledExecutionObserved": false,
-    "liveErpCheckedBeforePayment": true
+    "liveErpCheckedBeforePayment": true,
+    "inventoryMethod": "OBSERVED_ERP_DELTA_PRESERVES_LOCAL_SALES"
   },
   "validation": {
-    "unitTests": 1301,
+    "unitTests": 1313,
     "failedTests": 0,
     "realCatalogueTests": 5,
     "actualSynchronizationTests": 1,
     "nativeSingleSqlTimings": [
       {
-        "ms": 255,
+        "ms": 243,
         "queries": 1
       },
       {
-        "ms": 260,
+        "ms": 239,
         "queries": 1
       },
       {
-        "ms": 230,
+        "ms": 245,
         "queries": 1
       }
     ],
@@ -92,7 +93,7 @@
     "paymentsCreated": 0,
     "typescript": true,
     "officialVercelBuild": "READY",
-    "candidateChecks": 23
+    "candidateChecks": 24
   },
   "iosProducts": [
     {
