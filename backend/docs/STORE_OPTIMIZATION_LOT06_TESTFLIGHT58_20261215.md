@@ -12,7 +12,7 @@ Babbaloo e Love Lub foram conferidos pelos SKUs, variantes e embalagens reais. A
 
 Lista dos 137 SKUs e evidências: `artifacts/home-adult-shortcut/lot06-sku-package-final-evidence.json`, `lot06-sku-package-private-import-receipt.json`, `lot06-sku-package-photographic-repairs.json` e `lot06-sku-package-private-taxonomy.json`. As seções sobre a primeira pasta abaixo registram a etapa anterior ao recebimento do ZIP.
 
-Entrega verificada em 2026-12-16T00:18:43.523Z. Projeto original: `C:\projeto\KA Bijoux`. Backend oficial: https://kabijoux.com.br. Publicação: `dpl_56HZ82zPnSVC5qLwcAPm3dssDgN9`, região `gru1` (São Paulo).
+Entrega verificada em 2026-12-16T00:25:14.900Z. Projeto original: `C:\projeto\KA Bijoux`. Backend oficial: https://kabijoux.com.br. Publicação: `dpl_56HZ82zPnSVC5qLwcAPm3dssDgN9`, região `gru1` (São Paulo).
 
 **TestFlight 1.1.4 (58): disponível para instalação interna.** Apple: `VALID / IN_BETA_TESTING`; grupo existente `Team (Expo)`, inclusão confirmada. [App Store Connect](https://appstoreconnect.apple.com/apps/6798015933/testflight/ios). Não houve submissão definitiva para revisão/publicação na App Store.
 
@@ -32,6 +32,8 @@ Na área privada, a entrada consulta diretamente o catálogo autorizado. O statu
 | Primeiros oito, cache do servidor | inexistente | 86 ms |
 
 As observações frias são a primeira chamada observada após publicação, com hit/miss registrado; não representam reinicialização forçada do runtime. A comparação não mede desenho nativo, Wi-Fi ou rede celular no iPhone. Os 19 segundos relatados pelo cliente não foram reproduzidos como cronômetro físico nesta estação. Tempos dos handlers privados, fotos e limites de medição constam do JSON da entrega. As metas de 0,5 s para desenho com cache e 1 s para entrada no iPhone ainda precisam de medição no aparelho; não foram declaradas atingidas por inferência.
+
+**Amostra fria posterior à importação: 2.582 ms**, com 245 ms na leitura da revisão e 675 ms no carregamento cronometrado do catálogo. As três chamadas seguintes, com cache do servidor, levaram 312, 114 e 113 ms. A primeira amostra após a publicação havia levado 582 ms. Portanto a meta de 2 s sem cache não foi atingida consistentemente. O tempo restante inclui etapas fora dessas consultas cronometradas; não foi separado entre inicialização da função, transporte e cliente. Não foi apresentado como uma medição de renderização no iPhone.
 
 ## Nova tela
 

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T00:18:43.523Z",
+  "at": "2026-12-16T00:25:14.900Z",
   "repository": "C:/projeto/KA Bijoux",
   "url": "https://kabijoux.com.br",
   "backendDeployment": "dpl_56HZ82zPnSVC5qLwcAPm3dssDgN9",
@@ -167,7 +167,44 @@
         }
       ]
     },
-    "scope": "HTTP from Windows; native handlers use real database/storage with controlled authorization fixture. Not a measured physical iPhone session."
+    "scope": "HTTP from Windows; native handlers use real database/storage with controlled authorization fixture. Not a measured physical iPhone session.",
+    "finalLive": {
+      "at": "2026-12-16T00:24:08.679Z",
+      "project": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
+      "team": "team_9zGr0r3P83YZSymFbOArk88A",
+      "productionDeployment": "dpl_56HZ82zPnSVC5qLwcAPm3dssDgN9",
+      "regions": [
+        "gru1"
+      ],
+      "readiness": true,
+      "globalAdultEnabled": false,
+      "productionFlagsClosed": true,
+      "firstShelfStatus": 200,
+      "firstShelfProducts": 8,
+      "firstShelfMs": 2582,
+      "timing": "catalog_revision;dur=245.0, catalog;dur=675.4;desc=\"miss\"",
+      "privateImagesExposed": false,
+      "followupInitialShelfSamples": [
+        {
+          "run": 0,
+          "status": 200,
+          "ms": 312,
+          "timing": "catalog_revision;dur=42.5, catalog;dur=0.5;desc=\"hit\""
+        },
+        {
+          "run": 1,
+          "status": 200,
+          "ms": 114,
+          "timing": "catalog_revision;dur=27.4, catalog;dur=0.4;desc=\"hit\""
+        },
+        {
+          "run": 2,
+          "status": 200,
+          "ms": 113,
+          "timing": "catalog_revision;dur=26.0, catalog;dur=0.4;desc=\"hit\""
+        }
+      ]
+    }
   },
   "screenshots": [
     "artifacts/adult-media/official-age-catalog-verified-390-1.png",
@@ -175,8 +212,9 @@
   ],
   "limitations": [
     "Physical iPhone Wi-Fi/cellular timing and a real charged payment were not executed in this workstation session.",
-    "The 100 image imports did not authorize pending products for sale or iOS distribution.",
-    "Two eligible hygiene products have no variants; variant and payment business rules were tested separately in the automated suites."
+    "The image imports did not authorize pending products for sale or iOS distribution.",
+    "Two eligible hygiene products have no variants; variant and payment business rules were tested separately in the automated suites.",
+    "A later uncached initial-shelf response took2582ms, above the2s target; subsequent cache hits took312/114/113ms. Earlier first-publication observation was582ms. These are HTTP observations, not native render measurements."
   ],
   "initialFolder": {
     "found": 118,

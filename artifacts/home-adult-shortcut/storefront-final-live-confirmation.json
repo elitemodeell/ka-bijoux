@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-16T00:24:08.679Z",
+  "project": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
+  "team": "team_9zGr0r3P83YZSymFbOArk88A",
+  "productionDeployment": "dpl_56HZ82zPnSVC5qLwcAPm3dssDgN9",
+  "regions": [
+    "gru1"
+  ],
+  "readiness": true,
+  "globalAdultEnabled": false,
+  "productionFlagsClosed": true,
+  "firstShelfStatus": 200,
+  "firstShelfProducts": 8,
+  "firstShelfMs": 2582,
+  "timing": "catalog_revision;dur=245.0, catalog;dur=675.4;desc=\"miss\"",
+  "privateImagesExposed": false,
+  "followupInitialShelfSamples": [
+    {
+      "run": 0,
+      "status": 200,
+      "ms": 312,
+      "timing": "catalog_revision;dur=42.5, catalog;dur=0.5;desc=\"hit\""
+    },
+    {
+      "run": 1,
+      "status": 200,
+      "ms": 114,
+      "timing": "catalog_revision;dur=27.4, catalog;dur=0.4;desc=\"hit\""
+    },
+    {
+      "run": 2,
+      "status": 200,
+      "ms": 113,
+      "timing": "catalog_revision;dur=26.0, catalog;dur=0.4;desc=\"hit\""
+    }
+  ]
+}
