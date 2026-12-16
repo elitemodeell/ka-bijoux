@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-16T00:55:58.414Z",
+  "identityVerified": true,
+  "id": "6f6548e3-abea-4168-95f9-6dc1e2e8772f",
+  "status": "FINISHED",
+  "version": "1.1.4",
+  "build": "59",
+  "platform": "IOS",
+  "profile": "testflight-adult-security",
+  "createdAt": "2026-12-16T00:48:36.109Z",
+  "completedAt": "2026-12-16T00:54:41.504Z",
+  "url": "https://expo.dev/accounts/ka-bijoux/projects/ka-bijoux/builds/6f6548e3-abea-4168-95f9-6dc1e2e8772f",
+  "recentPhases": [
+    "CACHE_STATS",
+    "ON_BUILD_SUCCESS_HOOK",
+    "ON_BUILD_COMPLETE_HOOK",
+    "UPLOAD_BUILD_ARTIFACTS"
+  ]
+}

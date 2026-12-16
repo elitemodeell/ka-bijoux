@@ -1,4 +1,5 @@
 import { memo, useRef, useState } from "react";
+import { useRecyclingState } from '@shopify/flash-list';
 import { View, Text, TouchableOpacity, StyleSheet, Alert, ActivityIndicator, Dimensions, PixelRatio, Platform } from "react-native";
 import { reviewedProductThumbnail } from "@/lib/product-media-policy";
 import { traceCount } from "@/lib/performance-trace";
@@ -81,14 +82,15 @@ function ProductCardComponent({
   const router = useRouter();
   const addItem = useCartStore((state) => state.addItem);
   const actionLock = useRef(false);
-  const [cartAction, setCartAction] = useState<"add" | null>(null);
+  const currentProductId = useRef(product.id); currentProductId.current=product.id;
+  const [cartAction, setCartAction] = useRecyclingState<"add" | null>(null,[product.id],()=>{actionLock.current=false;});
   const customer = useAuthStore((state) => state.customer);
 
   const variations = product.variations ?? [];
   const hasVariations = variations.length > 0;
 
   const defaultVariation = variations.find((v) => v.isDefault) ?? variations[0] ?? null;
-  const [activeVariation] = useState<Variation | null>(defaultVariation);
+  const [activeVariation] = useRecyclingState<Variation | null>(defaultVariation,[product.id,defaultVariation?.id]);
   const mainImageUrl =
     resolveUrl(activeVariation?.imageUrl, product.updatedAt) ??
     resolveUrl(product.images[0]?.url, product.updatedAt) ??
@@ -161,8 +163,7 @@ function ProductCardComponent({
     } catch {
       Alert.alert("Não foi possível concluir agora", "Tente novamente.");
     } finally {
-      actionLock.current = false;
-      setCartAction(null);
+      if(currentProductId.current===product.id){actionLock.current = false;setCartAction(null);}
     }
   }
 

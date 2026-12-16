@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { memo, useMemo } from "react";
+import { useRecyclingState } from '@shopify/flash-list';
 import { Platform, StyleSheet, View, type ImageStyle, type StyleProp, type ViewStyle } from "react-native";
 import { Image } from "expo-image";
 import { reviewedProductThumbnail, safeNativeProductMedia } from "@/lib/product-media-policy";
@@ -20,7 +21,7 @@ type Props = {
   performanceScope?: string;
 };
 
-export function ResilientProductImage({
+function ProductImage({
   sources,
   style,
   placeholderStyle,
@@ -38,13 +39,7 @@ export function ResilientProductImage({
       .map(source=>{if(compact && Platform.OS === "ios" && new URL(source).pathname.startsWith("/api/app-store/adult-media/")){const u=new URL(source);u.searchParams.set("w","256");return u.toString();}const owner=compact&&Platform.OS==='ios'?new URL(source).pathname.match(/\/products\/catalog\/products\/([^/]+)\//)?.[1]:null;return owner?reviewedProductThumbnail(owner,source,256)??source:source;}))],
     [sources.join("|"),compact],
   );
-  const [candidateIndex, setCandidateIndex] = useState(0);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    setCandidateIndex(0);
-    setLoaded(false);
-  }, [candidates.join("|"), token]);
+  const [candidateIndex, setCandidateIndex] = useRecyclingState(0,[candidates.join('|'),token,customerId]);
 
   const uri = candidates[candidateIndex];
   const privatePhoto = Boolean(uri && new URL(uri).origin === "https://kabijoux.com.br" && new URL(uri).pathname.startsWith("/api/app-store/adult-media/"));
@@ -55,7 +50,7 @@ export function ResilientProductImage({
       {uri && (!privatePhoto || token) ? (
         <Image
           source={{ uri, ...(privatePhoto && token ? { cacheKey: `${customerId}:${privateMediaEpoch()}:${uri}`, headers: { Authorization: `Bearer ${token}`, "x-ka-reviewed-catalog": "reviewed-v1" } } : {}) }}
-          style={[StyleSheet.absoluteFill, !loaded && styles.hidden]}
+          style={StyleSheet.absoluteFill}
           contentFit={contentFit}
           cachePolicy={privatePhoto ? "memory" : "memory-disk"}
           transition={160}
@@ -65,16 +60,12 @@ export function ResilientProductImage({
           onDisplay={() => {if(performanceScope)traceFirst(`${performanceScope}.first_product_image`);}}
           accessibilityLabel={accessibilityLabel}
           onLoad={(event) => {
-            setLoaded(true);
             const { width, height } = event.source;
             if (width > 0 && height > 0) onImageDimensions?.(width, height);
           }}
           onError={() => {
             if (candidateIndex + 1 < candidates.length) {
               setCandidateIndex((current) => current + 1);
-              setLoaded(false);
-            } else {
-              setLoaded(false);
             }
           }}
         />
@@ -82,6 +73,7 @@ export function ResilientProductImage({
     </View>
   );
 }
+export const ResilientProductImage=memo(ProductImage);
 
 const styles = StyleSheet.create({
   frame: { overflow: "hidden", backgroundColor: "#fff7fa" },

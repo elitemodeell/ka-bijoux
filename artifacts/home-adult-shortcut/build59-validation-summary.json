@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-16T01:09:35.368Z",
+  "suite": {
+    "passed": 1294,
+    "failed": 0,
+    "skipped": 8
+  },
+  "separatelyPassedReadOnlyOfficialIntegrationTests": 5,
+  "additionalPostSearchSecurityTestsPassed": 21,
+  "typeScript": {
+    "backend": true,
+    "mobile": true
+  },
+  "candidateChecks": 23,
+  "privatePhotosAndCatalogueHandlersVerified": true,
+  "controlledAuthorizationBoundary": true,
+  "physicalIPhoneTested": false,
+  "realPaymentExecuted": false,
+  "layouts": 8,
+  "shimmerNativeAnimationAndCleanupTests": 2,
+  "cacheSharingCancellationAndBoundedMemoryTests": 4,
+  "postgresExplain": {
+    "executionMs": 12.14,
+    "planningMs": 4.647,
+    "existingIndexesInspected": 37,
+    "newIndexesCreated": 0
+  },
+  "stress": {
+    "renderer": "production React Native Web / Chromium, installed FlashList 2.0.2 and actual ProductCard",
+    "imagesStubbed": true,
+    "rows": 500,
+    "results": [
+      {
+        "mode": "flat",
+        "rows": 500,
+        "renders": 384,
+        "live": 20,
+        "peak": 42,
+        "draw": 0,
+        "detail": 1,
+        "cart": 1,
+        "domNodes": 271,
+        "overflow": false,
+        "liveAfterUnmount": 0
+      },
+      {
+        "mode": "flash",
+        "rows": 500,
+        "renders": 64,
+        "live": 12,
+        "peak": 12,
+        "draw": 30,
+        "detail": 1,
+        "cart": 1,
+        "domNodes": 170,
+        "overflow": false,
+        "liveAfterUnmount": 0
+      }
+    ]
+  },
+  "history": {
+    "at": "2026-12-16T00:59:34.153Z",
+    "officialEasProject": "0d5ab81a-3a19-47f3-96e6-90d8e2767e93",
+    "physicalOlderBinariesNotExecuted": true,
+    "builds": [
+      {
+        "number": "54",
+        "id": "8ea63b4b-ebd4-41c8-aa18-68213293e360",
+        "status": "FINISHED",
+        "version": "1.1.4",
+        "ipaBytes": 26219447,
+        "createdAt": "2026-12-14T19:38:02.851Z"
+      },
+      {
+        "number": "58",
+        "id": "b8ae0924-ea87-41e5-b19d-3259c749362d",
+        "status": "FINISHED",
+        "version": "1.1.4",
+        "ipaBytes": 26233001,
+        "createdAt": "2026-12-15T23:36:49.763Z"
+      },
+      {
+        "number": "59",
+        "id": "6f6548e3-abea-4168-95f9-6dc1e2e8772f",
+        "status": "FINISHED",
+        "version": "1.1.4",
+        "ipaBytes": 26237525,
+        "createdAt": "2026-12-16T00:48:36.109Z"
+      }
+    ]
+  }
+}

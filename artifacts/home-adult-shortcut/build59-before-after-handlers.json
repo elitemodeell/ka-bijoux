@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-16T00:57:19.434Z",
+  "sourceBefore": "6c24f0a",
+  "comparison": "Uncached handlers, same Windows network and official DB, interleaved; not native iPhone latency",
+  "authorizationBoundary": "CONTROLLED_LOCAL_FIXTURE",
+  "physicalIPhoneTested": false,
+  "writes": false,
+  "samples": [
+    {
+      "build": "build58",
+      "run": 0,
+      "ms": 1866,
+      "sqlQueries": 5,
+      "protocolStatements": 8,
+      "products": 2,
+      "bytes": 2209
+    },
+    {
+      "build": "build59",
+      "run": 0,
+      "ms": 252,
+      "sqlQueries": 1,
+      "protocolStatements": 4,
+      "products": 2,
+      "bytes": 2183
+    },
+    {
+      "build": "build58",
+      "run": 1,
+      "ms": 1199,
+      "sqlQueries": 5,
+      "protocolStatements": 8,
+      "products": 2,
+      "bytes": 2209
+    },
+    {
+      "build": "build59",
+      "run": 1,
+      "ms": 242,
+      "sqlQueries": 1,
+      "protocolStatements": 4,
+      "products": 2,
+      "bytes": 2183
+    },
+    {
+      "build": "build58",
+      "run": 2,
+      "ms": 1172,
+      "sqlQueries": 5,
+      "protocolStatements": 8,
+      "products": 2,
+      "bytes": 2209
+    },
+    {
+      "build": "build59",
+      "run": 2,
+      "ms": 246,
+      "sqlQueries": 1,
+      "protocolStatements": 4,
+      "products": 2,
+      "bytes": 2183
+    }
+  ]
+}

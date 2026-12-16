@@ -15,7 +15,7 @@ describe("TestFlight security preparation", () => {
     expect(() => assertDiditInternalTestReadiness(readiness)).not.toThrow();
     for (const patch of [{ environment: "sandbox" }, { documentary18WorkflowConfirmed: false }, { secretMatchedBackend: false }, { enabled: false }, { adultCatalogueEnabled: true }, { privateMediaReady: true }, { at: new Date(0).toISOString() }]) expect(() => assertDiditInternalTestReadiness({ ...readiness, ...patch })).toThrow("Didit internal TestFlight blocked");
   });
-  it.each(["production", "testflight-homologation", undefined])("uses build 58 in the actual Expo CLI resolver despite inherited profile %s", (profile) => {
+  it.each(["production", "testflight-homologation", undefined])("uses build 59 in the actual Expo CLI resolver despite inherited profile %s", (profile) => {
     const previous = { ...process.env };
     const appFile = new URL("../../mobile/app.json", import.meta.url);
     const before = readFileSync(appFile, "utf8");
@@ -24,7 +24,7 @@ describe("TestFlight security preparation", () => {
       process.env.KA_IOS_HOMOLOGATION_VERSION = "1.1.3";
       process.env.KA_IOS_HOMOLOGATION_BUILD_NUMBER = "49";
       const { configureBuildEnvironment } = require("../../mobile/scripts/build-ios-without-project-copy.cjs");
-      expect(configureBuildEnvironment(current)).toEqual({ version: "1.1.4", buildNumber: "58", distribution: "APP_STORE", otaEnabled: false });
+      expect(configureBuildEnvironment(current)).toEqual({ version: "1.1.4", buildNumber: "59", distribution: "APP_STORE", otaEnabled: false });
       expect(process.env.EAS_BUILD_PROFILE).toBe("testflight-adult-security");
       expect(readFileSync(appFile, "utf8")).toBe(before);
     } finally {

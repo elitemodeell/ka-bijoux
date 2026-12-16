@@ -9,6 +9,8 @@ import { AGE_UNAVAILABLE_MESSAGE, agePrimaryAction, ageStatusCopy, normalizeServ
 import { authEntryRoute } from "@/lib/auth-return";
 import { LEGAL_LINKS } from "@/lib/legalLinks";
 import { Colors } from "@/constants/theme";
+import { useAuthStore } from '@/stores/authStore';
+import { fetchAdultPage, INITIAL_ADULT_FILTER } from '@/services/adult-catalog';
 
 // A verified age never bypasses APP_STORE catalogue or private-media checks.
 export default function AdultAccessInformation() {
@@ -19,7 +21,12 @@ export default function AdultAccessInformation() {
   const copy = ageStatusCopy(display);
   const action = agePrimaryAction(display, failed);
   useEffect(() => {
-    if (owner && !loading && !failed && status?.authenticated && status.state === "VERIFIED") router.replace("/sex-shop");
+    if (owner && !loading && !failed && status?.authenticated && status.state === "VERIFIED") {
+      const token=useAuthStore.getState().token;
+      // Start without delaying navigation; the destination joins this request.
+      if(token) void fetchAdultPage(owner,token,INITIAL_ADULT_FILTER,1,undefined,true).catch(()=>{});
+      router.replace("/sex-shop");
+    }
   }, [owner, loading, failed, status, router]);
   useEffect(() => {
     if (loading || failed || status?.state !== "PENDING") return;

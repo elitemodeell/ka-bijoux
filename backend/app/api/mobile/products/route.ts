@@ -11,6 +11,7 @@ import { apiError, apiSuccess } from "@/lib/utils";
 import { isOfficialCatalogPhoto, visibleCatalogPhotos } from "@/lib/catalog-photo";
 import { catalogPurchaseBlocked } from "@/lib/catalog-purchase-mode";
 import { saleReadyProduct, variationsShareSkuInventory } from "@/lib/catalog-storefront-eligibility";
+import { readNativeAdultPage } from '@/lib/native-adult-page';
 
 const cardSelect = Prisma.validator<Prisma.ProductSelect>()({
   id: true,
@@ -87,8 +88,8 @@ function serializeProduct(product: Prisma.ProductGetPayload<{ select: typeof car
 export async function GET(req: NextRequest) {
   try {
     const params = req.nextUrl.searchParams;
-    const page = Math.max(1, Number(params.get("page") ?? 1) || 1);
-    const pageSize = Math.min(50, Math.max(1, Number(params.get("pageSize") ?? 20) || 20));
+    const page = Math.max(1, Math.floor(Number(params.get("page") ?? 1) || 1));
+    const pageSize = Math.min(50, Math.max(1, Math.floor(Number(params.get("pageSize") ?? 20) || 20)));
     const search = params.get("q")?.trim();
     const suggestionsOnly = params.get("suggestions") === "true";
     if (suggestionsOnly && (!search || search.length < 3)) {
@@ -153,6 +154,17 @@ export async function GET(req: NextRequest) {
           : sort === "best_sellers" || sort === "mais-vendidos"
             ? { soldCount: "desc" }
             : { createdAt: "desc" };
+
+    if (params.get('reviewedAdult') === 'true') {
+      const selection = await readNativeAdultPage(params);
+      const products = (selection.products as Prisma.ProductGetPayload<{ select: typeof cardSelect }>[]).flatMap(record => {
+        const card = serializeProduct(record), sale = saleReadyProduct(card);
+        return sale ? [{...card,...sale,description:null}] : [];
+      });
+      const response = apiSuccess({products,total:selection.total,page,pageSize,totalPages:Math.ceil(selection.total/pageSize),categories:selection.categories,authorization:{verified:true,revalidateAfterSeconds:30}});
+      response.headers.set('Cache-Control','private, no-store');
+      return response;
+    }
 
     const candidates = [];
     let skip = 0;

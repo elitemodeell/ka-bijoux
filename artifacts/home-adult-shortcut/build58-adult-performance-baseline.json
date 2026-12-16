@@ -1,0 +1,139 @@
+{
+  "at": "2026-12-16T00:31:02.976Z",
+  "officialDatabase": "sxohqngzypmxtmuulfoa",
+  "realCatalogueAndPrivateStorage": true,
+  "authorizationBoundary": "CONTROLLED_LOCAL_FIXTURE",
+  "physicalIPhoneTested": false,
+  "catalogueMs": 1583,
+  "warmCatalogueMs": 231,
+  "catalogueCategories": [
+    {
+      "id": "sub-desodorantes",
+      "name": "Desodorantes Íntimos",
+      "slug": "sex-shop-desodorantes",
+      "count": 2,
+      "image": "/api/app-store/adult-media/cmr6dj8ww003g13u76vcoeioj~gallery~94ef8a0c24864be1aa1bc7a13a80fa908e5fc9db32302bd8aadaef28d28987ec"
+    }
+  ],
+  "customerImpersonated": false,
+  "writes": false,
+  "paymentCreated": false,
+  "products": [
+    {
+      "id": "cmr6dj8ww003g13u76vcoeioj",
+      "sku": "3104000004311",
+      "name": "Desodorante Íntimo Tutti Frutti",
+      "price": 17,
+      "stock": 1,
+      "detailStatus": 200,
+      "imageStatus": 200,
+      "photoMs": 1736,
+      "warmPhotoMs": 223,
+      "thumbnailBytes": 3350,
+      "directSelectionStatus": 200,
+      "variations": 0
+    },
+    {
+      "id": "cmr6dj8qu003d13u7fh5ibtbc",
+      "sku": "3104000004310",
+      "name": "Desodorante Íntimo Doce Paixão",
+      "price": 17,
+      "stock": 1,
+      "detailStatus": 200,
+      "imageStatus": 200,
+      "photoMs": 971,
+      "warmPhotoMs": 267,
+      "thumbnailBytes": 2862,
+      "directSelectionStatus": 200,
+      "variations": 0
+    }
+  ],
+  "cards": [
+    {
+      "id": "cmr6dj8ww003g13u76vcoeioj",
+      "sku": "3104000004311",
+      "blingId": "16649314550",
+      "name": "Desodorante Íntimo Tutti Frutti",
+      "slug": "desodorante-intimo-tutti-frutti",
+      "description": null,
+      "brand": null,
+      "ean": null,
+      "price": 17,
+      "promotionalPrice": null,
+      "stock": 1,
+      "sharedVariationStock": false,
+      "assortedColors": false,
+      "fixedColor": null,
+      "featured": false,
+      "isNew": false,
+      "category": {
+        "name": "Sex Shop",
+        "slug": "sex-shop"
+      },
+      "subcategory": {
+        "name": "Desodorantes Íntimos",
+        "slug": "sex-shop-desodorantes",
+        "id": "sub-desodorantes"
+      },
+      "images": [
+        {
+          "url": "/api/app-store/adult-media/cmr6dj8ww003g13u76vcoeioj~gallery~94ef8a0c24864be1aa1bc7a13a80fa908e5fc9db32302bd8aadaef28d28987ec",
+          "alt": "Desodorante Íntimo Tutti Frutti"
+        }
+      ],
+      "variations": [],
+      "purchaseReviewRequired": false,
+      "image": "/api/app-store/adult-media/cmr6dj8ww003g13u76vcoeioj~gallery~94ef8a0c24864be1aa1bc7a13a80fa908e5fc9db32302bd8aadaef28d28987ec",
+      "promo": null,
+      "badge": null
+    },
+    {
+      "id": "cmr6dj8qu003d13u7fh5ibtbc",
+      "sku": "3104000004310",
+      "blingId": "16649309650",
+      "name": "Desodorante Íntimo Doce Paixão",
+      "slug": "desodorante-intimo-doce-paixao",
+      "description": null,
+      "brand": null,
+      "ean": null,
+      "price": 17,
+      "promotionalPrice": null,
+      "stock": 1,
+      "sharedVariationStock": false,
+      "assortedColors": false,
+      "fixedColor": null,
+      "featured": false,
+      "isNew": false,
+      "category": {
+        "name": "Sex Shop",
+        "slug": "sex-shop"
+      },
+      "subcategory": {
+        "name": "Desodorantes Íntimos",
+        "slug": "sex-shop-desodorantes",
+        "id": "sub-desodorantes"
+      },
+      "images": [
+        {
+          "url": "/api/app-store/adult-media/cmr6dj8qu003d13u7fh5ibtbc~gallery~35e6030d4e0e27c69ec04295c9a0a653eb4a6ce6c7f98df9a6b09b72d1fe96a2",
+          "alt": "Desodorante Íntimo Doce Paixão"
+        }
+      ],
+      "variations": [],
+      "purchaseReviewRequired": false,
+      "image": "/api/app-store/adult-media/cmr6dj8qu003d13u7fh5ibtbc~gallery~35e6030d4e0e27c69ec04295c9a0a653eb4a6ce6c7f98df9a6b09b72d1fe96a2",
+      "promo": null,
+      "badge": null
+    }
+  ],
+  "category": {
+    "name": "Sex Shop",
+    "count": 2,
+    "children": [
+      {
+        "name": "Desodorantes Íntimos",
+        "count": 2
+      }
+    ]
+  }
+}

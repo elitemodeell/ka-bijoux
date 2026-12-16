@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-15T23:57:42.805Z",
-  "deployment": "dpl_56HZ82zPnSVC5qLwcAPm3dssDgN9",
+  "at": "2026-12-16T00:48:20.834Z",
+  "deployment": "dpl_HtaFRMtrY2pF7q4Crg218BLJvC8D",
   "client": "Windows workstation; network unclassified; not iPhone Wi-Fi/mobile",
   "coldDefinition": "First observed request; actual cache hit/miss recorded by Server-Timing, not a forced server restart",
   "physicalIPhoneTested": false,
@@ -9,34 +9,34 @@
       "run": 0,
       "route": "/api/app-store/home?phase=initial",
       "status": 200,
-      "ms": 582,
+      "ms": 8151,
       "bytes": 8101,
       "products": 8,
-      "timing": "catalog_revision;dur=20.3, catalog;dur=86.3;desc=\"miss\""
+      "timing": "catalog_revision;dur=26.6, catalog;dur=632.5;desc=\"miss\""
     },
     {
       "run": 0,
       "route": "/api/app-store/home?phase=catalogue",
       "status": 200,
-      "ms": 313,
+      "ms": 450,
       "bytes": 28093,
       "products": 46,
-      "timing": "catalog_revision;dur=11.3, catalog;dur=200.1;desc=\"miss\""
+      "timing": "catalog_revision;dur=57.7, catalog;dur=286.6;desc=\"miss\""
     },
     {
       "run": 0,
       "route": "/api/app-store/products?pageSize=8",
       "status": 200,
-      "ms": 272,
+      "ms": 389,
       "bytes": 8684,
       "products": 8,
-      "timing": "catalog_revision;dur=12.3, catalog;dur=176.2;desc=\"miss\""
+      "timing": "catalog_revision;dur=21.8, catalog;dur=264.7;desc=\"miss\""
     },
     {
       "run": 0,
       "route": "/api/app-store/presentation",
       "status": 200,
-      "ms": 83,
+      "ms": 80,
       "bytes": 3189,
       "products": 0,
       "timing": null
@@ -45,34 +45,34 @@
       "run": 1,
       "route": "/api/app-store/home?phase=initial",
       "status": 200,
-      "ms": 86,
+      "ms": 108,
       "bytes": 8101,
       "products": 8,
-      "timing": "catalog_revision;dur=12.5, catalog;dur=0.3;desc=\"hit\""
+      "timing": "catalog_revision;dur=21.4, catalog;dur=0.3;desc=\"hit\""
     },
     {
       "run": 1,
       "route": "/api/app-store/home?phase=catalogue",
       "status": 200,
-      "ms": 91,
+      "ms": 111,
       "bytes": 28093,
       "products": 46,
-      "timing": "catalog_revision;dur=12.3, catalog;dur=0.3;desc=\"hit\""
+      "timing": "catalog_revision;dur=20.9, catalog;dur=0.3;desc=\"hit\""
     },
     {
       "run": 1,
       "route": "/api/app-store/products?pageSize=8",
       "status": 200,
-      "ms": 103,
+      "ms": 96,
       "bytes": 8684,
       "products": 8,
-      "timing": "catalog_revision;dur=11.4, catalog;dur=0.3;desc=\"hit\""
+      "timing": "catalog_revision;dur=21.2, catalog;dur=0.4;desc=\"hit\""
     },
     {
       "run": 1,
       "route": "/api/app-store/presentation",
       "status": 200,
-      "ms": 88,
+      "ms": 65,
       "bytes": 3189,
       "products": 0,
       "timing": null

@@ -30,13 +30,16 @@ if(officialData){
   for(const sku of ['3104000004310','3104000004311']){const p=audit.products.find(x=>x.sku===sku),erp=proof.products.find(x=>x.sku===sku),url=`https://kabijoux.com.br/api/app-store/adult-media/${p.id}~gallery~${'a'.repeat(64)}`;photoMap[url]=pathToFileURL(path.join(root,'artifacts/adult-media/corrected-'+sku+'-v1.png')).href;selection.push({id:p.id,name:p.name,price:erp.price,stock:erp.stock,images:[{url}],variations:[]});}
 }
 const screenDependencies = {
+  '@shopify/flash-list': { FlashList:native.FlatList },
+  '@/services/adult-catalog':{fetchAdultPage(){return Promise.reject(Error('Offline layout'));}},
+  '@/components/product/CatalogSkeleton':{CatalogSkeleton:()=>null},
   "@/services/api": { api: { get() { throw Error("Offline layout must not access the API"); } }, requestReviewedAppStoreCatalog() {} },
   "@/components/product/ProductCard": { ProductCard: ({product}) => privateSelection ? React.createElement(require('./verify-storefront-cascade.cjs').nativeCard(product,1,false,{width:1254,height:1254},photoMap,textScale).Node) : null },
   '@/components/product/ResilientProductImage': { ResilientProductImage: p => React.createElement(native.View,{style:p.style},React.createElement('img',{src:photoMap[new URL(p.sources[0],'https://kabijoux.com.br').href],alt:p.accessibilityLabel,style:{width:'100%',height:'100%',objectFit:'contain'}})) },
   '@/hooks/useProductFavorites': { useProductFavorites:()=>({favoriteIds:{},toggleFavorite(){}}) },
   '@/stores/authStore': { useAuthStore: Object.assign(selector=>selector({customer:current?.owner?{id:current.owner}:null,token:'offline-fixture'}),{getState:()=>({customer:{id:'synthetic'},token:'offline-fixture'})}) },
   '@/lib/private-catalog-cache': { clearPrivateCatalog(){},privateCatalogKey(){},readPrivateCatalog(){},storePrivateCatalog(){} },
-  '@/lib/performance-trace': { trace(){} },
+  '@/lib/performance-trace': { trace(){},registerPerformanceGauge(){return ()=>{};} },
   react: privateSelection ? {...React,useState(initial){return React.useState(initial===null?{owner:'synthetic',products:selection,categories:selectionCategories,total:selection.length,page:1,totalPages:1}:initial)}} : React,
   "react-native": { ...native, useWindowDimensions:()=>({width:previewWidth,height:844,fontScale:textScale,scale:1}), PixelRatio:{...native.PixelRatio,getFontScale:()=>textScale}, Text: props => { const style = native.StyleSheet.flatten(props.style) || {}, scale = Math.min(textScale, props.maxFontSizeMultiplier || Infinity); return React.createElement(native.Text, { ...props, style: [style, { fontSize: (style.fontSize || 14) * scale, ...(style.lineHeight ? { lineHeight: style.lineHeight * scale } : {}) }] }); } },
   "expo-router": { useFocusEffect(){},useRouter: () => ({ push() {}, replace() {} }), Stack: { Screen: () => null } },

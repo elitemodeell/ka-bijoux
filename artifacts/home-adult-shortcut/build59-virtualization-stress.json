@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-16T00:50:43.595Z",
+  "passed": true,
+  "renderer": "production React Native Web / Chromium, installed FlashList 2.0.2 and actual ProductCard",
+  "physicalIPhoneTested": false,
+  "imagesStubbed": true,
+  "commercialDataChanged": false,
+  "results": [
+    {
+      "mode": "flat",
+      "rows": 500,
+      "renders": 384,
+      "live": 20,
+      "peak": 42,
+      "draw": 0,
+      "detail": 1,
+      "cart": 1,
+      "domNodes": 271,
+      "overflow": false,
+      "liveAfterUnmount": 0
+    },
+    {
+      "mode": "flash",
+      "rows": 500,
+      "renders": 64,
+      "live": 12,
+      "peak": 12,
+      "draw": 30,
+      "detail": 1,
+      "cart": 1,
+      "domNodes": 170,
+      "overflow": false,
+      "liveAfterUnmount": 0
+    }
+  ]
+}

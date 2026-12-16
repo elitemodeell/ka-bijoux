@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-16T00:58:11.539Z",
+  "appId": "6798015933",
+  "buildId": "170659f1-6c59-4761-98df-bd3da128486b",
+  "version": "1.1.4",
+  "build": "59",
+  "groupId": "e108b5d9-7a72-477f-bb32-321408ceb241",
+  "groupName": "Team (Expo)",
+  "alreadyAssociated": true,
+  "writeStatus": null,
+  "associationConfirmed": true,
+  "internalBuildState": "IN_BETA_TESTING",
+  "newGroupCreated": false,
+  "testersReadOrChanged": false,
+  "appReviewSubmitted": false,
+  "publicRelease": false
+}
