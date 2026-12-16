@@ -1,6 +1,6 @@
 # KA Bijoux — publicação oficial das lojas — 16/12/2026
 
-Estado registrado: 2026-12-16T12:22:54.816Z. Trabalhos exclusivos no repositório original; sem clone, worktree, pasta raiz ou projeto novo.
+Estado registrado: 2026-12-16T12:38:13.053Z. Trabalhos exclusivos no repositório original; sem clone, worktree, pasta raiz ou projeto novo.
 
 ## Apple
 
@@ -20,7 +20,7 @@ Histórico EAS recuperado: build ed255711-110e-4b25-aac8-cecc20c65e23, produçã
 
 Credencial original localizada em Downloads, identificada como KA Bijoux e validada contra com.kabijoux.app. A mesma chave existente foi armazenada no EAS da conta ka-bijoux; não foi criada chave Google nova. O arquivo local google-service-account.json deixou de ser exigido. Preservado o keystore remoto af1d4ed7-ae96-4a37-9f95-bba96a06f420 e certificado SHA-256 23b9a9e4777df69fa76b549ab8bdcce88cbe23a456aba209d68d93ea5bd108a2.
 
-Nova versão de produção: **1.1.4 (15)**. Build 6e649c38-c135-4ed6-82fc-9626ae860e50: **IN_QUEUE**. Link: https://expo.dev/accounts/ka-bijoux/projects/ka-bijoux/builds/6e649c38-c135-4ed6-82fc-9626ae860e50 . Não é ainda comprovante de envio ao Google. O job inicial, ainda não compilado, foi cancelado para alinhar o manifesto nativo às permissões já bloqueadas na configuração. Removidos serviços não usados de gravação/áudio de fundo; preservados áudio em primeiro plano, vídeos, câmera contextual e demais funções. O novo fonte foi arquivado diretamente da estrutura oficial, sem cópia; 185 arquivos de runtime conferidos sem alterações após o upload.
+Nova versão de produção: **1.1.4 (15)**. Build 1c481c9c-cd58-493f-9fa2-23d1324284cb: **IN_QUEUE**. Link: https://expo.dev/accounts/ka-bijoux/projects/ka-bijoux/builds/1c481c9c-cd58-493f-9fa2-23d1324284cb . Não é ainda comprovante de envio ao Google. Os dois jobs anteriores, ainda sem compilar, foram substituídos após alinhar o manifesto nativo às permissões já bloqueadas e corrigir o seletor de fotos em Androids antigos. Removidos serviços não usados de gravação/áudio de fundo; preservados áudio em primeiro plano, vídeos, câmera contextual e demais funções. A galeria do perfil usa o seletor do sistema, sem exigir acesso amplo ao armazenamento. O novo fonte foi arquivado diretamente da estrutura oficial, sem cópia; 185 arquivos de runtime conferidos sem alterações após o upload.
 
 O procedimento aguarda o AAB real para validar pacote, versão, assinatura, manifesto mesclado, ausência de permissões bloqueadas, ELF 16 KB, mídias privadas e segredos. Não se declara artefato aprovado antes desses testes. Nenhum aparelho Android está conectado. O watcher local acompanha apenas o build acima e grava o resultado em official-android-build15.json.
 
@@ -32,7 +32,7 @@ Não há configuração Firebase/FCM no projeto ou na conta EAS oficial. O hook 
 
 ## Validação e preservação
 
-69 testes de regressão aprovados, 0 falhas; comércio 32/32, privacidade/permissões 28/28, notificações no cliente 13/13 e TypeScript mobile aprovado. A inspeção do AAB e um teste físico Android permanecem separados dessas verificações. O usuário confirmou a navegação e os produtos na build 59 do iPhone; não se declara pagamento real executado.
+1324 testes de regressão aprovados, 0 falhas, 16 integrações não executadas nessa rotina; comércio 32/32, privacidade/permissões 28/28, perfil/CPF 13/13, notificações no cliente 13/13, cascata e TypeScript mobile aprovados. As verificações antigas que exigiam versionCode=14 e cache em disco para toda foto foram corrigidas: o teste agora confere identidade consistente entre Expo/Gradle e cache apenas em memória para fotos protegidas. Nenhuma proteção foi enfraquecida para satisfazer os testes. A inspeção do AAB e um teste físico Android permanecem separados dessas verificações. O usuário confirmou a navegação e os produtos na build 59 do iPhone; não se declara pagamento real executado.
 
 Preservados 208 galerias, sete rascunhos, produtos publicados, fotografias privadas, estoque/preços/SKUs/variações, sincronização Bling, Didit e otimizações. Nenhuma mudança de catálogo/backend ou liberação comercial de pendências nesta etapa. Novos produtos elegíveis continuam administráveis individualmente pelo backend, sem nova build por SKU.
 
@@ -48,5 +48,6 @@ Preservados 208 galerias, sete rascunhos, produtos publicados, fotografias priva
 - artifacts/home-adult-shortcut/official-android-build15.json
 - artifacts/home-adult-shortcut/official-android-source-frozen.json
 - artifacts/home-adult-shortcut/official-store-regression-tests.json
+- artifacts/home-adult-shortcut/official-store-full-tests.json
 
 Políticas/fluxos oficiais: https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app ; https://developer.apple.com/app-store/app-privacy-details/ ; https://developers.google.com/android-publisher/api-ref/rest/v3/applications/dataSafety ; https://docs.expo.dev/submit/android/ .

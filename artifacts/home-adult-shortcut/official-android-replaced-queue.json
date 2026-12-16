@@ -1,8 +1,16 @@
 {
-  "at": "2026-12-16T12:15:18.344Z",
-  "id": "1b1a22c4-ec4a-4410-84da-61b1873df795",
+  "at": "2026-12-16T12:31:24.608Z",
+  "id": "6e649c38-c135-4ed6-82fc-9626ae860e50",
   "status": "PENDING_CANCEL",
-  "reason": "Replace uncompiled queued archive after aligning native merged permissions with the existing declared privacy configuration; unused SDK microphone/location/background services removed",
+  "reason": "Use the SDK54 system Photo Picker without unavailable broad-storage permission on Android12 and older; original iOS and camera permission flow preserved",
+  "previousAttempt": {
+    "at": "2026-12-16T12:15:18.344Z",
+    "id": "1b1a22c4-ec4a-4410-84da-61b1873df795",
+    "status": "PENDING_CANCEL",
+    "reason": "Replace uncompiled queued archive after aligning native merged permissions with the existing declared privacy configuration; unused SDK microphone/location/background services removed",
+    "newSigningKey": false,
+    "googlePlayUploadPerformed": false
+  },
   "newSigningKey": false,
   "googlePlayUploadPerformed": false
 }

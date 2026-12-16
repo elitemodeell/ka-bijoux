@@ -37,9 +37,10 @@ assert.match(productCard, /presentationAspectRatio = imageAspectRatioOverride \?
 assert.match(productCard, /cents: \{ fontSize: 14/, "Prices must have smaller cents");
 assert.match(productCard, /color: "#171717"/, "Prices and titles must be black");
 assert.ok(!productCard.includes("addButtonText") && !productCard.includes("Comprar agora"), "Product cards must not show the wide buy CTA");
-assert.match(image, /cachePolicy="memory-disk"/, "Product photos must use the native image cache");
+assert.match(image, /cachePolicy=\{privatePhoto \? "memory" : "memory-disk"\}/, "Public photos use the disk cache; protected photos must stay in memory");
 assert.match(android, /newArchEnabled=true/, "FlashList v2 requires the app's enabled new architecture");
 assert.equal(appConfig.newArchEnabled, true, "New architecture must be explicit for both iOS and Android builds");
-assert.equal(appConfig.android.versionCode, 14, "OTA must preserve the confirmed production Android versionCode");
+const nativeVersionCode = Number(read("android/app/build.gradle").match(/versionCode\s+(\d+)/)?.[1]);
+assert.equal(appConfig.android.versionCode, nativeVersionCode, "Expo and the native production bundle must declare the same versionCode");
 
 console.log("Mobile masonry: alturas visivelmente variadas, imagens integrais, favoritos e ação compacta aprovados.");

@@ -60,8 +60,10 @@ export default function EditarPerfilScreen() {
     try {
       const permission = source === "camera"
         ? await ImagePicker.requestCameraPermissionsAsync()
-        : await ImagePicker.requestMediaLibraryPermissionsAsync();
-      if (!permission.granted) {
+        // Android's system picker grants access to the selected file. Broad
+        // storage permission is unnecessary and unavailable in this manifest.
+        : Platform.OS === "android" ? null : await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (permission && !permission.granted) {
         Alert.alert(
           "Permissão necessária",
           source === "camera"
