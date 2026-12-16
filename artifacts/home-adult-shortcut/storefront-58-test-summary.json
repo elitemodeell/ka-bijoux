@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T23:54:22.442Z",
+  "passed": 1288,
+  "failed": 0,
+  "skipped": 6,
+  "success": true,
+  "officialReadonlyIntegration": {
+    "passed": 3,
+    "optIn": true,
+    "realDatabaseAndStorage": true,
+    "authorizationFixture": true,
+    "realPayment": false
+  },
+  "typescript": {
+    "backend": "PASS",
+    "mobile": "PASS"
+  },
+  "nativeVisualLayouts": 8
+}

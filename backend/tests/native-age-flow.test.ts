@@ -27,6 +27,7 @@ describe("native age session recovery", () => {
     };
     const transport = axios.create({ adapter });
     const dependencies: Record<string, any> = {
+      '@/lib/private-catalog-cache': { clearPrivateCatalog() {} },
       axios: { create: (config: any) => axios.create({ ...config, adapter }), post: transport.post.bind(transport) },
       "@/lib/distribution": { mobileApiPrefix: () => "/api/app-store", mobileApiBase: () => "https://kabijoux.com.br" },
       "@react-native-async-storage/async-storage": {}, "@/lib/product-media-policy": {}, "@/lib/performance-trace": { trace() {} }, "../../shared/revalidated-home-cache.cjs": {},
@@ -115,16 +116,21 @@ function renderScreen(status: assurance.ServerAgeStatus | null, owner: string | 
   const jsx = (type: any, props: any) => ({ type, props });
   const effects: (() => void | (() => void))[] = [];
   const dependencies: Record<string, any> = {
-    "@/services/api": { api: { get: vi.fn() }, requestReviewedAppStoreCatalog: vi.fn() },
+    "@/services/api": { api: { get: vi.fn().mockRejectedValue({ response: { status: 403 } }) }, requestReviewedAppStoreCatalog: vi.fn() },
+    '@/components/product/ResilientProductImage': { ResilientProductImage: 'PrivateImage' },
+    '@/hooks/useProductFavorites': { useProductFavorites: () => ({ favoriteIds: {}, toggleFavorite() {} }) },
+    '@/lib/private-catalog-cache': { clearPrivateCatalog() {}, privateCatalogKey: (_o:any,_t:any,q:any) => q, readPrivateCatalog: () => null, storePrivateCatalog() {} },
+    '@/lib/performance-trace': { trace() {} },
+    '@/stores/authStore': { useAuthStore: Object.assign((select:any) => select({customer:owner?{id:owner}:null,token:owner?'fixture':null}), {getState:()=>({customer:owner?{id:owner}:null,token:owner?'fixture':null})}) },
     "@/components/product/ProductCard": { ProductCard: "ProductCard" },
-    react: { useState: (initial: any) => [initial, vi.fn()], useEffect: (effect: () => void) => effects.push(effect) }, "react/jsx-runtime": { jsx, jsxs: jsx },
-    "react-native": { PixelRatio: { getFontScale: () => 1 }, ActivityIndicator: "Spinner", Linking: { openURL }, ScrollView: "Scroll", StyleSheet: { create: (styles: any) => styles }, Text: "Text", TouchableOpacity: "Button", View: "View" },
-    "expo-router": { Stack: { Screen: "Screen" }, useRouter: () => router }, "react-native-safe-area-context": { SafeAreaView: "SafeArea" },
+    react: { useCallback: (fn:any) => fn, useRef: (value:any) => ({current:value}), useState: (initial: any) => [initial, vi.fn()], useEffect: (effect: () => void) => effects.push(effect) }, "react/jsx-runtime": { jsx, jsxs: jsx },
+    "react-native": { useWindowDimensions:()=>({width:390,fontScale:1}), AppState:{addEventListener:()=>({remove(){}})}, FlatList:"List", Modal:"Modal", TextInput:"Input", RefreshControl:"Refresh", PixelRatio: { getFontScale: () => 1 }, ActivityIndicator: "Spinner", Linking: { openURL }, ScrollView: "Scroll", StyleSheet: { create: (styles: any) => styles }, Text: "Text", TouchableOpacity: "Button", View: "View" },
+    "expo-router": { useFocusEffect: (effect:any) => effects.push(effect), Stack: { Screen: "Screen" }, useRouter: () => router }, "react-native-safe-area-context": { SafeAreaView: "SafeArea" },
     "@expo/vector-icons/Ionicons": "Icon", "expo-linear-gradient": { LinearGradient: "Gradient" }, "@/hooks/useAgeVerification": { useAgeVerification: () => ({ owner, status, failed: options.failed ?? false, loading: options.loading ?? false, check }) },
     "@/lib/age-assurance": assurance, "@/lib/auth-return": { authEntryRoute }, "@/lib/legalLinks": { LEGAL_LINKS: { privacy: "https://kabijoux.com.br/privacidade" } }, "@/constants/theme": { Colors: {} },
   };
   const source = readFileSync(resolve(__dirname, `../../mobile/app/${options.screen ?? "acesso-18"}.tsx`), "utf8"), mod = { exports: {} as any };
-  runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } }).outputText, { module: mod, exports: mod.exports, setTimeout, clearTimeout, require: (name: string) => { if (!(name in dependencies)) throw Error(name); return dependencies[name]; } });
+  runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } }).outputText, { module: mod, exports: mod.exports, setTimeout, clearTimeout, setInterval, clearInterval, URLSearchParams, AbortController, performance, require: (name: string) => { if (!(name in dependencies)) throw Error(name); return dependencies[name]; } });
   const buttons: any[] = [];
   function walk(node: any) { if (Array.isArray(node)) { node.forEach(walk); return; } if (!node?.props) return; if (node.type === "Button") buttons.push(node); walk(node.props.children); }
   walk(mod.exports.default());
@@ -164,8 +170,8 @@ describe("actual native age screen navigation", () => {
   it.each([{loading:true},{failed:true}])("does not navigate on a stale verification during %j", options => {
     const s=renderScreen(assurance.normalizeServerAgeStatus(payload("VERIFIED").data.data),"synthetic",options); s.runEffects(); expect(s.router.replace).not.toHaveBeenCalled();
   });
-  it.each(["UNVERIFIED","EXPIRED","REVOKED","UNDERAGE"])("revalidates the dedicated storefront and returns %s to the age flow",state=>{
-    const s=renderScreen(assurance.normalizeServerAgeStatus(payload(state).data.data),"synthetic",{screen:"sex-shop"});s.runEffects();expect(s.router.replace).toHaveBeenCalledWith("/acesso-18");expect(s.openURL).not.toHaveBeenCalled();
+  it.each(["UNVERIFIED","EXPIRED","REVOKED","UNDERAGE"])("revalidates the dedicated storefront and returns %s to the age flow",async state=>{
+    const s=renderScreen(assurance.normalizeServerAgeStatus(payload(state).data.data),"synthetic",{screen:"sex-shop"});const cleanup=s.runEffects();await tick();expect(s.router.replace).toHaveBeenCalledWith("/acesso-18");expect(s.openURL).not.toHaveBeenCalled();cleanup.forEach(fn=>{if(typeof fn==="function")fn()});
   });
 });
 

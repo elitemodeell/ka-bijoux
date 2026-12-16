@@ -1,0 +1,227 @@
+{
+  "at": "2026-12-16T00:18:43.523Z",
+  "repository": "C:/projeto/KA Bijoux",
+  "url": "https://kabijoux.com.br",
+  "backendDeployment": "dpl_56HZ82zPnSVC5qLwcAPm3dssDgN9",
+  "backendRegion": "gru1",
+  "version": "1.1.4",
+  "build": "58",
+  "readyForInternalTesting": true,
+  "appleBuildId": "2502e67f-7ded-4217-a7d6-068c28142511",
+  "internalBuildState": "IN_BETA_TESTING",
+  "appReviewSubmitted": false,
+  "publicAppStoreRelease": false,
+  "images": {
+    "appliedImages": 137,
+    "appliedSkus": 137,
+    "distinctCorrectedProductGalleries": 208,
+    "previousGalleriesPreserved": 107,
+    "penDraftsPreserved": 7
+  },
+  "catalogue": {
+    "adultRecords": 286,
+    "iosEligible": 2,
+    "androidAdultAvailable": 0,
+    "webAdultCommercialReleaseEnabled": false,
+    "otherAdultRecordsClosed": 284,
+    "newCommercialReleasesFromImport": 0
+  },
+  "tests": {
+    "passed": 1288,
+    "failed": 0,
+    "skipped": 6,
+    "officialReadonlyHandlerTests": 3,
+    "nativeVisualLayouts": 8,
+    "typescriptBackendPassed": true,
+    "typescriptMobilePassed": true,
+    "vercelBuildPassed": true,
+    "iosBuildPassed": true,
+    "physicalIPhoneTested": false,
+    "actualWifiOrCellularTested": false,
+    "realPaymentExecuted": false
+  },
+  "performance": {
+    "before": [
+      {
+        "run": 0,
+        "route": "/api/app-store/home?phase=catalogue",
+        "status": 200,
+        "ms": 6645,
+        "bytes": 28093,
+        "timing": "catalog_revision;dur=1471.7, catalog;dur=3881.0;desc=\"miss\""
+      },
+      {
+        "run": 0,
+        "route": "/api/app-store/products?pageSize=8",
+        "status": 200,
+        "ms": 6613,
+        "bytes": 8684,
+        "timing": "catalog_revision;dur=648.9, catalog;dur=5733.8;desc=\"miss\""
+      },
+      {
+        "run": 1,
+        "route": "/api/app-store/home?phase=catalogue",
+        "status": 200,
+        "ms": 885,
+        "bytes": 28093,
+        "timing": "catalog_revision;dur=644.6, catalog;dur=0.4;desc=\"hit\""
+      },
+      {
+        "run": 1,
+        "route": "/api/app-store/products?pageSize=8",
+        "status": 200,
+        "ms": 841,
+        "bytes": 8684,
+        "timing": "catalog_revision;dur=645.4, catalog;dur=0.5;desc=\"hit\""
+      }
+    ],
+    "after": [
+      {
+        "run": 0,
+        "route": "/api/app-store/home?phase=initial",
+        "status": 200,
+        "ms": 582,
+        "bytes": 8101,
+        "products": 8,
+        "timing": "catalog_revision;dur=20.3, catalog;dur=86.3;desc=\"miss\""
+      },
+      {
+        "run": 0,
+        "route": "/api/app-store/home?phase=catalogue",
+        "status": 200,
+        "ms": 313,
+        "bytes": 28093,
+        "products": 46,
+        "timing": "catalog_revision;dur=11.3, catalog;dur=200.1;desc=\"miss\""
+      },
+      {
+        "run": 0,
+        "route": "/api/app-store/products?pageSize=8",
+        "status": 200,
+        "ms": 272,
+        "bytes": 8684,
+        "products": 8,
+        "timing": "catalog_revision;dur=12.3, catalog;dur=176.2;desc=\"miss\""
+      },
+      {
+        "run": 0,
+        "route": "/api/app-store/presentation",
+        "status": 200,
+        "ms": 83,
+        "bytes": 3189,
+        "products": 0,
+        "timing": null
+      },
+      {
+        "run": 1,
+        "route": "/api/app-store/home?phase=initial",
+        "status": 200,
+        "ms": 86,
+        "bytes": 8101,
+        "products": 8,
+        "timing": "catalog_revision;dur=12.5, catalog;dur=0.3;desc=\"hit\""
+      },
+      {
+        "run": 1,
+        "route": "/api/app-store/home?phase=catalogue",
+        "status": 200,
+        "ms": 91,
+        "bytes": 28093,
+        "products": 46,
+        "timing": "catalog_revision;dur=12.3, catalog;dur=0.3;desc=\"hit\""
+      },
+      {
+        "run": 1,
+        "route": "/api/app-store/products?pageSize=8",
+        "status": 200,
+        "ms": 103,
+        "bytes": 8684,
+        "products": 8,
+        "timing": "catalog_revision;dur=11.4, catalog;dur=0.3;desc=\"hit\""
+      },
+      {
+        "run": 1,
+        "route": "/api/app-store/presentation",
+        "status": 200,
+        "ms": 88,
+        "bytes": 3189,
+        "products": 0,
+        "timing": null
+      }
+    ],
+    "nativeControlledHandler": {
+      "catalogueMs": 1420,
+      "warmCatalogueMs": 226,
+      "photos": [
+        {
+          "sku": "3104000004311",
+          "ms": 1131,
+          "warmMs": 222,
+          "bytes": 3350
+        },
+        {
+          "sku": "3104000004310",
+          "ms": 952,
+          "warmMs": 226,
+          "bytes": 2862
+        }
+      ]
+    },
+    "scope": "HTTP from Windows; native handlers use real database/storage with controlled authorization fixture. Not a measured physical iPhone session."
+  },
+  "screenshots": [
+    "artifacts/adult-media/official-age-catalog-verified-390-1.png",
+    "artifacts/adult-media/official-age-catalog-verified-320-1.35.png"
+  ],
+  "limitations": [
+    "Physical iPhone Wi-Fi/cellular timing and a real charged payment were not executed in this workstation session.",
+    "The 100 image imports did not authorize pending products for sale or iOS distribution.",
+    "Two eligible hygiene products have no variants; variant and payment business rules were tested separately in the automated suites."
+  ],
+  "initialFolder": {
+    "found": 118,
+    "identifiedSkus": 109,
+    "appliedImages": 100,
+    "appliedSkus": 100,
+    "exactDuplicates": 1,
+    "alternativeVersionsNotImported": 7,
+    "blockedSkus": 9,
+    "unidentifiedCampaigns": 1,
+    "previousGalleriesPreserved": 107,
+    "penDraftsPreserved": 7,
+    "distinctCorrectedProductGalleries": 176,
+    "newPrivateErpDrafts": 57,
+    "identitiesReconciled": 12,
+    "originalsUnchanged": true
+  },
+  "priorityPackage": {
+    "at": "2026-12-16T00:17:31.003Z",
+    "project": "sxohqngzypmxtmuulfoa",
+    "packageImages": 137,
+    "packageDistinctSkus": 137,
+    "csvEntriesVerified": 137,
+    "exactSkusConfirmedInBling": 137,
+    "archivesAndMapUnchanged": true,
+    "identicalArchiveDownloadsPreserved": 2,
+    "exactImagesReused": 98,
+    "previousApprovedAlternativeKept": 1,
+    "newImagesApplied": 37,
+    "newPrivateErpDrafts": 31,
+    "existingRecordsWithImageAppended": 6,
+    "photographicRepairs": 4,
+    "privateGalleryAvailableForPackageSkus": 136,
+    "remainingPackageSkus": [
+      {
+        "sku": "3104000004846",
+        "reason": "A foto e a arte contêm etiqueta de preço cobrindo parte do rótulo. Falta fotografia sem a etiqueta; nenhum texto oculto foi reconstruído."
+      }
+    ],
+    "allTaskImagesApplied": 137,
+    "allTaskDistinctImportedSkus": 137,
+    "totalDistinctProductsWithCorrectedGalleries": 208,
+    "previousGalleriesPreserved": 107,
+    "previousPenDraftsPreserved": 7,
+    "commercialProductsReleased": 0,
+    "newIosProductsReleased": 0
+  }
+}

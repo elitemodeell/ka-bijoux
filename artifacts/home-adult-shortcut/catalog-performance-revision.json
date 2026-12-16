@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-15T22:52:46.717Z",
+  "project": "sxohqngzypmxtmuulfoa",
+  "migration": "20261215190000_catalog_revision",
+  "checksum": "4eb4171bbd442c159b7ccfa96219781ae1dd529462b1552aa41c50e6db3d950e",
+  "triggers": 14,
+  "rlsClosed": true,
+  "transactionalInvalidationVerified": true,
+  "productDataChanged": false
+}

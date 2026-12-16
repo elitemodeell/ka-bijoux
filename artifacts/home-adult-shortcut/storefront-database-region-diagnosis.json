@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-15T23:47:30.296Z",
+  "project": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
+  "supabase": "sxohqngzypmxtmuulfoa",
+  "supabaseDatabaseRegion": "sa-east-1",
+  "previousDeploymentRegion": "iad1",
+  "previousProjectDefault": "iad1",
+  "existingRepositoryRegion": "gru1",
+  "revisionExplainExecutionMs": 0.075,
+  "revisionExplainPlanningMs": 0.89,
+  "workstationRoundTripMs": 769,
+  "measurementScope": "Read-only EXPLAIN from Windows, not Vercel or physical iPhone",
+  "fix": "Pass existing configured serverlessFunctionRegion into official deployment API and verify actual deployment regions before promotion",
+  "docs": "https://vercel.com/docs/functions/configuring-functions/region"
+}

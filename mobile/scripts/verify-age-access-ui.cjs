@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, "../.."), officialData = process.argv.inclu
 const {protect}=require('../../backend/scripts/lib/private-local-file.cjs');
 const local = Module.createRequire(path.join(root, "mobile/package.json"));
 const React = local("react"), server = local("react-dom/server"), native = local("react-native-web"), ts = local("typescript");
+const glyphs=JSON.parse(fs.readFileSync(path.join(root,'mobile/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/Ionicons.json')));
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 function load(relative, dependencies) {
   const filename = path.join(root, relative), mod = new Module(filename);
@@ -17,11 +18,12 @@ function load(relative, dependencies) {
 }
 const assurance = load("mobile/lib/age-assurance.ts", {}), returns = load("mobile/lib/auth-return.ts", {});
 const Colors = { primaryDark: "#C8274A", textSecondary: "#6B5B60" };
-let current, textScale = 1;
-const selection=[], photoMap={};
+let current, textScale = 1, previewWidth=390;
+const selection=[], photoMap={}, selectionCategories=[];
 if(officialData){
   const evidence=JSON.parse(fs.readFileSync(path.join(root,'artifacts/home-adult-shortcut/ios-official-hygiene-handler-evidence.json')));
   assert(evidence.realCatalogueAndPrivateStorage && evidence.products.length===2);
+  selectionCategories.push(...(evidence.catalogueCategories??[]));
   for(const p of evidence.cards){for(const image of p.images){const url=new URL(image.url,'https://kabijoux.com.br').href;photoMap[url]=pathToFileURL(path.join(root,'artifacts/adult-media/corrected-'+p.sku+'-v1.png')).href;}selection.push(p);}
 }else if(privateSelection){
   const audit=JSON.parse(fs.readFileSync(path.join(root,'artifacts/home-adult-shortcut/ios-adult-authorization-gap.json'))),proof=JSON.parse(fs.readFileSync(path.join(root,'artifacts/home-adult-shortcut/adult-commercial-erp-proof.json')));
@@ -30,11 +32,16 @@ if(officialData){
 const screenDependencies = {
   "@/services/api": { api: { get() { throw Error("Offline layout must not access the API"); } }, requestReviewedAppStoreCatalog() {} },
   "@/components/product/ProductCard": { ProductCard: ({product}) => privateSelection ? React.createElement(require('./verify-storefront-cascade.cjs').nativeCard(product,1,false,{width:1254,height:1254},photoMap,textScale).Node) : null },
-  react: privateSelection ? {...React,useState(initial){return React.useState(initial===null?{owner:'synthetic',products:selection,totalPages:1,busy:false,error:false}:initial)}} : React,
-  "react-native": { ...native, PixelRatio:{...native.PixelRatio,getFontScale:()=>textScale}, Text: props => { const style = native.StyleSheet.flatten(props.style) || {}, scale = Math.min(textScale, props.maxFontSizeMultiplier || Infinity); return React.createElement(native.Text, { ...props, style: [style, { fontSize: (style.fontSize || 14) * scale, ...(style.lineHeight ? { lineHeight: style.lineHeight * scale } : {}) }] }); } },
-  "expo-router": { useRouter: () => ({ push() {}, replace() {} }), Stack: { Screen: () => null } },
+  '@/components/product/ResilientProductImage': { ResilientProductImage: p => React.createElement(native.View,{style:p.style},React.createElement('img',{src:photoMap[new URL(p.sources[0],'https://kabijoux.com.br').href],alt:p.accessibilityLabel,style:{width:'100%',height:'100%',objectFit:'contain'}})) },
+  '@/hooks/useProductFavorites': { useProductFavorites:()=>({favoriteIds:{},toggleFavorite(){}}) },
+  '@/stores/authStore': { useAuthStore: Object.assign(selector=>selector({customer:current?.owner?{id:current.owner}:null,token:'offline-fixture'}),{getState:()=>({customer:{id:'synthetic'},token:'offline-fixture'})}) },
+  '@/lib/private-catalog-cache': { clearPrivateCatalog(){},privateCatalogKey(){},readPrivateCatalog(){},storePrivateCatalog(){} },
+  '@/lib/performance-trace': { trace(){} },
+  react: privateSelection ? {...React,useState(initial){return React.useState(initial===null?{owner:'synthetic',products:selection,categories:selectionCategories,total:selection.length,page:1,totalPages:1}:initial)}} : React,
+  "react-native": { ...native, useWindowDimensions:()=>({width:previewWidth,height:844,fontScale:textScale,scale:1}), PixelRatio:{...native.PixelRatio,getFontScale:()=>textScale}, Text: props => { const style = native.StyleSheet.flatten(props.style) || {}, scale = Math.min(textScale, props.maxFontSizeMultiplier || Infinity); return React.createElement(native.Text, { ...props, style: [style, { fontSize: (style.fontSize || 14) * scale, ...(style.lineHeight ? { lineHeight: style.lineHeight * scale } : {}) }] }); } },
+  "expo-router": { useFocusEffect(){},useRouter: () => ({ push() {}, replace() {} }), Stack: { Screen: () => null } },
   "react-native-safe-area-context": { SafeAreaView: native.View },
-  "@expo/vector-icons/Ionicons": () => React.createElement(native.Text, { style: { color: Colors.primaryDark, fontSize: 17 } }, "♧"),
+  "@expo/vector-icons/Ionicons": props => React.createElement(native.Text, { style: { fontFamily:'Ionicons',color:props.color||Colors.primaryDark,fontSize:props.size||17 } }, String.fromCodePoint(glyphs[props.name]||glyphs['ellipse-outline'])),
   "expo-linear-gradient": { LinearGradient: ({ colors, style, children }) => React.createElement(native.View, { style: [style, { backgroundImage: `linear-gradient(135deg,${colors.join(",")})` }] }, children) },
   "@/hooks/useAgeVerification": { useAgeVerification: () => current },
   "@/lib/age-assurance": assurance, "@/lib/auth-return": returns,
@@ -55,7 +62,8 @@ async function main() {
     { name: "catalog-verified", owner: "synthetic", state: "VERIFIED" },
   ].filter(f=>!privateSelection||f.name==='catalog-verified');
   const pages = [];
-  for (const scale of [1, 1.35]) for (const fixture of fixtures) {
+  for (const targetWidth of [320,375,390,430]) for (const scale of [1, 1.35]) for (const fixture of fixtures) {
+    previewWidth=targetWidth;
     textScale = scale;
     current = { owner: fixture.owner, status: fixture.state ? { authenticated: true, state: fixture.state, available: false } : null, failed: fixture.failed || false, loading: false, check() {} };
     native.AppRegistry.registerComponent("AgeAccess", () => fixture.name === "catalog-verified" ? storefront : screen);
@@ -63,9 +71,9 @@ async function main() {
     const markup = server.renderToString(element), styles = server.renderToStaticMarkup(getStyleElement());
     const font = pathToFileURL(path.join(root, "mobile/assets/fonts/Inter-Regular.ttf")).href;
     const playfair = pathToFileURL(path.join(root, "mobile/assets/fonts/PlayfairDisplay-Regular.ttf")).href;
-    const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${styles}<style>@font-face{font-family:Inter;src:url('${font}')}@font-face{font-family:PlayfairDisplay;src:url('${playfair}')}html,body{margin:0;height:100%;background:#fff7fa}body{display:flex;flex-direction:column}header{padding:16px;text-align:center;font:600 17px Inter;background:white;border-bottom:1px solid #efd9e3}#root{display:flex;flex:1;min-height:0}#root>div{flex:1;min-width:0}</style><header>Sex Shop +18</header><div id="root">${markup}</div>`;
-    const filename = path.join(output, `age-${fixture.name}-${scale}.html`); if(privateSelection)protect(filename); fs.writeFileSync(filename, html);
-    pages.push({ name: fixture.name, scale, filename });
+    const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${styles}<style>@font-face{font-family:FontAwesome6Brands;src:url('${pathToFileURL(path.join(root,'mobile/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome6_Brands.ttf')).href}')}@font-face{font-family:Ionicons;src:url('${pathToFileURL(path.join(root,'mobile/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf')).href}')}@font-face{font-family:Inter;src:url('${font}')}@font-face{font-family:PlayfairDisplay;src:url('${playfair}')}html,body{margin:0;height:100%;background:#fff7fa}body{display:flex;flex-direction:column}header{padding:16px;text-align:center;font:600 17px Inter;background:white;border-bottom:1px solid #efd9e3}#root{display:flex;flex:1;min-height:0}#root>div{flex:1;min-width:0}</style><header>Sex Shop +18</header><div id="root">${markup}</div>`;
+    const filename = path.join(output, `age-${fixture.name}-${targetWidth}-${scale}.html`); if(privateSelection)protect(filename); fs.writeFileSync(filename, html);
+    pages.push({ name: fixture.name, scale, filename, width:targetWidth });
   }
   const chrome = spawn(path.join(process.env.PROGRAMFILES, "Google/Chrome/Application/chrome.exe"), ["--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--disable-background-networking", "--remote-debugging-port=0", `--user-data-dir=${path.join(root, "artifacts/home-adult-shortcut/browser-profile")}`, "about:blank"], { windowsHide: true, stdio: ["ignore", "ignore", "pipe"] });
   let socket;
@@ -79,15 +87,15 @@ async function main() {
     const command = (method, params) => send(method, params, sessionId);
     const evaluate = async expression => { const r = await command("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true }); assert(!r.exceptionDetails, "Preview runtime error"); return r.result.value; };
     await command("Page.enable"); const results = [];
-    for (const width of [320, 375, 390, 430]) for (const page of pages) {
+    for (const page of pages) { const width=page.width;
       await command("Emulation.setDeviceMetricsOverride", { width, height: width === 320 ? 568 : 844, deviceScaleFactor: 1, mobile: true });
       await command("Page.navigate", { url: pathToFileURL(page.filename).href });
       let ready; for (let i = 0; i < 80; i++) { ready = await evaluate("document.readyState==='complete' && Boolean(document.querySelector('[role=button]'))"); if (ready) break; await pause(100); }
       assert(ready, "Preview not ready"); await evaluate("document.fonts.ready.then(()=>true)"); await pause(100);
       const metrics = await evaluate(`(()=>{const buttons=[...document.querySelectorAll('[role=button]')];return {overflow:document.documentElement.scrollWidth>innerWidth,buttonFits:buttons.every(b=>{const r=b.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth && b.scrollWidth<=b.clientWidth}),smallestTouchTarget:Math.min(...buttons.map(b=>b.getBoundingClientRect().height)),text:document.body.innerText,images:document.images.length}})()`);
-      assert.equal(metrics.overflow, false); assert.equal(metrics.buttonFits, true); assert(metrics.smallestTouchTarget >= (privateSelection?32:44)); assert.equal(metrics.images, privateSelection?2:0);
+      if(!metrics.buttonFits)console.log(JSON.stringify({width,scale:page.scale,badButtons:await evaluate("[...document.querySelectorAll('[role=button]')].filter(b=>{const r=b.getBoundingClientRect();return r.left<0||r.right>innerWidth||b.scrollWidth>b.clientWidth}).map(b=>({text:b.innerText,label:b.getAttribute('aria-label'),left:b.getBoundingClientRect().left,right:b.getBoundingClientRect().right,scroll:b.scrollWidth,client:b.clientWidth}))")}));assert.equal(metrics.overflow, false); assert.equal(metrics.buttonFits, true); assert(metrics.smallestTouchTarget >= (privateSelection?32:44)); assert.equal(metrics.images, privateSelection?2+selectionCategories.length:0);
       if(privateSelection){assert(metrics.text.includes(selection[0].name));assert(await evaluate("[...document.querySelectorAll('[data-testid=product-card-payment-row]')].every(p=>p.scrollWidth<=p.clientWidth+1)"));assert(await evaluate('[...document.images].every(i=>i.complete&&i.naturalWidth>0)'));}
-      assert(metrics.text.includes("Um espaço exclusivo para maiores de 18 anos."));
+      if(page.name==='catalog-verified'){assert(!metrics.text.includes('Maioridade comprovada'));assert(!metrics.text.includes('Confira a seleção disponível para você'));assert(!metrics.text.includes('1 / 1'));}else assert(metrics.text.includes("Um espaço exclusivo para maiores de 18 anos."));
       assert(!/App Store|backend|distribuição|catálogo|CPF/.test(metrics.text));
       if (page.name === "unavailable") assert(metrics.text.includes(assurance.AGE_UNAVAILABLE_MESSAGE));
       if (page.name === "verified") assert(!metrics.text.includes("Verificar minha idade"));

@@ -2,36 +2,28 @@ type DeliveryOrder = {
   shippingType: string;
   shippingEstimatedDays?: number | null;
   status: string;
-};
-
-const phaseByStatus: Partial<Record<string, number>> = {
-  CRIADO: 0,
-  PAGAMENTO_PENDENTE: 0,
-  AGUARDANDO_PAGAMENTO: 0,
-  PAGAMENTO_APROVADO: 1,
-  EM_SEPARACAO: 2,
-  PRONTO_PARA_RETIRADA: 3,
-  SAIU_PARA_ENTREGA: 3,
-  ENVIADO_CORREIOS: 3,
-  ENTREGUE: 4,
+  statusHistory?: Array<{ status: string }>;
 };
 
 export function getOrderProgress(order: DeliveryOrder) {
-  const currentPhase = phaseByStatus[order.status];
-  if (currentPhase === undefined) return [];
-
   const pickup = order.shippingType === "RETIRADA";
-  const dispatchStatus = pickup ? "PRONTO_PARA_RETIRADA" :
-    order.shippingType === "CORREIOS" ? "ENVIADO_CORREIOS" : "SAIU_PARA_ENTREGA";
-  return [
+  const phases = [
     { label: "Pedido recebido", statuses: ["CRIADO", "PAGAMENTO_PENDENTE", "AGUARDANDO_PAGAMENTO"] },
     { label: "Pagamento confirmado", statuses: ["PAGAMENTO_APROVADO"] },
     { label: "Em preparação", statuses: ["EM_SEPARACAO"] },
-    { label: pickup ? "Pronto para retirada" : order.shippingType === "CORREIOS" ? "Enviado pelos Correios" : "Saiu para entrega", statuses: [dispatchStatus] },
+    { label: "Pedido embalado", statuses: ["EMBALADO"] },
+    ...(pickup ? [{ label: "Pronto para retirada", statuses: ["PRONTO_PARA_RETIRADA"] }] : [
+      { label: order.shippingType === "CORREIOS" ? "Enviado pelos Correios" : "Pedido despachado", statuses: [order.shippingType === "CORREIOS" ? "ENVIADO_CORREIOS" : "DESPACHADO"] },
+      { label: "Saiu para entrega", statuses: ["SAIU_PARA_ENTREGA"] },
+    ]),
     { label: pickup ? "Retirado na loja" : "Entregue", statuses: ["ENTREGUE"] },
-  ].map((phase, index) => ({
+  ];
+  const currentPhase = phases.findIndex(phase => phase.statuses.includes(order.status));
+  if (currentPhase < 0) return [];
+  return phases.map((phase, index) => ({
     ...phase,
-    state: index === currentPhase ? "current" : index < currentPhase ? "complete" : "pending",
+    state: index === currentPhase ? "current" : index > currentPhase ? "pending"
+      : index === 0 || !order.statusHistory || order.statusHistory.some(event => phase.statuses.includes(event.status)) ? "complete" : "unrecorded",
   }));
 }
 

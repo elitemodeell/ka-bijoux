@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-16T00:06:15.615Z",
+  "generativeCalls": 0,
+  "repairs": [
+    {
+      "sku": "3104000004690",
+      "sourcePath": "artifacts\\adult-media\\lot06-source-3104000004690-15136b5eb7ba.png",
+      "sourcePngSha256": "bcf21471bdf518f5f847a58a42225c1b19af22168895e671f43a263f7206bbd6",
+      "originalSourceSha256": "15136b5eb7ba65a077a7cd532ced6e7079fe414ce7e1c49fdaae91ed54ac23fe",
+      "packageCampaignSha256": "1455285fb057bb9b768dd4f0de3fd3330d94186eece54335355e11741ddcda3a",
+      "outputPath": "artifacts\\adult-media\\lot06-package-photographic-3104000004690-v1.png",
+      "outputSha256": "2e40d929164f58f9b34d9052a81623ada1d67be6e32ed3a7cd307b107626084c",
+      "recipe": {
+        "method": "REVIEWED_CROP_WITH_ORIGINAL_CONTEXT",
+        "crop": {
+          "left": 370,
+          "top": 94,
+          "width": 372,
+          "height": 1203
+        },
+        "canvas": "#ffffff",
+        "sourcePixelsUnchanged": true,
+        "resampling": false,
+        "exposureChange": false,
+        "packagingReconstructed": false
+      }
+    },
+    {
+      "sku": "3104000008079",
+      "sourcePath": "artifacts\\adult-media\\lot06-source-3104000008079-6468eb20f3d4.png",
+      "sourcePngSha256": "904b9d1501136a379281907c99292fada444b3657b06cbde84b5e5abf8b631f7",
+      "originalSourceSha256": "6468eb20f3d439e4d9c5913dc799fd98d12a045edb3000727228664420686b94",
+      "packageCampaignSha256": "aa45e290e279b53cd3f3bf2731f442a2499971113c0ce32c67572b628227e854",
+      "outputPath": "artifacts\\adult-media\\lot06-package-photographic-3104000008079-v1.png",
+      "outputSha256": "fdf59c790c751d1a51fb31d2b13461edb5acb8ad5b0cfd82db27e9fc3c2dff6a",
+      "recipe": {
+        "method": "REVIEWED_CROP_WITH_ORIGINAL_CONTEXT",
+        "crop": {
+          "left": 264,
+          "top": 272,
+          "width": 684,
+          "height": 896
+        },
+        "canvas": "#ffffff",
+        "sourcePixelsUnchanged": true,
+        "resampling": false,
+        "exposureChange": false,
+        "packagingReconstructed": false
+      }
+    },
+    {
+      "sku": "3104000008199",
+      "sourcePath": "artifacts\\adult-media\\lot06-source-3104000008199-2169682026d4.png",
+      "sourcePngSha256": "24ba1a792c2501f1835b7d2f7640ba6703b5a50603370f9519c207278fbda8d6",
+      "originalSourceSha256": "2169682026d4039a26863dbb72edd73815951e64bc6976b4cd158f0d34229812",
+      "packageCampaignSha256": "6b85ec3ce4a791f8dc16cbf18450559ed7864725f3d9342d80c2063379f721fd",
+      "outputPath": "artifacts\\adult-media\\lot06-package-photographic-3104000008199-v1.png",
+      "outputSha256": "0f9ccc0d609e990840159c6fdb59a9cfdb0f04bb955e6586068e266e82fe3638",
+      "recipe": {
+        "method": "REVIEWED_CROP_WITH_ORIGINAL_CONTEXT",
+        "crop": {
+          "left": 0,
+          "top": 350,
+          "width": 900,
+          "height": 810
+        },
+        "canvas": "#ffffff",
+        "sourcePixelsUnchanged": true,
+        "resampling": false,
+        "exposureChange": false,
+        "packagingReconstructed": false
+      }
+    },
+    {
+      "sku": "3104000004774",
+      "sourcePath": "artifacts\\adult-media\\lot06-source-3104000004774-4850b52940a2.png",
+      "sourcePngSha256": "139e82faf3e9f712d8c87148d8e2f636132b2b353f05ae548bfe30b82f59dc52",
+      "originalSourceSha256": "4850b52940a283d7fd0d8e65a22f2b3f3081fb2c12843a00626179a8bd6be5ff",
+      "packageCampaignSha256": "ab86674db8276016d220b0b6478de31e29c10ee699b36871fc08365c3a376534",
+      "outputPath": "artifacts\\adult-media\\lot06-package-photographic-3104000004774-v1.png",
+      "outputSha256": "67ec878ec119946c548076c0ccf76e25c7dd5359d1c12a1dd1e77fdba7b39686",
+      "recipe": {
+        "method": "REVIEWED_CROP_WITH_ORIGINAL_CONTEXT",
+        "crop": {
+          "left": 230,
+          "top": 400,
+          "width": 500,
+          "height": 900
+        },
+        "canvas": "#ffffff",
+        "sourcePixelsUnchanged": true,
+        "resampling": false,
+        "exposureChange": false,
+        "packagingReconstructed": false
+      }
+    }
+  ],
+  "originalsChanged": false,
+  "catalogueWrites": false
+}

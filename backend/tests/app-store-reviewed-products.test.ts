@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
-const m=vi.hoisted(()=>({customer:vi.fn(),db:{ageVerification:{findUnique:vi.fn()},product:{findMany:vi.fn(),findFirst:vi.fn()}},erp:vi.fn()}));
+const m=vi.hoisted(()=>({customer:vi.fn(),db:{$queryRaw:vi.fn(),ageVerification:{findUnique:vi.fn()},product:{findMany:vi.fn(),findFirst:vi.fn()}},erp:vi.fn()}));
 vi.mock('@/lib/prisma',()=>({prisma:m.db}));
 vi.mock('@/lib/auth',()=>({getCustomerFromRequest:m.customer}));
 vi.mock('@/lib/bling-catalog',()=>({findBlingProductForSource:m.erp}));
@@ -11,7 +11,8 @@ import {GET as detail} from '../app/api/app-store/products/[id]/route';
 const photo=`/api/adult/media/p~gallery~${'a'.repeat(64)}`;
 const fixture={id:'p',sku:'3104000004310',blingId:'123456789',name:'Desodorante Íntimo Doce Paixão',slug:'fixture-reviewed-product',price:22,promotionalPrice:null,stock:2,purchaseMode:null,sharedVariationStock:false,contentClassification:'ADULT_PRODUCT',categoryId:'c',category:{name:'Sex Shop',slug:'sex-shop'},subcategory:null,images:[{url:photo}],variations:[]};
 const req=(path='/adult-catalog?page=1&pageSize=12')=>new NextRequest('https://kabijoux.com.br/api/app-store'+path,{headers:{authorization:'Bearer fixture','x-ka-reviewed-catalog':'reviewed-v1'}});
-beforeEach(()=>{vi.clearAllMocks();m.customer.mockResolvedValue({id:'owner'});m.db.ageVerification.findUnique.mockResolvedValue({status:'VERIFIED',verifiedAt:new Date(Date.now()-1000),validUntil:new Date(Date.now()+60000)});m.erp.mockResolvedValue(undefined);m.erp.mockReturnValue({sku:fixture.sku,active:true,price:22,stock:2});m.db.product.findMany.mockResolvedValue([fixture]);m.db.product.findFirst.mockResolvedValue(fixture)});
+let revision=0;
+beforeEach(()=>{vi.clearAllMocks();m.db.$queryRaw.mockImplementation(async()=>[{revision:(++revision).toString(16).padStart(64,'0')}]);m.customer.mockResolvedValue({id:'owner'});m.db.ageVerification.findUnique.mockResolvedValue({status:'VERIFIED',verifiedAt:new Date(Date.now()-1000),validUntil:new Date(Date.now()+60000)});m.erp.mockResolvedValue(undefined);m.erp.mockReturnValue({sku:fixture.sku,active:true,price:22,stock:2});m.db.product.findMany.mockResolvedValue([fixture]);m.db.product.findFirst.mockResolvedValue(fixture)});
 describe('actual iOS catalogue/detail handlers with controlled approved records',()=>{
  it('returns sale-ready cards and authenticated proxy photos after proof',async()=>{
   const response=await catalogue(req());expect(response.status).toBe(200);const body=await response.json();

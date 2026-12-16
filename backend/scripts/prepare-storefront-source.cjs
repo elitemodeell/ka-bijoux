@@ -4,6 +4,8 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const root=path.resolve(__dirname,'../..'),out=path.join(root,'artifacts/home-adult-shortcut');
 const overlay=[
  'backend/tsconfig.json',
+ 'backend/lib/auth.ts','backend/lib/native-private-thumbnail.ts','backend/lib/home-sections.ts',
+ 'backend/app/api/mobile/home/route.ts','backend/app/api/app-store/home/route.ts','backend/app/api/age-verification/status/route.ts',
  'backend/lib/distribution-context.ts','backend/lib/app-store-private-media.ts','backend/lib/fresh-catalog-cache.ts',
  'backend/lib/google-play-distribution.ts','backend/lib/google-play-cart.ts','backend/lib/checkout/direct-selection.ts',
  'backend/app/api/mobile/products/route.ts','backend/app/api/mobile/products/[id]/route.ts','backend/app/api/orders/route.ts',

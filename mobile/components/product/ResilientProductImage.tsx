@@ -4,6 +4,8 @@ import { Image } from "expo-image";
 import { reviewedProductThumbnail, safeNativeProductMedia } from "@/lib/product-media-policy";
 import { traceFirst } from "@/lib/performance-trace";
 import { useAuthStore } from "@/stores/authStore";
+import { privateMediaEpoch, registerPrivateImagePurge } from '@/lib/private-catalog-cache';
+registerPrivateImagePurge(() => { void Image.clearMemoryCache(); });
 
 const imageOrigin = process.env.EXPO_PUBLIC_API_URL || (__DEV__ ? "http://127.0.0.1:3000" : "https://kabijoux.com.br");
 
@@ -33,7 +35,7 @@ export function ResilientProductImage({
   const candidates = useMemo(
     () => [...new Set(sources.filter((source): source is string => safeNativeProductMedia(source))
       .map((source) => source.startsWith("/") ? `${imageOrigin.replace(/\/$/, "")}${source}` : source)
-      .map(source=>{const owner=compact&&Platform.OS==='ios'?new URL(source).pathname.match(/\/products\/catalog\/products\/([^/]+)\//)?.[1]:null;return owner?reviewedProductThumbnail(owner,source,256)??source:source;}))],
+      .map(source=>{if(compact && Platform.OS === "ios" && new URL(source).pathname.startsWith("/api/app-store/adult-media/")){const u=new URL(source);u.searchParams.set("w","256");return u.toString();}const owner=compact&&Platform.OS==='ios'?new URL(source).pathname.match(/\/products\/catalog\/products\/([^/]+)\//)?.[1]:null;return owner?reviewedProductThumbnail(owner,source,256)??source:source;}))],
     [sources.join("|"),compact],
   );
   const [candidateIndex, setCandidateIndex] = useState(0);
@@ -52,10 +54,10 @@ export function ResilientProductImage({
       <View style={[StyleSheet.absoluteFill, styles.placeholder, placeholderStyle]} />
       {uri && (!privatePhoto || token) ? (
         <Image
-          source={{ uri, ...(privatePhoto && token ? { headers: { Authorization: `Bearer ${token}`, "x-ka-reviewed-catalog": "reviewed-v1" } } : {}) }}
+          source={{ uri, ...(privatePhoto && token ? { cacheKey: `${customerId}:${privateMediaEpoch()}:${uri}`, headers: { Authorization: `Bearer ${token}`, "x-ka-reviewed-catalog": "reviewed-v1" } } : {}) }}
           style={[StyleSheet.absoluteFill, !loaded && styles.hidden]}
           contentFit={contentFit}
-          cachePolicy={privatePhoto ? "none" : "memory-disk"}
+          cachePolicy={privatePhoto ? "memory" : "memory-disk"}
           transition={160}
           allowDownscaling
           enforceEarlyResizing

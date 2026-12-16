@@ -30,4 +30,18 @@ async function main(){
  }
  fs.writeFileSync(path.join(out,'adult-nongenerative-manifest.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({prepared:report.products.length,generativeCalls:0,sourcePixelsUnchanged:true}));
 }
-main().catch(e=>{console.error('Non-generative photo preparation stopped: '+e.name+'; '+e.message);process.exitCode=2});
+// Reusable form of the same reviewed crop/white-canvas treatment. No mask,
+// reconstruction, resampling or price patch is performed by this helper.
+async function frameOriginalPhoto(source,crop){
+ const {data,info}=await sharp(source,{limitInputPixels:25000000}).removeAlpha().raw().toBuffer({resolveWithObject:true});
+ assert.equal(info.channels,3);const {width:w,height:h}=info;
+ if(!crop){let left=w,right=0,top=h,bottom=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=(y*w+x)*3;if(Math.min(data[k],data[k+1],data[k+2])<242){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)}}const pad=Math.ceil(Math.max(w,h)*.025);crop={left:Math.max(0,left-pad),top:Math.max(0,top-pad),width:Math.min(w,right+pad+1)-Math.max(0,left-pad),height:Math.min(h,bottom+pad+1)-Math.max(0,top-pad)};}
+ assert(crop.left>=0&&crop.top>=0&&crop.left+crop.width<=w&&crop.top+crop.height<=h);
+ const pixels=await sharp(data,{raw:{width:w,height:h,channels:3}}).extract(crop).raw().toBuffer(),photo=await sharp(pixels,{raw:{width:crop.width,height:crop.height,channels:3}}).png().toBuffer();
+ const side=Math.ceil(Math.max(1024,Math.max(crop.width,crop.height)*1.12)/16)*16,left=Math.floor((side-crop.width)/2),top=Math.floor((side-crop.height)/2);
+ const output=await sharp({create:{width:side,height:side,channels:3,background:'#ffffff'}}).composite([{input:photo,left,top}]).png().toBuffer();
+ assert((await sharp(output).extract({left,top,width:crop.width,height:crop.height}).removeAlpha().raw().toBuffer()).equals(pixels));
+ return {output,recipe:{method:'REVIEWED_CROP_WITH_ORIGINAL_CONTEXT',crop,canvas:'#ffffff',sourcePixelsUnchanged:true,resampling:false,exposureChange:false,packagingReconstructed:false}};
+}
+if(require.main===module)main().catch(e=>{console.error('Non-generative photo preparation stopped: '+e.name+'; '+e.message);process.exitCode=2});
+module.exports={frameOriginalPhoto};

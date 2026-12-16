@@ -12,7 +12,7 @@ const schema = z.object({ entity: z.enum(["PRODUCT", "CATEGORY"]), action: z.enu
 export async function GET(req: NextRequest) {
   try {
     await requireAdminPermission(req, "products.manage");
-    const products = await prisma.product.findMany({ where: adultReviewWhere, include: adultReviewInclude, orderBy: [{ name: "asc" }, { id: "asc" }], take: 100 });
+    const products = await prisma.product.findMany({ where: adultReviewWhere, include: adultReviewInclude, orderBy: [{ name: "asc" }, { id: "asc" }], take: 500 });
     const ids = products.map(p => p.id), proofs = await stockProofs(ids), media = await privateReviewMedia(products);
     const categories = await prisma.category.findMany({ where: { OR: [{ slug: "sex-shop" }, { slug: { startsWith: "sex-shop-" } }] }, orderBy: [{ order: "asc" }, { name: "asc" }] });
     return privateResponse(apiSuccess({ products: products.map(p => {

@@ -12,7 +12,9 @@ function load(filename,deps={},source){
  m.require=name=>{if(Object.hasOwn(deps,name))return deps[name];if(name.startsWith('@/')||name.startsWith('@shared/')){const base=name.startsWith('@shared/')?path.join(root,'shared/src',name.slice(8)):path.join(root,filename.includes(path.sep+'mobile'+path.sep)?'mobile':'backend',name.slice(2));const f=['.ts','.tsx','.cjs','.json'].map(e=>base+e).find(fs.existsSync);if(!f)throw Error('Missing local preview dependency '+name);return f.endsWith('.json')?JSON.parse(fs.readFileSync(f)):f.endsWith('.cjs')?original(f):load(f,deps);}return original(name)};
  m._compile(ts.transpileModule(source??fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,target:ts.ScriptTarget.ES2022}}).outputText,filename);return m.exports;
 }
-const icon=props=>React.createElement(native.Text,{style:{fontSize:props.size||20,color:props.color},accessibilityLabel:props.accessibilityLabel},props.name==='pix'?'◆':props.name?.includes('heart')?'♡':'▣');
+const glyphs=JSON.parse(fs.readFileSync(path.join(root,'mobile/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/Ionicons.json')));
+const brandGlyphs=JSON.parse(fs.readFileSync(path.join(root,'mobile/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/FontAwesome6Free.json')));
+const icon=props=>React.createElement(native.Text,{style:{fontFamily:props.iconStyle==='brands'?'FontAwesome6Brands':glyphs[props.name]?'Ionicons':undefined,fontSize:props.size||20,color:props.color},accessibilityLabel:props.accessibilityLabel},props.iconStyle==='brands'&&brandGlyphs[props.name]?String.fromCodePoint(brandGlyphs[props.name]):glyphs[props.name]?String.fromCodePoint(glyphs[props.name]):'?');
 const rn={...native,Text:props=>{
  const s=native.StyleSheet.flatten(props.style)||{};
  return React.createElement(native.Text,{...props,style:[s,{fontSize:(s.fontSize||14)*Math.min(fontScale,props.maxFontSizeMultiplier||Infinity),...(s.lineHeight?{lineHeight:s.lineHeight*fontScale}:{})}]});

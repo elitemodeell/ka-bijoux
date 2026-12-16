@@ -1,89 +1,125 @@
-import { useEffect, useState, type ComponentProps } from "react";
-import { ActivityIndicator, PixelRatio, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import { Stack, useRouter } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { LinearGradient } from "expo-linear-gradient";
-import { useAgeVerification } from "@/hooks/useAgeVerification";
-import { api, requestReviewedAppStoreCatalog } from "@/services/api";
-import { ProductCard } from "@/components/product/ProductCard";
+import { useCallback, useEffect, useRef, useState, type ComponentProps } from 'react';
+import { ActivityIndicator, AppState, FlatList, Modal, RefreshControl, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions } from 'react-native';
+import { Stack, useFocusEffect, useRouter } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { api, requestReviewedAppStoreCatalog } from '@/services/api';
+import { ProductCard } from '@/components/product/ProductCard';
+import { ResilientProductImage } from '@/components/product/ResilientProductImage';
+import { useProductFavorites } from '@/hooks/useProductFavorites';
+import { useAuthStore } from '@/stores/authStore';
+import { clearPrivateCatalog, privateCatalogKey, readPrivateCatalog, storePrivateCatalog } from '@/lib/private-catalog-cache';
+import { trace } from '@/lib/performance-trace';
 
-// The server returns only the individually reviewed APP_STORE selection.
-// No WebView, web-catalogue fallback, local approval or persisted age decision.
+type Product = ComponentProps<typeof ProductCard>['product'];
+type Category = { id: string; slug: string; name: string; count: number; image: string | null };
+type Catalogue = { owner: string; products: Product[]; categories: Category[]; total: number; totalPages: number; page: number };
+const sorts = [{ value: 'createdAt', label: 'Mais recentes' }, { value: 'price_asc', label: 'Menor preço' }, { value: 'price_desc', label: 'Maior preço' }, { value: 'best_sellers', label: 'Mais vendidos' }];
+
 export default function AdultStorefront() {
   const router = useRouter();
-  const { owner, status, loading, failed, check } = useAgeVerification();
-  const verified = Boolean(owner && status?.authenticated && status.state === "VERIFIED" && !loading && !failed);
-  const [page, setPage] = useState(1);
-  const [retry, setRetry] = useState(0);
-  const [catalog, setCatalog] = useState<{ owner: string; products: ComponentProps<typeof ProductCard>["product"][]; totalPages: number; busy: boolean; error: boolean } | null>(null);
-  useEffect(() => { setPage(1); setCatalog(null); }, [owner]);
-  useEffect(() => {
-    if (!verified || !owner) { setCatalog(null); return; }
-    const controller = new AbortController();
+  const owner = useAuthStore(s => s.customer?.id);
+  const token = useAuthStore(s => s.token);
+  const { width, fontScale } = useWindowDimensions();
+  const [catalog, setCatalog] = useState<Catalogue | null>(null);
+  const [search, setSearch] = useState(''), [query, setQuery] = useState('');
+  const [category, setCategory] = useState(''), [sort, setSort] = useState('createdAt');
+  const [sortOpen, setSortOpen] = useState(false), [busy, setBusy] = useState(false), [failed, setFailed] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const sequence = useRef(0), active = useRef<AbortController | null>(null), loading = useRef(false);
+  const categoryUniverse = useRef<Category[]>([]);
+  const current = catalog?.owner === owner ? catalog : null;
+  useEffect(() => { const timer = setTimeout(() => setQuery(search.trim()), 280); return () => clearTimeout(timer); }, [search]);
+  const filter = new URLSearchParams({ q: query, subcategory: category, sort, pageSize: '12' }).toString();
+  const previousFilter = useRef(filter);
+
+  const load = useCallback(async (page = 1, refresh = false) => {
+    if (!owner || !token) { setCatalog(null); clearPrivateCatalog(); router.replace('/acesso-18'); return; }
+    if (page > 1 && loading.current) return;
+    active.current?.abort(); const controller = new AbortController(); active.current = controller;
+    const serial = ++sequence.current, started = performance.now();
+    const changed = previousFilter.current !== filter; previousFilter.current = filter;
+    const key = privateCatalogKey(owner, token, `${filter}&page=${page}`);
+    const cached = readPrivateCatalog(key);
+    if (changed) setCatalog(null);
+    if (cached && page === 1 && !changed) setCatalog(old => old?.owner === owner ? old : { ...cached.body, owner });
+    loading.current = true; setBusy(true); setFailed(false); setRefreshing(refresh);
     requestReviewedAppStoreCatalog(true);
-    setCatalog({ owner, products: [], totalPages: 0, busy: true, error: false });
-    void api.get("/api/app-store/adult-catalog", { params: { page, pageSize: 12 }, signal: controller.signal, headers: { "x-ka-reviewed-catalog": "reviewed-v1" } }).then(response => {
-      if (controller.signal.aborted) return;
-      const data = response.data?.data;
-      if (!Array.isArray(data?.products)) throw Error("Invalid catalogue");
-      setCatalog({ owner, products: data.products, totalPages: Number(data.totalPages) || 0, busy: false, error: false });
-    }).catch(() => { if (!controller.signal.aborted) setCatalog({ owner, products: [], totalPages: 0, busy: false, error: true }); });
-    return () => controller.abort();
-  }, [owner, verified, page, retry]);
-  const current = catalog?.owner === owner && verified ? catalog : null;
-  useEffect(() => {
-    if (!loading && !failed && !verified) router.replace("/acesso-18");
-  }, [loading, failed, verified, router]);
-  return <SafeAreaView style={styles.safe} edges={["bottom"]}>
-    <Stack.Screen options={{ headerShown: true, title: "Sex Shop +18", headerBackButtonDisplayMode: "minimal" }} />
-    <ScrollView contentContainerStyle={styles.content}>
-      <LinearGradient colors={["#43051e", "#900b42", "#d71566"]} style={styles.hero}>
-        <Text style={styles.badge}>+18</Text><View style={styles.gold} />
-        <Text style={styles.title}>Sex Shop +18</Text>
-        <Text style={styles.white}>Um espaço exclusivo para maiores de 18 anos.</Text>
-      </LinearGradient>
-      <View style={styles.card}>
-        {loading ? <><ActivityIndicator color="#900b42" /><Text style={styles.copy}>Consultando seu acesso…</Text></> : failed ? <>
-          <Text accessibilityRole="alert" style={styles.copy}>Não foi possível consultar seu acesso agora.</Text>
-          <TouchableOpacity style={styles.button} accessibilityRole="button" onPress={() => void check()}><Text style={styles.white}>Tentar novamente</Text></TouchableOpacity>
-        </> : verified ? <>
-          <Text style={styles.heading}>Maioridade comprovada</Text>
-          {!current || current.busy ? <ActivityIndicator accessibilityLabel="Carregando seleção autorizada" color="#900b42" /> : current.error ? <>
-            <Text accessibilityRole="alert" style={styles.copy}>Não foi possível carregar os produtos agora. Tente novamente.</Text>
-            <TouchableOpacity accessibilityRole="button" style={styles.button} onPress={() => setRetry(value => value + 1)}><Text style={styles.white}>Tentar novamente</Text></TouchableOpacity>
-          </> : !current.products.length ? <Text style={styles.copy}>Nenhum produto autorizado está disponível nesta seleção no momento.</Text> : <>
-            <Text style={styles.copy}>Confira a seleção disponível para você.</Text>
-          </>}
-        </> : <Text style={styles.copy}>Consultando seu acesso…</Text>}
-      </View>
-      {current && !current.busy && !current.error && current.products.length > 0 && <>
-        <View style={styles.grid}>{current.products.map(product => <View key={product.id} style={[styles.cell, { minWidth: 156 * PixelRatio.getFontScale() }]}><ProductCard product={product} compact preserveEntireImage /></View>)}</View>
-        <View style={styles.pages}>
-          {page > 1 && <TouchableOpacity accessibilityRole="button" style={styles.linkButton} onPress={() => setPage(value => value - 1)}><Text style={styles.link}>Anterior</Text></TouchableOpacity>}
-          <Text style={styles.copy}>{page} / {current.totalPages}</Text>
-          {page < current.totalPages && <TouchableOpacity accessibilityRole="button" style={styles.linkButton} onPress={() => setPage(value => value + 1)}><Text style={styles.link}>Próxima</Text></TouchableOpacity>}
-        </View>
-      </>}
-      <TouchableOpacity style={styles.button} accessibilityRole="button" onPress={() => router.replace("/(tabs)")}><Text style={styles.white}>Voltar para a loja</Text></TouchableOpacity>
-      <TouchableOpacity style={styles.linkButton} accessibilityRole="button" onPress={() => router.push("/(tabs)/carrinho")}><Text style={styles.link}>Meu carrinho</Text></TouchableOpacity>
-    </ScrollView>
+    const isCurrent = () => !controller.signal.aborted && serial === sequence.current && useAuthStore.getState().customer?.id === owner && useAuthStore.getState().token === token;
+    try {
+      const response = await api.get(`/api/app-store/adult-catalog?${filter}&page=${page}`, {
+        signal: controller.signal, headers: { 'x-ka-reviewed-catalog': 'reviewed-v1', ...(cached?.etag ? { 'If-None-Match': cached.etag } : {}) }, validateStatus: code => code === 200 || code === 304,
+      });
+      if (!isCurrent()) return;
+      const body = response.status === 304 ? cached?.body : response.data?.data;
+      if (!body || !Array.isArray(body.products)) throw Error('Invalid catalogue');
+      storePrivateCatalog(key, body, response.headers.etag ?? cached?.etag);
+      setCatalog(old => {
+        if (response.status === 304 && old?.owner === owner && page === 1 && !changed) return old;
+        const products = page === 1 ? body.products : [...(old?.owner === owner ? old.products : []), ...body.products];
+        if (!query && !category) categoryUniverse.current = body.categories ?? [];
+        return { owner, products: [...new Map(products.map((p: Product) => [p.id, p])).values()] as Product[], total: body.total, totalPages: body.totalPages, page, categories: categoryUniverse.current.length ? categoryUniverse.current : body.categories ?? [] };
+      });
+      trace('adult.catalogue_authorized', performance.now() - started, response.status);
+    } catch (error) {
+      if (!isCurrent()) return;
+      clearPrivateCatalog(); setCatalog(null);
+      const status = (error as { response?: { status?: number } }).response?.status;
+      if (status === 401 || status === 403) router.replace('/acesso-18'); else setFailed(true);
+    } finally {
+      if (isCurrent()) { loading.current = false; setBusy(false); setRefreshing(false); }
+    }
+  }, [owner, token, filter, router, query, category]);
+
+  useFocusEffect(useCallback(() => {
+    void load();
+    const timer = setInterval(() => { void load(); }, 30_000);
+    const state = AppState.addEventListener('change', value => {
+      if (value === 'active') void load();
+      else { ++sequence.current; active.current?.abort(); clearPrivateCatalog(); setCatalog(null); loading.current = false; }
+    });
+    return () => { clearInterval(timer); state.remove(); ++sequence.current; active.current?.abort(); loading.current = false; };
+  }, [load]));
+  useEffect(() => { categoryUniverse.current = []; if (!owner || !token) { clearPrivateCatalog(); setCatalog(null); } }, [owner, token]);
+  const { favoriteIds, toggleFavorite } = useProductFavorites();
+  const columns = width < 350 && fontScale > 1.2 ? 1 : 2;
+  const selectedSort = sorts.find(s => s.value === sort)!;
+
+  const header = <View style={styles.header}>
+    <View style={styles.topline}><View style={{flex:1,minWidth:0}}><Text style={styles.eyebrow}>KA BIJOUX · +18</Text><Text style={styles.title}>Sua intimidade.</Text></View><View style={styles.actions}>
+      <TouchableOpacity accessibilityRole="button" accessibilityLabel="Meus favoritos" style={styles.iconButton} onPress={() => router.push('/favoritos')}><Ionicons name="heart-outline" size={23} color="#650c32" /></TouchableOpacity>
+      <TouchableOpacity accessibilityRole="button" accessibilityLabel="Meu carrinho" style={styles.iconButton} onPress={() => router.push('/(tabs)/carrinho')}><Ionicons name="bag-outline" size={23} color="#650c32" /></TouchableOpacity>
+    </View></View>
+    <LinearGradient colors={['#39091e', '#79143e', '#a83260']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.banner}>
+      <View style={styles.goldLine} /><Text style={styles.bannerTitle}>Intimidade, com cuidado.</Text><Text style={styles.bannerCopy}>Explore a seleção KA Bijoux.</Text><Text style={styles.bannerMark}>+18</Text>
+    </LinearGradient>
+    <View style={styles.search}><Ionicons name="search-outline" size={20} color="#83596b" /><TextInput style={styles.searchInput} value={search} onChangeText={setSearch} placeholder="Buscar nesta seleção" placeholderTextColor="#987381" accessibilityLabel="Buscar no Sex Shop" returnKeyType="search" clearButtonMode="while-editing" /></View>
+    {current && current.categories.length > 0 && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.categories}>
+      <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !category }} onPress={() => setCategory('')} style={styles.category}><View style={[styles.categoryImage, !category && styles.categorySelected]}><Ionicons name="grid-outline" size={25} color="#8b214b" /></View><Text style={styles.categoryText}>Todos</Text></TouchableOpacity>
+      {current.categories.map(c => <TouchableOpacity key={c.id} accessibilityRole="button" accessibilityState={{ selected: category === c.slug }} onPress={() => setCategory(c.slug)} style={styles.category}>
+        <ResilientProductImage sources={[c.image]} style={[styles.categoryImage, category === c.slug && styles.categorySelected]} contentFit="contain" compact accessibilityLabel={c.name} />
+        <Text numberOfLines={2} style={styles.categoryText}>{c.name}</Text>
+      </TouchableOpacity>)}
+    </ScrollView>}
+    <View style={styles.toolbar}><Text accessibilityLiveRegion="polite" style={styles.count}>{current ? `${current.total} ${current.total === 1 ? 'produto' : 'produtos'}` : 'Sua seleção'}</Text><TouchableOpacity accessibilityRole="button" accessibilityLabel="Filtros e ordenação" onPress={() => setSortOpen(true)} style={styles.sortButton}><Ionicons name="options-outline" size={18} color="#6f1940" /><Text style={styles.sortText}>{selectedSort.label}</Text><Ionicons name="chevron-down" size={13} color="#6f1940" /></TouchableOpacity></View>
+  </View>;
+  return <SafeAreaView style={styles.safe} edges={['bottom']}>
+    <Stack.Screen options={{ title: 'Sex Shop +18', headerBackButtonDisplayMode: 'minimal', headerTintColor: '#650c32' }} />
+    <FlatList key={columns} data={current?.products ?? []} numColumns={columns} keyExtractor={p => p.id} ListHeaderComponent={header} contentContainerStyle={styles.content} columnWrapperStyle={columns === 2 ? styles.row : undefined}
+      renderItem={({ item }) => <View style={[styles.cell, columns === 1 && { maxWidth: '100%', marginHorizontal: 18 }]}><ProductCard product={item} compact preserveEntireImage showFavorite isFavorite={Boolean(favoriteIds[item.id])} onFavoriteToggle={toggleFavorite} performanceScope="adult" /></View>}
+      initialNumToRender={4} maxToRenderPerBatch={4} windowSize={5} onEndReachedThreshold={0.4}
+      onEndReached={() => { if (current && current.page < current.totalPages && !loading.current) void load(current.page + 1); }}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void load(1, true)} tintColor="#7b1641" />}
+      ListEmptyComponent={<View style={styles.empty}>{busy ? <><ActivityIndicator color="#8a1d4b" /><Text style={styles.emptyText}>Preparando sua seleção…</Text></> : failed ? <><Text style={styles.emptyText}>Não foi possível carregar agora.</Text><TouchableOpacity accessibilityRole="button" style={styles.retry} onPress={() => void load()}><Text style={styles.retryText}>Tentar novamente</Text></TouchableOpacity></> : <><Ionicons name="search-outline" size={30} color="#9f7387" /><Text style={styles.emptyText}>{query || category ? 'Nenhum produto encontrado. Experimente outra busca.' : 'Novos produtos serão exibidos aqui quando estiverem disponíveis.'}</Text></>}</View>}
+      ListFooterComponent={current?.products.length ? <View style={styles.footer}>{busy ? <ActivityIndicator color="#8a1d4b" /> : <Text style={styles.footerText}>KA BIJOUX · Uma seleção para você</Text>}</View> : null} />
+    <Modal visible={sortOpen} transparent animationType="slide" onRequestClose={() => setSortOpen(false)}><View style={styles.modal}><TouchableOpacity style={styles.scrim} accessibilityLabel="Fechar ordenação" onPress={() => setSortOpen(false)} /><View style={styles.sheet}><Text style={styles.sheetTitle}>Ordenar produtos</Text>{sorts.map(s => <TouchableOpacity key={s.value} accessibilityRole="radio" accessibilityState={{ checked: s.value === sort }} style={styles.sortOption} onPress={() => { setSort(s.value); setSortOpen(false); }}><Text style={styles.sortText}>{s.label}</Text><Ionicons name={s.value === sort ? 'radio-button-on' : 'radio-button-off'} size={22} color="#8a1d4b" /></TouchableOpacity>)}<TouchableOpacity style={styles.sortOption} onPress={() => setSortOpen(false)}><Text style={styles.sortText}>Fechar</Text></TouchableOpacity></View></View></Modal>
   </SafeAreaView>;
 }
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#fff7fa" },
-  content: { padding: 20, gap: 18, paddingBottom: 28, width: "100%", maxWidth: 540, alignSelf: "center" },
-  hero: { borderRadius: 24, padding: 25, alignItems: "center", gap: 12 },
-  badge: { color: "#fff", fontSize: 38, fontStyle: "italic", fontWeight: "800" },
-  gold: { width: 58, height: 7, borderTopWidth: 2, borderTopColor: "#edc46e", borderTopLeftRadius: 30, transform: [{ rotate: "-7deg" }] },
-  title: { color: "#fff", fontFamily: "PlayfairDisplay", fontSize: 28, textAlign: "center" },
-  white: { color: "#fff", fontFamily: "Inter", fontSize: 15, lineHeight: 23, fontWeight: "600", textAlign: "center" },
-  card: { padding: 23, gap: 15, backgroundColor: "#fff", borderWidth: 1, borderColor: "#efd9e3", borderRadius: 22 },
-  grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  cell: { width: "48%", flexGrow: 1 },
-  pages: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  heading: { color: "#59082d", fontFamily: "Inter", fontSize: 21, lineHeight: 29, fontWeight: "600" },
-  copy: { color: "#6b5b60", fontFamily: "Inter", fontSize: 15, lineHeight: 23 },
-  button: { minHeight: 52, padding: 15, borderRadius: 14, backgroundColor: "#900b42", alignItems: "center", justifyContent: "center" },
-  linkButton: { minHeight: 48, padding: 12, alignItems: "center", justifyContent: "center" },
-  link: { color: "#900b42", fontFamily: "Inter", fontSize: 15, fontWeight: "600" },
+  safe: { flex: 1, backgroundColor: '#fcf6f8' }, content: { paddingBottom: 24 }, header: { padding: 18, gap: 18 }, topline: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, eyebrow: { fontSize: 10, letterSpacing: 2, color: '#966b4b', fontWeight: '700' }, title: { fontFamily: 'PlayfairDisplay', fontSize: 29, color: '#490e2c', marginTop: 5 }, actions: { flexDirection: 'row', gap: 5 }, iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  banner: { minHeight: 144, borderRadius: 20, padding: 22, justifyContent: 'center', gap: 9, overflow: 'hidden' }, goldLine: { width: 36, height: 2, backgroundColor: '#d8b573', marginBottom: 4 }, bannerTitle: { color: '#fff5ed', fontFamily: 'PlayfairDisplay', fontSize: 23, maxWidth: '78%' }, bannerCopy: { color: '#efced8', fontSize: 12 }, bannerMark: { position: 'absolute', right: 15, top: 14, color: '#ead0a0', fontSize: 12, fontWeight: '700', letterSpacing: 1 },
+  search: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderColor: '#ead8df', backgroundColor: '#fff', borderRadius: 14, paddingHorizontal: 14, minHeight: 50 }, searchInput: { flex: 1, minWidth: 0, fontSize: 14, color: '#4b1730', paddingVertical: 13 }, categories: { gap: 12, paddingVertical: 2 }, category: { alignItems: 'center', gap: 8, width: 86 }, categoryImage: { width: 68, height: 68, borderRadius: 22, backgroundColor: '#f1e3e9', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#eddae2' }, categorySelected: { borderWidth: 2, borderColor: '#9a4c6b' }, categoryText: { textAlign: 'center', fontSize: 11, lineHeight: 15, color: '#644052', minHeight: 30 },
+  toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }, count: { color: '#805e6d', fontSize: 12 }, sortButton: { flexDirection: 'row', gap: 6, alignItems: 'center', minHeight: 44 }, sortText: { color: '#6f1940', fontSize: 12, fontWeight: '600' }, row: { paddingHorizontal: 13, gap: 10 }, cell: { flex: 1, maxWidth: '50%', minWidth: 0, marginBottom: 13 }, empty: { padding: 30, minHeight: 180, gap: 15, alignItems: 'center', justifyContent: 'center' }, emptyText: { fontSize: 14, lineHeight: 22, textAlign: 'center', color: '#896676' }, retry: { padding: 14, minHeight: 48, borderRadius: 12, backgroundColor: '#75183f' }, retryText: { color: '#fff', fontWeight: '600' }, footer: { padding: 23, alignItems: 'center' }, footerText: { fontSize: 11, letterSpacing: 0.7, color: '#a48391' },
+  modal: { flex: 1, justifyContent: 'flex-end' }, scrim: { ...StyleSheet.absoluteFillObject, backgroundColor: '#21091488' }, sheet: { padding: 24, paddingBottom: 40, backgroundColor: '#fff9fb', borderTopLeftRadius: 24, borderTopRightRadius: 24 }, sheetTitle: { fontSize: 20, fontFamily: 'PlayfairDisplay', color: '#490e2c', marginBottom: 14 }, sortOption: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
 });

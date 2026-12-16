@@ -72,7 +72,7 @@ export type HomeCategory = {
 export type HomeQuickCategory = {
   label: string;
   description: string;
-  icon: "sparkles" | "tag" | "new" | "diamond" | "phone" | "grid";
+  icon: "sparkles" | "tag" | "new" | "diamond" | "phone" | "grid" | "adult";
   href: string;
 };
 
@@ -89,6 +89,7 @@ export type HomeProductSection = {
 };
 
 export type MobileHomePayload = {
+  presentationOnly?: boolean;
   schemaVersion: number;
   generatedAt: string;
   theme?: {

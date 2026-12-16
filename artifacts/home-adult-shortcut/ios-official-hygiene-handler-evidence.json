@@ -1,9 +1,20 @@
 {
-  "at": "2026-12-15T20:44:18.823Z",
+  "at": "2026-12-16T00:16:48.979Z",
   "officialDatabase": "sxohqngzypmxtmuulfoa",
   "realCatalogueAndPrivateStorage": true,
   "authorizationBoundary": "CONTROLLED_LOCAL_FIXTURE",
   "physicalIPhoneTested": false,
+  "catalogueMs": 1420,
+  "warmCatalogueMs": 226,
+  "catalogueCategories": [
+    {
+      "id": "sub-desodorantes",
+      "name": "Desodorantes Íntimos",
+      "slug": "sex-shop-desodorantes",
+      "count": 2,
+      "image": "/api/app-store/adult-media/cmr6dj8ww003g13u76vcoeioj~gallery~94ef8a0c24864be1aa1bc7a13a80fa908e5fc9db32302bd8aadaef28d28987ec"
+    }
+  ],
   "customerImpersonated": false,
   "writes": false,
   "paymentCreated": false,
@@ -16,6 +27,8 @@
       "stock": 1,
       "detailStatus": 200,
       "imageStatus": 200,
+      "photoMs": 1131,
+      "warmPhotoMs": 222,
       "thumbnailBytes": 3350,
       "directSelectionStatus": 200,
       "variations": 0
@@ -28,6 +41,8 @@
       "stock": 1,
       "detailStatus": 200,
       "imageStatus": 200,
+      "photoMs": 952,
+      "warmPhotoMs": 226,
       "thumbnailBytes": 2862,
       "directSelectionStatus": 200,
       "variations": 0
@@ -57,7 +72,8 @@
       },
       "subcategory": {
         "name": "Desodorantes Íntimos",
-        "slug": "sex-shop-desodorantes"
+        "slug": "sex-shop-desodorantes",
+        "id": "sub-desodorantes"
       },
       "images": [
         {
@@ -69,12 +85,7 @@
       "purchaseReviewRequired": false,
       "image": "/api/app-store/adult-media/cmr6dj8ww003g13u76vcoeioj~gallery~94ef8a0c24864be1aa1bc7a13a80fa908e5fc9db32302bd8aadaef28d28987ec",
       "promo": null,
-      "badge": null,
-      "cardMetrics": {
-        "rating": 0,
-        "reviewCount": 0,
-        "sold": 0
-      }
+      "badge": null
     },
     {
       "id": "cmr6dj8qu003d13u7fh5ibtbc",
@@ -99,7 +110,8 @@
       },
       "subcategory": {
         "name": "Desodorantes Íntimos",
-        "slug": "sex-shop-desodorantes"
+        "slug": "sex-shop-desodorantes",
+        "id": "sub-desodorantes"
       },
       "images": [
         {
@@ -111,12 +123,7 @@
       "purchaseReviewRequired": false,
       "image": "/api/app-store/adult-media/cmr6dj8qu003d13u7fh5ibtbc~gallery~35e6030d4e0e27c69ec04295c9a0a653eb4a6ce6c7f98df9a6b09b72d1fe96a2",
       "promo": null,
-      "badge": null,
-      "cardMetrics": {
-        "rating": 0,
-        "reviewCount": 0,
-        "sold": 0
-      }
+      "badge": null
     }
   ],
   "category": {

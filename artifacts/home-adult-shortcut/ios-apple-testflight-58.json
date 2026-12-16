@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-16T00:16:33.672Z",
+  "readOnly": true,
+  "appId": "6798015933",
+  "bundle": "com.kabijoux.app",
+  "version": "1.1.4",
+  "build": "58",
+  "candidate": {
+    "id": "2502e67f-7ded-4217-a7d6-068c28142511",
+    "processingState": "VALID",
+    "expired": false,
+    "uploadedDate": "2026-12-15T15:44:48-08:00",
+    "internalBuildState": "IN_BETA_TESTING",
+    "externalBuildState": "READY_FOR_BETA_SUBMISSION"
+  },
+  "internalGroup": {
+    "id": "e108b5d9-7a72-477f-bb32-321408ceb241",
+    "name": "Team (Expo)"
+  },
+  "includesBuild": true,
+  "readyForInternalTesting": true,
+  "appReviewSubmitted": false,
+  "publicRelease": false
+}

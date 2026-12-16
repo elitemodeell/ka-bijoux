@@ -1,0 +1,27 @@
+{
+  "reviewDate": "2026-12-15",
+  "source": "Downloaded KA campaigns compared individually with exact-SKU current authorized Bling original photographs",
+  "method": "Visual packaging, model, colour, count and label comparison; original campaign pixels unchanged; subsequent encoding only",
+  "commercialApproval": false,
+  "approvedImageNumbers": [1,2,3,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,24,25,26,27,28,29,30,34,36,37,38,39,40,41,42,43,44,45,46,47,48,50,51,52,53,54,55,56,57,58,59,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,95,96,98,100,101,102,103,104,105,107,108,109,110,111,113,114,116,117,118],
+  "excluded": {
+    "4": "Duplicado binário exato da imagem 3.",
+    "9": "Campanha alternativa do mesmo SKU; escolhida a imagem 82 para evitar galeria repetida.",
+    "21": "Bling mostra EGG Stepper/Magical Kiss; a campanha mostra Easy Beat e outra estampa/embalagem. Não corresponde ao SKU.",
+    "22": "Dados foram acrescentados à composição do jogo; a quantidade e os componentes do kit não estão comprovados na referência original.",
+    "23": "A arte mantém etiqueta de preço R$ 10 no produto. Não importada como arte final sem preço; não reconstruí o rótulo.",
+    "31": "Loka Estudante: arquivo sem SKU, nenhuma identidade exata encontrada no cadastro/consulta Bling por Estudante. Não atribuído por semelhança.",
+    "32": "Campanha alternativa Tutti Frutti; escolhida a imagem 77.",
+    "33": "Love Lub Melancia: tampa verde diverge da tampa vermelha da foto original. A imagem 117 preserva a apresentação correta.",
+    "35": "Love Lub Menta Ice: tampa branca diverge da apresentação azul da referência. Escolhida a imagem 68.",
+    "49": "Campanha alternativa Menta; escolhida a imagem 50, mantendo apenas uma campanha desse SKU.",
+    "60": "Lubes 30 ml: a arte transforma a bisnaga clara com identificação circular em embalagem escura com outro desenho. A imagem 89 corresponde à referência.",
+    "61": "Lubrigel sachê: original L:26CT8TA; arte L:28CT8TA. Texto de lote foi alterado; não foi reconstruído ou corrigido artificialmente.",
+    "94": "Preservativos Rilex: SKU candidato 3104000001767 não tem foto original no Bling; marca, kit e sabores da campanha não puderam ser vinculados com segurança.",
+    "97": "Tesão de Touro: SKU 3104000003405 sem foto original atual no Bling. Não comprovada a apresentação exata da campanha.",
+    "99": "Tesão de Vaca: a campanha troca a tampa flip-top original por bico conta-gotas. A imagem 42 conserva a embalagem cadastrada.",
+    "106": "A embalagem original diz ORGASTIC LOVE; a arte altera o nome para ORGASM LOVE. Rótulo divergente.",
+    "112": "Dedeira roxa: a referência mostra dedeiras texturizadas em outra embalagem; a arte apresenta um dispositivo alongado com outro formato. Modelo não corresponde.",
+    "115": "Hot Menta: referência atual 15 ml em outra apresentação; campanha cria caixa Forsexy 30 ml. Volume e embalagem divergentes."
+  }
+}

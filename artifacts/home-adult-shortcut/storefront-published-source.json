@@ -1,0 +1,4023 @@
+{
+  "at": "2026-12-15T23:55:46.450Z",
+  "preparedOffline": true,
+  "published": true,
+  "loginPerformed": true,
+  "credentialsChanged": false,
+  "projectId": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
+  "orgId": "team_9zGr0r3P83YZSymFbOArk88A",
+  "projectName": "ka-bijoux-backend",
+  "teamSlug": "elite-modell-s-projects",
+  "expectedLiveBaseline": "dpl_8UcgptsfwuSyS6j4hk4WQcKozwfF",
+  "diditBaseline": "dpl_5CecQVGjPQeVzX7kHRAWZ4mPrQCV",
+  "requiresLiveAliasAndAccountRecheck": true,
+  "requiresProductionFlagsReadback": true,
+  "adultFlagsChanged": false,
+  "supabaseLinkChanged": false,
+  "projectCopyCreated": false,
+  "unrelatedChangesIncluded": false,
+  "existingPublishedSources": 751,
+  "candidateFiles": 751,
+  "overlay": [
+    {
+      "path": "backend/tsconfig.json",
+      "previousSha256": "253ddf9e52cd995d8d643e0b309e22a33150e8dee45e589495e60799245b5708",
+      "sha256": "253ddf9e52cd995d8d643e0b309e22a33150e8dee45e589495e60799245b5708"
+    },
+    {
+      "path": "backend/lib/auth.ts",
+      "previousSha256": "7285f3ab519a618e2c66b57c0f4facd7560b23a3c5c070cfd67f662c22f13bb0",
+      "sha256": "7285f3ab519a618e2c66b57c0f4facd7560b23a3c5c070cfd67f662c22f13bb0"
+    },
+    {
+      "path": "backend/lib/native-private-thumbnail.ts",
+      "previousSha256": "df73f751a982a4148cf13a2128094030267551ecc66288267f59e9e0fbdbd284",
+      "sha256": "df73f751a982a4148cf13a2128094030267551ecc66288267f59e9e0fbdbd284"
+    },
+    {
+      "path": "backend/lib/home-sections.ts",
+      "previousSha256": "dd5cefacbd87d42068effa17b81f9ce33a899b700e6bc82ae6914399204a80f7",
+      "sha256": "9a7c252f61f8a227442fa20d7a78ab0b5f079183835e1f00c01aea211c4c8b45"
+    },
+    {
+      "path": "backend/app/api/mobile/home/route.ts",
+      "previousSha256": "0e2bd372dcb1684051437a13b050f7f4ef0b5a661ab3842f8c5b8e3ae5221b13",
+      "sha256": "d378dc20b6f0c8dd5d0fb402eac28e100cc8379d6f22bd70ac6a9a1dff1046aa"
+    },
+    {
+      "path": "backend/app/api/app-store/home/route.ts",
+      "previousSha256": "5aafe06327cd5781dbf995ad18711888a1825e08cf3e30baa0022283076a1635",
+      "sha256": "5aafe06327cd5781dbf995ad18711888a1825e08cf3e30baa0022283076a1635"
+    },
+    {
+      "path": "backend/app/api/age-verification/status/route.ts",
+      "previousSha256": "67b422cedb34767eb81c3cc0eb6e45a882a522fb81aa7c7b9485fae3457f794e",
+      "sha256": "67b422cedb34767eb81c3cc0eb6e45a882a522fb81aa7c7b9485fae3457f794e"
+    },
+    {
+      "path": "backend/lib/distribution-context.ts",
+      "previousSha256": "0ff3bde6a23d10eee290ae547172a78449674bf65053a1fc734c2b02277269ea",
+      "sha256": "0ff3bde6a23d10eee290ae547172a78449674bf65053a1fc734c2b02277269ea"
+    },
+    {
+      "path": "backend/lib/app-store-private-media.ts",
+      "previousSha256": "f6d631073273b65a705ac08bafddf8c5aa5e721d80ec80efff8db56d8af8f9ff",
+      "sha256": "f6d631073273b65a705ac08bafddf8c5aa5e721d80ec80efff8db56d8af8f9ff"
+    },
+    {
+      "path": "backend/lib/fresh-catalog-cache.ts",
+      "previousSha256": "a8ffaba7b015fdfaf546605c1a22c53649b3f6c03a5b9e2974d96c64a347202b",
+      "sha256": "a8ffaba7b015fdfaf546605c1a22c53649b3f6c03a5b9e2974d96c64a347202b"
+    },
+    {
+      "path": "backend/lib/google-play-distribution.ts",
+      "previousSha256": "15724b46f42fd697e6e69047f5f7481637c53ab5703247bf5764adf8d792a2a4",
+      "sha256": "15724b46f42fd697e6e69047f5f7481637c53ab5703247bf5764adf8d792a2a4"
+    },
+    {
+      "path": "backend/lib/google-play-cart.ts",
+      "previousSha256": "70935e589c4b682c8812ff25168aabcf208d1236efbde68371dba6e21cc80320",
+      "sha256": "70935e589c4b682c8812ff25168aabcf208d1236efbde68371dba6e21cc80320"
+    },
+    {
+      "path": "backend/lib/checkout/direct-selection.ts",
+      "previousSha256": "9e54c5cf4d6443efa05e6990b0577e630013a890e7e02da21ae57409680364f0",
+      "sha256": "9e54c5cf4d6443efa05e6990b0577e630013a890e7e02da21ae57409680364f0"
+    },
+    {
+      "path": "backend/app/api/mobile/products/route.ts",
+      "previousSha256": "6d149e2ef4ac9027aa78a93063939a99fce4f082000bab3c36b4b9d85ad06219",
+      "sha256": "6d149e2ef4ac9027aa78a93063939a99fce4f082000bab3c36b4b9d85ad06219"
+    },
+    {
+      "path": "backend/app/api/mobile/products/[id]/route.ts",
+      "previousSha256": "a70232531b53e0cceb170b52362f10c502ec5b49ff9aa9c2ef95012757c4cdc8",
+      "sha256": "a70232531b53e0cceb170b52362f10c502ec5b49ff9aa9c2ef95012757c4cdc8"
+    },
+    {
+      "path": "backend/app/api/orders/route.ts",
+      "previousSha256": "29cb79a71bc9f247c1dc6dc068cf3144dfbf8e1d3158235b3760bea00b936b35",
+      "sha256": "29cb79a71bc9f247c1dc6dc068cf3144dfbf8e1d3158235b3760bea00b936b35"
+    },
+    {
+      "path": "backend/app/api/admin/app-store-distribution/route.ts",
+      "previousSha256": "8f66a0daf822c597e9ef4e2e58d9bfcb72d35fa46d7e3ca255e695178da6e7bf",
+      "sha256": "8f66a0daf822c597e9ef4e2e58d9bfcb72d35fa46d7e3ca255e695178da6e7bf"
+    },
+    {
+      "path": "backend/app/api/app-store/adult-catalog/route.ts",
+      "previousSha256": "823930670087aeab985ddbb1be84f784cee826937b8f27919d13727b6ba7f796",
+      "sha256": "823930670087aeab985ddbb1be84f784cee826937b8f27919d13727b6ba7f796"
+    },
+    {
+      "path": "backend/app/api/app-store/adult-media/[id]/route.ts",
+      "previousSha256": "871c05068d73f79e5feebbf30a721dc9e35a97ac6996eaabd65064be80715e9e",
+      "sha256": "871c05068d73f79e5feebbf30a721dc9e35a97ac6996eaabd65064be80715e9e"
+    },
+    {
+      "path": "backend/app/(loja)/page.tsx",
+      "previousSha256": "69c3408e6372e507fcb65cf2998d1de097194faab850f209951b1bea16e08d10",
+      "sha256": "69c3408e6372e507fcb65cf2998d1de097194faab850f209951b1bea16e08d10"
+    },
+    {
+      "path": "backend/app/(loja)/maioridade/page.tsx",
+      "previousSha256": "07f5d4312c180202ad87d5d8e8e858fd09c126aed2004099df124f780e3f2107",
+      "sha256": "07f5d4312c180202ad87d5d8e8e858fd09c126aed2004099df124f780e3f2107"
+    },
+    {
+      "path": "backend/app/(loja)/categoria/sex-shop/page.tsx",
+      "previousSha256": "426919a6d68f68ba60e775d1010a7a49d6b0a3a96169a22b57e696544f0a9cf5",
+      "sha256": "426919a6d68f68ba60e775d1010a7a49d6b0a3a96169a22b57e696544f0a9cf5"
+    },
+    {
+      "path": "backend/app/(loja)/categoria/sex-shop/[subcategoria]/page.tsx",
+      "previousSha256": "e8eb8a3cef1577e5564e41f505935209bac25a89a3c2cbc348a4b5a2ce2ac71e",
+      "sha256": "e8eb8a3cef1577e5564e41f505935209bac25a89a3c2cbc348a4b5a2ce2ac71e"
+    },
+    {
+      "path": "backend/components/loja/AdultAccessGate.tsx",
+      "previousSha256": "4ffed96110d3953cb508e0c9b65560aeeedd844a35e8ed3904e91dad24a8a7d6",
+      "sha256": "4ffed96110d3953cb508e0c9b65560aeeedd844a35e8ed3904e91dad24a8a7d6"
+    },
+    {
+      "path": "backend/components/loja/AdultStorefrontUnavailable.tsx",
+      "previousSha256": "903798191eed7886ac12a43ac62a783cd9a38d79babdf4745264fe2e748bb47a",
+      "sha256": "903798191eed7886ac12a43ac62a783cd9a38d79babdf4745264fe2e748bb47a"
+    },
+    {
+      "path": "backend/components/loja/MasonryProductGrid.tsx",
+      "previousSha256": "387eb3c40e6103f13411bc46c7115415d666b9b9574fd7058989100d55eaa11b",
+      "sha256": "387eb3c40e6103f13411bc46c7115415d666b9b9574fd7058989100d55eaa11b"
+    },
+    {
+      "path": "backend/components/loja/ProductCard.tsx",
+      "previousSha256": "21c46723389d1f1a2584ded305ae275fb6050d9e5c8b44d6f339cd1ff1fde5b0",
+      "sha256": "21c46723389d1f1a2584ded305ae275fb6050d9e5c8b44d6f339cd1ff1fde5b0"
+    },
+    {
+      "path": "backend/components/loja/ProductListingPage.tsx",
+      "previousSha256": "a301ba3ddab8e9816b5ee2d473ee10401a697d86f182ceef8dfb631672139c5e",
+      "sha256": "a301ba3ddab8e9816b5ee2d473ee10401a697d86f182ceef8dfb631672139c5e"
+    },
+    {
+      "path": "backend/lib/adult-page-access.ts",
+      "previousSha256": "beaf4d46edc54d899c081fe928e22347fddca84c4a897a909b0e06e8a21ec3d8",
+      "sha256": "beaf4d46edc54d899c081fe928e22347fddca84c4a897a909b0e06e8a21ec3d8"
+    },
+    {
+      "path": "backend/lib/adult-storefront.ts",
+      "previousSha256": "d006ee1f85ce40db716a262d1dfc1ab501b3dbd1810a2c3084babfd0023421fa",
+      "sha256": "d006ee1f85ce40db716a262d1dfc1ab501b3dbd1810a2c3084babfd0023421fa"
+    },
+    {
+      "path": "backend/lib/adult-policy.ts",
+      "previousSha256": "2c0f701ba034990369873caea1f9f5b3f388ffb2fb6e546ec7049d46fab54e06",
+      "sha256": "2c0f701ba034990369873caea1f9f5b3f388ffb2fb6e546ec7049d46fab54e06"
+    },
+    {
+      "path": "backend/lib/adult-access.ts",
+      "previousSha256": "e690493e65ee46665da8d4f62b0ce91d026b3349bed0195ede02bb0ead37bc8e",
+      "sha256": "e690493e65ee46665da8d4f62b0ce91d026b3349bed0195ede02bb0ead37bc8e"
+    },
+    {
+      "path": "backend/lib/checkout/checkout-service.ts",
+      "previousSha256": "3550ef82034d81962b5f14902b7685f9fbfb032544c3c681085575caaabc11fc",
+      "sha256": "3550ef82034d81962b5f14902b7685f9fbfb032544c3c681085575caaabc11fc"
+    },
+    {
+      "path": "backend/app/api/products/route.ts",
+      "previousSha256": "a12e3cbff8bdd0309b1940b5a6829cbc15203b2b8ac5abb1c3456c9f8a42e7b5",
+      "sha256": "a12e3cbff8bdd0309b1940b5a6829cbc15203b2b8ac5abb1c3456c9f8a42e7b5"
+    },
+    {
+      "path": "backend/app/api/products/[id]/route.ts",
+      "previousSha256": "5527e159193177bdcda7f0928d3d028db7da532210b170b0310f36f0542c483f",
+      "sha256": "5527e159193177bdcda7f0928d3d028db7da532210b170b0310f36f0542c483f"
+    },
+    {
+      "path": "backend/app/api/cart/route.ts",
+      "previousSha256": "14083cac47511373483250ddda1ccb22c95ea6489b24d22df66cf48cfe60b4c4",
+      "sha256": "14083cac47511373483250ddda1ccb22c95ea6489b24d22df66cf48cfe60b4c4"
+    },
+    {
+      "path": "backend/app/api/adult/media/[id]/route.ts",
+      "previousSha256": "3398c7c2c62c3e8d73c61f8b3c3382f740c023ff2cacb490cca7fa3399a9e06f",
+      "sha256": "3398c7c2c62c3e8d73c61f8b3c3382f740c023ff2cacb490cca7fa3399a9e06f"
+    },
+    {
+      "path": "backend/app/(loja)/produto/[slug]/page.tsx",
+      "previousSha256": "ffa23f873ea91a4e010b63e8b33cd29f62403141cd328b46cbdd49f79074ddff",
+      "sha256": "ffa23f873ea91a4e010b63e8b33cd29f62403141cd328b46cbdd49f79074ddff"
+    },
+    {
+      "path": "backend/lib/adult-commercial.ts",
+      "previousSha256": "80207f0d934ba29e3600b1b69959805db851d23ceb73fe6de89a811a50bce0bb",
+      "sha256": "80207f0d934ba29e3600b1b69959805db851d23ceb73fe6de89a811a50bce0bb"
+    },
+    {
+      "path": "backend/lib/adult-bling-stock.ts",
+      "previousSha256": "1a071ca2bdfa453da0b894f74834c607357fd5e9438087e9dc85da27613a657c",
+      "sha256": "1a071ca2bdfa453da0b894f74834c607357fd5e9438087e9dc85da27613a657c"
+    },
+    {
+      "path": "backend/lib/adult-purchase-stock.ts",
+      "previousSha256": "aa6a77f7a1652e3012dc3f2f911dc9ed59af6ce68d43a7a4432e07d94f68a113",
+      "sha256": "aa6a77f7a1652e3012dc3f2f911dc9ed59af6ce68d43a7a4432e07d94f68a113"
+    },
+    {
+      "path": "backend/lib/bling-oauth.ts",
+      "previousSha256": "427bfdc4d18991712524791ed1b014ff2e606198f3e9880ddf44bcafae22ec82",
+      "sha256": "427bfdc4d18991712524791ed1b014ff2e606198f3e9880ddf44bcafae22ec82"
+    },
+    {
+      "path": "backend/app/api/admin/adult-commercial/route.ts",
+      "previousSha256": "c06a73bf63dbf7de2841d522703b29010a576ae6c8082f089f7e76f9e5fb5da7",
+      "sha256": "c06a73bf63dbf7de2841d522703b29010a576ae6c8082f089f7e76f9e5fb5da7"
+    },
+    {
+      "path": "backend/app/api/admin/adult-commercial/stock/route.ts",
+      "previousSha256": "21838a8e9c95219eda64d390e79a20568325f35cedf0f337a3079439d081fcf6",
+      "sha256": "21838a8e9c95219eda64d390e79a20568325f35cedf0f337a3079439d081fcf6"
+    },
+    {
+      "path": "backend/app/admin/produtos/revisao-18/page.tsx",
+      "previousSha256": "0fd86e37a810e6a1c97034823749a3b3893dfd74573d3fbd48355136c93e1a85",
+      "sha256": "0fd86e37a810e6a1c97034823749a3b3893dfd74573d3fbd48355136c93e1a85"
+    },
+    {
+      "path": "backend/lib/admin-permissions.ts",
+      "previousSha256": "896a26fd73b1c59250577359d7ad1defdfd11961906e95c5f016cb07a9f63659",
+      "sha256": "896a26fd73b1c59250577359d7ad1defdfd11961906e95c5f016cb07a9f63659"
+    },
+    {
+      "path": "backend/components/admin/admin-navigation.ts",
+      "previousSha256": "bfd5108b7b1f2b482ac5c8a8824ee8ef6d43c90f5928e1d5d87268c44e724b62",
+      "sha256": "bfd5108b7b1f2b482ac5c8a8824ee8ef6d43c90f5928e1d5d87268c44e724b62"
+    }
+  ],
+  "preservedOriginalSourceFiles": [
+    "shared/revalidated-home-cache.cjs",
+    "backend/types/stories.ts",
+    "backend/types/web-push.d.ts",
+    "backend/scripts/check-homologation.cjs",
+    "backend/prisma/staging/bootstrap-manifest.json"
+  ],
+  "sourceFiles": [
+    {
+      "path": "package.json",
+      "sha256": "d304bc25dd4babf0d3b08313ff667e208be0d027928c6c918b529e13f409be32",
+      "bytes": 667
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "d4a1047846a72b3f4d0466041742fba104dc81fe0f35ca836155e1445a5ff490",
+      "bytes": 112023
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "c300ec55f662beb5e967eb9e5a55deb1b305e192c306281a0f74b1dc0df120cf",
+      "bytes": 364
+    },
+    {
+      "path": "shared/current-release-contract.cjs",
+      "sha256": "90121abb85331a5fa8299020562de449af95e3b115b83794ff0ef7f803069555",
+      "bytes": 161
+    },
+    {
+      "path": "shared/current-testflight-config.cjs",
+      "sha256": "3a78f4390a778019394e17552ac3e6f9f6c8ef352f7016a1771785ca75188810",
+      "bytes": 1813
+    },
+    {
+      "path": "shared/package.json",
+      "sha256": "76711ab0a05e6ef62873f93eeaa767fc966198c6a54c34427933d11defdcd5e8",
+      "bytes": 109
+    },
+    {
+      "path": "shared/staging-config.cjs",
+      "sha256": "3f7e841a59a13811a434164b11413609a4d472a3513232c0d87bbb1ebd896031",
+      "bytes": 2534
+    },
+    {
+      "path": "shared/revalidated-home-cache.cjs",
+      "sha256": "5fc044b0de9f2a335366103485e0572c9003593383bc1839ada2c3423ef8fa29",
+      "bytes": 1134
+    },
+    {
+      "path": "shared/current-restricted-media-probes.json",
+      "sha256": "1e77f6e85dd66cd77ea37d56d4d68bba90d5903fcc55b5b5020ee587e15d1931",
+      "bytes": 69294
+    },
+    {
+      "path": "shared/src/catalog-options.ts",
+      "sha256": "e51ef88ea4f2d6779325ab1eae7c307961dfb66d3e7021542e62713e9944df80",
+      "bytes": 4276
+    },
+    {
+      "path": "shared/src/index.ts",
+      "sha256": "8cf1be471f1fa012842caab9990d0364f812d03be3191bf1c3750b187fcc7726",
+      "bytes": 100
+    },
+    {
+      "path": "shared/src/home-section-order.ts",
+      "sha256": "f0f4ae6f87a2a27ed95d6b98b1fac084ebfed3ce86d9308c103f6eaa31921bf6",
+      "bytes": 455
+    },
+    {
+      "path": "shared/src/installment-rules.ts",
+      "sha256": "8cd0e3c846b12d9db5146ac874082f2086bad724361322bff4d43a9506b6d682",
+      "bytes": 670
+    },
+    {
+      "path": "shared/src/product-display-title.ts",
+      "sha256": "fa1ef13d9c7092408d9bea378b70f0827fe81521b28f4f3b87b3b7d9de5f72e4",
+      "bytes": 3580
+    },
+    {
+      "path": "shared/src/product-presentation.ts",
+      "sha256": "af55f119083f7c6e8997f84b87e2bb4ab5dad06a7ce5d6144ca1ece147c22394",
+      "bytes": 2079
+    },
+    {
+      "path": "shared/src/types/index.ts",
+      "sha256": "30295271daf320ee6e9f5601aa488060ee11545bde9ddd693fb724ddb156472c",
+      "bytes": 7007
+    },
+    {
+      "path": "backend/middleware.ts",
+      "sha256": "07b2ce63aa98167295c59c9708a2256d16e30177f9fedcd138806835000c6379",
+      "bytes": 4117
+    },
+    {
+      "path": "backend/next.config.mjs",
+      "sha256": "8e104b1aab6147456b171b9899bbf346a32486e23629deae63727d05c0907361",
+      "bytes": 4868
+    },
+    {
+      "path": "backend/package.json",
+      "sha256": "574615e33ddae1df9a197b912129319623a3b2fc4fd151de94d0b920740ff342",
+      "bytes": 3294
+    },
+    {
+      "path": "backend/postcss.config.js",
+      "sha256": "fa650b380adfabb151a0b352f7135e107e6352345f899060f1c5c231228f94bf",
+      "bytes": 83
+    },
+    {
+      "path": "backend/tailwind.config.ts",
+      "sha256": "a0726e2629813acec76e2ed93dc5f74e974c7651c2be7a71ec0db04d4d08ee10",
+      "bytes": 3474
+    },
+    {
+      "path": "backend/next-env.d.ts",
+      "sha256": "1b59d4c6b83807db275d43f3cf2cc8e9323f465fab764eea091cc5becd5bad37",
+      "bytes": 295
+    },
+    {
+      "path": "backend/tsconfig.json",
+      "sha256": "253ddf9e52cd995d8d643e0b309e22a33150e8dee45e589495e60799245b5708",
+      "bytes": 812
+    },
+    {
+      "path": "backend/tsconfig.build.json",
+      "sha256": "047704ca36cdbbb2f5fa5f3d9ef4da677800ff937cea468035433f343529f0f5",
+      "bytes": 87
+    },
+    {
+      "path": "backend/vercel.json",
+      "sha256": "04201abaf34dcca103ff60347083c91d4e0372a400341942acfbd8dfc8afc17c",
+      "bytes": 344
+    },
+    {
+      "path": "backend/components/loja/AccountDeletionConfirmation.tsx",
+      "sha256": "7182a689724a4cd42b4e02090a22171dde62c2f2c83ea637534826452c976707",
+      "bytes": 4756
+    },
+    {
+      "path": "backend/components/loja/AccountDeletionRequestForm.tsx",
+      "sha256": "622a95a365dae3315630704701e351662f2f0a8e1bb416832f6c320934fd8bf2",
+      "bytes": 3151
+    },
+    {
+      "path": "backend/components/loja/AdultAccessGate.tsx",
+      "sha256": "4ffed96110d3953cb508e0c9b65560aeeedd844a35e8ed3904e91dad24a8a7d6",
+      "bytes": 7538
+    },
+    {
+      "path": "backend/components/loja/AdultSessionBoundary.tsx",
+      "sha256": "4a9f265bdcd061c04de9e8659f746b7c9ee5f06ce5601d2ee66133c8b8393d3c",
+      "bytes": 804
+    },
+    {
+      "path": "backend/components/loja/AnimatedSection.tsx",
+      "sha256": "a521721b5b925fa419c9b92ed928ff1fe5185f54961cdb0e664a6d433a35981b",
+      "bytes": 309
+    },
+    {
+      "path": "backend/components/loja/AnnouncementBar.tsx",
+      "sha256": "fcd2c29f95af8e0bc16d1adaabf0a0541351b44aaf283ea815aaf67743a13145",
+      "bytes": 1649
+    },
+    {
+      "path": "backend/components/loja/CartPageClient.tsx",
+      "sha256": "f77664b81fd874a5c8dee25f564e43905a8f68fde5883b382fa7189a7ef1eec7",
+      "bytes": 8400
+    },
+    {
+      "path": "backend/components/loja/CategoryGrid.tsx",
+      "sha256": "5161d149bddcf189e52681e0c5a228c72dcd52cb4b671d05d707aec1cff40de4",
+      "bytes": 3113
+    },
+    {
+      "path": "backend/components/loja/Footer.tsx",
+      "sha256": "8fcb96752b8ae5f2bbe3a1e99a307a2e87e73b587c8c8e6c69dcfa6a7ddbba1f",
+      "bytes": 18290
+    },
+    {
+      "path": "backend/components/loja/GallerySection.tsx",
+      "sha256": "0db7d08ab892fda10ace68628f16b890f23c400cafae8ca58f8c2c6742512bb9",
+      "bytes": 3686
+    },
+    {
+      "path": "backend/components/loja/CustomerAccount.tsx",
+      "sha256": "5a25b8a8002e7cf20ca076b1f8c5dc774f6aa325301561f25736c982cc0aa177",
+      "bytes": 4147
+    },
+    {
+      "path": "backend/components/loja/GoogleAuthCallback.tsx",
+      "sha256": "30937912be15750036519017259f110015625533edd3db6a73a2120269c6a40d",
+      "bytes": 3246
+    },
+    {
+      "path": "backend/components/loja/GoogleSignInButton.tsx",
+      "sha256": "263a49b1291a4d4dfe2f06106f45b962d8cebfdfe0bf9e2d98507a902302c749",
+      "bytes": 2682
+    },
+    {
+      "path": "backend/components/loja/HeroSection.tsx",
+      "sha256": "09c1623d87f1502346adb82bbc2b639776f827c5ff4648a81be7b5aef2d837ab",
+      "bytes": 3899
+    },
+    {
+      "path": "backend/components/loja/KABijouxStories.tsx",
+      "sha256": "dba0e8a37509e8c329f5a4c7c2c11a29942bc5256c26b37e2bc3f6f0b6ad1692",
+      "bytes": 30923
+    },
+    {
+      "path": "backend/components/loja/ListingScrollRestorer.tsx",
+      "sha256": "cf028b805609e24e16eb203eabd26784b529ab859ccf050bd57d900646409dc9",
+      "bytes": 2141
+    },
+    {
+      "path": "backend/components/loja/MarketplaceCampaignCard.tsx",
+      "sha256": "a614e600a6d3a4fe29531190e4683953dfd33517f213996795e66b78117c4c3c",
+      "bytes": 1723
+    },
+    {
+      "path": "backend/components/loja/MasonryProductGrid.tsx",
+      "sha256": "387eb3c40e6103f13411bc46c7115415d666b9b9574fd7058989100d55eaa11b",
+      "bytes": 1940
+    },
+    {
+      "path": "backend/components/loja/Navbar.tsx",
+      "sha256": "371659ac155be3e2610d0823568b23341b128337ad20bc2d3c846b1ff6e3a850",
+      "bytes": 39847
+    },
+    {
+      "path": "backend/components/loja/ProductCard.tsx",
+      "sha256": "21c46723389d1f1a2584ded305ae275fb6050d9e5c8b44d6f339cd1ff1fde5b0",
+      "bytes": 13121
+    },
+    {
+      "path": "backend/components/loja/ProductDetailPage.tsx",
+      "sha256": "15bb2dc1ee9eb08864ebd62a5adbdd639bdd5c62f865f81e582632b262ab22ec",
+      "bytes": 57500
+    },
+    {
+      "path": "backend/components/loja/ProductFavoriteButton.tsx",
+      "sha256": "22d70529beedef09c63ffc2c3d6a07a6a9ec8b489151076be6dd7e30870472e0",
+      "bytes": 5642
+    },
+    {
+      "path": "backend/components/loja/ProductListingPage.tsx",
+      "sha256": "a301ba3ddab8e9816b5ee2d473ee10401a697d86f182ceef8dfb631672139c5e",
+      "bytes": 48267
+    },
+    {
+      "path": "backend/components/loja/QuickCategoryBar.tsx",
+      "sha256": "45f41847ada5cd96b10a0a2143a599755c6f13568a6a67ffc8c8c938891bd4f9",
+      "bytes": 3448
+    },
+    {
+      "path": "backend/components/loja/QuickShopModal.tsx",
+      "sha256": "5d7e4babf16eef9f0f48eb96c90245180a37f5179353c50fc2a3765946a824dd",
+      "bytes": 21364
+    },
+    {
+      "path": "backend/components/loja/ProductVariantImage.tsx",
+      "sha256": "35ccd1acbf12da585ee4662cc2c24bc75b4287d49b389867e9713a2accc291f1",
+      "bytes": 3531
+    },
+    {
+      "path": "backend/components/loja/ReelsSection.tsx",
+      "sha256": "e48f1b3a587f2d5710a094032056f403fc7f7eac619934dda5f6e57fb4dfa2ba",
+      "bytes": 2547
+    },
+    {
+      "path": "backend/components/loja/VideoSection.tsx",
+      "sha256": "d6cd20072329273f8fbe1bfd8fb54ea65fa35453ae075d446c92b5e5386e92bb",
+      "bytes": 4599
+    },
+    {
+      "path": "backend/components/loja/StoreLoveButton.tsx",
+      "sha256": "8e7e19029cf66c6ed70678afe484e6a1e7bb3a49f5b345f3642a5d85f0433ef5",
+      "bytes": 4204
+    },
+    {
+      "path": "backend/components/loja/WebCheckout.tsx",
+      "sha256": "17eba8d7233a81c2424b8a75d4baa8eaf4bd29702e7cdb78675215e8f24fd5e6",
+      "bytes": 17840
+    },
+    {
+      "path": "backend/components/loja/SeasonalAudioControlWeb.tsx",
+      "sha256": "12273af4730c2cfc1885846ea98ff8e5d86278fca6e101e0779910995f7b6bce",
+      "bytes": 7827
+    },
+    {
+      "path": "backend/components/admin/admin-navigation.ts",
+      "sha256": "bfd5108b7b1f2b482ac5c8a8824ee8ef6d43c90f5928e1d5d87268c44e724b62",
+      "bytes": 2837
+    },
+    {
+      "path": "backend/components/admin/AdminEmailConfirmation.tsx",
+      "sha256": "950452157f4e9ee9049c9aa68405aacb7826fbc52d107813549f395b164344cb",
+      "bytes": 5042
+    },
+    {
+      "path": "backend/components/admin/AdminAccountSecurity.tsx",
+      "sha256": "baaacbd5a2bcfd6bc620c4581c83ff126671d15c069108a73a497b0019d3fcef",
+      "bytes": 5152
+    },
+    {
+      "path": "backend/components/admin/AdminIcon.tsx",
+      "sha256": "7b746cb18f01012696ac441031cd925c8b94cced4d7abb0e4b825ad60493e432",
+      "bytes": 1797
+    },
+    {
+      "path": "backend/components/admin/AdminLink.tsx",
+      "sha256": "e22c491a206b124e8b606a543d9758d505c5bfae5313a5a9dbfa74e3b754c29b",
+      "bytes": 471
+    },
+    {
+      "path": "backend/components/admin/AdminNotifications.tsx",
+      "sha256": "329da684eec073e3ebe645374756d1bf6827f6b5d3073798daff3831879b1b8d",
+      "bytes": 17509
+    },
+    {
+      "path": "backend/components/admin/AdminPasswordForm.tsx",
+      "sha256": "6ea7f69d8e1f2f10011fea105f3b9940b7634409da34d8f7f3170bb794d694cf",
+      "bytes": 3986
+    },
+    {
+      "path": "backend/components/admin/AdminPasswordInput.tsx",
+      "sha256": "55b91c597eb059d1b4b43de411c133ef5b7c8674cb3ef600698b695f9ed84b01",
+      "bytes": 1322
+    },
+    {
+      "path": "backend/components/admin/Header.tsx",
+      "sha256": "fdbc4bb7c2d23fc728dfe213239be6b3a6fc751a71fec39641bb102378612607",
+      "bytes": 632
+    },
+    {
+      "path": "backend/components/admin/OperationalCounters.tsx",
+      "sha256": "eb08c57a1b629b53a71c86748bb136779749495525f123b9ea5b9334c165d219",
+      "bytes": 1748
+    },
+    {
+      "path": "backend/components/admin/OrderStatusBadge.tsx",
+      "sha256": "5b993214d8af2308254be04e911dfcf8359206bb90d946d034637e5f04dc993a",
+      "bytes": 1913
+    },
+    {
+      "path": "backend/components/admin/StatCard.tsx",
+      "sha256": "998b24c47fb93c9aae8281af786387018f95852f629c7f80ee340458d86becb2",
+      "bytes": 1233
+    },
+    {
+      "path": "backend/components/admin/Sidebar.tsx",
+      "sha256": "73bd520cf2a1de0e9a150353c9deec9ac66febec566e5c6556e7a94c4a3c4834",
+      "bytes": 6261
+    },
+    {
+      "path": "backend/components/admin/AdminShell.tsx",
+      "sha256": "efa5ccfa40f899159444c6ea389f6cd7dd5c3e993059c0f09372be9bab070f58",
+      "bytes": 1501
+    },
+    {
+      "path": "backend/data/adult-media-manifest.json",
+      "sha256": "809cf974bfea5a0a55201069e9665c121aa69b044df3e0a5e1a3cf4325d88d26",
+      "bytes": 42351
+    },
+    {
+      "path": "backend/data/bling-image-files.json",
+      "sha256": "b332969635b7831d7192a917b39fa284a8a9e0c0476f082c917350f26bebc1d5",
+      "bytes": 15832
+    },
+    {
+      "path": "backend/data/catalog-photo-link-quarantine.json",
+      "sha256": "f66e5abd9bee48cdf8cb89a2caf95ba72fe1c9a4f0bf8fa2f53353c8ac0e5704",
+      "bytes": 22023
+    },
+    {
+      "path": "backend/data/catalog-photo-quarantine.json",
+      "sha256": "3b017c7e20253743ecdad2d567ecc7850a6101450c4460b59a5abfdf54cf5ec1",
+      "bytes": 4503
+    },
+    {
+      "path": "backend/data/linked-catalog-options.json",
+      "sha256": "a7e33b0eb96d93996586183e2641f5006177e22ba6820e4de3c9e8e306363d49",
+      "bytes": 25309
+    },
+    {
+      "path": "backend/data/mapeamento-imagens-produtos.json",
+      "sha256": "c3474fe1a2bfa6c685270e6b39fe011b045ff1740a5af684c5bbabe7ddd5092b",
+      "bytes": 21089
+    },
+    {
+      "path": "backend/data/product-content-overrides.json",
+      "sha256": "cd4438ca2ada28c7209582d649c590b26f876479f494e0778014a9f1842ba151",
+      "bytes": 1077519
+    },
+    {
+      "path": "backend/data/produtos-bling.json",
+      "sha256": "0a1a9f4636e98021146c059110857212e8f8e3bd393a4948c74f8ad2679eac36",
+      "bytes": 1234442
+    },
+    {
+      "path": "backend/data/staging-catalog.json",
+      "sha256": "d01f7bf36e615b2b401c7cc549b1700023a0a067632e7964d3ad597d0b3106a5",
+      "bytes": 764
+    },
+    {
+      "path": "backend/data/verified-bling-case-release.json",
+      "sha256": "65e591e41c29c608a81dc465da871ba17fc91105146f6c2dc81758bfa5a79ee8",
+      "bytes": 4804
+    },
+    {
+      "path": "backend/data/catalog-lot-004/publication-record.json",
+      "sha256": "c041b8867fc64e5bee96b5fd2999b15029061f707ccaff2bf82fc212531e5c54",
+      "bytes": 81485
+    },
+    {
+      "path": "backend/data/catalog-lot-004/publication-record-initial-30.json",
+      "sha256": "2fc0ac762debd38e2123b96f34bf2f2dec16b80380ea7f0eff7f556fc35ee9bb",
+      "bytes": 7621
+    },
+    {
+      "path": "backend/lib/account-deletion.ts",
+      "sha256": "803e242f36454eefa6bc95cdf7ce5f4cb0cd3da4c9a303153a282d4acb07f439",
+      "bytes": 13965
+    },
+    {
+      "path": "backend/lib/address.ts",
+      "sha256": "0afc71b67c5e8ff25785d84fcd1594027c82b5bf01b89d05055b114b8fcca1a4",
+      "bytes": 2147
+    },
+    {
+      "path": "backend/lib/admin-audit.ts",
+      "sha256": "dd1b7bd3d812f209988878a9f84508cbce18753db8eafe7dfea55ccb001b7e5d",
+      "bytes": 1033
+    },
+    {
+      "path": "backend/lib/admin-mfa.ts",
+      "sha256": "5ed752b9be6f555e3b4b7bd565bbde6168caeba96f80a46623b1e00979c0ef47",
+      "bytes": 7653
+    },
+    {
+      "path": "backend/lib/admin-integration-notifications.ts",
+      "sha256": "42626a6cafcaa69c3dd6ca56e66c3aa2fa320e6a7f0b5dc3e56f6a6c8ded1f58",
+      "bytes": 838
+    },
+    {
+      "path": "backend/lib/admin-notification-auth.ts",
+      "sha256": "4f1f546d168c225e8b3466dc2b6aa1c67ec40ed03e914647f559e4fb508023fd",
+      "bytes": 1808
+    },
+    {
+      "path": "backend/lib/admin-notification-dispatch.ts",
+      "sha256": "f24910a2b43b92a753268a7befa685a535e667dc9f2035a47550c97b425af4e8",
+      "bytes": 512
+    },
+    {
+      "path": "backend/lib/admin-operational-dashboard.ts",
+      "sha256": "71aaaa88b81deccc88e52c352bcb3800ae8b8881b69d7f136e62ab265622dfbe",
+      "bytes": 1968
+    },
+    {
+      "path": "backend/lib/admin-order-projection.ts",
+      "sha256": "0593c7e5041cda3597ed67d5a3088f61ef2bb52657ecfc5a27c61799ba28cc39",
+      "bytes": 1686
+    },
+    {
+      "path": "backend/lib/admin-notification-types.ts",
+      "sha256": "8e1b6e389eab99ea88b3e91517c41b75d7151d811d14daaba322dc08778e2141",
+      "bytes": 1335
+    },
+    {
+      "path": "backend/lib/admin-notification-worker.ts",
+      "sha256": "209a58d15dc171e5d326c77a59eec0aa485381e64a1a77bb91fd564deb0f35a1",
+      "bytes": 6116
+    },
+    {
+      "path": "backend/lib/admin-page-session.ts",
+      "sha256": "0b75eef80ba969d5ae61c062deff67d28a81f38dc3f4646014cba2b4162ca96a",
+      "bytes": 619
+    },
+    {
+      "path": "backend/lib/admin-password-policy.ts",
+      "sha256": "c606216a0ed9e61241197f190c8c8a0144ae4c10642d12eeb06732f37aabfc6d",
+      "bytes": 622
+    },
+    {
+      "path": "backend/lib/admin-password.ts",
+      "sha256": "36151ed916e3816cc6aab7f68b4858451d98ac43875cf5459270d3a344d216fb",
+      "bytes": 6376
+    },
+    {
+      "path": "backend/lib/admin-verification.ts",
+      "sha256": "380bd97fbdc71e5951d75078578df55f26a28e1777575ee2cab21396b850c4b1",
+      "bytes": 7459
+    },
+    {
+      "path": "backend/lib/admin-permissions.ts",
+      "sha256": "896a26fd73b1c59250577359d7ad1defdfd11961906e95c5f016cb07a9f63659",
+      "bytes": 4066
+    },
+    {
+      "path": "backend/lib/admin-web-push.ts",
+      "sha256": "5f302bf9b08d69e443b0a361812dee60447bfc740607f187e138c814dc4ecd61",
+      "bytes": 1564
+    },
+    {
+      "path": "backend/lib/adult-media-upload.ts",
+      "sha256": "a25058117eb2bdedbf54fff680202dc579c24c2799958dd534c8d8a255d46e3d",
+      "bytes": 1304
+    },
+    {
+      "path": "backend/lib/adult-access.ts",
+      "sha256": "e690493e65ee46665da8d4f62b0ce91d026b3349bed0195ede02bb0ead37bc8e",
+      "bytes": 4700
+    },
+    {
+      "path": "backend/lib/adult-page-access.ts",
+      "sha256": "beaf4d46edc54d899c081fe928e22347fddca84c4a897a909b0e06e8a21ec3d8",
+      "bytes": 1327
+    },
+    {
+      "path": "backend/lib/adult-order.ts",
+      "sha256": "8a4db481f2a6210b6b6ddf3fd42f0729f02537890271182db0e5b1646f8ff8ba",
+      "bytes": 912
+    },
+    {
+      "path": "backend/lib/adult-policy.ts",
+      "sha256": "2c0f701ba034990369873caea1f9f5b3f388ffb2fb6e546ec7049d46fab54e06",
+      "bytes": 2566
+    },
+    {
+      "path": "backend/lib/adult-session-revocation.ts",
+      "sha256": "68bef699d37477a3e7f561ac9b124077db2cb2ac311e98bacb65086a17be86b9",
+      "bytes": 972
+    },
+    {
+      "path": "backend/lib/adult-media.ts",
+      "sha256": "aee0a4cacba956b713c83905e0cbe60d1179b8c110bf0d7113d30f2ab9d21e05",
+      "bytes": 1862
+    },
+    {
+      "path": "backend/lib/auth-redirect.ts",
+      "sha256": "491c41b2943bb61911c0a7dd99acca93cb10536f913bc51d86a0931842a400f1",
+      "bytes": 951
+    },
+    {
+      "path": "backend/lib/auth.ts",
+      "sha256": "7285f3ab519a618e2c66b57c0f4facd7560b23a3c5c070cfd67f662c22f13bb0",
+      "bytes": 6421
+    },
+    {
+      "path": "backend/lib/campaign-media.ts",
+      "sha256": "a8811b8c5298f83e0b4490af22a37d341a3baf098822171dbc263a2859499402",
+      "bytes": 1261
+    },
+    {
+      "path": "backend/lib/catalog-card-metrics.ts",
+      "sha256": "b05b281de10fa76a61cb8712c3c5bb8f61bb4029d5d0fbefe4f343c4b907e5df",
+      "bytes": 1407
+    },
+    {
+      "path": "backend/lib/catalog-db.ts",
+      "sha256": "7bc84837b0b6ed556c4df76c52df39f57aebd3745ac3b2745780d0e28adff813",
+      "bytes": 1493
+    },
+    {
+      "path": "backend/lib/bling-catalog.ts",
+      "sha256": "0af733e41ed694cf437f5f327b04cbd850bd36bf74193bec23a57e97ea3bdad8",
+      "bytes": 30018
+    },
+    {
+      "path": "backend/lib/catalog-photo.ts",
+      "sha256": "20b7e8d689ea3740fd40a4f74e4f588fcd36a54174dff6a1098d55e3573b54cd",
+      "bytes": 6369
+    },
+    {
+      "path": "backend/lib/bling-photo-push.ts",
+      "sha256": "fe9fa79798e09fe95021553969e47092ca13f58cb41b546d8c5a8c70d2d0d957",
+      "bytes": 7260
+    },
+    {
+      "path": "backend/lib/catalog-public-copy.cjs",
+      "sha256": "5bd9f42813a3bcd80ece8791b0cd0d26caf86ed424c2e9c65a0a5cd665423e94",
+      "bytes": 669
+    },
+    {
+      "path": "backend/lib/catalog-purchase-mode.ts",
+      "sha256": "fa55f5b9b6be5f98930ad805d428bca07576f51c607256bc51c634d75678cdd4",
+      "bytes": 2017
+    },
+    {
+      "path": "backend/lib/catalog-search.ts",
+      "sha256": "d45fdce4f2a6462c8d63d61d69ddfb116a1130d83c11000668c2cb4fec6615fa",
+      "bytes": 10073
+    },
+    {
+      "path": "backend/lib/catalog.ts",
+      "sha256": "f8e13f35c22cc94e234cbb6209ba5bd2910f5eb6eabb2bc02a9387e51b09a4d0",
+      "bytes": 10834
+    },
+    {
+      "path": "backend/lib/catalog-storefront-eligibility.ts",
+      "sha256": "a95821206fab87f973fb29cccf09668ea2eaddd7275a41de5e7ba876c50e4f21",
+      "bytes": 6958
+    },
+    {
+      "path": "backend/lib/christmas-catalog.ts",
+      "sha256": "369b55dc3f20b5e7211d0b0a41949fe66784307a478d781584eaf6c65e73fc6a",
+      "bytes": 895
+    },
+    {
+      "path": "backend/lib/catalog-photo-origin.cjs",
+      "sha256": "0e0a7b6f737f9dae376984364b51b3db8376a724209a2c85dc1c3fee002c3eab",
+      "bytes": 1090
+    },
+    {
+      "path": "backend/lib/client-cart.ts",
+      "sha256": "723bf89eb5ff44b5755aa2127b65ff84e6b57f7bc0862b8f4b32b3ccc1032e70",
+      "bytes": 4874
+    },
+    {
+      "path": "backend/lib/customer-order-push-dispatch.ts",
+      "sha256": "8101d1a0c7889d3e24153389076f8db61aa8ea7dca9b2b83b77ddaf548035b7b",
+      "bytes": 431
+    },
+    {
+      "path": "backend/lib/customer-order-push-worker.ts",
+      "sha256": "102dfaea0f34d424da00fda7c01b9cc114b8a4276e889dc48a7211caaa532229",
+      "bytes": 5107
+    },
+    {
+      "path": "backend/lib/distribution-context.ts",
+      "sha256": "0ff3bde6a23d10eee290ae547172a78449674bf65053a1fc734c2b02277269ea",
+      "bytes": 3396
+    },
+    {
+      "path": "backend/lib/google-auth-customer.ts",
+      "sha256": "c54119a196e6acef04404f18fca2b25b3843586aad07064d28f63aae32630956",
+      "bytes": 6775
+    },
+    {
+      "path": "backend/lib/fresh-catalog-cache.ts",
+      "sha256": "a8ffaba7b015fdfaf546605c1a22c53649b3f6c03a5b9e2974d96c64a347202b",
+      "bytes": 4972
+    },
+    {
+      "path": "backend/lib/google-play-cart.ts",
+      "sha256": "70935e589c4b682c8812ff25168aabcf208d1236efbde68371dba6e21cc80320",
+      "bytes": 4249
+    },
+    {
+      "path": "backend/lib/google-play-distribution.ts",
+      "sha256": "15724b46f42fd697e6e69047f5f7481637c53ab5703247bf5764adf8d792a2a4",
+      "bytes": 9276
+    },
+    {
+      "path": "backend/lib/home-content.ts",
+      "sha256": "3cc648559d81f91131641dbf99b3de6f30cc8f1e2ee2aa52951ea8dc185b519e",
+      "bytes": 12289
+    },
+    {
+      "path": "backend/lib/home-sections.ts",
+      "sha256": "9a7c252f61f8a227442fa20d7a78ab0b5f079183835e1f00c01aea211c4c8b45",
+      "bytes": 16124
+    },
+    {
+      "path": "backend/lib/home-legacy-ios.ts",
+      "sha256": "d4e48de632aa74bfa56afe42b12b649c30c06c025e263e504a8d81b43970e116",
+      "bytes": 277
+    },
+    {
+      "path": "backend/lib/legal-identity.ts",
+      "sha256": "0f02375090e7d1390294cbf456e5c7b92702d7e271540943b690f96e15dbd05c",
+      "bytes": 935
+    },
+    {
+      "path": "backend/lib/linked-catalog-options.ts",
+      "sha256": "b13009515df669c6b4c7f5d668c46ad0d44247b954ef3c4b251a7a3699d8bccb",
+      "bytes": 3538
+    },
+    {
+      "path": "backend/lib/home-presentation-settings.ts",
+      "sha256": "04c4c55ed9a65c22735b7d662a7a2b7ecc19c1f99fd23272237b4f486cf03e8c",
+      "bytes": 1469
+    },
+    {
+      "path": "backend/lib/notifications.ts",
+      "sha256": "b1ce0dc06bb1cd78e8d2166972b281ade2dc0b213dc2c03ce72e9d18b964f3a2",
+      "bytes": 5599
+    },
+    {
+      "path": "backend/lib/password-reset.ts",
+      "sha256": "3a3d246bd5c2b0546ca3ac8b352cedfb6b48d8b62386cba60586ce41df264478",
+      "bytes": 1125
+    },
+    {
+      "path": "backend/lib/payment.ts",
+      "sha256": "f9dcdc369b4fe7d5ecc4ed63a4c552170c0eea872e6ac5332656c30909ba4b73",
+      "bytes": 494
+    },
+    {
+      "path": "backend/lib/order-logistics.ts",
+      "sha256": "be06a113ef6c4838ca52f63df841cf25ab783ed2f8a39cbdd9fb5aa51c5c1898",
+      "bytes": 1505
+    },
+    {
+      "path": "backend/lib/prisma.ts",
+      "sha256": "1adcc581c10109f398e0e6c54addec7ac44de56c6a75d07b9ea1203b35571541",
+      "bytes": 368
+    },
+    {
+      "path": "backend/lib/product-enrichment.ts",
+      "sha256": "e933b08ce430d75617259f49f0ec2ddd0bb91fd1830445c0017f700fa1be3283",
+      "bytes": 17392
+    },
+    {
+      "path": "backend/lib/product-identity.ts",
+      "sha256": "4b106e42115b5a43747ac7123e5cf011656d3eff287a2d756a86370bf2940718",
+      "bytes": 1573
+    },
+    {
+      "path": "backend/lib/public-store-info.ts",
+      "sha256": "be1ee3bde560a14ed6551ca2e76bb281426c011acbf04196407242c3a6efbf89",
+      "bytes": 2949
+    },
+    {
+      "path": "backend/lib/product-line.ts",
+      "sha256": "9fec375cb29fed3703af6410a739745ad36a857ac1413bab712a1865892930fa",
+      "bytes": 3375
+    },
+    {
+      "path": "backend/lib/ratelimit.ts",
+      "sha256": "480edc0ef614e49cb66bc152cb438626c116f816e122ac64213a73a104708084",
+      "bytes": 3751
+    },
+    {
+      "path": "backend/lib/shipping.ts",
+      "sha256": "55e6d33609537da7219d695ac24eb2e70582e77d37a004b149d797b7b385ffdb",
+      "bytes": 11061
+    },
+    {
+      "path": "backend/lib/restricted-asset.ts",
+      "sha256": "a44089dce2ca9dd31624a1e9fe9f2c5b4702c0243918dd94d9624f00a884d911",
+      "bytes": 1294
+    },
+    {
+      "path": "backend/lib/staging-fixture.ts",
+      "sha256": "13bde9c54f1ff3c0834c16e7c435e078f2fdba8c68ca6050e49f6613a7c79ae6",
+      "bytes": 896
+    },
+    {
+      "path": "backend/lib/static-sex-shop-catalog.ts",
+      "sha256": "0947a8945aa302388c4213e0c63cd827d4fd8827dae7e1c6838488f1b71b5c2d",
+      "bytes": 83572
+    },
+    {
+      "path": "backend/lib/store-rules.ts",
+      "sha256": "834fbc56d17e14cb65a934ceba1c1899058e974bd99793fedde589527e773199",
+      "bytes": 1934
+    },
+    {
+      "path": "backend/lib/store-likes.ts",
+      "sha256": "b97fb0acf68a5130fd73a5b56d211037960732bee7370560d28914488ff85c3f",
+      "bytes": 1294
+    },
+    {
+      "path": "backend/lib/stories.ts",
+      "sha256": "b06652d0e36f86aa07984457695b07226d5521f72ea3de7a8954de812be84acd",
+      "bytes": 3738
+    },
+    {
+      "path": "backend/lib/supabase.ts",
+      "sha256": "09977eb10cd3cf85925b239f78eeb267ba1811081f449372638a70c0af5fd2e4",
+      "bytes": 718
+    },
+    {
+      "path": "backend/lib/utils.ts",
+      "sha256": "8392fcd615af9a3e9f34373b206be3fed0765fa9d06c9859d4f00343585ac4bd",
+      "bytes": 1076
+    },
+    {
+      "path": "backend/lib/supabase-browser.ts",
+      "sha256": "f664e413bd0e19a867af30ba35470278184bfd9adcc359adf168113dcffcc385",
+      "bytes": 934
+    },
+    {
+      "path": "backend/lib/supabase-auth.ts",
+      "sha256": "6c693d8772371888610dcc460f218036cdd964b2b442ab5327ce2709bb1fe419",
+      "bytes": 3101
+    },
+    {
+      "path": "backend/lib/age-verification/service.ts",
+      "sha256": "90076d961d67e7d76f575ff5307409bcbbb7a5305186e47447120350a9223a2a",
+      "bytes": 4379
+    },
+    {
+      "path": "backend/lib/age-verification/http.ts",
+      "sha256": "33adae7c5fe368dcdbd0fa76a72c0b1a5a29f983aba1e7acb71fde816431d1e5",
+      "bytes": 300
+    },
+    {
+      "path": "backend/lib/age-verification/provider.ts",
+      "sha256": "b53c0d870967b4d7962d9559cfc0353d1d5cce785fb1bacd8443b6d84d04e6bb",
+      "bytes": 4186
+    },
+    {
+      "path": "backend/lib/email/admin-notification-template.ts",
+      "sha256": "30fb90ad4e08de398857554fef7277c24525f8877d703810453ee5d0f0092b8d",
+      "bytes": 2742
+    },
+    {
+      "path": "backend/lib/email/resend.ts",
+      "sha256": "285164237b70987d02585f8323654ec2be77b41406af3a2085bfc2c471fa3922",
+      "bytes": 3454
+    },
+    {
+      "path": "backend/lib/email/templates.ts",
+      "sha256": "9df99a1f72261412f992a93b6d7e5210c53c552c9f9d4f29e8b51741b0097141",
+      "bytes": 5871
+    },
+    {
+      "path": "backend/lib/payments/config.ts",
+      "sha256": "cd8385a21223a3808bef12ca220c6682365be02e35b7f32f70baf3a346c42470",
+      "bytes": 7503
+    },
+    {
+      "path": "backend/lib/payments/asaas-provider.ts",
+      "sha256": "5c11524ab9b312cfdae3baab4fb4eb05d59a8506995fb31dc825ada94c2cb63f",
+      "bytes": 37481
+    },
+    {
+      "path": "backend/lib/payments/payment-service.ts",
+      "sha256": "fc95b5fcf2e25757248b1ab4bea3d0d720b694c391f51e249ad3722aff6c5f3b",
+      "bytes": 6405
+    },
+    {
+      "path": "backend/lib/payments/provider-factory.ts",
+      "sha256": "020e250d679907ef56911b8b547d10809dae823b9c18345b5df3356cbdf4fc67",
+      "bytes": 2264
+    },
+    {
+      "path": "backend/lib/payments/state-machine.ts",
+      "sha256": "5d01b8273d5b31c910d8b5c993986e66a7b4c74927842e021a2ea9592ff71b2a",
+      "bytes": 4304
+    },
+    {
+      "path": "backend/lib/payments/types.ts",
+      "sha256": "0a62d3c2075d03cee23c3c0d5a2338de414ae6facaeb2355b0b25651176f5240",
+      "bytes": 8323
+    },
+    {
+      "path": "backend/lib/payments/webhook-processor.ts",
+      "sha256": "ee0690018d0824bc18fc9c7978624116f98288505e0c6795b5d2a6132ebae89c",
+      "bytes": 51400
+    },
+    {
+      "path": "backend/lib/checkout/checkout-service.ts",
+      "sha256": "3550ef82034d81962b5f14902b7685f9fbfb032544c3c681085575caaabc11fc",
+      "bytes": 53183
+    },
+    {
+      "path": "backend/lib/checkout/cpf.ts",
+      "sha256": "d4485aa8ef0cfce1b6c473e702fb4dbf8f5516c6643b41170ecd1365c3320c31",
+      "bytes": 608
+    },
+    {
+      "path": "backend/lib/checkout/direct-selection.ts",
+      "sha256": "9e54c5cf4d6443efa05e6990b0577e630013a890e7e02da21ae57409680364f0",
+      "bytes": 2520
+    },
+    {
+      "path": "backend/lib/checkout/domain.ts",
+      "sha256": "7da3bc71692d1627a8ed217e468b90680834230e963e71952ed48d4d1bcf3253",
+      "bytes": 8992
+    },
+    {
+      "path": "backend/lib/checkout/public-order.ts",
+      "sha256": "d09fedb2164a467076180c37db193cd591475bffc542232e7f53de1c6f7bec69",
+      "bytes": 3776
+    },
+    {
+      "path": "backend/prisma/schema.prisma",
+      "sha256": "7d0dbc928529399efeddf7b569fa1b567b221bef19a6ca7063a8038c9dfd4c38",
+      "bytes": 39052
+    },
+    {
+      "path": "backend/public/admin-sw.js",
+      "sha256": "f67fb54d973d29e1da24bb00e7cb12a4a8146185d89a57a381c5ab69849dcc02",
+      "bytes": 2756
+    },
+    {
+      "path": "backend/public/favicon.ico",
+      "sha256": "bd14d914f4e93cb5df9893ac009236816dbe06e5a8e188b77f8155cfb1ec17ca",
+      "bytes": 3138
+    },
+    {
+      "path": "backend/public/audio/PIXABAY-WAVEMASTER-JINGLE-BELLS-LICENSE.md",
+      "sha256": "3c9a72cd8856f4cccf9cfe498a420a5c0654912fbc3384fa8098979b839a3800",
+      "bytes": 1560
+    },
+    {
+      "path": "backend/public/audio/jingle-bells-music-box-wavemaster-175881.mp3",
+      "sha256": "16dfb2382a64f06f93fef3bb0a8d7e2500cad8ca58e24445d1af1adc415ad89f",
+      "bytes": 978432
+    },
+    {
+      "path": "backend/public/banners/banner-brilhe-nas-ferias-mobile.webp",
+      "sha256": "ef1ae083c1d095cbd7a35544d2d8bdeaa5d182250719d6e6010a12b7f488bebc",
+      "bytes": 78236
+    },
+    {
+      "path": "backend/public/banners/banner-brilhe-nas-ferias.png",
+      "sha256": "0e685e0a7056ea551dfc6d52891bd303db0a2ffa092080cdd785700dba19704a",
+      "bytes": 2382023
+    },
+    {
+      "path": "backend/public/banners/banner-close-love-oferta.png",
+      "sha256": "7426cc70a5f377a89ed637910388a50bd55f5694242a15a03c9185990a9919f9",
+      "bytes": 1691686
+    },
+    {
+      "path": "backend/public/banners/banner-brilhe-nas-ferias.webp",
+      "sha256": "c1316e5d6677123669d41db2360aea0cafacda282dc7e18d6e3dfaee476ec188",
+      "bytes": 166384
+    },
+    {
+      "path": "backend/public/banners/banner-copa-do-prazer-2.png",
+      "sha256": "36f7817059491986e73176e6b4b53a6740ab49df85d6e5ac3dff1c7de64be791",
+      "bytes": 2038346
+    },
+    {
+      "path": "backend/public/banners/banner-copa-do-prazer-2026-vertical.jpg",
+      "sha256": "32fcdf7be45616be27286a347b6834e08d9de049fd16eeb536fa87d8f83c8b7b",
+      "bytes": 272560
+    },
+    {
+      "path": "backend/public/banners/banner-destino-ferias-mobile.webp",
+      "sha256": "6fe71d0151766b194dc8aa12b0d60123fa6d46e53c185be3238a30b8e5ef8689",
+      "bytes": 93706
+    },
+    {
+      "path": "backend/public/banners/banner-destino-ferias.webp",
+      "sha256": "aa6333d6daa4964b89ea8b275afd14e1d7f2029118bba3cf932ceb2afb3d10df",
+      "bytes": 194058
+    },
+    {
+      "path": "backend/public/banners/banner-ferias-com-estilo-mobile.webp",
+      "sha256": "98338ca3254c99762403f9ecbb18c74e4c2eee0eb33bd447825b792467ae645d",
+      "bytes": 74190
+    },
+    {
+      "path": "backend/public/banners/banner-ferias-com-estilo.png",
+      "sha256": "7e8f8e6d83c5697890d06d544a37ec904117d885be7e0fd10417b3fc42efa2e5",
+      "bytes": 2265870
+    },
+    {
+      "path": "backend/public/banners/banner-ka-bijoux-novidades.png",
+      "sha256": "e99e8c1e87e002e80c52e92a9c376aed63c415c7c1316f65e9e65ab34d6c8dc5",
+      "bytes": 2056241
+    },
+    {
+      "path": "backend/public/banners/banner-ferias-com-estilo.webp",
+      "sha256": "f964be8dc06017597174204eab51b7da7d17839333b9858749a04850ab73f28c",
+      "bytes": 157484
+    },
+    {
+      "path": "backend/public/banners/banner-lingeries-desejos.png",
+      "sha256": "d9d2728ca5bd4014c01ff7ca5488146afa78cdcf20801400c170bde9f000cade",
+      "bytes": 2251967
+    },
+    {
+      "path": "backend/public/banners/banner-mala-pronta-look-completo-mobile.webp",
+      "sha256": "72430c786639860ff78bee21feb88138a61574ce2f6ff604499c6355f155773b",
+      "bytes": 79828
+    },
+    {
+      "path": "backend/public/banners/banner-mala-pronta-look-completo.png",
+      "sha256": "615e81cdbcf3dea98a8bd9ea048b17c6f16699bb4540f59713cfc2b6934accc9",
+      "bytes": 2412460
+    },
+    {
+      "path": "backend/public/banners/banner-destino-ferias.png",
+      "sha256": "72150084678d449495116b61eb315914ee7960c7b9870988d1fb4341fcb30cb9",
+      "bytes": 2536834
+    },
+    {
+      "path": "backend/public/banners/ka-intima-hero-premium-mobile.webp",
+      "sha256": "b627055fb69f02d33147c0c24d64bd6319bef91b1a1ea2cbc4e5a74015453276",
+      "bytes": 17072
+    },
+    {
+      "path": "backend/public/banners/banner-mala-pronta-look-completo.webp",
+      "sha256": "14981ca1bf4bc8e5f82105a60d617f0144dd1f360bee6eec484b6b45f6b6e165",
+      "bytes": 169442
+    },
+    {
+      "path": "backend/public/banners/ChatGPT Image 4 de jun. de 2026, 12_15_33.png",
+      "sha256": "dc8a193e79f40bbc7fe9e693e33d28f7d7f9367e9fea30222aa0c9b6ee829697",
+      "bytes": 1787469
+    },
+    {
+      "path": "backend/public/banners/ka-intima-hero-premium.webp",
+      "sha256": "adcb1eb099f8110294bf6baf341a929eb47c41d76c66187df036f20121b0323f",
+      "bytes": 39110
+    },
+    {
+      "path": "backend/public/banners/ka-intima-hero-premium.png",
+      "sha256": "12a4d71cfd01ba1d0728bd38df0241fda0bad87940078fe70fee83275fd5681f",
+      "bytes": 1906615
+    },
+    {
+      "path": "backend/public/banners/ka-natal-brilhe-neste-natal-brand.webp",
+      "sha256": "f3f2aee2a8a20ba7c206517f023d793e67693d640ebbe68959fccc3e05a939f7",
+      "bytes": 258444
+    },
+    {
+      "path": "backend/public/banners/ka-natal-cheio-de-estilo-brand.webp",
+      "sha256": "f3f2aee2a8a20ba7c206517f023d793e67693d640ebbe68959fccc3e05a939f7",
+      "bytes": 258444
+    },
+    {
+      "path": "backend/public/banners/ka-natal-brilhe-neste-natal.webp",
+      "sha256": "aee8b1602ac46ef529636cf616c6253d7cb52ea120f4bf454e89f8a85b85ebc1",
+      "bytes": 306568
+    },
+    {
+      "path": "backend/public/banners/ChatGPT Image 4 de jun. de 2026, 12_21_17.png",
+      "sha256": "2204cc9b570e7d3d647e9db3fd5f197c3ead08a6baeb6039cc696bee3d95fca4",
+      "bytes": 2015096
+    },
+    {
+      "path": "backend/public/banners/ka-natal-presentes-encantam.webp",
+      "sha256": "fffc81bbc5b431c86027e286130f614bf5a960afd01d337ee1ecf58ca6e4c5e5",
+      "bytes": 324680
+    },
+    {
+      "path": "backend/public/banners/ka-natal-presentes-encantam-brand.webp",
+      "sha256": "fb0b47851ecc7bee2da02ff3289139c601a6566f6bc5fd40bf6fa8776af5f8b0",
+      "bytes": 284424
+    },
+    {
+      "path": "backend/public/banners/ka-natal-cheio-de-estilo.webp",
+      "sha256": "aee8b1602ac46ef529636cf616c6253d7cb52ea120f4bf454e89f8a85b85ebc1",
+      "bytes": 306568
+    },
+    {
+      "path": "backend/public/banners/mobile/banner-lingeries-desejos-mobile-modelos.jpg",
+      "sha256": "828df6cded806d813518fc90cec8025cf9320464f32b6899f0e6b28daf309d7c",
+      "bytes": 154288
+    },
+    {
+      "path": "backend/public/banners/mobile/banner-ka-bijoux-novidades-mobile.png",
+      "sha256": "d73b0f25cd086b11ea504f340db2c0f599c1de546b45a677b2c57725a97a1473",
+      "bytes": 2111821
+    },
+    {
+      "path": "backend/public/banners/mobile/banner-lingeries-desejos-mobile.jpg",
+      "sha256": "d0de830f953ec24ec0586fdcd610a0d35911c5c696c59254e716db6a6a1cbdd1",
+      "bytes": 146913
+    },
+    {
+      "path": "backend/public/banners/mobile/banner-close-love-oferta-mobile.png",
+      "sha256": "9cadf24429da91ddbb4fd4b4495f799d3abd308e557e115d11ad4f1c3faf30b5",
+      "bytes": 1927660
+    },
+    {
+      "path": "backend/public/imagens/banner-01.jpg",
+      "sha256": "073fe35e596c973aa1022f4041b4dd1700a04c8849b88ac80a3a42c5d6465347",
+      "bytes": 99077
+    },
+    {
+      "path": "backend/public/imagens/foto-04.jpeg",
+      "sha256": "bf41a0b3c6f65fb68009bc1f8e4bdac89d3cb570ad663027c6e5f5d96d1a1163",
+      "bytes": 190836
+    },
+    {
+      "path": "backend/public/imagens/foto-01.jpeg",
+      "sha256": "90adf2407effd72a23d531873da9e6d4a4983728f0ab4c1e8cf91ebe447aad32",
+      "bytes": 171562
+    },
+    {
+      "path": "backend/public/imagens/foto-02.jpeg",
+      "sha256": "e8a3daf3886e4f723bafdd45e8948b1ccc3ca5b4bc2955d4621eb81d49d6ff6c",
+      "bytes": 185087
+    },
+    {
+      "path": "backend/public/imagens/foto-03.jpeg",
+      "sha256": "5d1617cbe75e12d7939702c6071bbe5720121ed94e0324f612c6e0dd800ef80e",
+      "bytes": 149480
+    },
+    {
+      "path": "backend/public/imagens/foto-05.jpeg",
+      "sha256": "35a0ea914b4b084aa63014838ec23f6472559a220b3474cd2708238959d6edec",
+      "bytes": 125953
+    },
+    {
+      "path": "backend/public/imagens/foto-06.jpeg",
+      "sha256": "c69be960fdbc7187b4a2528791ff2fff544cf55d029999cf81c972a67f25b0b9",
+      "bytes": 183194
+    },
+    {
+      "path": "backend/public/imagens/foto-08.jpeg",
+      "sha256": "81544292b971cad2ed35f94afad43ac1841fd34eb046e72eeafe85de22990a27",
+      "bytes": 132698
+    },
+    {
+      "path": "backend/public/imagens/foto-07.jpeg",
+      "sha256": "812483f93c03333218842514bd3a098aaa570d3e5d4d06f66aa7dc8e1a573eb9",
+      "bytes": 103613
+    },
+    {
+      "path": "backend/public/imagens/foto-09.jpeg",
+      "sha256": "7a3d21676a0d5ab729e99c0fed674b5417fc7f0cf11cbc82fab10abdd1ea6aed",
+      "bytes": 196214
+    },
+    {
+      "path": "backend/public/imagens/foto-11.jpeg",
+      "sha256": "2aa95bb453315cf2ee81b0cdcbdd68399e68b682e479909bdc96c36725173d33",
+      "bytes": 80651
+    },
+    {
+      "path": "backend/public/imagens/foto-13.jpeg",
+      "sha256": "9e937f3c523b52ad67aec8751b1f5ba414b02a54eed24029af686b228fa6aea6",
+      "bytes": 168938
+    },
+    {
+      "path": "backend/public/imagens/foto-12.jpeg",
+      "sha256": "074bf4b06b8d42b48afc1ec41e24b1ee23540e1fe7f4bcf88be19206789db91f",
+      "bytes": 108208
+    },
+    {
+      "path": "backend/public/imagens/ka-bijoux-logo-fundo-branco.png",
+      "sha256": "ce39660850f66bc3f9e0dd3f64eb2ee9587692818e112a7f7a23ab5a31e573c2",
+      "bytes": 194656
+    },
+    {
+      "path": "backend/public/imagens/ka-bijoux-logo-story-icon.png",
+      "sha256": "4f0a27fb5b425438253f91a984646d0d65abe949b81399cc4b1ec0ea12c11a3b",
+      "bytes": 36852
+    },
+    {
+      "path": "backend/public/imagens/ka-bijoux-logo-transparente.png",
+      "sha256": "2c87e4c63603b6a310faabe143960441b7089f126cbef45c0d548f77099d5222",
+      "bytes": 220803
+    },
+    {
+      "path": "backend/public/imagens/produto-02.jpg",
+      "sha256": "29b638ea13ddcbd3808da9621647660390214034f87eb8e9324528f658fbb45c",
+      "bytes": 140408
+    },
+    {
+      "path": "backend/public/imagens/produto-01.jpg",
+      "sha256": "77ff1d54a33c380c787cc8f0ea159352a6f5b2753bec1e24ceb1ab4f8b649536",
+      "bytes": 123923
+    },
+    {
+      "path": "backend/public/imagens/produto-03.jpg",
+      "sha256": "1beda86acafd3a11e958a83453846fc3027d3c87a0159c0cabdfdc74ba16d28f",
+      "bytes": 82760
+    },
+    {
+      "path": "backend/public/imagens/foto-10.jpeg",
+      "sha256": "f4cce485606c87c7e9214df48c20044c513dc62a9cd0dcdf52f91f6859dd8226",
+      "bytes": 94519
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_26_22 (1).png",
+      "sha256": "5788f515129fd48e7ee3cefb8782567e76065845ee61e57a80c15c8023048e9a",
+      "bytes": 1276066
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_26_22 (2).png",
+      "sha256": "b9f8676584ebde681787d2ee06e543e826e906c1a364fda7754bbb7fbd15cbfb",
+      "bytes": 1394201
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_26_23 (4).png",
+      "sha256": "96a1f0f4d37f38094bf55a65019c3bd7679a26d2971695c8cdfb2647405aa04d",
+      "bytes": 1723451
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_26_24 (6).png",
+      "sha256": "b332f3f808c2ea3cb89527cc35d8f2695c686a959d03b2b43733ee22e895ca43",
+      "bytes": 1521266
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_26_25 (8).png",
+      "sha256": "26299f5d3bad8c11a780adcb7d1e861425b655ed33148e8e48bc1ee8487e64ea",
+      "bytes": 1351696
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_26_23 (5).png",
+      "sha256": "95b4a42342ce043e616689f44c5fc937c87b1532233a25f32e15f79e8880e3f8",
+      "bytes": 1481992
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_26_26 (10).png",
+      "sha256": "9704b94263daa9d7b5971d6df8c709a3e40813eb64ba8757db6d11a047c7988c",
+      "bytes": 1282904
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_26_26 (9).png",
+      "sha256": "be2261351feaa4ec61ad61e027adafd217eb91c777b5e48d4fdfd59d33395869",
+      "bytes": 1228669
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_26_23 (3).png",
+      "sha256": "8c865dfcae4154577e913c2db648b356c09cec383aa20a3b28c3457f5826760d",
+      "bytes": 1507084
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_42 (3).png",
+      "sha256": "4580bbd25033d2d9547127bdfd1785b5d35ad39669fa85c93bc96fce4b8b2805",
+      "bytes": 1248010
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_26_25 (7).png",
+      "sha256": "931e3e45bbf0f2b51ba7b8ea745100e9c1f20acbbc9137e9c6dfeffb3670600c",
+      "bytes": 1706649
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_57_40 (1).png",
+      "sha256": "79d9b46241e48a35e215dc1f9b6a58a7356239e1e7b9a160852915e8696c108f",
+      "bytes": 1867405
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 20_00_32 (1).png",
+      "sha256": "ba364dbf21697d510fc469fd6c97f2cfb2c83539aadb9b4db55cbb63bfaeb66d",
+      "bytes": 1946874
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 20_00_33 (2).png",
+      "sha256": "2cfff22ec0d465d0c445b44f5e12e2eed53ed8076fc55d02364e3a7d83c4ad49",
+      "bytes": 1653074
+    },
+    {
+      "path": "backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 20_00_34 (5) - Copia.png",
+      "sha256": "40e9bd252b509eafcc0e30f8b63543e4d2023757a7d671e898e0828ed32d0696",
+      "bytes": 1645858
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/egg-stepper.png",
+      "sha256": "2d5868a9d9b7deefc5bebb00b7946b3c4646040bd8d62dbb55057f310bcb563f",
+      "bytes": 464448
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/egg-milky.png",
+      "sha256": "4d9406116d2533bc334057a89ca21e2c7fd10a04ff6ce1c42d6aeca5e9a8d5dc",
+      "bytes": 765896
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/egg-twister.png",
+      "sha256": "0abada37a4ee4a79213c6a5ed4e03b332ab566fff2ae57a5c5f5518a7622746f",
+      "bytes": 709575
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/egg-wavy.png",
+      "sha256": "9a304fdeddfcbbbdd1125bbc245f6077642800542c6760fb0cd5d9f650daa501",
+      "bytes": 536234
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/garganta-profunda-maca-verde.png",
+      "sha256": "ef98f9ce8188b6329d2d88d026cb52439b36d7cce0fc222d1281527b03872da8",
+      "bytes": 326771
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/garganta-profunda-morango-lichia.png",
+      "sha256": "259b4f0e1ce5fadf99e4f32023cbac0d40a119e36b3e63d960b6c0533975ae49",
+      "bytes": 366460
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/gel-ku-loko-15g.png",
+      "sha256": "b14d846e7f9713df67cde4cf506babefed2b9572937bc988de0aeb69384fe22c",
+      "bytes": 422315
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/gel-xana-loka-15g.png",
+      "sha256": "c7a571e8c8a79f5076965aa60b9687c15c2c6270da44e2871f7bceebfe52d566",
+      "bytes": 404804
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/garganta-profunda-sex-on-the-beach.png",
+      "sha256": "516bfd9001ba13c410b8f9d597871028220120570afbccfa5f5ec780b9657b95",
+      "bytes": 311971
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/k-med-gel-intimo-25g.png",
+      "sha256": "639d1e502d132cd70006120aec94d549d63d50402c58d0b9c9bab48d991e7dbf",
+      "bytes": 422008
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/lub-plus-100ml.png",
+      "sha256": "faa4c50f3270c7de618d149a9454e1266310de3709e8898b883152bf72456fba",
+      "bytes": 492167
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/lub-plus-15ml.png",
+      "sha256": "7c8d280ac4ac42b06aa6396600b10fcefc6844c7d57f3253b6402c8d80e02e59",
+      "bytes": 319534
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/napepex-18ml.png",
+      "sha256": "fb2ada1094d0984826c63b4179eb339c23ecc8c28672a0039420261e0c3a842d",
+      "bytes": 541898
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/nocucedim-18ml.png",
+      "sha256": "24e798b77fdd1764af338c6e993ec8b2c23fccbe11ac5b26fc4b0d94b23b4385",
+      "bytes": 987469
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/pau-de-cavalo-gel-40ml.png",
+      "sha256": "036a54c299f05f6de9e4ddb5dcb437fc53695659a43ffdfadd5d141176f5a688",
+      "bytes": 331100
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/pau-de-cavalo-gel-40ml-2.png",
+      "sha256": "036a54c299f05f6de9e4ddb5dcb437fc53695659a43ffdfadd5d141176f5a688",
+      "bytes": 331100
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/pau-de-cavalo-spray-40ml.png",
+      "sha256": "a327811d1824718207ab208ac5e27874aa3075e7573e7a6729086f1ca9be4ba7",
+      "bytes": 348439
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/tesao-de-jegue-10ml.png",
+      "sha256": "10170ee50dd7d7dc48cb6f3aad3490a125cf105a18971e7b32e305be0e46d27e",
+      "bytes": 541924
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/tesao-de-egua-10ml.png",
+      "sha256": "f64346af69f8820cdfad72cd3490faf26f68d6e583fbc4f092a6aafc6b9c4496",
+      "bytes": 532032
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/nabucetim-18ml.png",
+      "sha256": "f37dc82643907390852f621d81e4b299dade75fdff07ac18fb8f3c937247724c",
+      "bytes": 397111
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/tesao-de-vaca-10ml.png",
+      "sha256": "a3455de17a7d91bee5924aa87d72bd0e44dfe247e12a758388a4044656b8085c",
+      "bytes": 319778
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/tesao-de-touro-10ml.png",
+      "sha256": "de807e0f55ef142082f3c23f9d0269e9f44e5d34b347ed37ac55416676469744",
+      "bytes": 445208
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/pocao-do-amor.png",
+      "sha256": "c9cbf086aefa9f082ab6323a91ad3addf913c896394797f73f87f3b4dac4d0cb",
+      "bytes": 525216
+    },
+    {
+      "path": "backend/public/imagens/produtos-whatsapp/tesao-sexy-energy-10ml.png",
+      "sha256": "f8a1ab4158dc8f4e0374351a0542efa09acf64d3eb2ee7a659fd655c2fc8d01e",
+      "bytes": 649535
+    },
+    {
+      "path": "backend/public/images/brand/ka-bijoux-logo-fundo-branco.png",
+      "sha256": "ce39660850f66bc3f9e0dd3f64eb2ee9587692818e112a7f7a23ab5a31e573c2",
+      "bytes": 194656
+    },
+    {
+      "path": "backend/public/images/brand/ka-bijoux-logo-header-640.png",
+      "sha256": "9e3c15c2e40e58785e4552fc8c9da94686deb1d72e22caaa37a90dce9274107a",
+      "bytes": 39399
+    },
+    {
+      "path": "backend/public/images/brand/ka-bijoux-logo-header-320.png",
+      "sha256": "472c090cacda30a1e6e84fa003303610563f20ae6881a9a06209d0b49308041b",
+      "bytes": 15275
+    },
+    {
+      "path": "backend/public/images/brand/ka-bijoux-logo-header-640.webp",
+      "sha256": "cbb3ac4820bbb9224d2040ce94db7769a2ed16cd1d2906e6080fabbc2ef0aa88",
+      "bytes": 55400
+    },
+    {
+      "path": "backend/public/images/brand/ka-bijoux-logo-natal.png",
+      "sha256": "7bb4f5e004f677bb46148ebed3a74a5ca906b23909eb9ef1280f4a3e7bd03b8f",
+      "bytes": 1227549
+    },
+    {
+      "path": "backend/public/images/brand/ka-bijoux-logo-natal-story.png",
+      "sha256": "85d57660b44a3ff037d137884b655dcb51a578abe8ec994bcf8e038c698d2688",
+      "bytes": 444905
+    },
+    {
+      "path": "backend/public/images/brand/ka-bijoux-logo-story-icon.png",
+      "sha256": "4f0a27fb5b425438253f91a984646d0d65abe949b81399cc4b1ec0ea12c11a3b",
+      "bytes": 36852
+    },
+    {
+      "path": "backend/public/images/brand/ka-bijoux-logo-transparente.png",
+      "sha256": "2c87e4c63603b6a310faabe143960441b7089f126cbef45c0d548f77099d5222",
+      "bytes": 220803
+    },
+    {
+      "path": "backend/public/images/categories/capinhas-acessorios-celular.jpg",
+      "sha256": "fae22626ead1375cdf28c2a7d369be003554c2a984d3924253bf905c53aec342",
+      "bytes": 81774
+    },
+    {
+      "path": "backend/public/images/categories/bolsas-necessaires.jpg",
+      "sha256": "782cb10dd2e2967a4c38a591057bee997db3d1ed9cb288f9f32d44d5693e18ba",
+      "bytes": 82842
+    },
+    {
+      "path": "backend/public/images/categories/maquiagem.jpg",
+      "sha256": "c02d0640caecf4a6af4553eabf41137964488059c2d3504bcb28d71553162b8e",
+      "bytes": 72914
+    },
+    {
+      "path": "backend/public/images/categories/bijuterias.jpg",
+      "sha256": "1ac8c8bb78729592dabdc6915309ccf6f3d41e73169734b0504d0efa5112ea1d",
+      "bytes": 83049
+    },
+    {
+      "path": "backend/public/images/categories/oculos.jpg",
+      "sha256": "f9c00cf186015ae944a4d243ee55b808ea2493e7b07f1580ddb53ab8a758a961",
+      "bytes": 70952
+    },
+    {
+      "path": "backend/public/images/home/ka-bijoux-hero-banner.jpg",
+      "sha256": "eac343e877e2f23c7e4334f561cfc6fb74d2361c04ede5fbf146794f13212664",
+      "bytes": 160456
+    },
+    {
+      "path": "backend/public/images/category-heroes/categoria-lancamentos.png",
+      "sha256": "b045d0e48f4f653762ca86d0398fb0b38b581753df3432ea2dacf998ea8dd68a",
+      "bytes": 2005300
+    },
+    {
+      "path": "backend/public/images/category-heroes/categoria-novidades.png",
+      "sha256": "e2ca152349069a25466ef5330d44a558c6f0df4545441e9539bc3b0265ac6e0f",
+      "bytes": 1788495
+    },
+    {
+      "path": "backend/public/images/category-heroes/categoria-capinhas.png",
+      "sha256": "df5a73c2531f5d0f44f1ad603f8c53758a474d5f0877bff5eaf0914b1b58b014",
+      "bytes": 2046047
+    },
+    {
+      "path": "backend/public/images/category-heroes/categoria-promocoes.png",
+      "sha256": "20568855a18feffc8ad3a8655521efddb0afe166a5f3d78701ebb1dff02b2038",
+      "bytes": 1979956
+    },
+    {
+      "path": "backend/public/images/category-heroes/categoria-bijuterias.png",
+      "sha256": "6a10adadcc77120ff662bfc6a9b05b8dbbff4c11933ea6b7c9c26d55de8e4545",
+      "bytes": 1981910
+    },
+    {
+      "path": "backend/public/images/shortcuts-3d/01-novidades.webp",
+      "sha256": "570ed543f0935c1daed5cc89c1e44d819766e01cd2f4918f6a16810ee589102b",
+      "bytes": 43998
+    },
+    {
+      "path": "backend/public/images/shortcuts-3d/02-promocoes.webp",
+      "sha256": "5f7c95cf0268e7cd5c3ebac8e36eca164583f44a40d54cab1f27106842bb786d",
+      "bytes": 28136
+    },
+    {
+      "path": "backend/public/images/shortcuts-3d/03-lancamentos.webp",
+      "sha256": "feaee10ef306a14d41717c7c446d7c324d93fa8c8ff46514cfdc7c924aa5fd76",
+      "bytes": 27232
+    },
+    {
+      "path": "backend/public/images/shortcuts-3d/04-bijuterias.webp",
+      "sha256": "cf4e07b28e59bcf77fdc33bb73005dc9538ed8f0fd5ed6131c3ff831fe401113",
+      "bytes": 27622
+    },
+    {
+      "path": "backend/public/images/shortcuts-3d/05-capinhas.webp",
+      "sha256": "278b13acbc005e1896afaf49e6d503071116d2fb05d07bb7a953001d5929a634",
+      "bytes": 28112
+    },
+    {
+      "path": "backend/public/images/shortcuts-3d/06-categorias.webp",
+      "sha256": "98cd38ba52cb33247147533a9e2f26737b7a1d4c4743946e59ffbae832b2c113",
+      "bytes": 24916
+    },
+    {
+      "path": "backend/public/images/stories/bastidores-cover.jpg",
+      "sha256": "f8800641cd4123127e932069142742e9b31bfdaaa01f0635dcd618c928218264",
+      "bytes": 78523
+    },
+    {
+      "path": "backend/public/images/stories/clientes-cover.jpg",
+      "sha256": "23f959c8e79da0049aaa8b0a41eb15a0078d7fd636c1470fb38bfc4edf4c9ed2",
+      "bytes": 66651
+    },
+    {
+      "path": "backend/public/images/stories/brincos-cover.jpg",
+      "sha256": "421d2f119ab8edabc51711d338a0b30b5991562c7832a68ab58c7e1c2c55a27c",
+      "bytes": 112174
+    },
+    {
+      "path": "backend/public/images/stories/lancamentos-cover.jpg",
+      "sha256": "0a2d2c987cae2b2aaf2a85bdc1ad113a6c2ba44c3d9bdc10adc523ad36dfa6df",
+      "bytes": 104716
+    },
+    {
+      "path": "backend/public/images/stories/novidades-cover.jpg",
+      "sha256": "a483a940d4278bafd81d9c0a3862da35ed8a728f0c7da368b9ac2c6056bb04b9",
+      "bytes": 88080
+    },
+    {
+      "path": "backend/public/images/stories/promocoes-cover.jpg",
+      "sha256": "bc005c3e1ea906fb54932efe94b408e0098dad0f4229a5e67780c735d2553090",
+      "bytes": 77984
+    },
+    {
+      "path": "backend/public/images/stories/pulseiras-cover.jpg",
+      "sha256": "26f38a5c8fc1c17a4de528cd1a9efd6917b03f6aaeb5ba485db73a3e6bb90169",
+      "bytes": 80679
+    },
+    {
+      "path": "backend/public/images/stories/demo-ka-bijoux/story-whatsapp-image-01.jpeg",
+      "sha256": "9e896ac285b72a6dc4a68747282cbf8b5ea2ce4ccff15729a5f6e680d427e108",
+      "bytes": 169738
+    },
+    {
+      "path": "backend/public/images/stories/demo-ka-bijoux/story-whatsapp-image-02.jpeg",
+      "sha256": "53f0470664a8002221f31b04e29dbd6f3f11df9e263b99cd6b8a387200af193f",
+      "bytes": 157927
+    },
+    {
+      "path": "backend/public/images/stories/highlights/lancamentos.jpg",
+      "sha256": "0acbae0a8a0e7473386a48208be7b6bf1254cad4b5ce58e93318a96d94cb98df",
+      "bytes": 67835
+    },
+    {
+      "path": "backend/public/images/stories/highlights/novidades.jpg",
+      "sha256": "79b6c1b52aa8cd4a2e5b4e77bf4bd22a32ac8429abeda5d935e9f0de74fb1ca2",
+      "bytes": 50195
+    },
+    {
+      "path": "backend/public/images/stories/highlights/clientes.jpg",
+      "sha256": "d9abcc152bb6dbffc0a68a4a3c30599482ce4d70498ab8ee77bd333ac3fa8660",
+      "bytes": 56922
+    },
+    {
+      "path": "backend/public/images/stories/highlights/ofertas.jpg",
+      "sha256": "cd3ce987c171f5fb76deeefe98d63d17aef11073481bbed48221ef4249cd01f0",
+      "bytes": 58167
+    },
+    {
+      "path": "backend/public/images/stories/highlights/promocoes.jpg",
+      "sha256": "0febc46c4ebefe82a4c64fe4bca5c630edb9a20ff497bbb120b294aea97fb76d",
+      "bytes": 56169
+    },
+    {
+      "path": "backend/public/uploads/products/118-spray-tinta-para-cabelo-com-opcoes-de-cor-3104000000823-laranja.png",
+      "sha256": "5a673f9d8ff5b845cda7e108e1def0cfe174619ce703ea8f272422f7f9b701c3",
+      "bytes": 2016929
+    },
+    {
+      "path": "backend/public/uploads/products/119-spray-tinta-para-cabelo-com-opcoes-de-cor-3104000000823-roxo.png",
+      "sha256": "22bdf32c0b256965eece3ac0378f13f71355abaa97a23e752e82a36320d9de12",
+      "bytes": 2091022
+    },
+    {
+      "path": "backend/public/uploads/products/12-mini-prancha-portatil-com-opcoes-de-cores-3104000005670-rosa-e-roxa.png",
+      "sha256": "8ecb5e3cb80f62898efb4c5c832059ebe0151d9f114d1266ec47ec0373bbc71a",
+      "bytes": 2005597
+    },
+    {
+      "path": "backend/public/uploads/products/120-spray-tinta-para-cabelo-com-opcoes-de-cor-3104000000823-amarelo.png",
+      "sha256": "668f1008d7c6a5961fa296fc6dc3a4ddf75c109b71fa448509208a2422115f92",
+      "bytes": 2131753
+    },
+    {
+      "path": "backend/public/uploads/products/123-spray-tinta-para-cabelo-com-opcoes-de-cor-3104000000823-azul.png",
+      "sha256": "202167bf49a71c1c8bb01f372787598f88f2737686a78d244dda1cb467af8f2b",
+      "bytes": 2151502
+    },
+    {
+      "path": "backend/public/uploads/products/124-spray-tinta-para-cabelo-com-opcoes-de-cor-3104000000823-verde.png",
+      "sha256": "182deb7d7c09e238aae0ee6e2ad88185cd05dfb1df5413ec648a90de78309b74",
+      "bytes": 2184096
+    },
+    {
+      "path": "backend/public/uploads/products/125-spray-tinta-para-cabelo-com-opcoes-de-cor-3104000000823-branco.png",
+      "sha256": "804bde3dc1366c37d36b8c3b520e6940ff5b989fe3edae608b48a1828e422e00",
+      "bytes": 1856824
+    },
+    {
+      "path": "backend/public/uploads/products/126-spray-tinta-para-cabelo-com-opcoes-de-cor-3104000000823-rosa.png",
+      "sha256": "6b1f483fdb91a82f7ad88289c99489a877fb7f8c38b48e2f808e7668ab56bda8",
+      "bytes": 2055358
+    },
+    {
+      "path": "backend/public/uploads/products/127-spray-tinta-para-cabelo-com-opcoes-de-cor-3104000000823-prata.png",
+      "sha256": "3c6aee40c52817519a6de0e8aceb88cc69967037908b9544a37f2ab8dcc7ae7b",
+      "bytes": 2457703
+    },
+    {
+      "path": "backend/public/uploads/products/121-spray-tinta-para-cabelo-com-opcoes-de-cor-3104000000823-preto.png",
+      "sha256": "f4c1593b9880944e24f2f9c030a078731eb4d0066b6ff96085dc7c44a75f122b",
+      "bytes": 2223282
+    },
+    {
+      "path": "backend/public/uploads/products/144-papel-de-parede-adesivo-com-opcoes-de-estampa-3104000004403-estampa-geometrica.png",
+      "sha256": "9fb521fd29d6843e46fcca5b108986539c94e8541d6a3ffd30e6ea7d0c657830",
+      "bytes": 2097270
+    },
+    {
+      "path": "backend/public/uploads/products/147-papel-de-parede-adesivo-com-opcoes-de-estampa-3104000004403-estampa-madeira.png",
+      "sha256": "04df99d241eec4cec3daa79cde59c3ed8721ab97f86613ca06bcb0438085b3c9",
+      "bytes": 2259048
+    },
+    {
+      "path": "backend/public/uploads/products/148-papel-de-parede-adesivo-com-opcoes-de-estampa-3104000004403-estampa-clara.png",
+      "sha256": "de04c5f14c1e0fefb8b64e9b4fe188c0df8b340805346554538971b8462376a0",
+      "bytes": 1983348
+    },
+    {
+      "path": "backend/public/uploads/products/122-spray-tinta-para-cabelo-com-opcoes-de-cor-3104000000823-vermelho.png",
+      "sha256": "c01365f435def9c99fa58f909071bca406989e464a2c10ae6f41bbcbf4232e59",
+      "bytes": 2104153
+    },
+    {
+      "path": "backend/public/uploads/products/150-corda-para-celular-com-opcoes-de-cor-3104000001158-roxo.png",
+      "sha256": "7c6b1d94f13210a783169e4bc8989e3a4897153f4df1f3fa25a6fc6aacf1686d",
+      "bytes": 2141476
+    },
+    {
+      "path": "backend/public/uploads/products/146-papel-de-parede-adesivo-com-opcoes-de-estampa-3104000004403-estampa-decorativa.png",
+      "sha256": "f6626e28c67e97ce427ff360bcdee432c6ec52eea593218986c6f9ae7cb0f44e",
+      "bytes": 1952768
+    },
+    {
+      "path": "backend/public/uploads/products/151-corda-para-celular-com-opcoes-de-cor-3104000001158-dourado.png",
+      "sha256": "f49bb3de032314ad32732523b96c35eebb3805aec224cbc1688ef5359221ee07",
+      "bytes": 1795486
+    },
+    {
+      "path": "backend/public/uploads/products/156-corda-para-celular-com-opcoes-de-cor-3104000001158-preto.png",
+      "sha256": "70661e9269068ae34fc5829e37ae8de853c351f2d8e37f21ea204c7af6529d48",
+      "bytes": 2071056
+    },
+    {
+      "path": "backend/public/uploads/products/157-corda-para-celular-com-opcoes-de-cor-3104000001158-brilho.png",
+      "sha256": "d0ab2ad3997d3de49903189cc97a58f884c8bf7693757637072b588ba52d7077",
+      "bytes": 2122784
+    },
+    {
+      "path": "backend/public/uploads/products/16-comedouro-retratil-pet-3104000003277-modelo-retratil.png",
+      "sha256": "582fa42edced8e8f7669b7b798cbb3c92200e83449baca115ff912a78f46d49b",
+      "bytes": 1570515
+    },
+    {
+      "path": "backend/public/uploads/products/13-mini-prancha-portatil-com-opcoes-de-cores-3104000005670-rosa.png",
+      "sha256": "e2b1a850740651ae7ee0860fbfdea6350b529bf6acf91aa56213a1745606f322",
+      "bytes": 1570686
+    },
+    {
+      "path": "backend/public/uploads/products/152-corda-para-celular-com-opcoes-de-cor-3104000001158-prateado.png",
+      "sha256": "8b93e8072de6e186cf3a3c2cdc5cea8d37db8d180a3bb656574446ff05ea3647",
+      "bytes": 1536025
+    },
+    {
+      "path": "backend/public/uploads/products/173-mini-robo-aspirador-3104000005812-branco.png",
+      "sha256": "f21051b52577fa0746eb74e2f2624fec47ff316119b6c532d05623721b80f7c1",
+      "bytes": 2025681
+    },
+    {
+      "path": "backend/public/uploads/products/174-mini-robo-aspirador-3104000005812-modelo-compacto.png",
+      "sha256": "f950a474573f4b42cd87f745089e33c7d873dfdbbe33657cbeb2b5e7559080e8",
+      "bytes": 1817795
+    },
+    {
+      "path": "backend/public/uploads/products/224-triturador-e-processador-de-alimentos-3104000000465-mini-processador.png",
+      "sha256": "9152e13efff03ec019fd18b6b9f145493dedb149918aa983bdcc6a5761d67a9b",
+      "bytes": 1723441
+    },
+    {
+      "path": "backend/public/uploads/products/233-pulseira-para-smartwatch-com-opcoes-de-cor-3104000000163-cores-sortidas.png",
+      "sha256": "6ac5e2459aff1d7c6f3d8aed8c079bca6843906838f28e1c26da3d02d94d0bf2",
+      "bytes": 1637588
+    },
+    {
+      "path": "backend/public/uploads/products/169-pochete-premium-3104000001344-modelo-esportivo.png",
+      "sha256": "46a3ed8bc1f8836b9aef8695e50f106b60a78ab2ec7b67184f78417bd36faa57",
+      "bytes": 2016583
+    },
+    {
+      "path": "backend/public/uploads/products/238-pulseira-smartwatch-estilo-couro-3104000004504-estilo-couro-colorida.png",
+      "sha256": "c534e0cae7f328f3d2c1d0b5fdf2263e372b9b4829d387a63c90b0509a5429ef",
+      "bytes": 2372748
+    },
+    {
+      "path": "backend/public/uploads/products/237-pulseira-para-smartwatch-com-opcoes-de-cor-3104000000163-esportiva.png",
+      "sha256": "d5933d641fe572e1abd66fca65226241d952058e5adcb07184b705e675f9e8ce",
+      "bytes": 2367155
+    },
+    {
+      "path": "backend/public/uploads/products/27-meia-de-silicone-para-spa-dos-pes-3104000003351-par-silicone.png",
+      "sha256": "69e2a7a7f5b3803d7af476243fe37b348fc481a0ce9b8a731a8c63f9ecdc9bf3",
+      "bytes": 1563524
+    },
+    {
+      "path": "backend/public/uploads/products/239-pulseira-para-smartwatch-com-opcoes-de-cor-3104000000163-silicone-colorida.png",
+      "sha256": "7a558e3f024516ad24a80b77d9ada16c9065129109b7f394c05ba43bea26fb6e",
+      "bytes": 1927323
+    },
+    {
+      "path": "backend/public/uploads/products/40-odorizador-de-tecido-e-ambiente-com-opcoes-de-aroma-3104000000106-bamboo.png",
+      "sha256": "82ad4aa24706c5e05f0df7dd3e398d5971ee7444bc765bcb4f2cecb46d64ff0c",
+      "bytes": 2038254
+    },
+    {
+      "path": "backend/public/uploads/products/4-mini-prancha-portatil-com-opcoes-de-cores-3104000005670-cores-sortidas.png",
+      "sha256": "7d956f11ac4220893cafae07fa79e0f805e9ff7b0eb199eec6bfa817fc62bfcd",
+      "bytes": 1837920
+    },
+    {
+      "path": "backend/public/uploads/products/41-odorizador-de-tecido-e-ambiente-com-opcoes-de-aroma-3104000000106-vanilla.png",
+      "sha256": "7dade84822c1b21cf1169cf26734e7d408620460b13514e4df8607dd4fda0e22",
+      "bytes": 2114154
+    },
+    {
+      "path": "backend/public/uploads/products/42-odorizador-de-tecido-e-ambiente-com-opcoes-de-aroma-3104000000106-morango.png",
+      "sha256": "d6f50990e6273b6502b2581dc9ee2aace76a0c6910534592fd7e13ba20042f08",
+      "bytes": 1964361
+    },
+    {
+      "path": "backend/public/uploads/products/43-odorizador-de-tecido-e-ambiente-com-opcoes-de-aroma-3104000000106-vanilla-soft.png",
+      "sha256": "2b2ebb4cf308ecaaabab02770162029a9d121eedae9f976f4f3568476ea7a076",
+      "bytes": 1978344
+    },
+    {
+      "path": "backend/public/uploads/products/45-perfume-de-ambiente-com-opcoes-de-aroma-3104000004072-bambu.png",
+      "sha256": "895dd95fa342bb54c225eb1a76858ba2ec6b91198fec7c81c265371d55e88748",
+      "bytes": 2047874
+    },
+    {
+      "path": "backend/public/uploads/products/46-perfume-de-ambiente-com-opcoes-de-aroma-3104000004072-flor-de-cerejeira.png",
+      "sha256": "d6e7690d247fc31126ab776ba26626c27bc48ebf2b20215a6b94beeb0967d3a3",
+      "bytes": 2011011
+    },
+    {
+      "path": "backend/public/uploads/products/21-perfume-de-ambiente-com-opcoes-de-aroma-3104000004072-essence.png",
+      "sha256": "cdcd1fa0704d613e0953b38ae03f5dcca19fd20cf8570fbd45e6126c08792890",
+      "bytes": 1944874
+    },
+    {
+      "path": "backend/public/uploads/products/48-perfume-de-ambiente-com-opcoes-de-aroma-3104000004072-orquidea-azul.png",
+      "sha256": "91ba4769d1e3e7c99fa320821d3e6b5ecd7c24b702e812fcfec1507ed271fe50",
+      "bytes": 1912124
+    },
+    {
+      "path": "backend/public/uploads/products/49-perfume-de-ambiente-com-opcoes-de-aroma-3104000004072-lavanda-inglesa.png",
+      "sha256": "a751f686a2758bd3f0534e0ba3714d821dcd47e621c7647425d8cbbbf616282c",
+      "bytes": 2010755
+    },
+    {
+      "path": "backend/public/uploads/products/36-protetor-de-calcanhar-em-silicone-3104000001146-transparente.png",
+      "sha256": "e8388d8847a1f3684553b46b70661fb19754cf06f22fe32574e2d617f2fe9e49",
+      "bytes": 1823844
+    },
+    {
+      "path": "backend/public/uploads/products/51-protetor-de-calcanhar-em-silicone-3104000001146-conforto.png",
+      "sha256": "9f386fdabfa0e5851f88077d3284ea4d419b1929ae8de305784ab2a0edb7ed5b",
+      "bytes": 2178587
+    },
+    {
+      "path": "backend/public/uploads/products/52-protetor-de-calcanhar-em-silicone-3104000001146-calcanhar.png",
+      "sha256": "ce9b8100657c0bcf1f2880afc95561ed96e0aa25594511f5f8d34c0448442007",
+      "bytes": 1832362
+    },
+    {
+      "path": "backend/public/uploads/products/6-fone-bluetooth-p47-com-opcoes-de-cores-3104000004296-azul.png",
+      "sha256": "e5b1c0c51a4d7c4403d3472a78d0d3ed9fe6a000aff07adc11670c2785e18e12",
+      "bytes": 1840984
+    },
+    {
+      "path": "backend/public/uploads/products/60-dispenser-de-agua-eletrico-3104000000016-branco.png",
+      "sha256": "6b346a039750e345654648b9bec3872b1e5e1cd778746f926544f5e88acda887",
+      "bytes": 1774114
+    },
+    {
+      "path": "backend/public/uploads/products/47-perfume-de-ambiente-com-opcoes-de-aroma-3104000004072-melancia.png",
+      "sha256": "ca3d07adad66153b03439b28092794d864b426e37e62a7a14ce0d00b00fb7e3a",
+      "bytes": 2063246
+    },
+    {
+      "path": "backend/public/uploads/products/44-odorizador-de-tecido-e-ambiente-com-opcoes-de-aroma-3104000000106-melancia.png",
+      "sha256": "ff4ebcd50c520daf564b5861c7f791217806c60e10ad64bcf8818b9a6032cdca",
+      "bytes": 1922389
+    },
+    {
+      "path": "backend/public/uploads/products/70-papa-bolinha-recarregavel-3104000000633-recarregavel.png",
+      "sha256": "14d28290af3fe09abbf50e26809e488d9936c993988cc986288dd84cfc658683",
+      "bytes": 1921517
+    },
+    {
+      "path": "backend/public/uploads/products/71-papa-bolinha-recarregavel-3104000000633-compacto.png",
+      "sha256": "38174b882a8972257084072edb68b95d2b6b652d90c5cf7e020d9999886c2e88",
+      "bytes": 1954350
+    },
+    {
+      "path": "backend/public/uploads/products/7-fone-bluetooth-p47-com-opcoes-de-cores-3104000004296-cores-sortidas.png",
+      "sha256": "6f9fbad6f1366b3404157c24d66fec1fcf0cc4c653ea9fb561c3a05811a74914",
+      "bytes": 1800767
+    },
+    {
+      "path": "backend/public/uploads/products/61-porta-joias-premium-3104000000240-com-visor.png",
+      "sha256": "9d618e53b10b0450ee036d13facac430766d8832e6dab2d3672345955f68115f",
+      "bytes": 1976704
+    },
+    {
+      "path": "backend/public/uploads/products/62-porta-joias-premium-3104000000240-aveludado-claro.png",
+      "sha256": "34634de597f66d65449a89eec75cf1f21a76dad89838f9bbf16403d5563e38eb",
+      "bytes": 1839211
+    },
+    {
+      "path": "backend/public/uploads/products/93-porta-joias-premium-3104000000240-organizador-claro.png",
+      "sha256": "ae56962063c8d9e6050c9e0f8eecf54acf84060edb28c56015dbe5fbf648a8e2",
+      "bytes": 1991367
+    },
+    {
+      "path": "backend/public/uploads/products/92-porta-joias-premium-3104000000240-com-visor-premium.png",
+      "sha256": "73786867b57ad6d539a09603e081a116ca02b07572c7308687760205f6899e16",
+      "bytes": 1875090
+    },
+    {
+      "path": "backend/public/uploads/products/98-porta-joias-premium-3104000000240-organizador-aveludado.png",
+      "sha256": "34634de597f66d65449a89eec75cf1f21a76dad89838f9bbf16403d5563e38eb",
+      "bytes": 1839211
+    },
+    {
+      "path": "backend/public/uploads/products/agua-perfumada-conforto-3104000004071.png",
+      "sha256": "f27d4b3b1ec73ff2e97aabf1f8abfc804033e22aa2958662a66c80e801918f30",
+      "bytes": 2071503
+    },
+    {
+      "path": "backend/public/uploads/products/91-dispenser-de-agua-eletrico-3104000000016-modelo-eletrico.png",
+      "sha256": "1dd408ab784d90f000e955bbb1f1a43c48c2dfaabb7084c111edc0451fa483d9",
+      "bytes": 1739808
+    },
+    {
+      "path": "backend/public/uploads/products/album-de-fotos-3104000004420.png",
+      "sha256": "90646b15ea8ecd5ba2420f3a4a983ad67237c4f7ad14ac9903105d4d7866164a",
+      "bytes": 2077907
+    },
+    {
+      "path": "backend/public/uploads/products/anel-de-cabelo-colorido-3104000005562.png",
+      "sha256": "d47db31f79e09350a03d25987cf736f97661c70d49822daf1e3b49e14ecf2a98",
+      "bytes": 2004272
+    },
+    {
+      "path": "backend/public/uploads/products/algodao-demaquilante-miamake-3104000004667.png",
+      "sha256": "8ba137f33281978374d82015edc4699955c28f89b71916ffb854adae9ef9e20e",
+      "bytes": 1689128
+    },
+    {
+      "path": "backend/public/uploads/products/anel-de-cabelo-dourado-3104000001048.png",
+      "sha256": "90612ac85d00b98634f43248bd6f1881c2888d3495f5672d5e43bc073c87cd71",
+      "bytes": 2263120
+    },
+    {
+      "path": "backend/public/uploads/products/anel-de-cabelo-prateado-3104000005561.png",
+      "sha256": "3d281bb6d1949e171c5362f85ab5509c31de1541882cb2a36c6d86891a7a0792",
+      "bytes": 2092267
+    },
+    {
+      "path": "backend/public/uploads/products/aparador-higienico-recarregavel-3104000004093.png",
+      "sha256": "c8a3d90ca9c4a360721863f84db11fdea732fd8e9b04bc7472b4936d6002429e",
+      "bytes": 2015296
+    },
+    {
+      "path": "backend/public/uploads/products/bobbi-cuidados-delicados.png",
+      "sha256": "881bbb905c6c84d1241a5a0727881db2da56cb695f8b136dec86ca5095ced199",
+      "bytes": 1758862
+    },
+    {
+      "path": "backend/public/uploads/products/body-modelador-fitness-3104000004288.png",
+      "sha256": "2a7347128742b4620e65091f371172e6aaa3301bc276cc35bb4b812eed70fb88",
+      "bytes": 1978860
+    },
+    {
+      "path": "backend/public/uploads/products/aspirador-e-soprador-de-ar-portatil-3104000000021.png",
+      "sha256": "9df78c7e98d9aa42696f8f99deaeb13023fff3056f22b96c874e4a65ac867654",
+      "bytes": 1855459
+    },
+    {
+      "path": "backend/public/uploads/products/bracelete-aco-inox-cartier-com-strass-3104000005305.png",
+      "sha256": "8fa150df999f8c0a16f52bc5f7c266e8e4ca8ddbf79ce43fb48a32832d7a0084",
+      "bytes": 1914784
+    },
+    {
+      "path": "backend/public/uploads/products/bracelete-aco-inox-liso-3104000005307.png",
+      "sha256": "2c7a8f3d0e519a9ef7a43bf90f5a89d8807676610f5c2dbaeac371ab960894ab",
+      "bytes": 1942969
+    },
+    {
+      "path": "backend/public/uploads/products/bracelete-aco-inox-roma-3104000005304.png",
+      "sha256": "62f57d7d1eadc97c8cf9713fbe0b00958b8d3765c75424338dbe3f540a623917",
+      "bytes": 1690051
+    },
+    {
+      "path": "backend/public/uploads/products/bracelete-aco-inox-liso-prata-3104000005381.png",
+      "sha256": "f71ff81a1020a3ec44969745fa3a7eed34f641582ce79285ea4009cbdf201570",
+      "bytes": 1832168
+    },
+    {
+      "path": "backend/public/uploads/products/cabo-de-carregamento-v8-micro-usb-3104000000162.png",
+      "sha256": "275e6d54d7ef1af81c7ee668e2cea2439c2207eff58926a93309b15328a74e75",
+      "bytes": 1869794
+    },
+    {
+      "path": "backend/public/uploads/products/cabo-lightning-para-usb-3104000000160.png",
+      "sha256": "f421b1632eea29f52169dc6906150c244d4caa1db0e100edee45bf877e322f8f",
+      "bytes": 1458632
+    },
+    {
+      "path": "backend/public/uploads/products/cabo-usb-c-para-lightning-30w-3104000004340.png",
+      "sha256": "aa820b207d2542ce77b7603eb5467a14dd1e4fa62fefe97cd8cc89f1cae81be6",
+      "bytes": 1682699
+    },
+    {
+      "path": "backend/public/uploads/products/cabide-organizador-multiuso-3104000000957.png",
+      "sha256": "68903757f5aa5ae97fa4487051327c35b73060478fea18039666bfc225099adc",
+      "bytes": 2139669
+    },
+    {
+      "path": "backend/public/uploads/products/boob-tape-fita-modeladora-3104000000066.png",
+      "sha256": "24dc3f608f0da5ac5de707bdaafe4b5eca9e5b3e3ce4724e64f1e0d817de1932",
+      "bytes": 1845296
+    },
+    {
+      "path": "backend/public/uploads/products/caixa-de-som-portatil-3-polegadas-3104000003063.png",
+      "sha256": "1e5f32ae92c58e9e9de5d2c550f2bef8342d85b5545c1cdf64c9ed97d710015e",
+      "bytes": 1785684
+    },
+    {
+      "path": "backend/public/uploads/products/cabo-usb-c-para-usb-c-60w-3104000004339.png",
+      "sha256": "aebddbc88731aec553a3a1b0d6b553740a0144fe34ea8636c458974a696b2f1e",
+      "bytes": 1680865
+    },
+    {
+      "path": "backend/public/uploads/products/caneta-laser-3104000003064.png",
+      "sha256": "467b4cb5e22c68098d48d918e64df73c7deb38002652dfc1326bd48e7cad3a59",
+      "bytes": 2251518
+    },
+    {
+      "path": "backend/public/uploads/products/carregador-veicular-com-cabo-3104000003348.png",
+      "sha256": "8cebd8a7644c0899fd7fa97ec1f380ed34443d96bbce83879b4be444dd0475c8",
+      "bytes": 1924998
+    },
+    {
+      "path": "backend/public/uploads/products/creme-facial-q10-sis.png",
+      "sha256": "321a7e6e16888975908d376ae58a7fb623acac25980f478243196d47ec3112ba",
+      "bytes": 1675265
+    },
+    {
+      "path": "backend/public/uploads/products/dispenser-eletrico-de-agua-3104000000016.png",
+      "sha256": "6b346a039750e345654648b9bec3872b1e5e1cd778746f926544f5e88acda887",
+      "bytes": 1774114
+    },
+    {
+      "path": "backend/public/uploads/products/escova-dental-dupla-para-pets-3104000004360.png",
+      "sha256": "867a8ff73b82f693d45f08c929c6881f947750bb69f44ad61f60594e6523d802",
+      "bytes": 1943954
+    },
+    {
+      "path": "backend/public/uploads/products/escova-tira-pelos-com-deposito-3104000003531.png",
+      "sha256": "5b37686bd552f3efdeaed61301d1ba88dad3a0231b46506598d23f9615c7a24a",
+      "bytes": 1714914
+    },
+    {
+      "path": "backend/public/uploads/products/esfoliante-para-os-pes-3104000004250.png",
+      "sha256": "7769231ca1d7af158dca67dab971de1474c0146214ad8d8daea41e94489e339e",
+      "bytes": 1649389
+    },
+    {
+      "path": "backend/public/uploads/products/espelho-de-mesa-redondo-3104000000462.png",
+      "sha256": "8030e32930828580393f5f9bb883a35e7ddb8ca6c6c8fd3ca52e2e459d955a85",
+      "bytes": 1737452
+    },
+    {
+      "path": "backend/public/uploads/products/fone-bluetooth-p47-3104000004296.png",
+      "sha256": "c85301634c2696f63444f521120a92d135f62ab7b2cf4bdf2641f10154d88c09",
+      "bytes": 1815450
+    },
+    {
+      "path": "backend/public/uploads/products/fonte-com-cabo-tipo-c-35w-3104000001381.png",
+      "sha256": "52a56affae97432500c945c9ef88ceea19263e1ca8dc3bc0554f8669b344df38",
+      "bytes": 1409455
+    },
+    {
+      "path": "backend/public/uploads/products/fone-de-ouvido-com-conector-lightning-3104000000603.png",
+      "sha256": "a832fd9ba4b0abdd0ad990200e9ae6c8aeae5a87495d77581b6849151efe6f19",
+      "bytes": 1639816
+    },
+    {
+      "path": "backend/public/uploads/products/fonte-usb-c-20w-3104000004348.png",
+      "sha256": "d763f00b6e483434d6e555f7810355dceb0d321ef9f5495d6325a1fe26541dcb",
+      "bytes": 1473349
+    },
+    {
+      "path": "backend/public/uploads/products/hidratante-corporal-live-roses-3104000004023.png",
+      "sha256": "38fade3a456dac3d425fb3ee0993330a39c14a2d8300a7fca3a1a542441f5e44",
+      "bytes": 1628083
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-comedorou-retratil-pet-3104000003277-02.png",
+      "sha256": "9398a1a6351daab69ebaebe4a0b979b68b8ba3673262e6a1e77c699a4121d946",
+      "bytes": 1787353
+    },
+    {
+      "path": "backend/public/uploads/products/hub-usb-4-portas-3104000003047.png",
+      "sha256": "f8d73a7808fce7013b46d9e28a1bbf831db8e86cd1fbeb4a850d7f26177687a2",
+      "bytes": 1868694
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-comedorou-retratil-pet-3104000003277-03.png",
+      "sha256": "5e5d92998eefb76974dec8f090dbf94c9cce9b5b49a89978e86cc540a41e8173",
+      "bytes": 1733468
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-meia-de-silicone-p-spa-3104000003351-02.png",
+      "sha256": "89e04d3ba6c4975af93b4f815f81d355fa6f28aae99d7b98c6cc4b9e7e8213d8",
+      "bytes": 1613227
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-mini-prancha-rosa-3104000005670-04.png",
+      "sha256": "44683e31c94a2e291df66d9fee5b7576384fa5c512dbdac4d538ccccd733d8c8",
+      "bytes": 2069001
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-corda-de-celular-3104000001158-06.png",
+      "sha256": "9cd053ce8994acfbced3cba36071a259ee9954ea829730674070e8fe613081af",
+      "bytes": 2017219
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-fone-bluetooth-p47-3104000004296-03.png",
+      "sha256": "20ea263fb26358a9f5a96e5a6a2656d7d5c5083b5ccaf610f23408387a7d2c6d",
+      "bytes": 1836897
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-mini-prancha-rosa-3104000005670-05.png",
+      "sha256": "3f238661e86e1a3530bec0bf0d6e5e07cf8cab215ee69783256097a210a5ef65",
+      "bytes": 1705586
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-mini-robo-aspirador-branco-3104000005812-03.png",
+      "sha256": "f3af236a88291698fbcf6eb9005c14e25273322803f623d6a5444e9b16822602",
+      "bytes": 2456059
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-mini-robo-aspirador-branco-3104000005812-04.png",
+      "sha256": "0f1541fc5e0bf5fb66a3b9102b84ce43574bd37fbf068b2ee282918dcfd6fa81",
+      "bytes": 1829988
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-mini-robo-aspirador-branco-3104000005812-05.png",
+      "sha256": "d9add6a23851474be15e0aac96edb4c7a76d065b522e2746ab055d799905d14f",
+      "bytes": 1741836
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-papa-bolinha-recarregavel-branco-3104000000633-03.png",
+      "sha256": "a7ca1390640b61356ef9139ceef190dde8283a383780600dc985112ff4478777",
+      "bytes": 1831343
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-papa-bolinha-recarregavel-branco-3104000000633-04.png",
+      "sha256": "8fd2eac2d9a22f21030356fcdae8badd73b64a93efa438d28b1e1f92fc0a10ce",
+      "bytes": 1803782
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-papel-de-parede-45cm-x-5m-3104000004403-05.png",
+      "sha256": "0a32b968855072869c5ba505e0255b2789471d58f2b9662aea50837a50b1334a",
+      "bytes": 2147865
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-perfume-de-ambiente-3104000004072-07.png",
+      "sha256": "4b56a9a1fbd91a0ff04cb8cf8178fe4c492ffdc5cd9632881acdacb31fff545a",
+      "bytes": 2082008
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-porta-joia-premium-3104000000240-06.png",
+      "sha256": "9d618e53b10b0450ee036d13facac430766d8832e6dab2d3672345955f68115f",
+      "bytes": 1976704
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-protetor-de-calcanhar-c2-3104000001146-04.png",
+      "sha256": "68c60967e9334e9af71426373501f77ac62fbd4810ba3a5b71880975211bc14f",
+      "bytes": 1694701
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-pochete-premium-3104000001344-02.png",
+      "sha256": "c5715579efb4ac41c1cc9d17f07b490b6fb2c08cec3388bf42c068c15fe2a78c",
+      "bytes": 2003598
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-protetor-de-calcanhar-c2-3104000001146-05.png",
+      "sha256": "a6a2246cee4430ff7a255eed4ac4a28a2f3f8cb2a94d2d1365a979ab85d34b1f",
+      "bytes": 2046545
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-protetor-de-calcanhar-c2-3104000001146-07.png",
+      "sha256": "2ff26e80d029279814129df181411f9764f01104226b8329e8ab01e137ce8688",
+      "bytes": 2374546
+    },
+    {
+      "path": "backend/public/uploads/products/inferido-protetor-de-calcanhar-c2-3104000001146-06.png",
+      "sha256": "6d130f405090634ecfdea39e98b7ed16d348de486c19815878315e12033be6cc",
+      "bytes": 1605426
+    },
+    {
+      "path": "backend/public/uploads/products/kit-frascos-para-viagem-3104000004899.png",
+      "sha256": "61987747a4ea6b38a0fe7f6b55283622969f3b3985fc68efaf7ba0b7d9bdc323",
+      "bytes": 1734821
+    },
+    {
+      "path": "backend/public/uploads/products/kit-limpa-prata-e-ouro-3104000001154.png",
+      "sha256": "12d32239033bc1b62c4cd14e9cb5e1230903559ce4e160ac8dea78c7e2c53a5b",
+      "bytes": 1772267
+    },
+    {
+      "path": "backend/public/uploads/products/kit-prendedores-para-lencol-3104000000157.png",
+      "sha256": "a46a446fed8992741fff38f612ddbf64e112af82f13c1274b4a4d03b2fcdb90b",
+      "bytes": 2145051
+    },
+    {
+      "path": "backend/public/uploads/products/lampada-globo-de-festa-rgb-3104000000015.png",
+      "sha256": "1a6b252c04b59d5d7619779e06db5e14f984761044816acfa97d93649bf2731b",
+      "bytes": 1812743
+    },
+    {
+      "path": "backend/public/uploads/products/limpador-magnetico-para-vidros-3104000003778.png",
+      "sha256": "916f7c3f57e2356d9b109e36bddf2258e501208d2aca0c11b67dfec01e896484",
+      "bytes": 1585530
+    },
+    {
+      "path": "backend/public/uploads/products/luminaria-led-coracao-3d-3104000005817.png",
+      "sha256": "33a5c4943d51724bee47791149331d3c9934e840dae4cdeff1b7c8fbbd8ef260",
+      "bytes": 1735466
+    },
+    {
+      "path": "backend/public/uploads/products/mascara-facial-rosa-mosqueta-isis-3104000003006.png",
+      "sha256": "016c0786236694f4319886eb1fb2a095ab281f3960038b1b72c389aa4ae31d81",
+      "bytes": 1746600
+    },
+    {
+      "path": "backend/public/uploads/products/mini-bullet-duplo-vibrador-3104000003541.jpg",
+      "sha256": "79d9b46241e48a35e215dc1f9b6a58a7356239e1e7b9a160852915e8696c108f",
+      "bytes": 1867405
+    },
+    {
+      "path": "backend/public/uploads/products/mini-mixer-eletrico-3104000000635.png",
+      "sha256": "7b4502d2728b180aded4cc6399e9dc2064f9022d50fda5ff5263265772ac3d7f",
+      "bytes": 1813082
+    },
+    {
+      "path": "backend/public/uploads/products/mini-prancha-roxa-3104000000325.png",
+      "sha256": "f462569aec68b502d27a6f55bc98474ae885149c402c5f96f7d62662f19e0f4f",
+      "bytes": 1815250
+    },
+    {
+      "path": "backend/public/uploads/products/mini-robo-aspirador-branco-3104000005812.png",
+      "sha256": "fbaab2d7f2784b4330071b5c70950a06ed376a945626f30140a23bb7dc384646",
+      "bytes": 1996740
+    },
+    {
+      "path": "backend/public/uploads/products/mini-prancha-rosa-3104000005670.png",
+      "sha256": "5391d8c4cb4477545c145bda796d3f895c77d6210bdeeb7c591d6a80188289fd",
+      "bytes": 1589848
+    },
+    {
+      "path": "backend/public/uploads/products/mini-robo-aspirador-preto-3104000005811.png",
+      "sha256": "0566da518bbb0dea4ed4e9412605820436f346e9296db1e801672516e222da6f",
+      "bytes": 1905631
+    },
+    {
+      "path": "backend/public/uploads/products/mix-de-colares-malha-fina-prata-3104000005352.png",
+      "sha256": "9999c4f780e6630a2e4d63c9e651222239da6b7a1ffd373eb85e1b0716470752",
+      "bytes": 2584588
+    },
+    {
+      "path": "backend/public/uploads/products/mix-de-colares-malha-fina-dourado-3104000005351.png",
+      "sha256": "566b9211b6d17b1d1c4ab390972592bd87c4a72b5839eb335c831d879097ba38",
+      "bytes": 2727935
+    },
+    {
+      "path": "backend/public/uploads/products/napepex-18ml.png",
+      "sha256": "fb2ada1094d0984826c63b4179eb339c23ecc8c28672a0039420261e0c3a842d",
+      "bytes": 541898
+    },
+    {
+      "path": "backend/public/uploads/products/odorizador-de-tecidos-e-ambientes-3104000000106.png",
+      "sha256": "bbfadc3830ad31809eb21866e1885767942a2c5315821b77f34fc8412d8aed2b",
+      "bytes": 2051213
+    },
+    {
+      "path": "backend/public/uploads/products/papa-bolinha-a-pilha-rosa-3104000005815.png",
+      "sha256": "fb7f658b2a5ca3be0a3431690eb600f9e3c8399a71f41f4f9eed0089a7bad2cd",
+      "bytes": 1852348
+    },
+    {
+      "path": "backend/public/uploads/products/oleo-cuticula-hello-mini-3104000004669.png",
+      "sha256": "4eec65efb8f22408bc210fe54c6036fae99695789b1215e6ee8a16ad9ef24315",
+      "bytes": 1926422
+    },
+    {
+      "path": "backend/public/uploads/products/papa-bolinha-a-pilha-azul-3104000005814.png",
+      "sha256": "aafa94e5ddb5fd5ad3af5839e1290d59458f41f591986484968b02d53f715bd8",
+      "bytes": 1924749
+    },
+    {
+      "path": "backend/public/uploads/products/papa-bolinha-recarregavel-branco-3104000000633.png",
+      "sha256": "59a94c16eaac8ae7186434aa95bebcf38d97eb87d207ecf8a6fb260f19cd35ce",
+      "bytes": 1797914
+    },
+    {
+      "path": "backend/public/uploads/products/papel-de-parede-adesivo-45cm-x-5m-3104000004403.png",
+      "sha256": "9519d63a737bf4ec3efd9330b368b3fa2f46ab574a2da78c95227c184ab10c45",
+      "bytes": 2068350
+    },
+    {
+      "path": "backend/public/uploads/products/papa-bolinha-recarregavel-verde-3104000005576.png",
+      "sha256": "6fc761151313c00f7f4881cbaa4bccf3bf01a1bfbba02b01c5193fc2e1eb6da0",
+      "bytes": 2048214
+    },
+    {
+      "path": "backend/public/uploads/products/pente-alisador-recarregavel-3104000003352.png",
+      "sha256": "8f7186d228e2c984a71da11d1a76655d0264691d41a8cd0a0e611df5b52affaa",
+      "bytes": 1791966
+    },
+    {
+      "path": "backend/public/uploads/products/perfume-cloe-3104000003765.png",
+      "sha256": "33c0327cd557301b69fbf88f424518415b9294bcce1e756bd5a0d4c14ef2a4cf",
+      "bytes": 1796712
+    },
+    {
+      "path": "backend/public/uploads/products/perfume-de-ambiente-3104000004072.png",
+      "sha256": "e88f69aa06cdd83f004fce8fd0bc0b4080a947ab71bcf69e036e7324701e60a7",
+      "bytes": 2222487
+    },
+    {
+      "path": "backend/public/uploads/products/perfume-eterny-3104000003762.png",
+      "sha256": "e69b1be42aebd9d73c1f1502a6a265c3d0d906de1826def64c6ae1b940fb7451",
+      "bytes": 1876447
+    },
+    {
+      "path": "backend/public/uploads/products/perfume-j-amore-3104000003763.png",
+      "sha256": "63c7c8ea2472537844f2d7682043fc13beaa9cb7a20455e4f5d3cc7bb91633b2",
+      "bytes": 1799950
+    },
+    {
+      "path": "backend/public/uploads/products/perfume-la-bella-3104000003766.png",
+      "sha256": "cd3e19558624e457a786f55fdf48460c01481634ccc0891d9b692f506700fd4c",
+      "bytes": 1887391
+    },
+    {
+      "path": "backend/public/uploads/products/perfume-isis-madam-3104000003764.png",
+      "sha256": "6140757d53fa039dfb13cf2385a08ebc7d136ab5e2f29e798783ee6e2b4dc767",
+      "bytes": 2064601
+    },
+    {
+      "path": "backend/public/uploads/products/perfume-lady-dior-3104000003761.png",
+      "sha256": "feb03a9d053d35a45d07131545b62855d64a0b21778135e2e12e76e1e988ab12",
+      "bytes": 1724511
+    },
+    {
+      "path": "backend/public/uploads/products/perfume-lady-billion-3104000003767.png",
+      "sha256": "870c7d8f36029fd70a525ace3139e6f64e2475285cbb7969cafcd1ba17573bbd",
+      "bytes": 1972385
+    },
+    {
+      "path": "backend/public/uploads/products/progressiva-chuveiro-sache-3104000004666.png",
+      "sha256": "15658db619f022b67f3e12635b778f8321760f8ad0c3b3c137bc5c50cd5df556",
+      "bytes": 2070751
+    },
+    {
+      "path": "backend/public/uploads/products/porta-comprimidos-premium-3104000004427.png",
+      "sha256": "0c3dd698b7008301a2d94ab49391434402be5720c386217ef8182570476e0450",
+      "bytes": 1595676
+    },
+    {
+      "path": "backend/public/uploads/products/protetor-de-silicone-para-planta-do-pe-3104000000098.png",
+      "sha256": "c840de85ad8a8b60150d65e3e6ec09711b0b9613f722b1235eafcaa2975c84b3",
+      "bytes": 1691854
+    },
+    {
+      "path": "backend/public/uploads/products/protetor-de-calcanhar-com-2-unidades-3104000001146.png",
+      "sha256": "a1155ddfa6e681424a4077623fcf7810bf4ddb92f6a497f824fca96bf4654233",
+      "bytes": 2252634
+    },
+    {
+      "path": "backend/public/uploads/products/pulseira-pedra-turquesa-dourada-oval-3104000005384.png",
+      "sha256": "4eb9566480881192caba0d2897456ff342f293d9705675c7daed0cc411ac44e7",
+      "bytes": 2334139
+    },
+    {
+      "path": "backend/public/uploads/products/pulseira-smart-couro-3104000004504.png",
+      "sha256": "d6a37abb5f20b45f0c4c64699be2a23f3a1e076973827881097d5ec4a8e9abda",
+      "bytes": 2233121
+    },
+    {
+      "path": "backend/public/uploads/products/pulseira-smart-metal-3104000001529.png",
+      "sha256": "5683372630daf5d11c290b5f904c4ee7e8a0914fd9f592365bcfa3b95a846177",
+      "bytes": 2141614
+    },
+    {
+      "path": "backend/public/uploads/products/relicario-coracao-flor-prata-3104000005233.png",
+      "sha256": "842d31b4246b0e20bf9ad96af31912cc1fba17b1bf4c4ea23098bbcd86870c00",
+      "bytes": 2078664
+    },
+    {
+      "path": "backend/public/uploads/products/pulseira-smart-basica-3104000000163.png",
+      "sha256": "067e28c879a8fe3419da51cff99eb6ae5bd9bc945efeb390be3178bb00eff388",
+      "bytes": 1574952
+    },
+    {
+      "path": "backend/public/uploads/products/relicario-redondo-flor-dourado-3104000005052.png",
+      "sha256": "a58b5700d339ab909b387a59104c5e2405bd083481f17ccc2b03e249e9c88ab6",
+      "bytes": 2054457
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-anel-de-cabelo-g-dourado-3104000005563-01.png",
+      "sha256": "6a146c85c499873a4865ea70bd411ec074b2f0f0f46e8cbc3c6bbb6f8b3ff47a",
+      "bytes": 2029582
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-bracelete-aco-inox-cartier-c-strass-prata-3104000005380-02.png",
+      "sha256": "e0b8f33bbf079ca6bdc558782b02cd851706c12609ff585550d1763f626ce571",
+      "bytes": 2098585
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-bracelete-aco-inox-cartier-c-strass-prata-3104000005380-01.png",
+      "sha256": "665a6894452027d9680b5b58ba7768d507aae0eddd07525f441bd5a0c0a779a9",
+      "bytes": 1960535
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-bracelete-aco-inox-liso-3104000005307-02.png",
+      "sha256": "0f1541fc5e0bf5fb66a3b9102b84ce43574bd37fbf068b2ee282918dcfd6fa81",
+      "bytes": 1829988
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-bracelete-aco-inox-liso-3104000005307-03.png",
+      "sha256": "d9add6a23851474be15e0aac96edb4c7a76d065b522e2746ab055d799905d14f",
+      "bytes": 1741836
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-cabo-usb-c-tipo-c-60w-3104000004339-02.png",
+      "sha256": "54119ac622c234e9ffd2e0898dd08819bf277c6938535077cb0eca558e13318c",
+      "bytes": 1737327
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-brinquedo-abacate-com-catnip-para-pet-3104000004359-01.png",
+      "sha256": "d4e73c2d28561c6897a6e2d0e853f39d1d0cc0e6fa4426351cdb1b74048be964",
+      "bytes": 1873662
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-cabo-usb-c-lightning-30w-3104000004340-02.png",
+      "sha256": "5836591e0a560803cb1f01441a4d6dc3f741913be2b83bfbfe1d55f97dd04d70",
+      "bytes": 1700994
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-cabo-usb-v8-micro-60w-3104000000162-02.png",
+      "sha256": "bb17d0dce7c52d207c8b9ed94f8f466d7252827a50abad5ed6f764cae83bb47f",
+      "bytes": 1480405
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-caixa-de-som-microfone-rosa-3104000005820-01.png",
+      "sha256": "0e55933d99445758a54243e80f93951f2b907e57eec123dd872eca8161125ebe",
+      "bytes": 1868489
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-choker-premium-3104000000517-01.png",
+      "sha256": "d1b64219a3471a1f043feb3762ca70da71c70b036f2a01dc0ec73568f67f2214",
+      "bytes": 2737419
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-caixa-de-som-microfone-3104000001380-01.png",
+      "sha256": "36a54a719c8ae6e2510db779f33f970394b28f39be7e829aaa5b3d878f2cc159",
+      "bytes": 1963732
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-colar-3104000000511-01.png",
+      "sha256": "bbb3d58ed8c3c032610c06d6eb33adfb484ab6d044c28bef111dd6f464a8cb6f",
+      "bytes": 1866674
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-colar-3104000000511-02.png",
+      "sha256": "9389cf31468571b500f35b3259b654ed85f5b5f34d607295144bf25e88da2b44",
+      "bytes": 2051005
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-colar-aro-3104000000739-01.png",
+      "sha256": "eff2857b6d6bc20d5b17e62ad47197a86ba65711fe6c15a6841381f908543a36",
+      "bytes": 1784581
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-colar-premium-3104000000750-02.png",
+      "sha256": "3aea016cbd65e3975a998d518f09f483876201ed6aabbcd133df3400ae717db2",
+      "bytes": 2085158
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-colar-riviera-prata-m-3104000005349-01.png",
+      "sha256": "52a307b691bed83879de9bd215488dc1e3663cd87039c4a2b69a3d094c6ea697",
+      "bytes": 2538816
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-colar-3104000000511-03.png",
+      "sha256": "a5186e3fc7b2770d2a7167aa7194a736517ef990384020e5808cf7ab0e18b27d",
+      "bytes": 2034853
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-escova-silicone-pet-3104000000481-01.png",
+      "sha256": "221c6b7e378eb8603bafa5d149edd69c49172d9e17d217a049f69a54e5cb97d9",
+      "bytes": 1860498
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-espelho-de-mesa-3104000000462-02.png",
+      "sha256": "0c6789402bbbfa5cb4ef301e0ce3504aee18e54bbe7eed2bd9c26ff32676c1ae",
+      "bytes": 1724534
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-espelho-de-mesa-3104000000462-03.png",
+      "sha256": "78ca4dea68ed5b902e0768f52b0eadb8af1a0aad7cdfa1b47abe0f828c996312",
+      "bytes": 1752479
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-colar-premium-3104000000750-01.png",
+      "sha256": "bb1995cf69142f0b6800eef30c73762330c5af59f8edcc0d7404a6921d3da22c",
+      "bytes": 2242922
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-fonte-cabo-tipo-c-2-entradas-3104000003340-01.png",
+      "sha256": "b049a1b22ca05edf8922da816d24d5e9d4e1e6bf22916d7c83653fa92171bdbb",
+      "bytes": 1817918
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-espelho-de-mesa-3104000000462-04.png",
+      "sha256": "c630a426bba4972234f4c2ba7d643947fda7a5b937f8ae746e511270680df9a7",
+      "bytes": 1627088
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-fonte-cabo-tipo-c-3-entradas-3104000003346-01.png",
+      "sha256": "df09a190ca340b9dc986db19844554f093300687d476866eff3768f664eb59b0",
+      "bytes": 1796596
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-fonte-cabo-tipo-c-3-entradas-3104000003346-02.png",
+      "sha256": "25c3c09d5b7e12760af0fc6dfcbb6fe9f0be1014bdf741178a6edd46bec7ee2d",
+      "bytes": 1804878
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-fonte-cabo-tipo-c-2-entradas-3104000003340-02.png",
+      "sha256": "2056b27736df2641a98ddf5b4e276d0d8b1e7b64fdb9d9ee928124dc5867e3af",
+      "bytes": 1644230
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-fonte-cabo-tipo-c-3-entradas-3104000003346-03.png",
+      "sha256": "bb6f7ccb1d40efcb57ff9c42d5c12cc2c2158d29f19ba90fc2e0a70a9ea2fd06",
+      "bytes": 1611947
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-fonte-cabo-v8-micro-3entradas-3104000003347-01.png",
+      "sha256": "153be3f464975ab0594b17188920ab41983f2b7c5c0bbd010165260c2e482c6e",
+      "bytes": 1799127
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-lampada-led-com-controle-3104000001749-01.png",
+      "sha256": "63d0d1e1fa30cfb926f299728bc906cd5cab587ff9dd334cadcd2525e9fb3664",
+      "bytes": 1721323
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-fonte-usb-3104000000611-01.png",
+      "sha256": "fbe0e81ca7cc1412daf52a6fca57ba724c040612ef07950da3e145056148b104",
+      "bytes": 1790996
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-luminaria-led-pescrever-3104000001384-01.png",
+      "sha256": "755d540248e314f83f0260100818092b094679d9f7eaff1c2c578af86407507d",
+      "bytes": 2034213
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-luminaria-led-pescrever-coracao-3104000005817-02.png",
+      "sha256": "6a49578524afa0ad89d0cdca3a7dfe72908ef401f8d66a23c96af1641187db5a",
+      "bytes": 1947875
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-luminaria-led-pescrever-quadrado-3104000005818-01.png",
+      "sha256": "cebf47fcec2f8be349cb574a148d73c748c5ebb0b82f2859b228180cd1f5e720",
+      "bytes": 1947334
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-mix-colar-malha-fina-dourada-3104000005351-02.png",
+      "sha256": "2887947071ec32d091418a85c09fc950e154e67886e5a884ff139b3c808eb03b",
+      "bytes": 2955815
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-mix-colar-malha-fina-prata-3104000005352-02.png",
+      "sha256": "e8d71eaa96544e4c970f5397b1f9f49d721bf1b0a64090b2de52dbc93e6b276a",
+      "bytes": 2891921
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-mix-colar-malha-fina-dourada-3104000005351-03.png",
+      "sha256": "6a2f59b0c40cdafb6fbe027dd36619beac5b139b4cd1f402ba0e8878d89e3d10",
+      "bytes": 2551907
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-organizador-multiuso-simples-3104000001015-01.png",
+      "sha256": "17fb780a2fac62420a924e1516585a0b83963365f6b8b1091cc74c34e1b71f56",
+      "bytes": 1776949
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-microfone-cbluetooth-prata-3104000005824-01.png",
+      "sha256": "c5f02fe6dab624bc6b76add14b332ac2f4cf670ed743fb9e6f4591f01a1c2c76",
+      "bytes": 1948440
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-perfume-la-bella-3104000003766-02.png",
+      "sha256": "a2a954b7c7bef361f18c2b7450cc932943139ad3766f50d766861473fbd1446d",
+      "bytes": 1980331
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-protetor-de-silicone-planta-do-pe-3104000001148-01.png",
+      "sha256": "e54e98e286f1353557e5063222b88203a94b40f20bd0be411891a876df71d524",
+      "bytes": 1734691
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-perfume-lady-billion-3104000003767-02.png",
+      "sha256": "02599907f24cafa6bb0f204fd21f41fe59579748a100b3f24caa8eddf5f6807b",
+      "bytes": 1941616
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-protetor-de-calcanhar-c2-3104000001146-08.png",
+      "sha256": "0b1b617d1f4b90738b3db1ae8867a2f4e8886961547754df3dee9e4831059961",
+      "bytes": 2314780
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-pulseira-de-aco-3104000000752-01.png",
+      "sha256": "120ae93e46a0b12d9fd5b60a98909e1be202cf8c6c7d3a6c4093e48f998d9635",
+      "bytes": 1943858
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-pulseira-3104000000749-01.png",
+      "sha256": "77d13430b006f851f2a69d238596e39e7213cb3b1d35b0cdba2429656d4260e4",
+      "bytes": 1783242
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-pulseira-pedra-turquesa-dourada-oval-3104000005384-02.png",
+      "sha256": "a49c0d5d8bccd6e9d7f05453465b9aae762ee1ffe21dee1d39fa28f43ce4e2ea",
+      "bytes": 2216324
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-pulseira-pedra-turquesa-dourada-redonda-3104000005382-01.png",
+      "sha256": "b4b83053ddb3d693c92287f26ca2cfd0a83a08c1a29a0b211266eef6464f39e2",
+      "bytes": 2601357
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-relicario-coracao-fechado-dourado-3104000005229-01.png",
+      "sha256": "aa7e06b8f05c35e38ab22d65558d973e050884167fa1458c2bd9daf1cd1f7314",
+      "bytes": 2294554
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-pulseira-pedra-turquesa-prata-oval-3104000005383-01.png",
+      "sha256": "adccba4143e361a1acd620346009127c2df880e78ebcb5ab925a69fa01ec2c87",
+      "bytes": 2066837
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-pulseira-pedra-turquesa-prata-redonda-3104000005385-01.png",
+      "sha256": "1aa93b60cc94c4a12899489d3be4279a68a148c42adae416b8ae61cbdb6a4f31",
+      "bytes": 2006114
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-relicario-coracao-triangulo-prata-3104000005232-01.png",
+      "sha256": "1441ddc94424f323a9cc530a91167540d0ac7bef9ab2e754b65db79c6d1dffe7",
+      "bytes": 1720255
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-relicario-coracao-flor-prata-3104000005233-02.png",
+      "sha256": "0e538de6916888dc8dffdf1f23b0f2030defd8c908fdf5b33620f89328e79958",
+      "bytes": 1963607
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-relicario-coracao-triangulo-prata-3104000005232-02.png",
+      "sha256": "9569ae168dd5e2ce781e12363529a5a7907dc388debe6f016d44e930bcfa409b",
+      "bytes": 1598124
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-relicario-redondo-flor-dourado-3104000005052-02.png",
+      "sha256": "ba1bfb252c3cc3ee1bd2ef9f0c0eb1852b41b53f440acd0310ebf47ee939e2af",
+      "bytes": 1905551
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-relicario-redondo-flor-dourado-3104000005052-03.png",
+      "sha256": "3fad185978051d56ed6e5d541e23f5c1dc13ed6fc75f10c45783cf23c17cb849",
+      "bytes": 2485215
+    },
+    {
+      "path": "backend/public/uploads/products/revisado-spray-glitter-3104000003115-01.png",
+      "sha256": "aaf2add2320100c094ea29352787169cd3db568664cd0876dbbf96aea1da8eeb",
+      "bytes": 2318908
+    },
+    {
+      "path": "backend/public/uploads/products/sutia-adesivo-de-silicone-3104000004209.png",
+      "sha256": "b6ded61f1184d124f42386472ec2e7756f4dd340fab3fa1729c1217418520a19",
+      "bytes": 1762209
+    },
+    {
+      "path": "backend/public/uploads/products/staging-fixtures/general-test.png",
+      "sha256": "34021c54f64ca25d82c8087ecff3dd4116410255b9104ce1e373b66bbfde4495",
+      "bytes": 16277
+    },
+    {
+      "path": "backend/public/videos/video-ka-bijoux.mp4",
+      "sha256": "79d42a784b08c723306c9a45e8887a7abfefe66fdf28e41832e05538904bafb5",
+      "bytes": 9961315
+    },
+    {
+      "path": "backend/public/videos/video-referencia.mp4",
+      "sha256": "5c6a8a43c329a0c157e89a34a62a092956571035b2b9f786a7f3fba23a07ae69",
+      "bytes": 1983530
+    },
+    {
+      "path": "backend/public/videos/stories/novidade2.mp4",
+      "sha256": "28c855c666aa8ebc08867acf94f1e8daa0b1de3a4405b11c195c7d0bda4161f6",
+      "bytes": 9305720
+    },
+    {
+      "path": "backend/public/videos/stories/novidade-1.mp4",
+      "sha256": "79d42a784b08c723306c9a45e8887a7abfefe66fdf28e41832e05538904bafb5",
+      "bytes": 9961315
+    },
+    {
+      "path": "backend/public/videos/stories/promocao-1.mp4",
+      "sha256": "2903c128cc4a9b447601ab6e86e9dc19fcc07c9ed66abc8f478218d361818c0a",
+      "bytes": 8153691
+    },
+    {
+      "path": "backend/public/videos/stories/promocao-2.mp4",
+      "sha256": "e6acabf91043b7d1d3c45762b617fd9d84b6daa79b6ed68bc1f2052b02ff3a21",
+      "bytes": 4191574
+    },
+    {
+      "path": "backend/public/videos/stories/demo-ka-bijoux/story-whatsapp-video-01.mp4",
+      "sha256": "be5e435e0ae796d230f4c0cdee91cfd2e73215e10709b02122b8e845abecfaa0",
+      "bytes": 11655830
+    },
+    {
+      "path": "backend/public/videos/stories/demo-ka-bijoux/story-whatsapp-video-02.mp4",
+      "sha256": "df7062fe07cbdd77cb11ad26c3531ab2d24e41a7a56b756c214886dcdf1f4b18",
+      "bytes": 4541641
+    },
+    {
+      "path": "backend/public/videos/stories/demo-ka-bijoux/story-whatsapp-video-04.mp4",
+      "sha256": "0d1b51c6f5d81bf382a2d20f1b26b7330a76d795a896029e357420248d722a5a",
+      "bytes": 4043704
+    },
+    {
+      "path": "backend/public/videos/stories/demo-ka-bijoux/story-whatsapp-video-03.mp4",
+      "sha256": "5471237e48cb8908f64073adea274011a1c423b549f8f04191596617bd8adf27",
+      "bytes": 5352502
+    },
+    {
+      "path": "backend/public/videos/stories/demo-ka-bijoux/story-whatsapp-video-05.mp4",
+      "sha256": "2f0b3f3d86c78ee27260343b73af4f0f01c4444b1baf89252ed6b1085ddb883a",
+      "bytes": 1465663
+    },
+    {
+      "path": "backend/public/videos/stories/videos-namorados/namorados-01.mp4",
+      "sha256": "56d0720b333dfa856433e4b87d43fad68ad2e585c6d71842a3bb0d0f213a2f2a",
+      "bytes": 937164
+    },
+    {
+      "path": "backend/public/videos/stories/videos-namorados/namorados-03.mp4",
+      "sha256": "23601b6ccf98fe9b18c94a7a1a72a064095bc9fe8cc1946a10cace9fbfc65993",
+      "bytes": 6540392
+    },
+    {
+      "path": "backend/public/videos/stories/videos-namorados/namorados-02.mp4",
+      "sha256": "be4db423454d687a17905b1c274a1b8dbee9ecd2ff911f80aeea48a21e9f0ab9",
+      "bytes": 4767314
+    },
+    {
+      "path": "backend/public/videos/stories/videos-namorados/namorados-04.mp4",
+      "sha256": "342c35ccf1e9afe89342d43cc369b8f9a792345197d63978e5fe2489545ac48f",
+      "bytes": 4793072
+    },
+    {
+      "path": "backend/public/videos/stories/videos-namorados/namorados-05.mp4",
+      "sha256": "994fd74d3f8a5306cbf702336b358725ed309dfc6295ead486943575b5b020a5",
+      "bytes": 3891161
+    },
+    {
+      "path": "backend/public/videos/stories/videos-namorados/namorados-06.mp4",
+      "sha256": "fc595c23d948fe2252bf7be2cc63c5e375504075a3c9fedf155fe23cbc2a2352",
+      "bytes": 6738548
+    },
+    {
+      "path": "backend/app/globals.css",
+      "sha256": "208e9439b299c45f956f3fca03b30d9ec8bdf1ada129031d8e2ecae1d8349550",
+      "bytes": 20771
+    },
+    {
+      "path": "backend/app/layout.tsx",
+      "sha256": "4e5300c1d17f0256b3b480954595143afba16f6d0a8382594cf184a5719e445a",
+      "bytes": 2100
+    },
+    {
+      "path": "backend/app/manifest.ts",
+      "sha256": "993863b2f841ed7a757688bc8f420f1a1b21194dbb4b6ba66336c8e745f0351c",
+      "bytes": 513
+    },
+    {
+      "path": "backend/app/robots.ts",
+      "sha256": "e402b83163860d8f81151ad99ce4eaf5b19d191e556fdc608641532fb88bee66",
+      "bytes": 352
+    },
+    {
+      "path": "backend/app/sitemap.ts",
+      "sha256": "7cb8ac06a35d862b324fab92f553180b3b1707f326e9536e1d0bf9cf15bfb2c5",
+      "bytes": 523
+    },
+    {
+      "path": "backend/app/app/page.tsx",
+      "sha256": "34b8c15ca4c278212a9416f3a422c98313e2cec673ae5860dd2ad24aa4601ff8",
+      "bytes": 2788
+    },
+    {
+      "path": "backend/app/pagamento/retorno/page.tsx",
+      "sha256": "b1b76bdfbfda9efc94ed983f650814da38c3bd6c1ab960bd9a1f5ba50223d275",
+      "bytes": 1625
+    },
+    {
+      "path": "backend/app/admin/layout.tsx",
+      "sha256": "2fc4b5de73029e96194d1b689e9ebb6bb8da9f0ed16f4c517b09d4505df97441",
+      "bytes": 596
+    },
+    {
+      "path": "backend/app/admin/admin.css",
+      "sha256": "defee07c2463b9d2a293539dbf068d8a11ddc995a90812ae806dda270fac2f99",
+      "bytes": 12733
+    },
+    {
+      "path": "backend/app/admin/loading.tsx",
+      "sha256": "e2efea32add40723a1aef6db1bf98b3ae38fdeed22743efe84815d47e9ecfc95",
+      "bytes": 461
+    },
+    {
+      "path": "backend/app/admin/acesso-negado/page.tsx",
+      "sha256": "a6628d43a5178dcd81b48d742e7d8c92bb606b09ad8498cb020482ea3ad0dff7",
+      "bytes": 394
+    },
+    {
+      "path": "backend/app/admin/avaliacoes/page.tsx",
+      "sha256": "f4d5e0cc40edbec637d3c10292f802abcb5504b585c2bac3f96cb6eec5e3ed66",
+      "bytes": 5077
+    },
+    {
+      "path": "backend/app/admin/clientes/page.tsx",
+      "sha256": "06661ff872763f9112a43b3ca22040aac783cf207098ff7a1858b32d5f7111e6",
+      "bytes": 7856
+    },
+    {
+      "path": "backend/app/admin/curadoria/page.tsx",
+      "sha256": "219f92c15f9b82dc1d1670f3eb49697b3efd808df541d5ec1a09223ff3ff44de",
+      "bytes": 10271
+    },
+    {
+      "path": "backend/app/admin/categorias/page.tsx",
+      "sha256": "55b82463b4ba3e559401e33024e7a0dcdd1d5a461effa96b2dd1e59dec031d72",
+      "bytes": 6049
+    },
+    {
+      "path": "backend/app/admin/dashboard/page.tsx",
+      "sha256": "97835c36a51a414c59d7a37f8dc80e03dbe6a9eb316577322b696e74fda566fd",
+      "bytes": 7662
+    },
+    {
+      "path": "backend/app/admin/distribuicao-play/page.tsx",
+      "sha256": "678b6b19bf77f098ad336497201ffea2c677a96c9cdebed677bde401336a99bb",
+      "bytes": 6550
+    },
+    {
+      "path": "backend/app/admin/equipe/page.tsx",
+      "sha256": "831dbe4bd48775a229aa03a8d27cdd7328e386fdddd9c9515ae68e8b08f7ddc0",
+      "bytes": 7792
+    },
+    {
+      "path": "backend/app/admin/estoque/page.tsx",
+      "sha256": "3a8648f6c08586db065f0384d9129e1b5df03af614df4ea8d5bf157f9327f76c",
+      "bytes": 6225
+    },
+    {
+      "path": "backend/app/admin/manifest.webmanifest/route.ts",
+      "sha256": "6872873072950ad5dfca306bc92e12ec5c6ce59933ba97dd4b4e146fe18cc379",
+      "bytes": 776
+    },
+    {
+      "path": "backend/app/admin/minha-conta/page.tsx",
+      "sha256": "98cf552f664560c253945b68b80ba065e2939048599df00488f43ea45f5c0827",
+      "bytes": 1873
+    },
+    {
+      "path": "backend/app/admin/notificacoes/page.tsx",
+      "sha256": "7eb8c2075c332327c6f522d4a952125bbd15314fb6f154f57bf1dea251cbdee1",
+      "bytes": 502
+    },
+    {
+      "path": "backend/app/admin/relatorios/page.tsx",
+      "sha256": "9848b6a0ef7dfbfd2c3f67b783a37aaf7124388ed372870e8289d217b839b61b",
+      "bytes": 12043
+    },
+    {
+      "path": "backend/app/admin/stories/page.tsx",
+      "sha256": "db47849430cd8356f3e7370509a4b5ce2e6c885f3ccf67340ec7fe1d589a4e87",
+      "bytes": 39002
+    },
+    {
+      "path": "backend/app/admin/configuracoes/page.tsx",
+      "sha256": "349b30de483ea29d850b69c2ece269b0ec78c2cdc4b2a0edced68175f60fa13f",
+      "bytes": 18789
+    },
+    {
+      "path": "backend/app/admin/configuracoes/notificacoes/page.tsx",
+      "sha256": "95f771dd8007cb620ccfcc4256eed2378a1b108eb74bcc80ca8b862bad511c16",
+      "bytes": 9366
+    },
+    {
+      "path": "backend/app/admin/login/page.tsx",
+      "sha256": "d069d997079b8d90b6b1e96c1bc83e767f8ee9b735fe0c42278ff74f2e543a06",
+      "bytes": 8537
+    },
+    {
+      "path": "backend/app/admin/login/recuperar/page.tsx",
+      "sha256": "9c478da06b687ca68cd3b6b386736de753f4580bb46d89b0170921269d705944",
+      "bytes": 2323
+    },
+    {
+      "path": "backend/app/admin/login/confirmar/page.tsx",
+      "sha256": "9b7f0215d44a8a9533f4b70623463a58232a9b4f02f5bd779c1268b7dbab4bca",
+      "bytes": 294
+    },
+    {
+      "path": "backend/app/admin/login/redefinir/page.tsx",
+      "sha256": "550af379cc21d8222ec87d8a96c2576bda7200b83e838b342511a682a4d2703d",
+      "bytes": 1240
+    },
+    {
+      "path": "backend/app/admin/produtos/page.tsx",
+      "sha256": "e633b8774d4d9bafc720b707116d3dc520814118e02b407e43b50611f1a80088",
+      "bytes": 10569
+    },
+    {
+      "path": "backend/app/admin/produtos/bling/BlingProductsActions.tsx",
+      "sha256": "2a7d461d01b06aadf188fdc52815be9760b52811c6cb5988f0b72eedd1d2e3d7",
+      "bytes": 10271
+    },
+    {
+      "path": "backend/app/admin/produtos/bling/page.tsx",
+      "sha256": "74b3d17c9be5511d780c57d7688f36b04dca5c59f2fe6582d4ecc2a2740eeac0",
+      "bytes": 8938
+    },
+    {
+      "path": "backend/app/admin/produtos/novo/page.tsx",
+      "sha256": "991b347d655ca9ed24565d145e9211af994f53aba38dea4f27c44e9617a03889",
+      "bytes": 21404
+    },
+    {
+      "path": "backend/app/admin/produtos/[id]/page.tsx",
+      "sha256": "4562f6995df4187c6a7c99c7666a40bbb79107f3bf35fa6494d29f54f1f88d24",
+      "bytes": 37444
+    },
+    {
+      "path": "backend/app/admin/pedidos/page.tsx",
+      "sha256": "30e3c4214d6281b0e9598234d12772ccb3a58bd55cac4fc6bd7d749239683d65",
+      "bytes": 8694
+    },
+    {
+      "path": "backend/app/admin/pedidos/[id]/page.tsx",
+      "sha256": "39e0fc6b612a00c7dfc73898dea1c027cf0378e85dd66487d12a98c68db8c06a",
+      "bytes": 13458
+    },
+    {
+      "path": "backend/app/(loja)/layout.tsx",
+      "sha256": "786de016b7664799e660f7ddb4ada5994b17ece0ffcca873594d8bdfffac36bb",
+      "bytes": 705
+    },
+    {
+      "path": "backend/app/(loja)/page.tsx",
+      "sha256": "69c3408e6372e507fcb65cf2998d1de097194faab850f209951b1bea16e08d10",
+      "bytes": 7230
+    },
+    {
+      "path": "backend/app/(loja)/carrinho/page.tsx",
+      "sha256": "5aed20498cd0d08b98fe0d332b1e25386c976e11803e4af1f15e657b0842bb85",
+      "bytes": 338
+    },
+    {
+      "path": "backend/app/(loja)/cancelamento-e-reembolso/page.tsx",
+      "sha256": "41bc5cf9bb4bc8bcf8c9cea891a83f90d63e2929e1d7a19158ea7ca336039406",
+      "bytes": 2187
+    },
+    {
+      "path": "backend/app/(loja)/checkout/page.tsx",
+      "sha256": "9bf5ca552a3866646b71870591de6ec62ef99516ca8e91e4f38dd21848f9f6db",
+      "bytes": 330
+    },
+    {
+      "path": "backend/app/(loja)/conta/page.tsx",
+      "sha256": "73703056ebe99c0cd54e6e13ae055a5ebbaca9fd30e519a20de203225471ce2e",
+      "bytes": 698
+    },
+    {
+      "path": "backend/app/(loja)/contato/page.tsx",
+      "sha256": "3599e2b7680373abebb461a1880e7db64dd120ac5e68e29b208866f9bd7c725d",
+      "bytes": 2010
+    },
+    {
+      "path": "backend/app/(loja)/entrar/page.tsx",
+      "sha256": "8ace75737384e5bca6f32b1bcaf516d6a9b2ad95b147674d8ddf72baab220fbd",
+      "bytes": 1503
+    },
+    {
+      "path": "backend/app/(loja)/cookies/page.tsx",
+      "sha256": "7f691163a421bda5644f7a181e2f50c863b264f3bc2d1e32711a955ac833fbc4",
+      "bytes": 2295
+    },
+    {
+      "path": "backend/app/(loja)/entrega/page.tsx",
+      "sha256": "7a9dd65d70f5f88c91ff547caa92de3a239990984ae3248c7199a808e99663ed",
+      "bytes": 2988
+    },
+    {
+      "path": "backend/app/(loja)/maioridade/page.tsx",
+      "sha256": "07f5d4312c180202ad87d5d8e8e858fd09c126aed2004099df124f780e3f2107",
+      "bytes": 507
+    },
+    {
+      "path": "backend/app/(loja)/privacidade/page.tsx",
+      "sha256": "b68d76c871d5dda8d217592af784936724519573f22ac605bab3665e01845ba0",
+      "bytes": 13977
+    },
+    {
+      "path": "backend/app/(loja)/produtos/page.tsx",
+      "sha256": "86e1dad3ed4f8f0281db75ad54196bcc5d2115508cdd00f80ad05728e382d989",
+      "bytes": 1017
+    },
+    {
+      "path": "backend/app/(loja)/sobre/page.tsx",
+      "sha256": "18a94d8c2d69facfc21fb349752bb9b63b272085eb0aded12f2a6dc51a9bdfc3",
+      "bytes": 1311
+    },
+    {
+      "path": "backend/app/(loja)/termos/page.tsx",
+      "sha256": "dc5a3f4ba8275b5c8e58cbff77f5118dab0509cfd6bbee30ee6a4b2003e05ff6",
+      "bytes": 8450
+    },
+    {
+      "path": "backend/app/(loja)/trocas-e-devolucoes/page.tsx",
+      "sha256": "1aa52f37e616872ff460bac32dff38fe251fdf8e1190aded9d4c8687f19e26b2",
+      "bytes": 2926
+    },
+    {
+      "path": "backend/app/(loja)/auth/callback/page.tsx",
+      "sha256": "077f55401c92e8aec82ca0ffe572f620596ed2bcf9620325f150834fd2ffa8eb",
+      "bytes": 775
+    },
+    {
+      "path": "backend/app/(loja)/produto/[slug]/loading.tsx",
+      "sha256": "96c240b9da089f9003abcd49ccb26f9bb2c800da237eb67b38c50e75b1be3b83",
+      "bytes": 1216
+    },
+    {
+      "path": "backend/app/(loja)/produto/[slug]/page.tsx",
+      "sha256": "ffa23f873ea91a4e010b63e8b33cd29f62403141cd328b46cbdd49f79074ddff",
+      "bytes": 26899
+    },
+    {
+      "path": "backend/app/(loja)/excluir-conta/page.tsx",
+      "sha256": "62b907097b69348a1b036c0855917e461baf690a773c01c294c5534e6597b121",
+      "bytes": 4239
+    },
+    {
+      "path": "backend/app/(loja)/excluir-conta/confirmar/page.tsx",
+      "sha256": "cc278360eca5fbd13e71313b0ce89acc583d5871dc62228ea198ccd6a1b0b0c5",
+      "bytes": 839
+    },
+    {
+      "path": "backend/app/(loja)/categoria/sex-shop/page.tsx",
+      "sha256": "426919a6d68f68ba60e775d1010a7a49d6b0a3a96169a22b57e696544f0a9cf5",
+      "bytes": 1281
+    },
+    {
+      "path": "backend/app/(loja)/categoria/sex-shop/[subcategoria]/page.tsx",
+      "sha256": "e8eb8a3cef1577e5564e41f505935209bac25a89a3c2cbc348a4b5a2ce2ac71e",
+      "bytes": 3222
+    },
+    {
+      "path": "backend/app/(loja)/categoria/[slug]/page.tsx",
+      "sha256": "e4170d07cff2dbd184e429d2267cde3a5a520e2aa9f15d714b5e769701b01ccf",
+      "bytes": 1444
+    },
+    {
+      "path": "backend/app/(loja)/categoria/[slug]/[subcategoria]/page.tsx",
+      "sha256": "2807c1f045bd280b2f1b2df28da1b3a31fdb70f2c6fec2af4741f2463bf6fffa",
+      "bytes": 1829
+    },
+    {
+      "path": "backend/app/api/categories/route.ts",
+      "sha256": "15fdc927ae755297ea0c75d939aa66a81bc2ed026266d7bb2e826e25dcde7f57",
+      "bytes": 3724
+    },
+    {
+      "path": "backend/app/api/stories/route.ts",
+      "sha256": "54050589052cee85a2ebec7eab6b029f6dcb65d35948ed412ee539d97178aa2e",
+      "bytes": 1232
+    },
+    {
+      "path": "backend/app/api/store-likes/route.ts",
+      "sha256": "c317f7cf0ba9c37e43106ea25eb90794efb18c41721dc7290e225b22f0c442eb",
+      "bytes": 2133
+    },
+    {
+      "path": "backend/app/api/account-deletion/cancel/route.ts",
+      "sha256": "a369d75a6dd21104b18ac3f05cc7082b04440d144eb5f7234a376306c2014427",
+      "bytes": 1099
+    },
+    {
+      "path": "backend/app/api/account-deletion/confirm/route.ts",
+      "sha256": "42f6ed4ba4cce59b0c89b7c2e4ba36820227096c3361f9fed1948916a9dfbb27",
+      "bytes": 1216
+    },
+    {
+      "path": "backend/app/api/account-deletion/request/route.ts",
+      "sha256": "6cdc60789b610c88ec5a85740ec34ae29ac62a904fc6d9fcc727424c0be29fc0",
+      "bytes": 2411
+    },
+    {
+      "path": "backend/app/api/age-verification/session/route.ts",
+      "sha256": "97c6179196c4640d21e47ff8523507cffc6716ed071e2daac2c1bcfce372e9f6",
+      "bytes": 1946
+    },
+    {
+      "path": "backend/app/api/age-verification/start/route.ts",
+      "sha256": "95c625608dfbffac5b60540bd7c704e2ca263a645477897ba764510d30329eb3",
+      "bytes": 2430
+    },
+    {
+      "path": "backend/app/api/age-verification/status/route.ts",
+      "sha256": "67b422cedb34767eb81c3cc0eb6e45a882a522fb81aa7c7b9485fae3457f794e",
+      "bytes": 1650
+    },
+    {
+      "path": "backend/app/api/cart/route.ts",
+      "sha256": "14083cac47511373483250ddda1ccb22c95ea6489b24d22df66cf48cfe60b4c4",
+      "bytes": 10206
+    },
+    {
+      "path": "backend/app/api/cart/[itemId]/route.ts",
+      "sha256": "ccfcdf26bad24f7740c32b461cf94f74586a17db758466e846b462a24fd8d23b",
+      "bytes": 2485
+    },
+    {
+      "path": "backend/app/api/instagram/stories/route.ts",
+      "sha256": "f6baa0bc29c96cd275cd7a7144fcb11261e1805556332ba45637bf98c3b1a8f0",
+      "bytes": 2547
+    },
+    {
+      "path": "backend/app/api/internal/staging-readiness/route.ts",
+      "sha256": "8e16b3bee42bfd7b519f08f6cd9112dcf74c1a84c585c706af956b2224489852",
+      "bytes": 4907
+    },
+    {
+      "path": "backend/app/api/payments/methods/route.ts",
+      "sha256": "56f8c53085ac50f964a368e31ab9b98fa9c47b2843923788d5f2d067f7f0b866",
+      "bytes": 1034
+    },
+    {
+      "path": "backend/app/api/payment/webhook/route.ts",
+      "sha256": "2029349a9c39f950999e5baf0dd75052048b5be8ff15e3e571340bea139d433b",
+      "bytes": 543
+    },
+    {
+      "path": "backend/app/api/shipping/calculate/route.ts",
+      "sha256": "a732a3ab64942f946cbe4981854ab9885ca39e384a078f20b26572f6741ca9a7",
+      "bytes": 4133
+    },
+    {
+      "path": "backend/app/api/storefront/presentation/route.ts",
+      "sha256": "4eb4d80fb3f1ff4f7c1b84f6429aff80e21f54395dd34354e0c8ea30b695f670",
+      "bytes": 1053
+    },
+    {
+      "path": "backend/app/api/cron/customer-order-push/route.ts",
+      "sha256": "48a1d610818b2830350400d5b71a992e29cc9eca3e1ad8ee5565043b21ff517c",
+      "bytes": 771
+    },
+    {
+      "path": "backend/app/api/cron/admin-notifications/route.ts",
+      "sha256": "557929c2e9443a0b14acd987dc4e09802dea18f92e4678b65e9040e37e4cb742",
+      "bytes": 1104
+    },
+    {
+      "path": "backend/app/api/webhooks/age-verification/route.ts",
+      "sha256": "eb4c8cce5525a10aad2a159664e4742584d9cf40a3542aedfdb05a41718fbf3e",
+      "bytes": 2636
+    },
+    {
+      "path": "backend/app/api/webhooks/asaas/route.ts",
+      "sha256": "188e72f52702aa7144d53eb57b2b14898f48027c50344d52144ba9d502017882",
+      "bytes": 3535
+    },
+    {
+      "path": "backend/app/api/adult/media/[id]/route.ts",
+      "sha256": "3398c7c2c62c3e8d73c61f8b3c3382f740c023ff2cacb490cca7fa3399a9e06f",
+      "bytes": 1560
+    },
+    {
+      "path": "backend/app/api/auth/change-password/route.ts",
+      "sha256": "c6632e75803deff61d16bd6d0eb166a9c58e2be6230aa2c2913221233157de8a",
+      "bytes": 1970
+    },
+    {
+      "path": "backend/app/api/auth/forgot-password/route.ts",
+      "sha256": "7aeb0dc7f9349f8def1fa298e8b97af5c4ff80bc76e3a8ac36aa1c454707f692",
+      "bytes": 2650
+    },
+    {
+      "path": "backend/app/api/auth/login/route.ts",
+      "sha256": "64ad91a325f46a64071eef2c1f0c5310c625b3730deb1c46fcb44b076102a93a",
+      "bytes": 4566
+    },
+    {
+      "path": "backend/app/api/auth/logout-all/route.ts",
+      "sha256": "d6fd7b68eec30ef5c9f5be7f69a4822f18de74b06e92d840de37a45befe4b02d",
+      "bytes": 1053
+    },
+    {
+      "path": "backend/app/api/auth/register/route.ts",
+      "sha256": "a231227e7e0cb4c7aaf85a5e41297593a78d70921d8ea23f81d99ea7fcf7c96e",
+      "bytes": 4454
+    },
+    {
+      "path": "backend/app/api/auth/logout/route.ts",
+      "sha256": "62681a98e0e3ec594d88db02828d265f3d3693b1d7b4ce2b5cbe1f6fb78c1aa1",
+      "bytes": 1035
+    },
+    {
+      "path": "backend/app/api/auth/refresh/route.ts",
+      "sha256": "ce739aef1d61a3bde4bfb8c480acd6e7433398c2ade579d2c685883071ebd329",
+      "bytes": 1436
+    },
+    {
+      "path": "backend/app/api/auth/reset-password/route.ts",
+      "sha256": "1d4207f4caf28dfe39bfff2e384eb277d24922f1de5440c2902373e988e38a20",
+      "bytes": 3002
+    },
+    {
+      "path": "backend/app/api/auth/apple/complete/route.ts",
+      "sha256": "03fd38e93e29973a0ed58b791920ba8eea8fcdfcedb69793e1fade518eee6186",
+      "bytes": 2203
+    },
+    {
+      "path": "backend/app/api/auth/admin/forgot-password/route.ts",
+      "sha256": "12fe7c7d0aa588c27ffbabc1b94d1ffffa12ea8553d7ed0080ee95ff28beb8b3",
+      "bytes": 1311
+    },
+    {
+      "path": "backend/app/api/auth/admin/confirm-email/route.ts",
+      "sha256": "ddb06753aa111bd8aa8f18bc1d00bf54d64e1ecfbb19d7f4f0485508fe7d0ee6",
+      "bytes": 1185
+    },
+    {
+      "path": "backend/app/api/auth/admin/login/route.ts",
+      "sha256": "94854f7e5e76d5209da1796b50cb3697cdc47278d470f91c0d56bba8af89e412",
+      "bytes": 2082
+    },
+    {
+      "path": "backend/app/api/auth/admin/mfa/route.ts",
+      "sha256": "4c8c0a6e5c71247d011159c64e3688cc84efe5e783d21874d575ef366c6b4357",
+      "bytes": 1203
+    },
+    {
+      "path": "backend/app/api/auth/admin/logout/route.ts",
+      "sha256": "9473fc7463a6a398aedc56b7b6272a15b26e2c681a93907baf0612359e5cff9c",
+      "bytes": 841
+    },
+    {
+      "path": "backend/app/api/auth/admin/reset-password/route.ts",
+      "sha256": "6ba21505619bcad6dc4b055a00bf0096ecba3eab6f32b4e47c56c55c1565f33a",
+      "bytes": 1973
+    },
+    {
+      "path": "backend/app/api/auth/google/complete/route.ts",
+      "sha256": "0cde404e08fdc6ef6af21b2c3b4b98ab55e76313b9c58cb8db80369213fda68d",
+      "bytes": 2217
+    },
+    {
+      "path": "backend/app/api/orders/route.ts",
+      "sha256": "29cb79a71bc9f247c1dc6dc068cf3144dfbf8e1d3158235b3760bea00b936b35",
+      "bytes": 7378
+    },
+    {
+      "path": "backend/app/api/orders/[id]/route.ts",
+      "sha256": "aadbc4527a5f98c67725027dfab0b11de364ef0c321d73d7b3f647a1eaef1025",
+      "bytes": 2575
+    },
+    {
+      "path": "backend/app/api/orders/[id]/status/route.ts",
+      "sha256": "7008ce6e4a44b37557bc148fdd6e2d48afe63b2a6f5813a5f4931ede17ceaee6",
+      "bytes": 7945
+    },
+    {
+      "path": "backend/app/api/app-store/categories/route.ts",
+      "sha256": "4be3f835e52850b7d2a0b86c24812d9b0f7f48fd68579cf30e85ff64c9254f11",
+      "bytes": 276
+    },
+    {
+      "path": "backend/app/api/app-store/presentation/route.ts",
+      "sha256": "cafac568e278ddb4de097a44335dfbd5ee44a057870a2ce97d73921aba3b78f8",
+      "bytes": 967
+    },
+    {
+      "path": "backend/app/api/app-store/readiness/route.ts",
+      "sha256": "d53cfd7a8b1c43ad1b965e6c5908a97246d01b1b6f8bf185a3e3ee098826751d",
+      "bytes": 3297
+    },
+    {
+      "path": "backend/app/api/app-store/home/route.ts",
+      "sha256": "5aafe06327cd5781dbf995ad18711888a1825e08cf3e30baa0022283076a1635",
+      "bytes": 557
+    },
+    {
+      "path": "backend/app/api/app-store/stories/route.ts",
+      "sha256": "29dc15ec67233d59d1de7b426c1bf42b13abed62d1696e508974ee85afb32267",
+      "bytes": 220
+    },
+    {
+      "path": "backend/app/api/app-store/cart/route.ts",
+      "sha256": "249251c86f935246dd70051003522263bb106f8be55fe0f4177c6dd505099698",
+      "bytes": 365
+    },
+    {
+      "path": "backend/app/api/app-store/cart/[itemId]/route.ts",
+      "sha256": "2e2e2422a1940841a663ec7af3d3b8f05053d081b8ebec8c29f0465203673e09",
+      "bytes": 312
+    },
+    {
+      "path": "backend/app/api/app-store/favorites/route.ts",
+      "sha256": "dac6f74661e6b8316ef4ce755553c3db21593e866cd0fa65cce71e513a09f38a",
+      "bytes": 292
+    },
+    {
+      "path": "backend/app/api/app-store/favorites/[id]/route.ts",
+      "sha256": "8d7307613c0bf8520e565d1f9f9a704b2abd1dde1e83dd123d1992cb4534f927",
+      "bytes": 239
+    },
+    {
+      "path": "backend/app/api/app-store/notifications/route.ts",
+      "sha256": "e03703ce7e1671fc902bb26e4b73530c5189db1abdb47fac16b73678e7e3bea8",
+      "bytes": 300
+    },
+    {
+      "path": "backend/app/api/app-store/notifications/[id]/route.ts",
+      "sha256": "e5b3c5f8c824d5cae46113f731a09f039081981c3a76125be3616fc52461c890",
+      "bytes": 239
+    },
+    {
+      "path": "backend/app/api/app-store/orders/route.ts",
+      "sha256": "fa6658e855835c23480ce759f5f2672b9c7df12731daac973b47fc438992bc3b",
+      "bytes": 289
+    },
+    {
+      "path": "backend/app/api/app-store/orders/[id]/route.ts",
+      "sha256": "fef1c31f0ef62c44c11fd26f13eeac00f22f738870cea5abd735b11f9a1a776b",
+      "bytes": 224
+    },
+    {
+      "path": "backend/app/api/app-store/payments/methods/route.ts",
+      "sha256": "d8b961229dd8f90b9dc3da61dd0ed143f018bf5a2b39ddcb228cebd7af6f0eb7",
+      "bytes": 229
+    },
+    {
+      "path": "backend/app/api/app-store/shipping/estimate/route.ts",
+      "sha256": "511addccd5626149744f2d5d952b35f0b5272f1b1c40fe0f29c86f6686b40cf2",
+      "bytes": 234
+    },
+    {
+      "path": "backend/app/api/app-store/shipping/calculate/route.ts",
+      "sha256": "3212ca268b15da63161b235dabacdab96cea65f063177c394ab91e282bd0794a",
+      "bytes": 235
+    },
+    {
+      "path": "backend/app/api/app-store/addresses/reverse-geocode/route.ts",
+      "sha256": "ed041e2f9452b29c36b68adb0fff932f52db481691e64eee6ba2e6cfd18c7635",
+      "bytes": 238
+    },
+    {
+      "path": "backend/app/api/app-store/addresses/cep/[zipCode]/route.ts",
+      "sha256": "a44feb00003ceca47a907c668d4a0e27f90eec8d8430775cb4f4aef4cd255594",
+      "bytes": 236
+    },
+    {
+      "path": "backend/app/api/app-store/products/route.ts",
+      "sha256": "17722fce78596d5be5aba948b0e125df6834a1277f561919f6f7aa5e7e516401",
+      "bytes": 274
+    },
+    {
+      "path": "backend/app/api/app-store/products/[id]/route.ts",
+      "sha256": "3ab098f6994545b1e3127dc73de2d79a2d1323cbebabba7c638af9a248a07774",
+      "bytes": 279
+    },
+    {
+      "path": "backend/app/api/app-store/products/[id]/image/route.ts",
+      "sha256": "1bdbf2c17398aa61a629764e68db86ba636a53db3cf17c9eed9306c5d8782d7e",
+      "bytes": 4481
+    },
+    {
+      "path": "backend/app/api/app-store/products/[id]/reviews/route.ts",
+      "sha256": "a25bacb4925c5765654cd020168fd19d732ad6eefc693624ab7585c3681eff07",
+      "bytes": 304
+    },
+    {
+      "path": "backend/app/api/mobile/categories/route.ts",
+      "sha256": "171f3a097bea9c089640b193072dba46889dd3731e4e3e8acdc258b84b43f1e7",
+      "bytes": 1739
+    },
+    {
+      "path": "backend/app/api/mobile/stories/route.ts",
+      "sha256": "6d53ef8db311394786f50705d65d89ba07fd8a9b2e04443cbbe29c5f802853a5",
+      "bytes": 1254
+    },
+    {
+      "path": "backend/app/api/mobile/home/route.ts",
+      "sha256": "d378dc20b6f0c8dd5d0fb402eac28e100cc8379d6f22bd70ac6a9a1dff1046aa",
+      "bytes": 6973
+    },
+    {
+      "path": "backend/app/api/mobile/notifications/route.ts",
+      "sha256": "e6f3c6eea212d00b4f0b311fb42c4db7194143a2889f38a3c1907c30a71b92cb",
+      "bytes": 1407
+    },
+    {
+      "path": "backend/app/api/mobile/notifications/[id]/route.ts",
+      "sha256": "ab02cf022eaacb969e8716826e6bc337fffc83adaa64ebb981fbc6836890f754",
+      "bytes": 1012
+    },
+    {
+      "path": "backend/app/api/mobile/payments/methods/route.ts",
+      "sha256": "40b4afba4d15426e9d082be665563d0c733444a687c483e7b976eceb54102509",
+      "bytes": 56
+    },
+    {
+      "path": "backend/app/api/mobile/orders/route.ts",
+      "sha256": "b15f11db475381e39607fa2214cf026c192e390329b3dd8fce09f97f1b8d7e9b",
+      "bytes": 123
+    },
+    {
+      "path": "backend/app/api/mobile/orders/[id]/route.ts",
+      "sha256": "020c7aaa7b92b143222574a0328d2f1bde1b7e9d57620dbaf3fbc64a1d46ec51",
+      "bytes": 91
+    },
+    {
+      "path": "backend/app/api/mobile/shipping/calculate/route.ts",
+      "sha256": "15306eca67bb76cdd5e01309e6614d1f0a6dd6579a82d04d077ba1b72d097da0",
+      "bytes": 59
+    },
+    {
+      "path": "backend/app/api/mobile/shipping/estimate/route.ts",
+      "sha256": "70701c6756fe558a2a313ae09ee3874b2e81a15b51f929122a46879051aab4be",
+      "bytes": 3185
+    },
+    {
+      "path": "backend/app/api/mobile/favorites/route.ts",
+      "sha256": "e920d15b8d14125db1b6468c6220f4d2104198d32b1c5ffb13faf7282f2e417c",
+      "bytes": 2716
+    },
+    {
+      "path": "backend/app/api/mobile/favorites/[id]/route.ts",
+      "sha256": "dc922ce6c9fbeafd040e9c6d71c779f41d24c3269a4c6569705d3d94530a2d9d",
+      "bytes": 834
+    },
+    {
+      "path": "backend/app/api/mobile/cart/route.ts",
+      "sha256": "1dfb458d13b29ae18fd2e9bb2cb2fd65eea0c6cc18ba05e8b0dea97a6c5431f7",
+      "bytes": 7909
+    },
+    {
+      "path": "backend/app/api/mobile/cart/[itemId]/route.ts",
+      "sha256": "2a5113f39d06b24a5388467981a9456ff08d0b278266e600c01e439016e0f53e",
+      "bytes": 3521
+    },
+    {
+      "path": "backend/app/api/mobile/products/route.ts",
+      "sha256": "6d149e2ef4ac9027aa78a93063939a99fce4f082000bab3c36b4b9d85ad06219",
+      "bytes": 9070
+    },
+    {
+      "path": "backend/app/api/mobile/products/[id]/route.ts",
+      "sha256": "a70232531b53e0cceb170b52362f10c502ec5b49ff9aa9c2ef95012757c4cdc8",
+      "bytes": 4906
+    },
+    {
+      "path": "backend/app/api/mobile/products/[id]/reviews/route.ts",
+      "sha256": "5238f931023c1d12d76358a3d6faba897406c16b2f41e2559bb1ccec71215382",
+      "bytes": 3539
+    },
+    {
+      "path": "backend/app/api/mobile/addresses/reverse-geocode/route.ts",
+      "sha256": "fd203d91700c7411128722da70045f8382a6d85c9e0e287b3276db7a2c908544",
+      "bytes": 2586
+    },
+    {
+      "path": "backend/app/api/mobile/addresses/cep/[zipCode]/route.ts",
+      "sha256": "ccb69f5d71337b21fde705534929ef2c034bf49f4e48a3cdfa84af12b0cad321",
+      "bytes": 939
+    },
+    {
+      "path": "backend/app/api/products/route.ts",
+      "sha256": "a12e3cbff8bdd0309b1940b5a6829cbc15203b2b8ac5abb1c3456c9f8a42e7b5",
+      "bytes": 17428
+    },
+    {
+      "path": "backend/app/api/products/[id]/route.ts",
+      "sha256": "5527e159193177bdcda7f0928d3d028db7da532210b170b0310f36f0542c483f",
+      "bytes": 15915
+    },
+    {
+      "path": "backend/app/api/products/[id]/reviews/route.ts",
+      "sha256": "1f1e83b2ddb6b844673a68639c2b942d389dfdca2d0c022764cce4d71d5006f0",
+      "bytes": 3106
+    },
+    {
+      "path": "backend/app/api/products/[id]/variations/route.ts",
+      "sha256": "4728a93d6b3fb7238078d169eaba9006cffe6937ccfecf4a73e6ce2bc54646b5",
+      "bytes": 2988
+    },
+    {
+      "path": "backend/app/api/products/[id]/variations/[variationId]/route.ts",
+      "sha256": "88247c2f8b75f2747f90a27bfa922f698d6429a2c2aad770c6aa97ed70832ea3",
+      "bytes": 2686
+    },
+    {
+      "path": "backend/app/api/admin/app-store-distribution/route.ts",
+      "sha256": "8f66a0daf822c597e9ef4e2e58d9bfcb72d35fa46d7e3ca255e695178da6e7bf",
+      "bytes": 5131
+    },
+    {
+      "path": "backend/app/api/admin/dashboard/route.ts",
+      "sha256": "94eb0d57111c91447ea4fc525698632a07fc75d4a005df809c66b545e3cdc9ab",
+      "bytes": 3309
+    },
+    {
+      "path": "backend/app/api/admin/audit/route.ts",
+      "sha256": "8117f5c2127adaf85f06d047733340fc42a32596d07d9d97246cfea89add8aa9",
+      "bytes": 1068
+    },
+    {
+      "path": "backend/app/api/admin/me/route.ts",
+      "sha256": "3369be8f36e77f1cc62badab715d88179c0e710ced3b1a2d46c20393e83605d0",
+      "bytes": 713
+    },
+    {
+      "path": "backend/app/api/admin/home-curation/route.ts",
+      "sha256": "9b30b1cfcdb4e06ff7b54c6b1bc4694e4811632f5299d7adc9217e1841cd98bf",
+      "bytes": 3472
+    },
+    {
+      "path": "backend/app/api/admin/notification-settings/route.ts",
+      "sha256": "95c943b519cd0f3764bda6172fd5a6169cdfe2e3ac96d592ed70e146381bfb9a",
+      "bytes": 8421
+    },
+    {
+      "path": "backend/app/api/admin/play-distribution/route.ts",
+      "sha256": "1d44f62a1f424e6ff2a96facdc69897216c554c23075d2c457fd8a5c63d741d1",
+      "bytes": 5594
+    },
+    {
+      "path": "backend/app/api/admin/seed-catalog/route.ts",
+      "sha256": "5fbcd0ea1f1f30482b0263a8cd93fa1e8b7b91956715786886e1df486975a007",
+      "bytes": 6205
+    },
+    {
+      "path": "backend/app/api/admin/store-likes/route.ts",
+      "sha256": "3dbbc01d1b14b953ac6aba3281da9c0cb39f29c0a8716d204f2531c3ec38c798",
+      "bytes": 643
+    },
+    {
+      "path": "backend/app/api/admin/reports/route.ts",
+      "sha256": "22449ee1666e9049eac404e3a46f91296b5bacf51a344b85b892c182173a33bc",
+      "bytes": 5988
+    },
+    {
+      "path": "backend/app/api/admin/account/security/route.ts",
+      "sha256": "48ee6b2d2177558021b7b4dd7da4528ca7b6942b5d86b47dcba0b26bf4744f18",
+      "bytes": 5835
+    },
+    {
+      "path": "backend/app/api/admin/account/password/route.ts",
+      "sha256": "4120fd2b1ba56c9736892a8f0c626afe2391136419bdc42b34a069e17fd6600c",
+      "bytes": 1896
+    },
+    {
+      "path": "backend/app/api/admin/reviews/route.ts",
+      "sha256": "d7319245e159343600ff9106014f25378c7d8383ec987d9b3fa6a2b5c18bb5c6",
+      "bytes": 1869
+    },
+    {
+      "path": "backend/app/api/admin/reviews/[id]/route.ts",
+      "sha256": "2b7a5e45af2e742a79ee5d7b113994534f18181bd3caef613fdf9a4faefc25b8",
+      "bytes": 2083
+    },
+    {
+      "path": "backend/app/api/admin/notifications/route.ts",
+      "sha256": "8f28bb19d31137e517653c369b55785f3954f91b9965a2ddd30d685ce40b4fb9",
+      "bytes": 3054
+    },
+    {
+      "path": "backend/app/api/admin/notifications/push/route.ts",
+      "sha256": "a9c64a4776b0086bb3fbd4182f9bdc8e5788309ccd146bcc12af6002d4662659",
+      "bytes": 1942
+    },
+    {
+      "path": "backend/app/api/admin/notifications/preferences/route.ts",
+      "sha256": "7f08b538863323bdf649a24483f31e7ae77e653fc94defcd0df8769055af35a5",
+      "bytes": 1703
+    },
+    {
+      "path": "backend/app/api/admin/notifications/realtime/route.ts",
+      "sha256": "83bf13488cf46c7fe08a00e0a006b2d047ecfbb328410a1e3b1a8a276e0a1138",
+      "bytes": 1152
+    },
+    {
+      "path": "backend/app/api/admin/settings/route.ts",
+      "sha256": "ffe950e82742dd5957258d8f12475b8b2c8f3dd0deac5938598df2582f160cf9",
+      "bytes": 3309
+    },
+    {
+      "path": "backend/app/api/admin/settings/ambient-audio/route.ts",
+      "sha256": "bb1bd9aca7ffdd4bcec037ae6ace4c43de02e77d8e1fe91f9b86f1ccf9ad323f",
+      "bytes": 1632
+    },
+    {
+      "path": "backend/app/api/admin/team/route.ts",
+      "sha256": "caecb688562ecf03e34dc910cd18682d4b9e83c734aaeb261280b03317d35044",
+      "bytes": 3204
+    },
+    {
+      "path": "backend/app/api/admin/team/[id]/route.ts",
+      "sha256": "82653f251243a2822dc59c302973e58c1843e22e8e7a350f93f2cd79eee9b721",
+      "bytes": 3676
+    },
+    {
+      "path": "backend/app/api/admin/orders/[id]/route.ts",
+      "sha256": "35a89dc7287383cf2fce5fbe99884df66a583dacabe052db9cb71ef99d966dae",
+      "bytes": 1739
+    },
+    {
+      "path": "backend/app/api/admin/orders/[id]/refund/route.ts",
+      "sha256": "e12a49988291a0d8254433aeb023f12800985085086a54c04d7e6a93ac462a52",
+      "bytes": 2948
+    },
+    {
+      "path": "backend/app/api/admin/orders/[id]/requests/route.ts",
+      "sha256": "7a7faad27b2ff0bc85dbab43cf46dd58491fb2b7a175bd0fb121bf023ae8c302",
+      "bytes": 1911
+    },
+    {
+      "path": "backend/app/api/admin/products/enrich/route.ts",
+      "sha256": "310c253f579fa68d257c97ba68d4be51f39820d8fe14dfdb68a4e36ede95e83b",
+      "bytes": 1109
+    },
+    {
+      "path": "backend/app/api/admin/products/upload/route.ts",
+      "sha256": "caf790dbe19ef37d57730cec131c58e7fdaae7e820f6be6b7524807b58145f8a",
+      "bytes": 3879
+    },
+    {
+      "path": "backend/app/api/admin/products/[id]/images/route.ts",
+      "sha256": "384d1b992ae452c61a0d45109a421c7a54aab4bfd7e189f32839f222483e8497",
+      "bytes": 2622
+    },
+    {
+      "path": "backend/app/api/admin/stories/route.ts",
+      "sha256": "04af86a5860310ae1a5b99e913cd14d3a62b85cd5efb363f23f3f931de1c7e57",
+      "bytes": 5084
+    },
+    {
+      "path": "backend/app/api/admin/stories/upload/route.ts",
+      "sha256": "dc37e58137fb9468213b31940a92c04296d445aaf11dc1fd206d9a06fd4b7839",
+      "bytes": 2119
+    },
+    {
+      "path": "backend/app/api/admin/stories/[id]/route.ts",
+      "sha256": "88a73ba204e64b8a9764fc0dd5173f9b24cbd7d0daf8512553253c773b249714",
+      "bytes": 5845
+    },
+    {
+      "path": "backend/app/api/admin/stories/[id]/items/route.ts",
+      "sha256": "537850cef094896dc44424be281ed2919ab0a82cf362791d9e0989539419d3d9",
+      "bytes": 2003
+    },
+    {
+      "path": "backend/app/api/admin/stories/[id]/items/[itemId]/route.ts",
+      "sha256": "9d44f87bd6f01578470399444ec4b3c10730f9ac30035f74d0769d66e771efd6",
+      "bytes": 2631
+    },
+    {
+      "path": "backend/app/api/customers/me/route.ts",
+      "sha256": "a59e89665e8841794eadb5c1e579705342a5a4ba6f3cc983ba8c770eba6999a1",
+      "bytes": 7269
+    },
+    {
+      "path": "backend/app/api/customers/me/avatar/route.ts",
+      "sha256": "de3b59660f194d319d654afc2d8edcd9a95bd8414761af160242d754dd2e47ac",
+      "bytes": 5357
+    },
+    {
+      "path": "backend/app/api/customers/me/export/route.ts",
+      "sha256": "9f0594dd7b62a8c6e29b0d18b2af84c8cbda249c61268e6e8f0797e1a3f69913",
+      "bytes": 2946
+    },
+    {
+      "path": "backend/app/api/customers/me/push-token/route.ts",
+      "sha256": "6ce6aceda5053b536ef10d52abce6b17759c4ce05236fa5ff4ebe4534bc156b4",
+      "bytes": 1490
+    },
+    {
+      "path": "backend/app/api/customers/me/favorites/route.ts",
+      "sha256": "5ba77f489651d4554fd278a4b0d48b72a5c624cd602c3c5d02b82f40cbdde75b",
+      "bytes": 2859
+    },
+    {
+      "path": "backend/app/api/customers/me/favorites/[id]/route.ts",
+      "sha256": "53152ff94f9efe00a1e65060ba5f23b9d039a810678a93daf1f69a10cbb3fe2a",
+      "bytes": 941
+    },
+    {
+      "path": "backend/app/api/customers/me/notifications/route.ts",
+      "sha256": "d02de6c5c4c691555805b34543916f0a9230147c5cb20447428935082a7ac7c6",
+      "bytes": 1631
+    },
+    {
+      "path": "backend/app/api/customers/me/notifications/[id]/route.ts",
+      "sha256": "46d2b22e981f00a153fe2a2ff3cbe49e6e6bf2f20f6858acfb8b41e37250cdcc",
+      "bytes": 1051
+    },
+    {
+      "path": "backend/app/api/customers/me/addresses/route.ts",
+      "sha256": "dec1625af2d7c142814c8c72e060dca798fc1d4850487b51bf310a36a31763fa",
+      "bytes": 1984
+    },
+    {
+      "path": "backend/app/api/customers/me/addresses/[id]/route.ts",
+      "sha256": "d96c1e2c8b8336fb28866285e13b905cfbe41b10b061d700db6d620a65de4eec",
+      "bytes": 2359
+    },
+    {
+      "path": "backend/app/api/customers/me/addresses/[id]/default/route.ts",
+      "sha256": "7d5ae56e39f935be237b60ad51397f55d0188e240ba6d170262b79c700f27b6b",
+      "bytes": 1190
+    },
+    {
+      "path": "backend/types/stories.ts",
+      "sha256": "3ee0c27bfec3d618ef8c6f3e7a709ee0ee788316157de04d9eeb6bbee112af08",
+      "bytes": 1308
+    },
+    {
+      "path": "backend/types/web-push.d.ts",
+      "sha256": "a297d45bd6ad2520299c91f6e0ce90e23feeefe117a1c10e3868d1d1472f2db0",
+      "bytes": 426
+    },
+    {
+      "path": "backend/scripts/check-homologation.cjs",
+      "sha256": "eb75e66b478a99acaddbe467ad4b9dd551a07bf124163dec69adf43e4f1b5189",
+      "bytes": 4509
+    },
+    {
+      "path": "backend/prisma/staging/bootstrap-manifest.json",
+      "sha256": "c6e4414d61c3ead3494131d5919bd1cc79aa35ec51fbf26e4fa97aeef318934a",
+      "bytes": 258
+    },
+    {
+      "path": "backend/lib/age-verification/didit.ts",
+      "sha256": "a99cede7f619f9a4719782d5f047033736c6eb91f808f805dc7216ad621048a5",
+      "bytes": 10243
+    },
+    {
+      "path": "backend/lib/age-verification/didit-service.ts",
+      "sha256": "2f586b63b0f5e6f9f14c249d9ead460e97471732ab12bb12a7a4e4fd756ee453",
+      "bytes": 6290
+    },
+    {
+      "path": "backend/app/api/age-verification/return/route.ts",
+      "sha256": "66eb01e75e6461ed8f06b9d491678148267ee413b6bc0604546deb3aadfba64b",
+      "bytes": 503
+    },
+    {
+      "path": "backend/components/loja/AdultStorefrontUnavailable.tsx",
+      "sha256": "903798191eed7886ac12a43ac62a783cd9a38d79babdf4745264fe2e748bb47a",
+      "bytes": 2605
+    },
+    {
+      "path": "backend/lib/adult-storefront.ts",
+      "sha256": "d006ee1f85ce40db716a262d1dfc1ab501b3dbd1810a2c3084babfd0023421fa",
+      "bytes": 796
+    },
+    {
+      "path": "backend/lib/adult-commercial.ts",
+      "sha256": "80207f0d934ba29e3600b1b69959805db851d23ceb73fe6de89a811a50bce0bb",
+      "bytes": 14885
+    },
+    {
+      "path": "backend/lib/adult-bling-stock.ts",
+      "sha256": "1a071ca2bdfa453da0b894f74834c607357fd5e9438087e9dc85da27613a657c",
+      "bytes": 4152
+    },
+    {
+      "path": "backend/lib/adult-purchase-stock.ts",
+      "sha256": "aa6a77f7a1652e3012dc3f2f911dc9ed59af6ce68d43a7a4432e07d94f68a113",
+      "bytes": 1875
+    },
+    {
+      "path": "backend/app/api/admin/adult-commercial/route.ts",
+      "sha256": "c06a73bf63dbf7de2841d522703b29010a576ae6c8082f089f7e76f9e5fb5da7",
+      "bytes": 4644
+    },
+    {
+      "path": "backend/app/api/admin/adult-commercial/stock/route.ts",
+      "sha256": "21838a8e9c95219eda64d390e79a20568325f35cedf0f337a3079439d081fcf6",
+      "bytes": 2013
+    },
+    {
+      "path": "backend/app/admin/produtos/revisao-18/page.tsx",
+      "sha256": "0fd86e37a810e6a1c97034823749a3b3893dfd74573d3fbd48355136c93e1a85",
+      "bytes": 17382
+    },
+    {
+      "path": "backend/lib/bling-oauth.ts",
+      "sha256": "427bfdc4d18991712524791ed1b014ff2e606198f3e9880ddf44bcafae22ec82",
+      "bytes": 5765
+    },
+    {
+      "path": "backend/lib/app-store-private-media.ts",
+      "sha256": "f6d631073273b65a705ac08bafddf8c5aa5e721d80ec80efff8db56d8af8f9ff",
+      "bytes": 801
+    },
+    {
+      "path": "backend/app/api/app-store/adult-catalog/route.ts",
+      "sha256": "823930670087aeab985ddbb1be84f784cee826937b8f27919d13727b6ba7f796",
+      "bytes": 1005
+    },
+    {
+      "path": "backend/app/api/app-store/adult-media/[id]/route.ts",
+      "sha256": "871c05068d73f79e5feebbf30a721dc9e35a97ac6996eaabd65064be80715e9e",
+      "bytes": 2883
+    },
+    {
+      "path": "backend/lib/native-private-thumbnail.ts",
+      "sha256": "df73f751a982a4148cf13a2128094030267551ecc66288267f59e9e0fbdbd284",
+      "bytes": 2425
+    }
+  ],
+  "publishedDeployment": "dpl_56HZ82zPnSVC5qLwcAPm3dssDgN9"
+}

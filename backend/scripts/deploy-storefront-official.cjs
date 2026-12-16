@@ -26,6 +26,7 @@ async function main(){
  const prepared=prepare(),{files,report}=prepared;
  if(!process.argv.includes('--deploy')){console.log(JSON.stringify({offline:true,files:files.size,overlay:report.overlay.length,published:false}));return;}
  const remote=await assertOfficialBaseline(report.expectedLiveBaseline);
+ const regions=JSON.parse(files.get('backend/vercel.json').toString('utf8')).regions;assert.deepEqual(regions,['gru1'],'Existing KA Sao Paulo region must be preserved');assert.deepEqual(remote.project.resourceConfig?.functionDefaultRegions,regions,'Official Fluid compute region differs from existing repository configuration');
  const old=JSON.parse(fs.readFileSync(path.join(root,'artifacts/adult-media/private-transfer-plan.json'))),retired=JSON.parse(fs.readFileSync(path.join(root,'artifacts/adult-media/final-public-retirement-request.json'))),restricted=new Set([...old.sources.map(row=>row.contentSha256),...retired.objects.map(row=>row.sha256)].filter(Boolean));
  for(const[name,bytes]of files)if(/\.(png|jpe?g|webp|avif)$/i.test(name))assert(!restricted.has(digest(bytes)),'Restricted media in source');
  const request=officialVercelWriter(),bySha=new Map(),references=[];
@@ -38,7 +39,7 @@ async function main(){
  await assertOfficialBaseline(report.expectedLiveBaseline);
  const manifestSha256=digest(JSON.stringify(report.sourceFiles));
  const deployment=await request('/v13/deployments',{body:{name:remote.project.name,project:PROJECT,target:'production',autoAssignCustomDomains:false,source:'cli',files:references,projectSettings:{rootDirectory:'backend',sourceFilesOutsideRootDirectory:true,framework:'nextjs',buildCommand:remote.project.buildCommand,installCommand:remote.project.installCommand,outputDirectory:remote.project.outputDirectory,nodeVersion:remote.project.nodeVersion},meta:{kaRelease:'protected-storefront-cascade',kaBaseline:report.expectedLiveBaseline,kaSourcePlanSha256:manifestSha256}},headers:{'Content-Type':'application/json'}});
- const result={at:new Date().toISOString(),id:deployment.id,url:deployment.url,readyState:deployment.readyState,project:PROJECT,team:TEAM,target:deployment.target,baseline:report.expectedLiveBaseline,manifestSha256,sourceFiles:references.length,overlay:report.overlay.length,adultFlagsChanged:false,environmentChanged:false,projectLinksChanged:false,customDomainsAssigned:false,accountCheckConfirmed:true};
+ const result={at:new Date().toISOString(),id:deployment.id,url:deployment.url,readyState:deployment.readyState,project:PROJECT,team:TEAM,target:deployment.target,baseline:report.expectedLiveBaseline,manifestSha256,sourceFiles:references.length,overlay:report.overlay.length,regions,adultFlagsChanged:false,environmentChanged:false,projectLinksChanged:false,customDomainsAssigned:false,accountCheckConfirmed:true};
  fs.writeFileSync(path.join(out,'storefront-official-deployment.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 }
 if(require.main===module)main().catch(error=>{console.error(error.message);process.exitCode=2});module.exports={assertOfficialBaseline,digest};

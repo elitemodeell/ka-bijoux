@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-16T00:15:20.045Z",
+  "project": "sxohqngzypmxtmuulfoa",
+  "privateOnly": true,
+  "newPrivateCategory": "sub-preservativos",
+  "products": [
+    {
+      "id": "ka-bling-16706177818",
+      "sku": "3104000010204",
+      "from": "sub-geis",
+      "to": "sub-balas"
+    },
+    {
+      "id": "ka-bling-16667112960",
+      "sku": "3104000004834",
+      "from": "sub-geis",
+      "to": "sub-balas"
+    },
+    {
+      "id": "ka-bling-16685548066",
+      "sku": "3104000008199",
+      "from": "sub-geis",
+      "to": "cmr6c4ekq000nfu1prqi7msy1"
+    },
+    {
+      "id": "ka-bling-16665845000",
+      "sku": "3104000004696",
+      "from": "sub-geis",
+      "to": "sub-masturbadores"
+    },
+    {
+      "id": "ka-bling-16528112877",
+      "sku": "3104000001508",
+      "from": "sub-geis",
+      "to": "sub-preservativos"
+    }
+  ],
+  "privateCategoryEnsured": "sub-preservativos",
+  "saleReleased": false,
+  "categoryCreationRecoveredFromInitialAttempt": true
+}

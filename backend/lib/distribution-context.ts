@@ -1,9 +1,14 @@
 import { AsyncLocalStorage } from "node:async_hooks";
+export const CURRENT_REQUEST_AGE = Symbol('KA authenticated request age snapshot');
 
-const distribution = new AsyncLocalStorage<{ channel: "GOOGLE_PLAY" | "APP_STORE"; reviewedCustomerId?: string }>();
+const distribution = new AsyncLocalStorage<{ channel: "GOOGLE_PLAY" | "APP_STORE"; reviewedCustomerId?: string; customer?: {id:string;email:string;name:string}; authorization?: string }>();
 export const mobileDistribution = () => distribution.getStore()?.channel ?? "GOOGLE_PLAY";
 export const reviewedAppStoreCustomerId = () => distribution.getStore()?.reviewedCustomerId ?? null;
 export const hasReviewedAppStoreAccess = () => mobileDistribution() === "APP_STORE" && Boolean(reviewedAppStoreCustomerId());
+export function requestScopedCustomer(authorization: string | null) {
+  const scope = distribution.getStore();
+  return authorization && scope?.authorization === authorization ? scope.customer ?? null : null;
+}
 export function appStoreHandler<T extends (...args: any[]) => any>(handler: T): T {
   return ((...args: Parameters<T>) => distribution.run({ channel: "APP_STORE" }, async () => {
     const request = args[0];
@@ -12,7 +17,13 @@ export function appStoreHandler<T extends (...args: any[]) => any>(handler: T): 
       try {
         const { adultCustomer, hasAdultEvidence } = await import("./adult-access");
         const customer = await adultCustomer(request);
-        if (customer && await hasAdultEvidence(customer.id)) distribution.getStore()!.reviewedCustomerId = customer.id;
+        const snapshot = customer && Object.prototype.hasOwnProperty.call(customer, CURRENT_REQUEST_AGE);
+        const { ageState } = await import('./adult-policy');
+        const verified = customer && (snapshot ? ageState((customer as any)[CURRENT_REQUEST_AGE]) === 'VERIFIED' : await hasAdultEvidence(customer.id));
+        if (customer && verified) {
+          const scope = distribution.getStore()!;
+          scope.reviewedCustomerId = customer.id; scope.customer = customer; scope.authorization = request.headers.get('authorization');
+        }
       } catch { /* closed on authentication, database or evidence failure */ }
     }
     let effectiveArgs = args;

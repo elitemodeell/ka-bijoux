@@ -5,7 +5,7 @@ const {readCurrentVercel,PROJECT,TEAM}=require('./current-vercel-readonly.cjs');
 const root=path.resolve(__dirname,'../..'),out=path.join(root,'artifacts/home-adult-shortcut');
 async function main(){
  const candidate=JSON.parse(fs.readFileSync(path.join(out,'storefront-official-deployment.json'))),remote=await readCurrentVercel();
- const deployment=await remote.get(`/v13/deployments/${candidate.id}`);assert.equal(deployment.projectId,PROJECT);assert.equal(deployment.target,'production');assert.equal(deployment.readyState,'READY');assert.equal(deployment.meta.kaSourcePlanSha256,candidate.manifestSha256);
+ const deployment=await remote.get(`/v13/deployments/${candidate.id}`);assert.equal(deployment.projectId,PROJECT);if(candidate.regions)assert.deepEqual(deployment.regions,candidate.regions,'Deployment did not preserve configured database region');assert.equal(deployment.target,'production');assert.equal(deployment.readyState,'READY');assert.equal(deployment.meta.kaSourcePlanSha256,candidate.manifestSha256);
  const cli=path.join(process.env.APPDATA,'npm/node_modules/vercel/dist/vc.js');
  function request(route,args=[]){const value=execFileSync(process.execPath,[cli,'curl',route,'--deployment',candidate.id,'--scope',TEAM,'--','--silent','--show-error','--max-time','25',...args,'--write-out','\n%{http_code}\n%{redirect_url}'],{cwd:root,windowsHide:true,encoding:'utf8',maxBuffer:6*1024*1024,timeout:45000,stdio:['ignore','pipe','pipe']});const lines=value.trimEnd().split('\n');let redirect='';if(!/^\d{3}$/.test(lines.at(-1)))redirect=lines.pop();const status=Number(lines.pop());return {status,body:lines.join('\n'),redirect};}
  const tests=[],check=(name,fn)=>{fn();tests.push({name,passed:true});console.log(JSON.stringify({check:name,passed:true}));};
@@ -31,7 +31,7 @@ async function main(){
  check('commercial decisions denied anonymously',()=>assert.equal(request('/api/admin/adult-commercial',['--request','POST','--header','Origin: https://kabijoux.com.br','--header','Content-Type: application/json','--data','{}']).status,403));
  check('stock reconciliation denied anonymously',()=>assert.equal(request('/api/admin/adult-commercial/stock',['--request','POST','--header','Origin: https://kabijoux.com.br','--header','Content-Type: application/json','--data','{}']).status,403));
  check('commercial decisions reject foreign origin',()=>assert.equal(request('/api/admin/adult-commercial',['--request','POST','--header','Origin: https://untrusted.invalid','--header','Content-Type: application/json','--data','{}']).status,403));
- const report={at:new Date().toISOString(),deployment:candidate.id,project:PROJECT,manifestSha256:candidate.manifestSha256,productionTarget:true,protectionKeptEnabled:true,passed:true,tests,liveCustomerImpersonated:false,livePurchasesExecuted:false};
+ const report={at:new Date().toISOString(),deployment:candidate.id,project:PROJECT,manifestSha256:candidate.manifestSha256,productionTarget:true,protectionKeptEnabled:true,regions:deployment.regions,passed:true,tests,liveCustomerImpersonated:false,livePurchasesExecuted:false};
  fs.writeFileSync(path.join(out,'storefront-candidate-checks.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:true,checks:tests.length,deployment:candidate.id}));
 }
 main().catch(e=>{console.error(e.message);process.exitCode=2});

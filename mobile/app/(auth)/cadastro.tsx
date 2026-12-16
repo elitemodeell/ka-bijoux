@@ -11,7 +11,8 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { authEntryRoute, authReturnPath } from "@/lib/auth-return";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Colors, FontSizes, Spacing, BorderRadius } from "@/constants/theme";
 import { useAuthStore } from "@/stores/authStore";
@@ -25,6 +26,7 @@ import {
 
 export default function CadastroScreen() {
   const router = useRouter();
+  const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
   const register = useAuthStore((state) => state.register);
   const emailRef = useRef<TextInput>(null);
   const passwordRef = useRef<TextInput>(null);
@@ -53,7 +55,8 @@ export default function CadastroScreen() {
     setError("");
     try {
       await register({ name, email, password: form.password, acceptedTerms: true });
-      router.replace("/(tabs)");
+      if (authReturnPath(returnTo) === "/acesso-18") router.dismissTo("/acesso-18");
+      else router.replace("/(tabs)");
     } catch (reason: unknown) {
       setError(authErrorMessage(reason, "register"));
     } finally {
@@ -186,7 +189,7 @@ export default function CadastroScreen() {
           <Button label="Criar conta" onPress={handleRegister} loading={loading} disabled={loading} fullWidth size="lg" />
           <View style={styles.footer}>
             <Text style={styles.footerText}>Já tem conta? </Text>
-            <TouchableOpacity onPress={() => router.replace("/(auth)/login")}><Text style={styles.footerLink}>Entrar com e-mail</Text></TouchableOpacity>
+            <TouchableOpacity onPress={() => router.replace(authEntryRoute("/(auth)/login", returnTo))}><Text style={styles.footerLink}>Entrar com e-mail</Text></TouchableOpacity>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

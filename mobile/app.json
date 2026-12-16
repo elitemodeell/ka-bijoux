@@ -21,8 +21,8 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSLocationWhenInUseUsageDescription": "A KA Bijoux usa sua localização somente quando você solicitar, para preencher seu endereço de entrega.",
-        "NSCameraUsageDescription": "A KA Bijoux usa a c?mera somente quando voc? escolhe tirar uma foto para seu perfil.",
-        "NSPhotoLibraryUsageDescription": "A KA Bijoux acessa apenas a foto que voc? escolher para seu perfil."
+        "NSCameraUsageDescription": "A KA Bijoux usa a câmera somente quando você escolhe tirar uma foto para seu perfil.",
+        "NSPhotoLibraryUsageDescription": "A KA Bijoux acessa apenas a foto que você escolher para seu perfil."
       }
     },
     "android": {
@@ -67,8 +67,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "A KA Bijoux acessa apenas a foto que voc? escolher para seu perfil.",
-          "cameraPermission": "A KA Bijoux usa a c?mera somente quando voc? escolhe tirar uma foto para seu perfil.",
+          "photosPermission": "A KA Bijoux acessa apenas a foto que você escolher para seu perfil.",
+          "cameraPermission": "A KA Bijoux usa a câmera somente quando você escolhe tirar uma foto para seu perfil.",
           "microphonePermission": false
         }
       ],

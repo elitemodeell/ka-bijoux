@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-15T23:50:19.369Z",
+  "project": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
+  "team": "team_9zGr0r3P83YZSymFbOArk88A",
+  "from": {
+    "legacy": "iad1",
+    "fluid": [
+      "iad1"
+    ]
+  },
+  "to": {
+    "legacy": "gru1",
+    "fluid": [
+      "gru1"
+    ]
+  },
+  "applied": true,
+  "existingRepositoryConfiguration": true,
+  "environmentAndCredentialsChanged": false,
+  "otherComputeConfigurationChanged": false,
+  "liveDeploymentChanged": false,
+  "requiresNewDeployment": true
+}

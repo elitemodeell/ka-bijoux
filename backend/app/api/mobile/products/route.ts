@@ -32,7 +32,7 @@ const cardSelect = Prisma.validator<Prisma.ProductSelect>()({
   contentClassification: true,
   isNew: true,
   category: { select: { name: true, slug: true } },
-  subcategory: { select: { name: true, slug: true } },
+  subcategory: { select: { name: true, slug: true, id: true } },
   images: {
     where: visibleCatalogPhotos,
     orderBy: { order: "asc" },
@@ -179,7 +179,15 @@ export async function GET(req: NextRequest) {
     if (search) eligible.sort((a, b) => catalogSearchRank(a, search) - catalogSearchRank(b, search));
     const total = eligible.length;
     const products = eligible.slice((page - 1) * pageSize, page * pageSize);
-    const metrics = await catalogCardMetrics(products.map((product) => product.id), true);
+    const reviewedAdult = params.get('reviewedAdult') === 'true';
+    const metrics = reviewedAdult ? new Map() : await catalogCardMetrics(products.map((product) => product.id), true);
+    const categoryGroups = new Map<string, { id: string; name: string; slug: string; count: number; image: string | null }>();
+    if (reviewedAdult) for (const product of eligible) {
+      const c = product.subcategory;
+      if (!c) continue;
+      const group = categoryGroups.get(c.slug) ?? { id: c.id, name: c.name, slug: c.slug, count: 0, image: product.images[0]?.url ?? null };
+      group.count++; categoryGroups.set(c.slug, group);
+    }
 
     const response = apiSuccess({
       products: products.map((product) => ({ ...product, description: null, cardMetrics: metrics.get(product.id) })),
@@ -188,6 +196,7 @@ export async function GET(req: NextRequest) {
       pageSize,
       totalPages: Math.ceil(total / pageSize),
       hasMoreCandidates: suggestionsOnly && candidates.length >= 100,
+      ...(reviewedAdult ? { categories: [...categoryGroups.values()], authorization: { verified: true, revalidateAfterSeconds: 30 } } : {}),
     });
     response.headers.set("Cache-Control", "public, s-maxage=30, stale-while-revalidate=120");
     return response;

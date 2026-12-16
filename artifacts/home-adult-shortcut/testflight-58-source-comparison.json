@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-15T23:48:00.030Z",
+  "version": "1.1.4",
+  "build": "58",
+  "buildId": "b8ae0924-ea87-41e5-b19d-3259c749362d",
+  "archiveSourceListSha256": "073562239610a1a96075b26e151d3436a73147ef2b40b62493a51942ca225d00",
+  "applicationFilesCompared": 148,
+  "allApplicationFilesMatchUploadedArchive": true,
+  "credentialsOrPrivateMediaIncluded": false,
+  "verificationScriptsExcludedFromApplicationComparison": true
+}

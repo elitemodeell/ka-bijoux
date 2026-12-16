@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { mobileDistribution } from "@/lib/distribution-context";
 import { orderedHomeProductSections } from '@shared/home-section-order';
 import {
   googlePlayCategoryWhere,
@@ -15,7 +16,7 @@ import {
   HOME_SECTION_DEFINITIONS,
   getHomePresentation,
 } from "@/lib/home-content";
-import { getHomeSections, getLegacyIosChristmasFinds } from "@/lib/home-sections";
+import { getHomeSections, getInitialHomeSections, getLegacyIosChristmasFinds } from "@/lib/home-sections";
 import { needsLegacyIosChristmasShelf } from '@/lib/home-legacy-ios';
 import { parseHomePresentationSettings } from "@/lib/home-presentation-settings";
 import { HIDDEN_HOME_SHORTCUT_STORY_IDS, publicStoryGroupWhere, serializeStoryGroup } from "@/lib/stories";
@@ -25,20 +26,23 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   try {
+    const apple = mobileDistribution() === "APP_STORE";
+    const phase = apple ? new URL(request.url).searchParams.get("phase") : null;
+    const socialOnly = phase === "social", initial = phase === 'initial', catalogueOnly = phase === "catalogue" || initial;
     const itemPolicy = googlePlayStoryItemWhere();
     const [sections, categories, categoryCounts, stories, reviews, storeSettings] = await Promise.all([
-      getHomeSections({ googlePlay: true }),
-      prisma.category.findMany({
+      socialOnly ? Promise.resolve({ especialNatal:[], ofertasRelampago:[], achadinhos:[], novidades:[], maisVendidos:[], paraPresentes:[], belezaAutocuidado:[] }) : initial ? getInitialHomeSections() : getHomeSections({ googlePlay: true }),
+      socialOnly || initial ? Promise.resolve([]) : prisma.category.findMany({
         where: googlePlayCategoryWhere({ parentId: null }),
         orderBy: [{ order: "asc" }, { name: "asc" }],
         select: { id: true, name: true, slug: true, description: true, imageUrl: true },
       }),
-      prisma.product.groupBy({
+      socialOnly || initial ? Promise.resolve([]) : prisma.product.groupBy({
         by: ["categoryId"],
         where: googlePlayProductWhere({ images: { some: {} } }),
         _count: { _all: true },
       }),
-      prisma.storyGroup.findMany({
+      catalogueOnly ? Promise.resolve([]) : prisma.storyGroup.findMany({
         where: googlePlayStoryGroupWhere({
           AND: [publicStoryGroupWhere(), { id: { notIn: [...HIDDEN_HOME_SHORTCUT_STORY_IDS] } }],
           items: { some: itemPolicy },
@@ -52,7 +56,7 @@ export async function GET(request: Request) {
           },
         },
       }),
-      prisma.review.findMany({
+      catalogueOnly ? Promise.resolve([]) : prisma.review.findMany({
         where: googlePlayReviewWhere({ comment: { not: null } }),
         orderBy: { createdAt: "desc" },
         take: 3,
@@ -73,13 +77,16 @@ export async function GET(request: Request) {
           },
         },
       }),
-      prisma.storeSettings.findFirst({ select: { homePresentation: true } }),
+      apple ? Promise.resolve(null) : prisma.storeSettings.findFirst({ select: { homePresentation: true } }),
     ]);
 
     const counts = new Map(categoryCounts.map((entry) => [entry.categoryId, entry._count._all]));
-    const presentation = getHomePresentation(new Date(), parseHomePresentationSettings(storeSettings?.homePresentation));
+    // Apple uses the bundled general-store presentation. Unreviewed web CMS
+    // images/audio cannot silently enter this distribution channel.
+    const presentation = getHomePresentation(new Date(), mobileDistribution() === "APP_STORE"
+      ? {} : parseHomePresentationSettings(storeSettings?.homePresentation));
     const legacyIos = needsLegacyIosChristmasShelf(request.headers);
-    if (legacyIos) sections.achadinhos = await getLegacyIosChristmasFinds(sections.especialNatal.map(p => p.id));
+    if (legacyIos && !initial) sections.achadinhos = await getLegacyIosChristmasFinds(sections.especialNatal.map(p => p.id));
     const productSections = orderedHomeProductSections(HOME_SECTION_DEFINITIONS).map((definition) => ({
       id: definition.id,
       label: definition.label,
@@ -104,6 +111,7 @@ export async function GET(request: Request) {
 
     const payload = {
       schemaVersion: 2,
+      ...(apple ? { catalogCacheContract: "app-store-fresh-v1", catalogPhase: phase ?? "full" } : {}),
       homeCompatibility: { legacyIosChristmasFinds: legacyIos, editorialOrder: 'v2' },
       generatedAt: new Date().toISOString(),
       theme: {

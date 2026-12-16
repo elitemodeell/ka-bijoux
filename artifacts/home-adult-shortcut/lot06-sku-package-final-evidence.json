@@ -1,0 +1,1128 @@
+{
+  "at": "2026-12-16T00:17:31.003Z",
+  "project": "sxohqngzypmxtmuulfoa",
+  "packageImages": 137,
+  "packageDistinctSkus": 137,
+  "csvEntriesVerified": 137,
+  "exactSkusConfirmedInBling": 137,
+  "archivesAndMapUnchanged": true,
+  "identicalArchiveDownloadsPreserved": 2,
+  "exactImagesReused": 98,
+  "previousApprovedAlternativeKept": 1,
+  "newImagesApplied": 37,
+  "newPrivateErpDrafts": 31,
+  "existingRecordsWithImageAppended": 6,
+  "photographicRepairs": 4,
+  "privateGalleryAvailableForPackageSkus": 136,
+  "remainingPackageSkus": [
+    {
+      "sku": "3104000004846",
+      "reason": "A foto e a arte contêm etiqueta de preço cobrindo parte do rótulo. Falta fotografia sem a etiqueta; nenhum texto oculto foi reconstruído."
+    }
+  ],
+  "allTaskImagesApplied": 137,
+  "allTaskDistinctImportedSkus": 137,
+  "totalDistinctProductsWithCorrectedGalleries": 208,
+  "previousGalleriesPreserved": 107,
+  "previousPenDraftsPreserved": 7,
+  "commercialProductsReleased": 0,
+  "newIosProductsReleased": 0,
+  "files": [
+    {
+      "sku": "3104000004737",
+      "nameFromMap": "ALGEMA BRANCA VELUDO",
+      "zipEntry": "Campanhas/3104000004737.png",
+      "sourceSha256": "864b9f5c40686fe9946c8b6067f3af4b51acb10eb72e56ae32a92afca23c8e4c",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004735",
+      "nameFromMap": "ALGEMA ONÇA VELUDO",
+      "zipEntry": "Campanhas/3104000004735.png",
+      "sourceSha256": "f99972b25d30eda076898632a73ac347e8ef6761d45e4b4f6a33eacb717c206b",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004740",
+      "nameFromMap": "ALGEMA PRATA TRADICIONAL",
+      "zipEntry": "Campanhas/3104000004740.png",
+      "sourceSha256": "d0787018e5ef19ade4882fa6dea6dde72bcf74097b871739ed5c62c22581aec8",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004739",
+      "nameFromMap": "ALGEMA PRETA VELUDO",
+      "zipEntry": "Campanhas/3104000004739.png",
+      "sourceSha256": "c5270afdcf64a577309d8c52059079c11c6e7527d7fa287f7b7f2a4306e02747",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004736",
+      "nameFromMap": "ALGEMA ROSA VELUDO",
+      "zipEntry": "Campanhas/3104000004736.png",
+      "sourceSha256": "3d098169b4da364e336a1753d1ac2d4c404c4662d958e126830b1a8312be8af8",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004738",
+      "nameFromMap": "ALGEMA VERMELHA VELUDO",
+      "zipEntry": "Campanhas/3104000004738.png",
+      "sourceSha256": "3248b790eac557d136bbab1692873e772659cecde2a97eb79a73e0486e5e0ef4",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004742",
+      "nameFromMap": "ANEL PENIANO ROSA DE ORELHA",
+      "zipEntry": "Campanhas/3104000004742.png",
+      "sourceSha256": "1d6f84c39e4e4d81a03b7a629821b671070b38350ff55ee1022eeb27fd6dc1a7",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004741",
+      "nameFromMap": "ANEL PENIANO ROXO DE ORELHA",
+      "zipEntry": "Campanhas/3104000004741.png",
+      "sourceSha256": "76378a96758d2ff3f688fb5c044c399fcca1b9eaf07772f9f07e793383037007",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004745",
+      "nameFromMap": "ANEL PENIANO SEXY BOLINHA PRETO",
+      "zipEntry": "Campanhas/3104000004745.png",
+      "sourceSha256": "bd33d1b82cb338ba5fb2804cfab3eaf5d62450906dbf8f60661059bb630efa3d",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004749",
+      "nameFromMap": "ANEL PENIANO SEXY URSINHO PRETO",
+      "zipEntry": "Campanhas/3104000004749.png",
+      "sourceSha256": "145b26e58ae4267dbb3736773305f1c0a0715328a173117985feab11e26dc64f",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004748",
+      "nameFromMap": "ANEL PENIANO SEXY URSINHO TRANSP.",
+      "zipEntry": "Campanhas/3104000004748.png",
+      "sourceSha256": "3effba32e6c2b5d9a0286ef70f355a3d27e98ff4dd21cc237e8c2b06fcaf39e4",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008088",
+      "nameFromMap": "AROMATIZANTE BUCAL BLACK ICE",
+      "zipEntry": "Campanhas/3104000008088.png",
+      "sourceSha256": "b1c1291b2c4e898ded8506659313e900d6daf2974484d2ead008ce10ab2b0d77",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004838",
+      "nameFromMap": "AROMATIZANTE BUCAL CEREJA",
+      "zipEntry": "Campanhas/3104000004838.png",
+      "sourceSha256": "302bb201657b0ee20c6c27ee5894dc897b7a1ab32bd2d8d4fc398c750ae0a0c8",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004837",
+      "nameFromMap": "AROMATIZANTE BUCAL LIETE CONDENSADO",
+      "zipEntry": "Campanhas/3104000004837.png",
+      "sourceSha256": "06f50d6436f41ce1e87aabf2df952592f84245e73289bad6e909f3ee7613f685",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008087",
+      "nameFromMap": "AROMATIZANTE BUCAL MORANGO C/ CHAMPANHE",
+      "zipEntry": "Campanhas/3104000008087.png",
+      "sourceSha256": "76df8d0f6a8e36fddb496f196023fd9a8531e28178949c463a28249a1a51ddac",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004835",
+      "nameFromMap": "AROMATIZANTE BUCAL MORANGUETE",
+      "zipEntry": "Campanhas/3104000004835.png",
+      "sourceSha256": "0ff8da3fc452a48bb3b98e3561d94b8b813b10019e9af1606f4581fd1895b320",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004836",
+      "nameFromMap": "AROMATIZANTE BUCAL UVA",
+      "zipEntry": "Campanhas/3104000004836.png",
+      "sourceSha256": "8aeb787a7140711473615e7025a63bfcc00eb7d8f3ba2fbb1597b73852cf3192",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004873",
+      "nameFromMap": "BALA GEL 8ML COCA-COLA",
+      "zipEntry": "Campanhas/3104000004873.png",
+      "sourceSha256": "98c7aab81802f6c7dc5764a5d008d3070b3ef5b491c126c69f21256caf5f9a0b",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008076",
+      "nameFromMap": "BALA GEL BABA DE MOÇA CEREJA",
+      "zipEntry": "Campanhas/3104000008076.png",
+      "sourceSha256": "7c23d8438fbc2d6c03e2d2150cbba28ef2fcac3f81edd4aa5fb68aaaf3f7cd5f",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000010204",
+      "nameFromMap": "BALA SPRAY LOKA SENSAÇÃO",
+      "zipEntry": "Campanhas/3104000010204.png",
+      "sourceSha256": "721b5e75d6088ef8ceb8594bfe59dabf15b8b1f5603db6500b284387f8b6e4e7",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004851",
+      "nameFromMap": "BOLINHAS SEXY 100 DOR",
+      "zipEntry": "Campanhas/3104000004851.png",
+      "sourceSha256": "afb835f66b2670774bb0d5f7026544cc8d4e9daf8a9e3c31efb66a1e583bf00a",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004850",
+      "nameFromMap": "BOLINHAS SEXY AH NOW",
+      "zipEntry": "Campanhas/3104000004850.png",
+      "sourceSha256": "8427f1b7b5a20ce8f6e665990f01ab24389ac7c8f13d429a3f3fe5a217e1292e",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004801",
+      "nameFromMap": "BOLINHAS SEXY ANAL LOVE",
+      "zipEntry": "Campanhas/3104000004801.png",
+      "sourceSha256": "3fa5e1cdfc8808b72a5cb099b1b6fa8ec7086671f5284c6d903ee618a542ba10",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004805",
+      "nameFromMap": "BOLINHAS SEXY BABALUU MELANCIA",
+      "zipEntry": "Campanhas/3104000004805.png",
+      "sourceSha256": "9df77e9bd1d72878daa5b6841cf953dfc469a65f877b77bd46e15982b51d22b0",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004804",
+      "nameFromMap": "BOLINHAS SEXY BABALUU MORANGO",
+      "zipEntry": "Campanhas/3104000004804.png",
+      "sourceSha256": "0d84a3cafa8da8c70bba416017a375c40cd6c41d1e303800e1977be0caf2201f",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004803",
+      "nameFromMap": "BOLINHAS SEXY BABALUU TUTTI-FRUTTI",
+      "zipEntry": "Campanhas/3104000004803.png",
+      "sourceSha256": "6e1428ae1d9e4524de1afd896d836016d03fe4feff8dd98f50015569cf705c63",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004858",
+      "nameFromMap": "BOLINHAS SEXY BLACK ICE",
+      "zipEntry": "Campanhas/3104000004858.png",
+      "sourceSha256": "1d5b3e3f4fc4fe6bd54db275d147d6a656b7b04b7626fd343feafa062225c274",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004807",
+      "nameFromMap": "BOLINHAS SEXY CAIPIRINHA",
+      "zipEntry": "Campanhas/3104000004807.png",
+      "sourceSha256": "ad3b050620340f497c5d289496158296852d05b719abbdb8417b3f7a4cd0bda1",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004799",
+      "nameFromMap": "BOLINHAS SEXY CHOCOLATE COM AVELA",
+      "zipEntry": "Campanhas/3104000004799.png",
+      "sourceSha256": "bf5269b0a0f5adc8e65f1579935b9bd71373605596d5ba85469014a7ca5a81cc",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004860",
+      "nameFromMap": "BOLINHAS SEXY COCA-COLA",
+      "zipEntry": "Campanhas/3104000004860.png",
+      "sourceSha256": "4bf05b66ab898d5ee4031e044cd2c4f6e59625f72956ba7971d7c99dc2cc8f5a",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004848",
+      "nameFromMap": "BOLINHAS SEXY DOCE DE LEITE",
+      "zipEntry": "Campanhas/3104000004848.png",
+      "sourceSha256": "c4aa74b70f3de5ca20642a0189a9d247ac1deb841275bd978cb588df54180422",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004856",
+      "nameFromMap": "BOLINHAS SEXY GUARANÁ",
+      "zipEntry": "Campanhas/3104000004856.png",
+      "sourceSha256": "f2de2220033844de926a5407972fba3fcd3855fa120f3ee9ad182204d1f9a5b0",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004798",
+      "nameFromMap": "BOLINHAS SEXY HOT RDBULL",
+      "zipEntry": "Campanhas/3104000004798.png",
+      "sourceSha256": "5585dc206ebe20e1c7c6b7cd64e7b2fdf4e2ad5fc5aa8f5eee3fad4ec5a6b7d6",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004791",
+      "nameFromMap": "BOLINHAS SEXY IN DOLOR",
+      "zipEntry": "Campanhas/3104000004791.png",
+      "sourceSha256": "cf3b1ed56abdcfec81bea5a0d827a091a046db386b4e18710d09ea3fd31d6cc2",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004857",
+      "nameFromMap": "BOLINHAS SEXY LEITE CONDENSADO",
+      "zipEntry": "Campanhas/3104000004857.png",
+      "sourceSha256": "f936b89e12e209bdbce048a465b59ceb1e7b9e64c8d949e87e6e9e57b499a4c4",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004847",
+      "nameFromMap": "BOLINHAS SEXY LOOPING",
+      "zipEntry": "Campanhas/3104000004847.png",
+      "sourceSha256": "6232c03b92586419f495728feef039651c06cabed724433c5ab84cbca69aa6ee",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004802",
+      "nameFromMap": "BOLINHAS SEXY LOVE LIVRE",
+      "zipEntry": "Campanhas/3104000004802.png",
+      "sourceSha256": "9d0bb95cc2691278259b5a65124007ab156c04a8d7978f478f430cb64f7cce98",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004853",
+      "nameFromMap": "BOLINHAS SEXY MAÇA VERDE",
+      "zipEntry": "Campanhas/3104000004853.png",
+      "sourceSha256": "edf1afc2bbe772e2e5ca3db5fea7b8797e17510c4ad6907196e82b624c67c618",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004859",
+      "nameFromMap": "BOLINHAS SEXY OLHO DE TANDERA",
+      "zipEntry": "Campanhas/3104000004859.png",
+      "sourceSha256": "0cc0b02e99cb803731b908fbff18bf968208a5eccb26c39738c3279632d4afc6",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004795",
+      "nameFromMap": "BOLINHAS SEXY POP FRUTAS VERMELHAS",
+      "zipEntry": "Campanhas/3104000004795.png",
+      "sourceSha256": "7bba40097ed54e54448e10b365a38a82c7992ab7b4063b5283ca713a925f736c",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004796",
+      "nameFromMap": "BOLINHAS SEXY POP MORANGO",
+      "zipEntry": "Campanhas/3104000004796.png",
+      "sourceSha256": "166994923e42b9e129e9c8e466d20dcfb96fd4e41d0e2de729c3219e9c8812f7",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004794",
+      "nameFromMap": "BOLINHAS SEXY POP MORANGO C/ CHAMPANHE",
+      "zipEntry": "Campanhas/3104000004794.png",
+      "sourceSha256": "92e3e53ba23a81418f5d47f1bca419452765cf5fa5529e7ec92b09d9340779ef",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004793",
+      "nameFromMap": "BOLINHAS SEXY POP SENSAÇÃO",
+      "zipEntry": "Campanhas/3104000004793.png",
+      "sourceSha256": "9ecd186b222f47540dc9a2a8f788d60d81765038386a10680dab6c3a73fcffc6",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004792",
+      "nameFromMap": "BOLINHAS SEXY POP UVA",
+      "zipEntry": "Campanhas/3104000004792.png",
+      "sourceSha256": "21543ceffe1083961520d4241f510973811448cdfae589dcec7fd4a85f1bbecb",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004797",
+      "nameFromMap": "BOLINHAS SEXY SEM DESCONFORTO",
+      "zipEntry": "Campanhas/3104000004797.png",
+      "sourceSha256": "37c0c81f5908928705d118b49146255b97002d42e1fa77ff47fb79c4d284dae1",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004806",
+      "nameFromMap": "BOLINHAS SEXY SMIRNFUCK",
+      "zipEntry": "Campanhas/3104000004806.png",
+      "sourceSha256": "adfea5ba8691ddb497abc123de3cbb4521c5ad07b97fdd910342ef03124c874e",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004808",
+      "nameFromMap": "BOLINHAS SEXY TEQUILA",
+      "zipEntry": "Campanhas/3104000004808.png",
+      "sourceSha256": "0c220b35f304576b47c999536fa6cbf09c3d95109bcd361b386d95648ce20e5b",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004775",
+      "nameFromMap": "LOVE LUB HOT",
+      "zipEntry": "Campanhas/3104000004775.png",
+      "sourceSha256": "4d46611fcb175f165bfb2fe662a2a3351646bf340187dd1beffe401abca0dbd6",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008041",
+      "nameFromMap": "LOVE LUB MELANCIA",
+      "zipEntry": "Campanhas/3104000008041.png",
+      "sourceSha256": "38fa558a31d050324be1580909b3226d6a6a32441cf213765e2ca0c95773dda8",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000010205",
+      "nameFromMap": "LOVE LUB MENTA",
+      "zipEntry": "Campanhas/3104000010205.png",
+      "sourceSha256": "ce8c179f93ee52c7c2ff9b90ab2b62a661a8f105b3002470b36fb4f73d0ae4f0",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008043",
+      "nameFromMap": "LOVE LUB MENTA ICE",
+      "zipEntry": "Campanhas/3104000008043.png",
+      "sourceSha256": "7df9d0506c27f7a367d0492b9dd1742b831a4a46f82e9f40916483b0ce15f00a",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008042",
+      "nameFromMap": "LOVE LUB MORANGO",
+      "zipEntry": "Campanhas/3104000008042.png",
+      "sourceSha256": "620739b94725acc360ee5f7d95a3b2a109f397fc4e101c1971f1ec5d42953ac1",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000010206",
+      "nameFromMap": "LOVE LUB NEUTRO",
+      "zipEntry": "Campanhas/3104000010206.png",
+      "sourceSha256": "37ff5ed05b0d6222d265792701c94e29a22ff030cd3cfefba38c647dcf796683",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008040",
+      "nameFromMap": "LOVE LUB TUTTI-FRUIT",
+      "zipEntry": "Campanhas/3104000008040.png",
+      "sourceSha256": "c2f81dd0477d09e8dbc76ce4e988bcab72c35015bdf56405d646831830a862d3",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000010207",
+      "nameFromMap": "LOVE LUB UVA",
+      "zipEntry": "Campanhas/3104000010207.png",
+      "sourceSha256": "9557694e61a61079e86c2eccb4b934f19a2f35e26c4b997ea0e9fd39dccb6504",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004770",
+      "nameFromMap": "LUBRIFICANTE BABBALOO MELANCIA",
+      "zipEntry": "Campanhas/3104000004770.png",
+      "sourceSha256": "e874932547d81decca21e86b055d5a62854a313cd7ab6c477af71f8bf2c7eab0",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004773",
+      "nameFromMap": "LUBRIFICANTE BABBALOO MENTA",
+      "zipEntry": "Campanhas/3104000004773.png",
+      "sourceSha256": "a1f517ac38a371826380a07f291705821597df918f6fd3eb7262d5335a78f83e",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004772",
+      "nameFromMap": "LUBRIFICANTE BABBALOO MENTA ICE",
+      "zipEntry": "Campanhas/3104000004772.png",
+      "sourceSha256": "c4b601a6d58f33881be6c902c16c3e97f3a551b2fb8fb8d060143aecac053246",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004771",
+      "nameFromMap": "LUBRIFICANTE BABBALOO MORANGO",
+      "zipEntry": "Campanhas/3104000004771.png",
+      "sourceSha256": "fda019063a62eaff991be8588a8fb340384d53c3ce4bc567b31dbd476cf46e87",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004774",
+      "nameFromMap": "LUBRIFICANTE BABBALOO TUTTI-FRUIT",
+      "zipEntry": "Campanhas/3104000004774.png",
+      "sourceSha256": "ab86674db8276016d220b0b6478de31e29c10ee699b36871fc08365c3a376534",
+      "privateGalleryAvailable": true,
+      "resolution": "EXACT_SKU_ORIGINAL_PHOTOGRAPHIC_REPAIR"
+    },
+    {
+      "sku": "3104000004827",
+      "nameFromMap": "GEL SEDENTA POR CHICLETE",
+      "zipEntry": "Campanhas/3104000004827.png",
+      "sourceSha256": "de72504d36864ab90a16e708b3497c53c98f4a4572cacfd18eb7c87485cd63d1",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004826",
+      "nameFromMap": "GEL SEDENTA POR IOGURTE",
+      "zipEntry": "Campanhas/3104000004826.png",
+      "sourceSha256": "ec1e8a3923bd65bd57fb3374b7279adcda0baea3659a7c7083b93bdab48cb97d",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004828",
+      "nameFromMap": "GEL SEDENTA POR SENSAÇÃO",
+      "zipEntry": "Campanhas/3104000004828.png",
+      "sourceSha256": "128b07f5314a6abad3121b0a063e9e62a06fd9d6a046345a729c2d8b84df52f9",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008083",
+      "nameFromMap": "K-INTRA LUBRIFICANTE MORANGO",
+      "zipEntry": "Campanhas/3104000008083.png",
+      "sourceSha256": "c516f14ab3fa4a04017b2abd3f356ca9a4e8bcd35e7a831ad5e1cb13cfaba4bc",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008084",
+      "nameFromMap": "K-INTRA LUBRIFICANTE TRADICIONAL",
+      "zipEntry": "Campanhas/3104000008084.png",
+      "sourceSha256": "b2070530930d3af900098b9ecafce352a93caa5e19553f33c6af22f8bfbb42ca",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004900",
+      "nameFromMap": "TAPA MAMILO BRILHO CORAÇÃO PRETO",
+      "zipEntry": "Campanhas/3104000004900.png",
+      "sourceSha256": "2a8bac6c7aa1b541dde6f0d13b1b3d78931821315a4dddf0f0f6cda16bfe9754",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004875",
+      "nameFromMap": "TAPA MAMILO BRILHO CORAÇÃO VERMELHO",
+      "zipEntry": "Campanhas/3104000004875.png",
+      "sourceSha256": "09b6be882766fc6cc4bf80a00216f209ea6493347203e52978453ea34fd792f3",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004902",
+      "nameFromMap": "TAPA MAMILO BRILHO X PRETO",
+      "zipEntry": "Campanhas/3104000004902.png",
+      "sourceSha256": "be4236f06fe3f7e7aabeb5fbe357d86abd61110db300711adb52183fcfdf68ed",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004903",
+      "nameFromMap": "TAPA MAMILO CORAÇÃO FOSCO",
+      "zipEntry": "Campanhas/3104000004903.png",
+      "sourceSha256": "ef206cee3bf2ddfb9e17f428d0be0b424c1a4cd3d9dfbba737db73b8d5d1f35d",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004904",
+      "nameFromMap": "TAPA MAMILO LANTELOJA VERMELHO",
+      "zipEntry": "Campanhas/3104000004904.png",
+      "sourceSha256": "9cf1caaf6d8e6bf577cb03d4ba83c6b47a92ced72e8d406aad759c833cc4d9c3",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004935",
+      "nameFromMap": "TAPA MAMILO FOSCO X VERMELHO",
+      "zipEntry": "Campanhas/3104000004935.png",
+      "sourceSha256": "f80357584380a3ffc931c02a1bc6e7d0f773f433035f6c0105c59ff19340a764",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004901",
+      "nameFromMap": "TAPA MAMILO BRILHO X PRATA",
+      "zipEntry": "Campanhas/3104000004901.png",
+      "sourceSha256": "cf89447272df0a5b1c28f1d7829ad09357e945644f415ac7f11b4795392cc242",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008080",
+      "nameFromMap": "INTI LOOB GEL LUBRIFICANTE ÍNTIMO",
+      "zipEntry": "Campanhas/3104000008080.png",
+      "sourceSha256": "18d7f3ed1c20f51b0c4b4d0148941a055bbcebdb49fd1799db94575af431689b",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000010197",
+      "nameFromMap": "K-LUBES LUBRIFICANTE NEUTRO",
+      "zipEntry": "Campanhas/3104000010197.png",
+      "sourceSha256": "46eb2b01f02290b065d5fcd0a298e6a071ac9b51572c18190169d947791e6fde",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004698",
+      "nameFromMap": "K-MED GEL INTIMO",
+      "zipEntry": "Campanhas/3104000004698.png",
+      "sourceSha256": "cfc30667dfb47508db430902ff1f033edf651af790049f1a2e5f99739c37acfb",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004703",
+      "nameFromMap": "KAMA SUTRA GEL",
+      "zipEntry": "Campanhas/3104000004703.png",
+      "sourceSha256": "ce021cfec6baaae9f9cba89da03f78212e6da6b042f357c561df9109ad447838",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004844",
+      "nameFromMap": "LUB K GEL 18G",
+      "zipEntry": "Campanhas/3104000004844.png",
+      "sourceSha256": "0ac3f216d20570ce102dc0fe6f74ab9acaf7aac8c03fe836d9a3e4546e470525",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008077",
+      "nameFromMap": "LUBRIFICANTE CORPORAL LUBES 30ML",
+      "zipEntry": "Campanhas/3104000008077.png",
+      "sourceSha256": "fab24aed3178113fe9f7a283b8acf9f9c0099c68cab414369cf84b0515450635",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008044",
+      "nameFromMap": "LUBRIGEL ÍNTIMO 60G BISNAGA NEUTRO",
+      "zipEntry": "Campanhas/3104000008044.png",
+      "sourceSha256": "fe8744a63e1618fc131b2d05a281e8f581cef1e28649cc1ea2c5f1d38ff9bbc8",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008079",
+      "nameFromMap": "LUBRIGEL ÍNTIMO SACHÊ A BASE DE ÁGUA",
+      "zipEntry": "Campanhas/3104000008079.png",
+      "sourceSha256": "aa45e290e279b53cd3f3bf2731f442a2499971113c0ce32c67572b628227e854",
+      "privateGalleryAvailable": true,
+      "resolution": "EXACT_SKU_ORIGINAL_PHOTOGRAPHIC_REPAIR"
+    },
+    {
+      "sku": "3104000004825",
+      "nameFromMap": "GEL MISTERZÃO",
+      "zipEntry": "Campanhas/3104000004825.png",
+      "sourceSha256": "afe9c46eabc9e31467bf9bcfcec89e60ece036b208530517306edcb97cce51d8",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008199",
+      "nameFromMap": "JOGO VOLÚPIA TABULEIRO",
+      "zipEntry": "Campanhas/3104000008199.png",
+      "sourceSha256": "6b85ec3ce4a791f8dc16cbf18450559ed7864725f3d9342d80c2063379f721fd",
+      "privateGalleryAvailable": true,
+      "resolution": "EXACT_SKU_ORIGINAL_PHOTOGRAPHIC_REPAIR"
+    },
+    {
+      "sku": "3104000008085",
+      "nameFromMap": "RELAXANA GEL D/ MASSAGEM CORPORAL",
+      "zipEntry": "Campanhas/3104000008085.png",
+      "sourceSha256": "7309619954a7fc6713ca1d525e07bfb5fd228df1ae39600ba8dd49f92f6a3904",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004380",
+      "nameFromMap": "SEXY DRINK",
+      "zipEntry": "Campanhas/3104000004380.png",
+      "sourceSha256": "5b46b201e920ab47f75519cd4bef509499a42668f44dcd4f4347d8e7ef1400b6",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004846",
+      "nameFromMap": "FÁCIL LUB CHOCOLATE",
+      "zipEntry": "Campanhas/3104000004846.png",
+      "sourceSha256": "2dfd79eae52c99c67f4efa2c9367117d39fb73244b44babaa34ffc429ed521b6",
+      "privateGalleryAvailable": false,
+      "resolution": "CLEAN_ORIGINAL_REQUIRED"
+    },
+    {
+      "sku": "3104000008091",
+      "nameFromMap": "FÁCIL LUB MENTA",
+      "zipEntry": "Campanhas/3104000008091.png",
+      "sourceSha256": "c85e565e3692bc0ed0c93ffd2c2bee287ba4583ad595c53e81b86686759cc58e",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008092",
+      "nameFromMap": "FÁCIL LUB UVA",
+      "zipEntry": "Campanhas/3104000008092.png",
+      "sourceSha256": "03b2054583dba6caf332414fe98347b8aeed212a112841317bcab02f56e14029",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008094",
+      "nameFromMap": "GEL FOR SEXY AMARULA",
+      "zipEntry": "Campanhas/3104000008094.png",
+      "sourceSha256": "ebd700182da14e8fc2efa0e34ec8118fda7a8320e5aaf2a509bc4eb4b60442f6",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008095",
+      "nameFromMap": "GEL FOR SEXY CAIPIRINHA",
+      "zipEntry": "Campanhas/3104000008095.png",
+      "sourceSha256": "0bce34793529ef68f24ee54a71e1557f87ebc45ac7d83b0c3a37f39511932a46",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004831",
+      "nameFromMap": "GEL FOR SEXY HOT CARAMELO",
+      "zipEntry": "Campanhas/3104000004831.png",
+      "sourceSha256": "da3d06bc5909f8941565c08209277abbd6cad7967f59d612fdb62a0242936813",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004830",
+      "nameFromMap": "GEL FOR SEXY ICE BLACK",
+      "zipEntry": "Campanhas/3104000004830.png",
+      "sourceSha256": "b7f66378189938c7067f7fe5ba7f8b5adcd80bbeb42cdc55ce817d6d4df2b452",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004832",
+      "nameFromMap": "GEL FOR SEXY LEITE CONDENSADO",
+      "zipEntry": "Campanhas/3104000004832.png",
+      "sourceSha256": "9f54b08a236a7a8e5f5dee1ccbc015064519f120d26510133a140af3dd9b063b",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008097",
+      "nameFromMap": "GEL FOR SEXY MENTA",
+      "zipEntry": "Campanhas/3104000008097.png",
+      "sourceSha256": "e6dd8b7057762e9fad234b327af15d9001f11581faa794f4e639610749be6dc0",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000008086",
+      "nameFromMap": "CEFALAEXANA GEL D/ MASSAGEM CORPORAL",
+      "zipEntry": "Campanhas/3104000008086.png",
+      "sourceSha256": "9321d9cc5c93a31fa203d592ae52fc16d363b0b75bf167abc7adfe9946eb9bae",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004398",
+      "nameFromMap": "CREME EXCITANTE FEMME 4G",
+      "zipEntry": "Campanhas/3104000004398.png",
+      "sourceSha256": "923be84583b9b3577fae1b40c61422d92cb1fc1c4dd9ba931358e5e25ff50461",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004690",
+      "nameFromMap": "CREME FEMININO SEXY",
+      "zipEntry": "Campanhas/3104000004690.png",
+      "sourceSha256": "1455285fb057bb9b768dd4f0de3fd3330d94186eece54335355e11741ddcda3a",
+      "privateGalleryAvailable": true,
+      "resolution": "EXACT_SKU_ORIGINAL_PHOTOGRAPHIC_REPAIR"
+    },
+    {
+      "sku": "3104000004394",
+      "nameFromMap": "CREME MASCULINO SEXY",
+      "zipEntry": "Campanhas/3104000004394.png",
+      "sourceSha256": "f95f8e0e332cae865427be32f5abd0dfb7bca1ba53bf0ce93cf016fc3b828552",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004852",
+      "nameFromMap": "Twister",
+      "zipEntry": "Campanhas/3104000004852.png",
+      "sourceSha256": "2453212e195453a47dfc0444604a4cdda7edf86f67ac1a21620a5f9995737923",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004800",
+      "nameFromMap": "Viber Morango",
+      "zipEntry": "Campanhas/3104000004800.png",
+      "sourceSha256": "58f19f85e71cf45884e36a12b1984903f4b690d3b58e091dd7ea400f364c8375",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000008035",
+      "nameFromMap": "Xana Loka Dupla",
+      "zipEntry": "Campanhas/3104000008035.png",
+      "sourceSha256": "320913fe45cbc91ca3a3cc01e1c90247ea75319411405a4b6c5aba1a6ac8a700",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000010198",
+      "nameFromMap": "Pop Hot e Ice",
+      "zipEntry": "Campanhas/3104000010198.png",
+      "sourceSha256": "3ab4cbc77f55fe28b42ed5c240e4f159facc670f03155086b2501d982f50e768",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000010199",
+      "nameFromMap": "Pop Ice",
+      "zipEntry": "Campanhas/3104000010199.png",
+      "sourceSha256": "41a1e236c16ec3546513333c1b3bd2a21b7e93009cb1e299fde4f8ec052f9920",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000010200",
+      "nameFromMap": "Viúva Negra",
+      "zipEntry": "Campanhas/3104000010200.png",
+      "sourceSha256": "73338997b282d46ac1fbb359a59488e9887a8cb562ed5cb3316c0fd735e50ef3",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000010201",
+      "nameFromMap": "XXXplodiu!",
+      "zipEntry": "Campanhas/3104000010201.png",
+      "sourceSha256": "6087153b75e10297cb96a0403609c4530873aa583ede38989efa5c6bf95bf734",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004691",
+      "nameFromMap": "Creme multifunções",
+      "zipEntry": "Campanhas/3104000004691.png",
+      "sourceSha256": "eb0f77e99d49309f130b6c0050b08888ee9f1d50cdfe6e9ac6ec3600b8dcfdab",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004834",
+      "nameFromMap": "Energia Muu",
+      "zipEntry": "Campanhas/3104000004834.png",
+      "sourceSha256": "6b4d1bf03a836996f8d672fd9dc6b5e1e4907424b8dc99c57604abd9442aa840",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000003410",
+      "nameFromMap": "Estimulante 20 ml",
+      "zipEntry": "Campanhas/3104000003410.png",
+      "sourceSha256": "5d41ce7968b69591b95d4856164d151e44ba1909d1856335d31f4b529ce77347",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000000816",
+      "nameFromMap": "Estimulante Sexy",
+      "zipEntry": "Campanhas/3104000000816.png",
+      "sourceSha256": "34d9dcf6b9a73a288b7a86746e38c0886fe574ead217988cb283cd71a3a8f9d2",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004840",
+      "nameFromMap": "Gel Carrosel Doce de Leite",
+      "zipEntry": "Campanhas/3104000004840.png",
+      "sourceSha256": "e2ba7784fbbc8c30861ed45ddd8c31e02ca6077016cd19bf63fec9fd0b80f2ae",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004824",
+      "nameFromMap": "Gel Durateson",
+      "zipEntry": "Campanhas/3104000004824.png",
+      "sourceSha256": "93608e93e0e368a877189ac4bc8ac696358a477a8fb9ced1521844944fe6110b",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004829",
+      "nameFromMap": "Gel Hot Menta",
+      "zipEntry": "Campanhas/3104000004829.png",
+      "sourceSha256": "12cb1f85fd41fe9580bae02154e575b3ee16fc5f12fa1c3c0376ca61e70dbda6",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004842",
+      "nameFromMap": "Gel Ice Caipirinha",
+      "zipEntry": "Campanhas/3104000004842.png",
+      "sourceSha256": "bd53811b7754f164cfeff6df6a1d9437277e274ac2aa83748e29c80fd8d9d8ae",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004843",
+      "nameFromMap": "Gel Ice Cereja",
+      "zipEntry": "Campanhas/3104000004843.png",
+      "sourceSha256": "42029e95d71dd26212c63d656850e14bcdd3252d655f94e49ca967d5a0b696f4",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004841",
+      "nameFromMap": "Gel Ice Menta",
+      "zipEntry": "Campanhas/3104000004841.png",
+      "sourceSha256": "c6c537614ad65764f305209c140849316668a7d02078433b00286ed1b59e5dd4",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004696",
+      "nameFromMap": "Egg bege",
+      "zipEntry": "Campanhas/3104000004696.png",
+      "sourceSha256": "de4445b7abf38cc4e28f503f712c01fc7c5fc486e7cbcd77a8055424bf5f0881",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000001491",
+      "nameFromMap": "Nabucetim",
+      "zipEntry": "Campanhas/3104000001491.png",
+      "sourceSha256": "7603aaa60ef47a6e14697207b68c94fec25c5112525730f1823c77235223ac8c",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000001500",
+      "nameFromMap": "Nocucedim",
+      "zipEntry": "Campanhas/3104000001500.png",
+      "sourceSha256": "c654f86bed7bf9209ab7e7c8935a20d7347fb8c58842348d12416167783f7b50",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000008089",
+      "nameFromMap": "Pirocaexana 15 ml",
+      "zipEntry": "Campanhas/3104000008089.png",
+      "sourceSha256": "2c93f880340a375c6037389752037c7c84be066eef81071a990e149c2389f693",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000001508",
+      "nameFromMap": "Preservativo Rilex",
+      "zipEntry": "Campanhas/3104000001508.png",
+      "sourceSha256": "6e769366cc9b8343b9d121a60c645236a18602caf3601da6f990a61ef8579250",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000003407",
+      "nameFromMap": "Tesão de Jegue 10 ml",
+      "zipEntry": "Campanhas/3104000003407.png",
+      "sourceSha256": "e68fc87b371f23df03565431e7ebc6f897a6885bf195e6e149bfe074726e3ffa",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000003404",
+      "nameFromMap": "Tesão de Touro 10 ml",
+      "zipEntry": "Campanhas/3104000003404.png",
+      "sourceSha256": "6145668a9375d2c5c54c24792900c3b45db075abf2e9692006d7b31244186e99",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000004392",
+      "nameFromMap": "Tesão de Vaca 10 ml",
+      "zipEntry": "Campanhas/3104000004392.png",
+      "sourceSha256": "c73b386fadfdfddf32b15ede12287d36acb565f71a92a2ef74fe7fa071d503d0",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000003406",
+      "nameFromMap": "Tesão de Vaca 20 ml",
+      "zipEntry": "Campanhas/3104000003406.png",
+      "sourceSha256": "fde5e8574afbb8f779dc4df3d5f01fb9351ca9db944809e3a2cfc6e074f09422",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000008078",
+      "nameFromMap": "Turbo Mel Gel Energy Drink 10 ml",
+      "zipEntry": "Campanhas/3104000008078.png",
+      "sourceSha256": "60159e52d55c8f4d6882e3807f136f06b478c1e84fa68abaccb93840282c83bb",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008038",
+      "nameFromMap": "Vibrador Golfinho azul",
+      "zipEntry": "Campanhas/3104000008038.png",
+      "sourceSha256": "50dba1c0ee26d6069b3f10ef0728a83335e4851b1181eda15f368f3b544bf72d",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000002208",
+      "nameFromMap": "Gel Ku Loko Sexy",
+      "zipEntry": "Campanhas/3104000002208.png",
+      "sourceSha256": "c9795a1a4aa3c9516935b0a63de0cf1be1bd496449681b340fa4fe4b780025b3",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000002207",
+      "nameFromMap": "Gel Xana Loka Sexy",
+      "zipEntry": "Campanhas/3104000002207.png",
+      "sourceSha256": "ad71051cb48ab69ca384935ca6678845bc72e357744cd859c2b0ddcb63c1fb57",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004754",
+      "nameFromMap": "Vibrador Sexy Controle marrom",
+      "zipEntry": "Campanhas/3104000004754.png",
+      "sourceSha256": "5777f0d283aab761ebdff6c4aee6a827b0003f89037c19c9bb32b464776bc450",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004833",
+      "nameFromMap": "Xoxota Loka 18 ml",
+      "zipEntry": "Campanhas/3104000004833.png",
+      "sourceSha256": "9d5dbf80669fb2731e75b97017499bff1bcd9373096b010cd122966ee4387f03",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004845",
+      "nameFromMap": "Jato Sex Apertadinha",
+      "zipEntry": "Campanhas/3104000004845.png",
+      "sourceSha256": "f73e236176c0570e7eaef872c75143a5558321c286fcbea12ea406d4ee5f9f97",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000010196",
+      "nameFromMap": "Vibrador Golfinho roxo",
+      "zipEntry": "Campanhas/3104000010196.png",
+      "sourceSha256": "fccf3838f2305d0e68442adb90099a538ca2e0f193f9ada059a1b8e4d3789ef0",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000008081",
+      "nameFromMap": "Vemvara Gel para massagem corporal",
+      "zipEntry": "Campanhas/3104000008081.png",
+      "sourceSha256": "5c343895b539481e51f6eb75aad6a53968cc2bf8ca6953c4262f991f8d212aec",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004947",
+      "nameFromMap": "Prótese Pura Luxúria preta",
+      "zipEntry": "Campanhas/3104000004947.jpg",
+      "sourceSha256": "ebf404d59a76efe8425749645c251c422a2b8982ac200b3cb1c408b3ead6bdb8",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004946",
+      "nameFromMap": "Prótese M preta",
+      "zipEntry": "Campanhas/3104000004946.jpg",
+      "sourceSha256": "e20858280500a7e638c486405b73f1e7f89557c0f86ec912eaae61c283e261b6",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000008036",
+      "nameFromMap": "Vibrador Golfinho vermelho",
+      "zipEntry": "Campanhas/3104000008036.jpg",
+      "sourceSha256": "12fe7c9654d77432bc7d156be9406026f27ff02f1124f379a3789364508bd847",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    },
+    {
+      "sku": "3104000004751",
+      "nameFromMap": "Vibrador Golfinho rosa",
+      "zipEntry": "Campanhas/3104000004751.jpg",
+      "sourceSha256": "3a8887d6019e9ea31c45b3c0974efe43ff295872cac6bf3965efad564bcc67f6",
+      "privateGalleryAvailable": true,
+      "resolution": "VALIDATED_CAMPAIGN_IMPORTED"
+    },
+    {
+      "sku": "3104000008039",
+      "nameFromMap": "Vibrador Golfinho preto",
+      "zipEntry": "Campanhas/3104000008039.jpg",
+      "sourceSha256": "3824c19467b584f689131705e4d435681b1ece07d1ea5a56443d4c0b5ec9dafd",
+      "privateGalleryAvailable": true,
+      "resolution": "PREVIOUS_CORRECT_GALLERY_PRESERVED"
+    }
+  ]
+}

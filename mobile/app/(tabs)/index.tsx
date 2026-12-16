@@ -18,6 +18,7 @@ import {
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { canPersistHomeCatalog } from "@/lib/distribution";
+import { PUBLIC_HOME_CACHE_KEY, validPublicHome } from '@/lib/public-home-cache';
 import { homeShortcuts } from "@/lib/home-shortcuts";
 import { traceFirst, measureFrames } from "@/lib/performance-trace";
 import { orderedHomeProductSections } from '@ka-bijoux/shared';
@@ -51,7 +52,7 @@ import type {
 } from "@/types/home";
 
 const SITE = process.env.EXPO_PUBLIC_API_URL ?? "https://kabijoux.com.br";
-const CACHE_KEY = "ka-mobile-home-v4-editorial";
+const CACHE_KEY = PUBLIC_HOME_CACHE_KEY;
 const HIDDEN_HOME_STORY_SHORTCUTS = new Set([
   "story-novidades",
   "story-promocoes",
@@ -90,7 +91,7 @@ function isSafeStoreHref(value: string | null | undefined, allowedCategorySlugs:
   try {
     const parsed = new URL(value, SITE);
     const pathname = parsed.pathname;
-    if (pathname === "/acesso-18") return parsed.origin === SITE;
+    if (pathname === "/acesso-18" || pathname === '/sex-shop') return parsed.origin === SITE;
     if (pathname.startsWith("/(tabs)/")) return true;
     if (pathname === "/entrega") return parsed.origin === SITE && Boolean(parsed.searchParams.get("productId"));
     if (pathname === "/produtos") {
@@ -857,6 +858,11 @@ export default function HomeScreen() {
     else setLoading(true);
     setError(null);
     let catalogueArrived=false;
+    if(Platform.OS==='ios'&&!hasHomeContent.current)void homeApi.initial(controller.signal).then(response=>{
+      if(!controller.signal.aborted&&!catalogueArrived&&!hasHomeContent.current&&validPublicHome(response.data?.data)){
+        setHome(response.data.data);hasHomeContent.current=true;setLoading(false);traceFirst('home.initial_products_ready');
+      }
+    }).catch(()=>undefined);
     if(Platform.OS==='ios'&&!hasHomeContent.current)void homeApi.presentation(controller.signal).then(response=>{
       if(!controller.signal.aborted&&!catalogueArrived&&isHomePayload(response.data?.data)){
         setHome(response.data.data);traceFirst('home.presentation_ready');
@@ -877,7 +883,7 @@ export default function HomeScreen() {
       try {
         const cached = canPersistHomeCatalog(Platform.OS) ? await AsyncStorage.getItem(CACHE_KEY) : null;
         const parsed = cached ? JSON.parse(cached) : null;
-        if (isHomePayload(parsed)) {
+        if (validPublicHome(parsed)) {
           setHome(parsed);
           hasHomeContent.current = true;
           setLoading(false);
@@ -896,7 +902,7 @@ export default function HomeScreen() {
       setHome(payload);
       hasHomeContent.current = true;
       setOffline(false);
-      if (canPersistHomeCatalog(Platform.OS)) void AsyncStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+      if (canPersistHomeCatalog(Platform.OS) && validPublicHome(payload)) void AsyncStorage.setItem(CACHE_KEY, JSON.stringify(payload));
       if(Platform.OS==='ios')setTimeout(()=>{
         if(controller.signal.aborted)return;
         void homeApi.social(controller.signal).then(extra=>{
@@ -968,7 +974,7 @@ export default function HomeScreen() {
       <FlatList
         style={styles.scroll}
         contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarHeight + 16 }]}
-        data={home && (fontsLoaded || fontError) ? homeBlocks : []}
+        data={home ? homeBlocks : []}
         keyExtractor={(item) => item.key}
         renderItem={({ item }) => (
           <HomeBlockView block={item} onNavigate={navigate} onOpenStory={setSelectedStory} favoriteIds={favoriteIds} onFavoriteToggle={toggleFavorite} />
@@ -980,7 +986,7 @@ export default function HomeScreen() {
         removeClippedSubviews={Platform.OS === "android"}
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void loadHome(true)} tintColor={Colors.primary} />}
-        ListEmptyComponent={loading || (home && !(fontsLoaded || fontError)) ? <HomeSkeleton /> : !home ? (
+        ListEmptyComponent={loading ? <HomeSkeleton /> : !home ? (
           <View style={styles.errorState}>
             <Ionicons name="cloud-offline-outline" size={48} color={Colors.primary} />
             <Text style={styles.errorTitle}>Não foi possível abrir a loja</Text>

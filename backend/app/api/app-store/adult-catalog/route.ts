@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
-import { appStoreHandler, hasReviewedAppStoreAccess } from "@/lib/distribution-context";
+import { appStoreHandler, hasReviewedAppStoreAccess, reviewedAppStoreCustomerId } from "@/lib/distribution-context";
+import { freshCatalogResponse } from '@/lib/fresh-catalog-cache';
 import { GET as products } from "@/app/api/mobile/products/route";
 import { adultDenied } from "@/lib/adult-access";
 
@@ -9,5 +10,8 @@ export const GET = appStoreHandler(async (req: NextRequest) => {
   const url = new URL(req.url);
   url.searchParams.set("reviewedAdult", "true");
   // Existing bounded pagination/commerce serialization, not a web catalogue.
-  return products(new NextRequest(url, { headers: req.headers }));
+  const request = new NextRequest(url, { headers: req.headers });
+  // Identity and current proof were checked above. Cached private JSON is
+  // isolated by owner and invalidated by current product/category revision.
+  return freshCatalogResponse(request, () => products(request), undefined, `adult:${reviewedAppStoreCustomerId()}`);
 });

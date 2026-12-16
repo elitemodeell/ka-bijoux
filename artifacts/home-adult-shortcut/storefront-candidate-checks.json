@@ -1,10 +1,13 @@
 {
-  "at": "2026-12-15T20:49:38.676Z",
-  "deployment": "dpl_4n4xSXjnVF9LHKK9mn8EDJqL4684",
+  "at": "2026-12-15T23:54:38.249Z",
+  "deployment": "dpl_56HZ82zPnSVC5qLwcAPm3dssDgN9",
   "project": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
-  "manifestSha256": "249e85bc0926ec28083aa0cd9219a4d3f12ae4a52c28a9473d2490e36606c2a9",
+  "manifestSha256": "2bb9dec8c3f0073e5e57d55faeb2f5cb907760d6c5bce04cedb92e00f4501cf3",
   "productionTarget": true,
   "protectionKeptEnabled": true,
+  "regions": [
+    "gru1"
+  ],
   "passed": true,
   "tests": [
     {

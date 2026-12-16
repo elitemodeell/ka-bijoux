@@ -25,7 +25,7 @@ const sha = (value: string) => createHash("sha256").update(value).digest("hex");
 // hides a row whose previously missing ERP identity has just been corrected.
 // This list grants no publication, media or purchase permission.
 export const adultReviewSkus = ["3104000004707","3104000004804","3104000004794","3104000004792","3104000004723","3104000004310","3104000004311","3104000004712","3104000002208","3104000004708","3104000004703","3104000004694","3104000004705","3104000001491","3104000004711","3104000004688","3104000004710","3104000004704","3104000004380","3104000003408","3104000004392","3104000004713"];
-export const adultReviewWhere: Prisma.ProductWhereInput = { category: { is: { slug: "sex-shop" } }, OR: [{ active: true }, { sku: { in: adultReviewSkus } }] };
+export const adultReviewWhere: Prisma.ProductWhereInput = { category: { is: { slug: "sex-shop" } } };
 
 export function reviewFingerprint(value: unknown) { return sha(JSON.stringify(value)); }
 export function productReviewFingerprint(p: ReviewProduct) {

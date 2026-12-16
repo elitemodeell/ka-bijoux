@@ -1,0 +1,195 @@
+{
+  "at": "2026-12-16T00:07:24.007Z",
+  "packageSha256": "b0def936cafbd6298baed6a0cef711e5e9b589f200eba08a3ab800ca730154f7",
+  "commercialApproval": false,
+  "iosApproval": false,
+  "approvedImageNumbers": [
+    20,
+    56,
+    57,
+    58,
+    59,
+    60,
+    74,
+    80,
+    82,
+    93,
+    96,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    121,
+    123,
+    131,
+    136
+  ],
+  "excluded": {
+    "54": "SKU já possui galeria correta e preservada; versão alternativa não duplicada.",
+    "85": "A arte e a foto original conservam etiqueta de preço que cobre parte do rótulo. Necessária foto sem etiqueta; não reconstruido o texto oculto."
+  },
+  "reconciliations": {},
+  "contentOverrides": {
+    "3104000004770": {
+      "originalSourceSha256": "f579969ddef50712dfbd57186404700f856b3d0edca6fb6b81b6024842f00091",
+      "data": {
+        "name": "Love Lub Melancia — 60 g",
+        "description": "Lubrificante corporal Love Lub, linha LapiLove, variante Melancia. Apresentação de 60 g em bisnaga, conforme o rótulo fotografado. Consulte as orientações e os cuidados do fabricante na embalagem.",
+        "brand": "La Pimienta",
+        "packageContents": "1 bisnaga de 60 g."
+      }
+    },
+    "3104000004773": {
+      "originalSourceSha256": "af99441bdcf28a411250f8311f2d8b506b11344d928eb3070144465bb5165ebf",
+      "data": {
+        "name": "Love Lub Menta — 60 g",
+        "description": "Lubrificante corporal Love Lub, linha LapiLove, variante Menta. Apresentação de 60 g em bisnaga, conforme o rótulo fotografado. Consulte as orientações e os cuidados do fabricante na embalagem.",
+        "brand": "La Pimienta",
+        "packageContents": "1 bisnaga de 60 g."
+      }
+    },
+    "3104000004772": {
+      "originalSourceSha256": "e120ab7ebe7a6795583e4841f734926493a12bf0be4e82c0739372927508b899",
+      "data": {
+        "name": "Love Lub Menta Ice — 60 g",
+        "description": "Lubrificante corporal Love Lub, linha LapiLove, variante Menta Ice. Apresentação de 60 g em bisnaga, conforme o rótulo fotografado. Consulte as orientações e os cuidados do fabricante na embalagem.",
+        "brand": "La Pimienta",
+        "packageContents": "1 bisnaga de 60 g."
+      }
+    },
+    "3104000004771": {
+      "originalSourceSha256": "0af2d95a003281023585bc4b88ca14cb2ac9d900192fc20da7a3e1556d937900",
+      "data": {
+        "name": "Love Lub Morango — 60 g",
+        "description": "Lubrificante corporal Love Lub, linha LapiLove, variante Morango. Apresentação de 60 g em bisnaga, conforme o rótulo fotografado. Consulte as orientações e os cuidados do fabricante na embalagem.",
+        "brand": "La Pimienta",
+        "packageContents": "1 bisnaga de 60 g."
+      }
+    },
+    "3104000004774": {
+      "originalSourceSha256": "4850b52940a283d7fd0d8e65a22f2b3f3081fb2c12843a00626179a8bd6be5ff",
+      "data": {
+        "name": "Love Lub Tutti Frutti — 60 g",
+        "description": "Lubrificante corporal Love Lub, linha LapiLove, variante Tutti Frutti. Apresentação de 60 g em bisnaga, conforme o rótulo fotografado. Consulte as orientações e os cuidados do fabricante na embalagem.",
+        "brand": "La Pimienta",
+        "packageContents": "1 bisnaga de 60 g."
+      }
+    },
+    "3104000010204": {
+      "originalSourceSha256": "e4f46b4ea726f5e5a66f736f88987e99e4ba54915b0ebe90f54dda32304fdde1",
+      "data": {
+        "name": "Bala Spray Loka Estudante — 15 ml",
+        "description": "Bala spray Loka Estudante na apresentação de 15 ml fotografada no cadastro original. Consulte na embalagem as orientações de uso e conservação."
+      }
+    },
+    "3104000004690": {
+      "originalSourceSha256": "15136b5eb7ba65a077a7cd532ced6e7079fe414ce7e1c49fdaae91ed54ac23fe",
+      "data": {
+        "name": "Orgastic Love — 15 g",
+        "description": "Creme de massagem corporal feminino Orgastic Love, em bisnaga de 15 g, conforme o rótulo original. Consulte as instruções e cuidados do fabricante.",
+        "brand": "Sensual Love",
+        "packageContents": "1 bisnaga de 15 g."
+      }
+    },
+    "3104000008079": {
+      "originalSourceSha256": "6468eb20f3d439e4d9c5913dc799fd98d12a045edb3000727228664420686b94",
+      "data": {
+        "name": "Lubrigel Íntimo — sachê de 5 g",
+        "description": "Lubrificante íntimo Lubrigel em sachê de 5 g. Apresentação e informacoes conforme o rótulo original; consulte as instruções do fabricante.",
+        "brand": "Lubrigel",
+        "packageContents": "1 sachê de 5 g."
+      }
+    },
+    "3104000008199": {
+      "originalSourceSha256": "2169682026d4039a26863dbb72edd73815951e64bc6976b4cd158f0d34229812",
+      "data": {
+        "name": "Jogo Volúpia — Diversão ao Cubo",
+        "description": "Jogo Volúpia, linha Diversão ao Cubo, da Jayma. Embalagem conforme a fotografia original. Consulte na embalagem as informações de conteúdo e uso.",
+        "brand": "Jayma"
+      }
+    },
+    "3104000004829": {
+      "originalSourceSha256": "8bd88a252215bdcab06307158d720c9e87c003dea5ced7263458ec74c27585a3",
+      "data": {
+        "name": "Gel Hot Menta — 15 ml",
+        "description": "Gel Hot Menta na embalagem Soft Love de 15 ml fotografada no cadastro. Consulte as instruções e os cuidados do fabricante.",
+        "brand": "Soft Love"
+      }
+    },
+    "3104000004842": {
+      "originalSourceSha256": "8335ff53a18b2d49e44f5bada4e8c8eba670766480ca295b58267ae17b5f3eff",
+      "data": {
+        "name": "Gel Ice Caipirinha — 15 ml",
+        "description": "Gel para massagem corporal Ice, variante Caipirinha, da For Sexy. Apresentação de 15 ml conforme a embalagem fotografada. Consulte as instruções e os cuidados do fabricante.",
+        "brand": "For Sexy"
+      }
+    },
+    "3104000004843": {
+      "originalSourceSha256": "f485b38e59800b50e38f6b6622204d70f059dbe9f1e694c89cb49442fb2bab81",
+      "data": {
+        "name": "Gel Ice Cereja — 15 ml",
+        "description": "Gel para massagem corporal Ice, variante Cereja, da For Sexy. Apresentação de 15 ml conforme a embalagem fotografada. Consulte as instruções e os cuidados do fabricante.",
+        "brand": "For Sexy"
+      }
+    },
+    "3104000004841": {
+      "originalSourceSha256": "18b9fc3cd3cc282e6a68df0fb773bd1f4092908d223d827027459157dd5c8867",
+      "data": {
+        "name": "Gel Ice Menta — 15 ml",
+        "description": "Gel para massagem corporal Ice, variante Menta, da For Sexy. Apresentação de 15 ml conforme a embalagem fotografada. Consulte as instruções e os cuidados do fabricante.",
+        "brand": "For Sexy"
+      }
+    },
+    "3104000001491": {
+      "originalSourceSha256": "301304a89cd8f1f1642b0a5a3308ac7b7703913e80dda42d386c8e25b10f2135",
+      "data": {
+        "name": "Nabucetim — 18 ml",
+        "description": "Nabucetim na apresentação de 18 ml fotografada no cadastro original. Consulte as instruções e os cuidados do fabricante."
+      }
+    },
+    "3104000001500": {
+      "originalSourceSha256": "0631d15beaee467cb60c49dc619df55c0ee2573de709824cc391688aba2161c6",
+      "data": {
+        "name": "Nocucedim — 18 ml",
+        "description": "Máscara corporal Nocucedim na apresentação de 18 ml. As fotografias preservam as apresentações registradas no cadastro original. Consulte as instruções e os cuidados do fabricante."
+      }
+    },
+    "3104000001508": {
+      "originalSourceSha256": "e41840694bd392ed3834617c320e54136c3c6aa0c5af9f99a6493ad9f4e65a6d",
+      "data": {
+        "name": "Preservativos Rilex — 6 unidades",
+        "description": "Preservativos Rilex na embalagem com 6 unidades e variantes Morango, Menta e Uva, conforme a fotografia original. Consulte as instruções, a validade e os cuidados do fabricante.",
+        "brand": "Rilex",
+        "packageContents": "6 preservativos: 2 de Morango, 2 de Menta e 2 de Uva."
+      }
+    }
+  },
+  "commercialNotes": {
+    "3104000001500": "A referência oficial contém duas apresentações de embalagem. Fotos podem ser conservadas no cadastro privado; manter bloqueio comercial até confirmar a apresentação e unidade efetivamente fornecidas. Não interpretar como kit de duas unidades.",
+    "3104000000816": "A referência oficial mostra duas apresentações. Quantidade e seleção da unidade de venda não foram inferidas; manter revisão comercial."
+  },
+  "photographicRepairs": [
+    "3104000004690",
+    "3104000008079",
+    "3104000008199",
+    "3104000004774"
+  ]
+}

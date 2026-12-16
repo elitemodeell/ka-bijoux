@@ -1,6 +1,8 @@
 import { NextRequest } from "next/server";
 import jwt from "jsonwebtoken";
 import { prisma } from "./prisma";
+import { CURRENT_REQUEST_AGE, requestScopedCustomer } from './distribution-context';
+import { Prisma } from '@prisma/client';
 import { getSupabaseUser, isSupabaseAuthTransitionEnabled } from "./supabase-auth";
 import type { AdminPermission } from "./admin-permissions";
 import { hasPermission, apiAdminPermission } from "./admin-permissions";
@@ -47,18 +49,29 @@ function legacyCustomerJwtAllowed() {
 }
 
 export async function getCustomerFromRequest(req: NextRequest): Promise<CustomerPayload | null> {
+  const scoped = requestScopedCustomer(req.headers.get('authorization'));
+  if (scoped) return scoped; // same request/token only; no cross-request auth cache
   const authHeader = req.headers.get("authorization");
   if (!authHeader?.startsWith("Bearer ")) return null;
   const token = authHeader.substring(7);
+  const findCustomer = async (id: string, supabaseIdentity: boolean): Promise<CustomerPayload | null> => {
+    if (req.headers.get('x-ka-reviewed-catalog') === 'reviewed-v1' && req.nextUrl?.pathname.startsWith('/api/app-store/')) {
+      const rows = await prisma.$queryRaw<Array<CustomerPayload & { age: any }>>`SELECT c.id,c.email,c.name,to_jsonb(a) AS age FROM public.customers c
+        LEFT JOIN public.age_verifications a ON a."customerId"=c.id WHERE c.active AND ${supabaseIdentity ? Prisma.sql`c."authUserId"=${id}::uuid` : Prisma.sql`c.id=${id}`} LIMIT 1`;
+      const row = rows[0]; if (!row) return null;
+      const customer = { id: row.id, email: row.email, name: row.name };
+      const age = row.age ? { ...row.age, verifiedAt: row.age.verifiedAt ? new Date(row.age.verifiedAt) : null, validUntil: row.age.validUntil ? new Date(row.age.validUntil) : null, revokedAt: row.age.revokedAt ? new Date(row.age.revokedAt) : null } : null;
+      Object.defineProperty(customer, CURRENT_REQUEST_AGE, { value: age });
+      return customer;
+    }
+    return prisma.customer.findFirst({ where: { ...(supabaseIdentity ? { authUserId: id } : { id }), active: true }, select: { id: true, email: true, name: true } });
+  };
 
   if (isSupabaseAuthTransitionEnabled()) {
     try {
       const { data, error } = await getSupabaseUser(token);
       if (!error && data.user) {
-        const customer = await prisma.customer.findFirst({
-          where: { authUserId: data.user.id, active: true },
-          select: { id: true, email: true, name: true },
-        });
+        const customer = await findCustomer(data.user.id, true);
         if (customer) return customer;
       }
     } catch {
@@ -69,10 +82,7 @@ export async function getCustomerFromRequest(req: NextRequest): Promise<Customer
   if (!legacyCustomerJwtAllowed()) return null;
   try {
     const payload = verifyCustomerToken(token);
-    const customer = await prisma.customer.findFirst({
-      where: { id: payload.id, active: true },
-      select: { id: true, email: true, name: true },
-    });
+    const customer = await findCustomer(payload.id, false);
     return customer ?? null;
   } catch {
     return null;

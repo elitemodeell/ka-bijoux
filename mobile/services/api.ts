@@ -3,6 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { safeNativeProductMedia } from "@/lib/product-media-policy";
 import { trace } from "@/lib/performance-trace";
 import { loadRevalidatedHome } from "../../shared/revalidated-home-cache.cjs";
+import { clearPrivateCatalog } from '@/lib/private-catalog-cache';
 import axios from "axios";
 import * as SecureStore from "expo-secure-store";
 import Constants from "expo-constants";
@@ -15,7 +16,7 @@ const BASE_URL = mobileApiBase(process.env.EXPO_PUBLIC_API_URL,process.env.EXPO_
 export const MOBILE_API_PREFIX = mobileApiPrefix(Platform.OS);
 let reviewedCatalogRequested = false;
 // In-memory request preference only. The backend checks identity and evidence.
-export function requestReviewedAppStoreCatalog(enabled: boolean) { reviewedCatalogRequested = enabled; }
+export function requestReviewedAppStoreCatalog(enabled: boolean) { reviewedCatalogRequested = enabled; if (!enabled) clearPrivateCatalog(); }
 
 export const api = axios.create({
   baseURL: BASE_URL,
@@ -53,7 +54,7 @@ async function persistSession(data: {
 }
 
 export async function clearStoredAuthSession() {
-  reviewedCatalogRequested = false;
+  requestReviewedAppStoreCatalog(false);
   const authMode = await SecureStore.getItemAsync(AUTH_MODE_KEY);
   if (authMode === "supabase") {
     await getSupabaseClientIfConfigured()?.auth.signOut({ scope: "local" }).catch(() => undefined);
@@ -119,6 +120,8 @@ api.interceptors.request.use(async (config) => {
     `${MOBILE_API_PREFIX}/stories`,
     `${MOBILE_API_PREFIX}/presentation`,
   ].some((prefix) => path === prefix || path.startsWith(`${prefix}/`) || path.startsWith(`${prefix}?`));
+  const publicHome = path === `${MOBILE_API_PREFIX}/home` || path === `${MOBILE_API_PREFIX}/presentation`;
+  if (publicHome) { config.headers.delete('Authorization'); config.headers.delete('x-ka-reviewed-catalog'); return config; }
   if (isPublicCatalogRead && !(Platform.OS === "ios" && reviewedCatalogRequested)) return config;
 
   try {
@@ -326,6 +329,7 @@ export const instagramStoriesApi = {
 };
 
 export const homeApi = {
+  initial: (signal?: AbortSignal) => api.get(`${MOBILE_API_PREFIX}/home`, { signal, params: { phase: 'initial' }, headers: { 'x-ka-home-editorial-order': 'v2' } }),
   get: (signal?: AbortSignal) => Platform.OS !== 'ios'
     ? api.get(`${MOBILE_API_PREFIX}/home`, { signal, headers: { 'x-ka-home-editorial-order': 'v2' } })
     : loadRevalidatedHome({signal,

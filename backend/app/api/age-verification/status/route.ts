@@ -12,8 +12,11 @@ export async function GET(req: NextRequest) {
   const customer = await adultCustomer(req);
   if (!customer) return privateResponse(apiSuccess({ authenticated: false, state: "UNVERIFIED", allowed: false, available: providerReady() }));
   try {
-    if (diditConfigured()) await reconcileDiditCustomer(customer.id);
-    const evidence = await prisma.ageVerification.findUnique({ where: { customerId: customer.id } });
+    let evidence = await prisma.ageVerification.findUnique({ where: { customerId: customer.id } });
+    if (evidence?.status === 'PENDING' && diditConfigured()) {
+      await reconcileDiditCustomer(customer.id);
+      evidence = await prisma.ageVerification.findUnique({ where: { customerId: customer.id } });
+    }
     let state = ageState(evidence);
     if (state === "PENDING" && evidence?.currentAttemptId) {
       const attempt = await prisma.ageVerificationAttempt.findUnique({ where: { id: evidence.currentAttemptId }, select: { expiresAt: true } });
