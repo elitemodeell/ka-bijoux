@@ -1,0 +1,109 @@
+{
+  "at": "2026-12-16T07:57:26.097Z",
+  "applied": true,
+  "products": [
+    {
+      "id": "cmr6kdfhz000x76si41p5lkz9",
+      "sku": "3104000004778",
+      "stock": 2,
+      "price": 12,
+      "categoryCorrection": false
+    },
+    {
+      "id": "cmr6kdfmo001076siebdpsabf",
+      "sku": "3104000004779",
+      "stock": 1,
+      "price": 12,
+      "categoryCorrection": false
+    },
+    {
+      "id": "cmr96m55v000x5zirx0efdude",
+      "sku": "3104000004847",
+      "stock": -1,
+      "price": 12,
+      "categoryCorrection": false
+    },
+    {
+      "id": "ka-bling-16528112877",
+      "sku": "3104000001508",
+      "stock": 3,
+      "price": 12,
+      "categoryCorrection": true
+    },
+    {
+      "id": "cmr6kdnf7005676sie3ojnf9h",
+      "sku": "3104000004807",
+      "stock": 0,
+      "price": 12,
+      "categoryCorrection": false
+    },
+    {
+      "id": "cmr6kdnt0005f76simvxgd5s8",
+      "sku": "3104000004806",
+      "stock": 3,
+      "price": 12,
+      "categoryCorrection": false
+    },
+    {
+      "id": "cmr6kdnxw005i76sisxtdnsw8",
+      "sku": "3104000004808",
+      "stock": 0,
+      "price": 12,
+      "categoryCorrection": false
+    },
+    {
+      "id": "cmr6kdo2d005l76sive60ssvs",
+      "sku": "3104000004799",
+      "stock": 0,
+      "price": 12,
+      "categoryCorrection": false
+    },
+    {
+      "id": "cmr6kdgq1001o76sia38gelrf",
+      "sku": "3104000004797",
+      "stock": 0,
+      "price": 12,
+      "categoryCorrection": false
+    },
+    {
+      "id": "cmr96m333000n5zirxd7bxdah",
+      "sku": "3104000004859",
+      "stock": 2,
+      "price": 12,
+      "categoryCorrection": false
+    },
+    {
+      "id": "cmr6kdihb002j76sip3kguxrg",
+      "sku": "3104000004775",
+      "stock": 0,
+      "price": 17,
+      "categoryCorrection": false
+    },
+    {
+      "id": "cmr6kdfdf000u76sixgqs2spv",
+      "sku": "3104000004398",
+      "stock": 0,
+      "price": 6,
+      "categoryCorrection": false
+    },
+    {
+      "id": "cmr96m9x3001l5zirl3tefk76",
+      "sku": "3104000004851",
+      "stock": 15,
+      "price": 12,
+      "categoryCorrection": false
+    },
+    {
+      "id": "cmr6kdh1c001t76si1qopngov",
+      "sku": "3104000004791",
+      "stock": 1,
+      "price": 12,
+      "categoryCorrection": false
+    }
+  ],
+  "identityHoldsResolved": 13,
+  "existingCategoryCorrected": 1,
+  "addedInStock": 7,
+  "photographsReplaced": 0,
+  "pricesAndStocksChanged": 0
+}

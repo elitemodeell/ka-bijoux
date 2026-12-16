@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from 'react';
-import { ActivityIndicator, AppState, Modal, RefreshControl, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, AppState, Modal, Platform, RefreshControl, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { CatalogSkeleton } from '@/components/product/CatalogSkeleton';
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
@@ -118,7 +118,7 @@ export default function AdultStorefront() {
     <View style={styles.toolbar}><Text accessibilityLiveRegion="polite" style={styles.count}>{current ? `${current.total} ${current.total === 1 ? 'produto' : 'produtos'}` : 'Sua seleção'}</Text><TouchableOpacity accessibilityRole="button" accessibilityLabel="Filtros e ordenação" onPress={() => setSortOpen(true)} style={styles.sortButton}><Ionicons name="options-outline" size={18} color="#6f1940" /><Text style={styles.sortText}>{selectedSort.label}</Text><Ionicons name="chevron-down" size={13} color="#6f1940" /></TouchableOpacity></View>
   </View>;
   return <SafeAreaView style={styles.safe} edges={['bottom']}>
-    <Stack.Screen options={{ title: 'Sex Shop +18', headerBackButtonDisplayMode: 'minimal', headerTintColor: '#650c32' }} />
+    <Stack.Screen options={{ title: Platform.OS==='ios'?'Sex Shop +18':'Cuidados íntimos +18', headerBackButtonDisplayMode: 'minimal', headerTintColor: '#650c32' }} />
     <FlashList key={columns} data={visibleProducts} numColumns={columns} keyExtractor={keyExtractor} ListHeaderComponent={header} contentContainerStyle={styles.content}
       renderItem={renderProduct} drawDistance={240} onLoad={({elapsedTimeInMs})=>trace('adult.list_first_draw',elapsedTimeInMs)} onEndReachedThreshold={0.4}
       onEndReached={() => { if (current && current.page < current.totalPages && !loading.current) void load(current.page + 1); }}

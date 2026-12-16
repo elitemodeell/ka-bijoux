@@ -1,15 +1,15 @@
 {
-  "at": "2026-12-16T02:22:42.038Z",
+  "at": "2026-12-16T08:22:54.635Z",
   "project": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
   "team": "team_9zGr0r3P83YZSymFbOArk88A",
-  "deployment": "dpl_CM1idBAmPhS7cby8d3rCmUZ2NhQD",
-  "previousDeployment": "dpl_BQVF2rwbus7vFvUTL3MLbJGTpQ1e",
+  "deployment": "dpl_ttDXbgTGJVjutdzVTYcxL3QxGffN",
+  "previousDeployment": "dpl_CM1idBAmPhS7cby8d3rCmUZ2NhQD",
   "diditBaseline": "dpl_5CecQVGjPQeVzX7kHRAWZ4mPrQCV",
-  "manifestSha256": "2e9eec4c20154dfc5c022ceb7fe12e2c9dd27304465f4791cb914da350a1d0b4",
+  "manifestSha256": "78dedb7a5f29240fdc3bd716f7d140d4399585f5fb045160d06e238f65f425e8",
   "url": "https://kabijoux.com.br",
   "storefront": "https://kabijoux.com.br/categoria/sex-shop",
   "candidateChecksPassed": true,
-  "testsPassed": 1313,
+  "testsPassed": 1324,
   "regions": [
     "gru1"
   ],

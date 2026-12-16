@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Linking, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Stack, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -40,13 +40,13 @@ export default function AdultAccessInformation() {
     else void check(true);
   }
   return <SafeAreaView style={styles.safe} edges={["bottom"]}>
-    <Stack.Screen options={{ headerShown: true, title: "Sex Shop +18", headerTintColor: Colors.primaryDark, headerBackButtonDisplayMode: "minimal" }} />
+    <Stack.Screen options={{ headerShown: true, title: Platform.OS==='ios'?"Sex Shop +18":"Cuidados íntimos +18", headerTintColor: Colors.primaryDark, headerBackButtonDisplayMode: "minimal" }} />
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <LinearGradient colors={["#43051e", "#a00842", "#d71566"]} style={styles.hero}>
         <View accessible={false} accessibilityElementsHidden style={styles.badge}>
           <Text maxFontSizeMultiplier={1.15} style={styles.number}>+18</Text><View style={styles.gold} />
         </View>
-        <Text style={styles.title}>Sex Shop +18</Text>
+        <Text style={styles.title}>{Platform.OS==='ios'?"Sex Shop +18":"Cuidados íntimos +18"}</Text>
         <Text style={styles.subtitle}>Um espaço exclusivo para maiores de 18 anos.</Text>
       </LinearGradient>
       <View style={styles.card}>

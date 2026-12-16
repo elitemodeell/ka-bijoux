@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-16T08:05:36.270Z",
+  "officialProject": "sxohqngzypmxtmuulfoa",
+  "readOnly": true,
+  "comparedPublishedCommit": "4f5ad6870ad6ab034f6e43ed55f7d58b3afe9f0e",
+  "sameCurrentData": true,
+  "sqlQueriesPerPage": 1,
+  "physicalDeviceMeasured": false,
+  "runs": [
+    {
+      "label": "previousPublished",
+      "ms": 1320,
+      "total": 67,
+      "returned": 12,
+      "bytes": 11207
+    },
+    {
+      "label": "current",
+      "ms": 414,
+      "total": 67,
+      "returned": 12,
+      "bytes": 11207
+    },
+    {
+      "label": "previousPublished",
+      "ms": 414,
+      "total": 67,
+      "returned": 12,
+      "bytes": 11207
+    },
+    {
+      "label": "current",
+      "ms": 412,
+      "total": 67,
+      "returned": 12,
+      "bytes": 11207
+    },
+    {
+      "label": "previousPublished",
+      "ms": 411,
+      "total": 67,
+      "returned": 12,
+      "bytes": 11207
+    },
+    {
+      "label": "current",
+      "ms": 412,
+      "total": 67,
+      "returned": 12,
+      "bytes": 11207
+    },
+    {
+      "label": "previousPublished",
+      "ms": 412,
+      "total": 67,
+      "returned": 12,
+      "bytes": 11207
+    },
+    {
+      "label": "current",
+      "ms": 415,
+      "total": 67,
+      "returned": 12,
+      "bytes": 11207
+    },
+    {
+      "label": "previousPublished",
+      "ms": 413,
+      "total": 67,
+      "returned": 12,
+      "bytes": 11207
+    },
+    {
+      "label": "current",
+      "ms": 455,
+      "total": 67,
+      "returned": 12,
+      "bytes": 11207
+    }
+  ],
+  "plans": {
+    "previousPublished": {
+      "executionMs": 5.975,
+      "planningMs": 2.403
+    },
+    "current": {
+      "executionMs": 5.784,
+      "planningMs": 2.842
+    }
+  }
+}

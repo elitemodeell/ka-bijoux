@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 const db=vi.hoisted(()=>({product:{findMany:vi.fn(),findUniqueOrThrow:vi.fn(),count:vi.fn(),updateMany:vi.fn(),update:vi.fn()},category:{findMany:vi.fn(),update:vi.fn()},adultMedia:{findMany:vi.fn()},orderItem:{count:vi.fn()},adminAuditLog:{findMany:vi.fn(),create:vi.fn()},$transaction:vi.fn()}));
 vi.mock("@/lib/prisma",()=>({prisma:db}));
 vi.mock('@/lib/adult-gallery-approval',()=>({approvedAdultGalleryUrls:async()=>new Set(['/api/adult/media/private'])}));
-import { categoryReviewFingerprint, decideAdultReview, productReviewFingerprint, reconcileAdultStock, stockReconciliation, technicalBlockers, validateStockProof } from "../lib/adult-commercial";
+import { adultVisualReviewNotes, categoryReviewFingerprint, decideAdultReview, productReviewFingerprint, reconcileAdultStock, stockReconciliation, technicalBlockers, validateStockProof } from "../lib/adult-commercial";
 import { readAdultBlingStock } from "../lib/adult-bling-stock";
 const url="https://sxohqngzypmxtmuulfoa.supabase.co/storage/v1/object/public/products/old.webp";
 const product=(id="one"):any=>({id,sku:"3104000004708",blingId:"16665979397",name:"Produto cadastrado",description:"Descrição conferida",price:12,promotionalPrice:null,stock:3,active:true,publicationStatus:"PUBLISHED",contentClassification:"ADULT_PRODUCT",policyReviewStatus:"REVIEW_REQUIRED",purchaseMode:null,weight:.1,height:3,width:8,length:12,categoryId:"root",subcategoryId:"sub",category:{id:"root",slug:"sex-shop",active:true,policyReviewStatus:"BLOCKED"},subcategory:{id:"sub",slug:"sex-shop-geis-e-cremes",parentId:"root",active:true,policyReviewStatus:"BLOCKED"},images:[{url}],variations:[],updatedAt:new Date(0)});
@@ -18,6 +18,10 @@ beforeEach(()=>{
  db.adminAuditLog.findMany.mockResolvedValue([{resourceId:"one",metadata:{proof:proof()}}]);db.adminAuditLog.create.mockResolvedValue({});
 });
 describe("stock reconciliation from the official ERP",()=>{
+ it('retires historical SKU prompts after the actual original/private gallery is approved',()=>{
+  expect(adultVisualReviewNotes('3104000004694')).not.toHaveLength(0);
+  expect(adultVisualReviewNotes('3104000004694',true)).toEqual([]);
+ });
  it("links a missing ERP ID and mirrors the real balance without price or approval fields",()=>{
   expect(stockReconciliation({...product(),blingId:null,stock:10},proof({stock:0}),false)).toEqual({stock:0,blingId:"16665979397"});
  });

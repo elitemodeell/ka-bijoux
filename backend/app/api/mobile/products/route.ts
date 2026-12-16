@@ -1,5 +1,6 @@
+import {googlePlayHandler} from '@/lib/distribution-context';
 import { isRestrictedProduct } from "@/lib/adult-policy";
-import { hasReviewedAppStoreAccess } from "@/lib/distribution-context";
+import { hasReviewedNativeAccess } from "@/lib/distribution-context";
 import { NextRequest } from "next/server";
 import { christmasCatalogWhere } from '@/lib/christmas-catalog';
 import { Prisma } from "@prisma/client";
@@ -85,7 +86,7 @@ function serializeProduct(product: Prisma.ProductGetPayload<{ select: typeof car
   };
 }
 
-export async function GET(req: NextRequest) {
+async function handleGET(req: NextRequest) {
   try {
     const params = req.nextUrl.searchParams;
     const page = Math.max(1, Math.floor(Number(params.get("page") ?? 1) || 1));
@@ -106,7 +107,7 @@ export async function GET(req: NextRequest) {
 
     const filters: Prisma.ProductWhereInput = {};
     if (params.get("reviewedAdult") === "true") {
-      if (!hasReviewedAppStoreAccess()) return apiError("Comprove sua maioridade para acessar esta seleção.", 403);
+      if (!hasReviewedNativeAccess()) return apiError("Comprove sua maioridade para acessar esta seleção.", 403);
       filters.contentClassification = "ADULT_PRODUCT";
     }
     if (category) filters.category = { slug: category };
@@ -186,7 +187,7 @@ export async function GET(req: NextRequest) {
       if (!suggestionsOnly && skip >= 20_000) return apiError("CatÃ¡logo excede o limite seguro de leitura.", 503);
     }
 
-    const eligible = candidates.filter(product => !isRestrictedProduct(product) || hasReviewedAppStoreAccess() && product.contentClassification !== "SEXUALLY_EXPLICIT").flatMap((product) => {
+    const eligible = candidates.filter(product => !isRestrictedProduct(product) || hasReviewedNativeAccess() && product.contentClassification !== "SEXUALLY_EXPLICIT").flatMap((product) => {
       const card = serializeProduct(product);
       const sale = saleReadyProduct(card);
       return sale ? [{ ...card, ...sale }] : [];
@@ -219,3 +220,5 @@ export async function GET(req: NextRequest) {
     return apiError("Erro ao buscar produtos.", 500);
   }
 }
+
+export const GET=googlePlayHandler(handleGET);

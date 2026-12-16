@@ -1,9 +1,10 @@
+import {googlePlayHandler} from '@/lib/distribution-context';
 import { NextRequest } from "next/server";
 import { requireCustomer } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { apiError, apiSuccess } from "@/lib/utils";
 
-export async function DELETE(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+async function handleDELETE(req: NextRequest, props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
   try {
     const customer = await requireCustomer(req);
@@ -19,3 +20,5 @@ export async function DELETE(req: NextRequest, props: { params: Promise<{ id: st
     return apiError("Erro ao remover favorito.", 500);
   }
 }
+
+export const DELETE=googlePlayHandler(handleDELETE);

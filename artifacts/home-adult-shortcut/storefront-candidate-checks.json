@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-16T02:21:34.505Z",
-  "deployment": "dpl_CM1idBAmPhS7cby8d3rCmUZ2NhQD",
+  "at": "2026-12-16T08:20:53.348Z",
+  "deployment": "dpl_ttDXbgTGJVjutdzVTYcxL3QxGffN",
   "project": "prj_WZUX6Kg54AnzPuwBHdWzoKyqaDKG",
-  "manifestSha256": "2e9eec4c20154dfc5c022ceb7fe12e2c9dd27304465f4791cb914da350a1d0b4",
+  "manifestSha256": "78dedb7a5f29240fdc3bd716f7d140d4399585f5fb045160d06e238f65f425e8",
   "productionTarget": true,
   "protectionKeptEnabled": true,
   "regions": [
@@ -64,6 +64,22 @@
     },
     {
       "name": "native private media denies missing proof",
+      "passed": true
+    },
+    {
+      "name": "Google personal care selection rejects an unauthenticated preference",
+      "passed": true
+    },
+    {
+      "name": "Google personal care rejects an invalid bearer",
+      "passed": true
+    },
+    {
+      "name": "Google private photographs reject missing current proof",
+      "passed": true
+    },
+    {
+      "name": "public Google catalogue does not leak age-protected care",
       "passed": true
     },
     {

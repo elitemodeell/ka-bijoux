@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-16T07:41:23.130Z",
+  "app": "6798015933",
+  "bundle": "com.kabijoux.app",
+  "officialIndividualSkuRejections": [],
+  "coverage": [
+    {
+      "name": "versions",
+      "status": 200
+    },
+    {
+      "name": "reviewSubmissions",
+      "status": 200
+    },
+    {
+      "name": "betaReview",
+      "status": 200
+    }
+  ],
+  "googleConsoleAccess": false,
+  "versions": [
+    {
+      "id": "b02fc4a3-c144-4ab7-bcf1-fe310bb113a4",
+      "type": "appStoreVersions",
+      "version": "1.1.4",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "hasReviewNotes": false
+    },
+    {
+      "id": "c4e59a59-7243-402e-9b3e-48226c2f6026",
+      "type": "appStoreVersions",
+      "version": "1.1.2",
+      "state": "READY_FOR_SALE",
+      "hasReviewNotes": false
+    },
+    {
+      "id": "9c21293f-f459-43f2-b6f5-71a2f542e0b8",
+      "type": "appStoreVersions",
+      "version": "1.1.1",
+      "state": "READY_FOR_SALE",
+      "hasReviewNotes": false
+    },
+    {
+      "id": "8d793f58-0d85-49b6-90f8-2d151028286e",
+      "type": "appStoreVersions",
+      "version": "1.1.0",
+      "state": "READY_FOR_SALE",
+      "hasReviewNotes": false
+    },
+    {
+      "id": "235f2e83-b543-46a1-ad46-3f25b6cc0a0f",
+      "type": "appStoreVersions",
+      "version": "1.0.1",
+      "state": "READY_FOR_SALE",
+      "hasReviewNotes": false
+    },
+    {
+      "id": "8460089e-1bae-4d4b-b9b7-8ae3db9c396f",
+      "type": "appStoreVersions",
+      "version": "1.0",
+      "state": "READY_FOR_SALE",
+      "hasReviewNotes": false
+    }
+  ],
+  "reviewSubmissions": [
+    {
+      "id": "0f5786a6-3fce-47e0-959d-f01107ea9733",
+      "type": "reviewSubmissions",
+      "state": "COMPLETE",
+      "hasReviewNotes": false
+    },
+    {
+      "id": "60d7729b-f023-460d-821d-80c5a1835af3",
+      "type": "reviewSubmissions",
+      "state": "COMPLETE",
+      "hasReviewNotes": false
+    },
+    {
+      "id": "df142a10-dcd9-4b4f-9469-98ec0df38af3",
+      "type": "reviewSubmissions",
+      "state": "COMPLETE",
+      "hasReviewNotes": false
+    },
+    {
+      "id": "6d1cd65e-222d-4f93-b34b-96872b59f67d",
+      "type": "reviewSubmissions",
+      "state": "COMPLETE",
+      "hasReviewNotes": false
+    },
+    {
+      "id": "5126d988-3c54-457b-ba10-ebde9ca2ca09",
+      "type": "reviewSubmissions",
+      "state": "COMPLETE",
+      "hasReviewNotes": false
+    }
+  ],
+  "betaReview": [
+    {
+      "id": "6798015933",
+      "type": "betaAppReviewDetails",
+      "hasReviewNotes": false
+    }
+  ],
+  "appleIdentityVerified": true,
+  "inspectedBuilds": 54,
+  "maxBuild": 59,
+  "ageRating18Configured": true,
+  "limitations": [
+    "Resolution Center correspondence not exposed by the inspected API responses",
+    "No Google Play Console decision history available in this audit",
+    "Absence of a retrieved rejection is not proof of platform approval"
+  ]
+}

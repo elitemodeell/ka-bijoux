@@ -10,6 +10,10 @@ const body={entity:'PRODUCT',id:'p',action:'APPROVE',classification:'ADULT_PRODU
 const req=(data:any=body)=>new NextRequest('https://kabijoux.com.br/api/admin/app-store-distribution',{method:'PATCH',headers:{authorization:'Bearer admin','content-type':'application/json'},body:JSON.stringify(data)});
 beforeEach(()=>{vi.clearAllMocks();m.admin.mockResolvedValue({id:'admin',email:'reviewer@example.test'});m.find.mockResolvedValue({id:'p',images:[],contentClassification:'ADULT_PRODUCT',policyReviewStatus:'REVIEW_REQUIRED',category:{slug:'sex-shop'},distributionChannels:['ADMIN']});m.update.mockResolvedValue({id:'p',appStoreStatus:'PLAY_ALLOWED'});m.media.mockResolvedValue(new Map([['p',{ready:true}]]))});
 describe('internal distribution compatibility review, never automatic sale activation',()=>{
+ it('records an independent Google decision without granting Apple distribution',async()=>{
+  expect((await PATCH(req({...body,channel:'GOOGLE_PLAY'}))).status).toBe(200);
+  const data=m.update.mock.calls[0][0].data;expect(data.distributionChannels).toEqual(['ADMIN','GOOGLE_PLAY']);expect(data.playStoreStatus).toBe('PLAY_ALLOWED');expect(data).not.toHaveProperty('appStoreStatus');
+ });
  it('requires an authenticated reviewer',async()=>{m.admin.mockRejectedValue(new Error('denied'));expect((await PATCH(req())).status).toBe(403);expect(m.update).not.toHaveBeenCalled()});
  it('does not use generic review to approve restricted products',async()=>{expect((await PATCH(req({...body,classification:'GENERAL',adultReview:undefined}))).status).toBe(403);expect(m.update).not.toHaveBeenCalled()});
  it.each(['BLOCKED','explicit'])('preserves %s content restrictions',async mode=>{m.find.mockResolvedValue({id:'p',images:[],distributionChannels:['ADMIN'],contentClassification:mode==='explicit'?'SEXUALLY_EXPLICIT':'ADULT_PRODUCT',policyReviewStatus:mode==='BLOCKED'?'BLOCKED':'REVIEW_REQUIRED',category:{slug:'sex-shop'}});expect((await PATCH(req())).status).toBe(403);expect(m.update).not.toHaveBeenCalled()});

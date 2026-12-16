@@ -1,3 +1,4 @@
+import {googlePlayHandler} from '@/lib/distribution-context';
 import { NextRequest } from "next/server";
 import { catalogPurchaseBlocked, catalogReviewMessage } from "@/lib/catalog-purchase-mode";
 import { Prisma } from "@prisma/client";
@@ -26,7 +27,7 @@ const addSchema = z
   })
   .strict();
 
-export async function GET(req: NextRequest) {
+async function handleGET(req: NextRequest) {
   try {
     const customer = await requireCustomer(req);
     const cart = await sanitizeGooglePlayCart(customer.id);
@@ -39,7 +40,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     const customer = await requireCustomer(req);
     const input = addSchema.parse(await req.json());
@@ -163,7 +164,7 @@ export async function POST(req: NextRequest) {
   }
 }
 
-export async function DELETE(req: NextRequest) {
+async function handleDELETE(req: NextRequest) {
   try {
     const customer = await requireCustomer(req);
     const cart = await prisma.cart.findUnique({
@@ -179,3 +180,7 @@ export async function DELETE(req: NextRequest) {
     return apiError("Erro ao limpar carrinho.", 500);
   }
 }
+
+export const GET=googlePlayHandler(handleGET);
+export const POST=googlePlayHandler(handlePOST);
+export const DELETE=googlePlayHandler(handleDELETE);

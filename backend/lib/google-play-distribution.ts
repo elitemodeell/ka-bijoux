@@ -1,4 +1,4 @@
-import { mobileDistribution, hasReviewedAppStoreAccess } from "./distribution-context";
+import { mobileDistribution, hasReviewedNativeAccess } from "./distribution-context";
 import { isRestrictedProduct } from "./adult-policy";
 import {
   ContentClassification,
@@ -75,7 +75,7 @@ export function isGooglePlayEligibleRecord(record: PolicyRecord | null | undefin
   if (!record) return false;
   if (record.active === false || record.isActive === false) return false;
   const channel = mobileDistribution();
-  const reviewed = hasReviewedAppStoreAccess();
+  const reviewed = hasReviewedNativeAccess();
   const restricted = isRestrictedProduct(record) || record.slug === "sex-shop" || record.slug?.startsWith("sex-shop-");
   if (restricted && (!reviewed || record.contentClassification !== ContentClassification.ADULT_PRODUCT)) return false;
   if (restricted && record.category && (record.publicationStatus !== "PUBLISHED" || record.purchaseMode === "REVIEW")) return false;
@@ -90,10 +90,10 @@ export function isGooglePlayEligibleRecord(record: PolicyRecord | null | undefin
 function mobilePolicyWhere() {
   if (mobileDistribution() === "APP_STORE") return {
     distributionChannels: { has: DistributionChannel.APP_STORE }, appStoreStatus: PlayStoreStatus.PLAY_ALLOWED,
-    contentClassification: { in: [...GOOGLE_PLAY_ALLOWED_CLASSIFICATIONS, ...(hasReviewedAppStoreAccess() ? [ContentClassification.ADULT_PRODUCT] : [])] }, policyReviewStatus: PolicyReviewStatus.APPROVED,
+    contentClassification: { in: [...GOOGLE_PLAY_ALLOWED_CLASSIFICATIONS, ...(hasReviewedNativeAccess() ? [ContentClassification.ADULT_PRODUCT] : [])] }, policyReviewStatus: PolicyReviewStatus.APPROVED,
   };
   return { distributionChannels: { has: DistributionChannel.GOOGLE_PLAY }, playStoreStatus: PlayStoreStatus.PLAY_ALLOWED,
-    contentClassification: { notIn: [ContentClassification.ADULT_PRODUCT, ContentClassification.SEXUALLY_EXPLICIT] },
+    ...(hasReviewedNativeAccess()?{policyReviewStatus:PolicyReviewStatus.APPROVED,contentClassification:{in:[...GOOGLE_PLAY_ALLOWED_CLASSIFICATIONS,ContentClassification.ADULT_PRODUCT]}}:{contentClassification: { notIn: [ContentClassification.ADULT_PRODUCT, ContentClassification.SEXUALLY_EXPLICIT] }}),
   };
 }
 
@@ -102,7 +102,7 @@ export function googlePlayCategoryWhere(
 ): Prisma.CategoryWhereInput {
   const policy: Prisma.CategoryWhereInput = {
     active: true,
-    ...(!hasReviewedAppStoreAccess() ? { slug: { notIn: [...GOOGLE_PLAY_BLOCKED_CATEGORY_SLUGS] } } : {}),
+    ...(!hasReviewedNativeAccess() ? { slug: { notIn: [...GOOGLE_PLAY_BLOCKED_CATEGORY_SLUGS] } } : {}),
     ...mobilePolicyWhere(),
   };
   return extra ? { AND: [policy, extra] } : policy;
@@ -115,11 +115,11 @@ export function googlePlayProductWhere(
     active: true,
     ...mobilePolicyWhere(),
     category: { is: googlePlayCategoryWhere() },
-    ...(hasReviewedAppStoreAccess() ? { AND: [{ OR: [
+    ...(hasReviewedNativeAccess() ? { AND: [{ OR: [
       { contentClassification: { in: [...GOOGLE_PLAY_ALLOWED_CLASSIFICATIONS] }, category: { is: { slug: { notIn: [...GOOGLE_PLAY_BLOCKED_CATEGORY_SLUGS] }, contentClassification: { in: [...GOOGLE_PLAY_ALLOWED_CLASSIFICATIONS] } } }, OR: [{ subcategoryId: null }, { subcategory: { is: { contentClassification: { in: [...GOOGLE_PLAY_ALLOWED_CLASSIFICATIONS] } } } }] },
       { contentClassification: ContentClassification.ADULT_PRODUCT, publicationStatus: "PUBLISHED", OR: [{ purchaseMode: null }, { purchaseMode: { not: "REVIEW" } }], price: { gt: 0 }, stock: { gt: 0 } },
     ] }] } : {}),
-    ...(mobileDistribution() === "APP_STORE" ? { OR: [
+    ...(mobileDistribution() === "APP_STORE" || hasReviewedNativeAccess() ? { OR: [
       { subcategoryId: null }, { subcategory: { is: googlePlayCategoryWhere() } },
     ] } : {}),
   };

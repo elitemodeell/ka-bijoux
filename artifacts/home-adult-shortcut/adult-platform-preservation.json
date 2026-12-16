@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-16T08:18:37.984Z",
+  "passed": true,
+  "project": "sxohqngzypmxtmuulfoa",
+  "productsCompared": 786,
+  "priceStockSkuErpIdentityImagesAndVariationsUnchanged": true,
+  "mainShopRecordsUnchanged": true,
+  "allCataloguePhotoRecordsPreserved": true,
+  "correctedGalleriesPreserved": 208,
+  "penDraftPhotosPreserved": 7,
+  "privateBucket": true,
+  "directTableAccessClosed": true,
+  "roles": [
+    {
+      "relname": "adult_media",
+      "relrowsecurity": true,
+      "anon_select": false,
+      "auth_select": false
+    },
+    {
+      "relname": "adult_web_sessions",
+      "relrowsecurity": true,
+      "anon_select": false,
+      "auth_select": false
+    },
+    {
+      "relname": "age_verifications",
+      "relrowsecurity": true,
+      "anon_select": false,
+      "auth_select": false
+    },
+    {
+      "relname": "categories",
+      "relrowsecurity": true,
+      "anon_select": true,
+      "auth_select": true
+    },
+    {
+      "relname": "products",
+      "relrowsecurity": true,
+      "anon_select": true,
+      "auth_select": true
+    }
+  ]
+}

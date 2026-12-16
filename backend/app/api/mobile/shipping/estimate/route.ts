@@ -1,3 +1,4 @@
+import {googlePlayHandler} from '@/lib/distribution-context';
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
@@ -13,7 +14,7 @@ const schema = z.object({
 }).strict();
 
 /** Public product estimate only. Never reads a customer's cart or changes checkout. */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   const limited = await rateLimit(req, { limit: 12, windowMs: 60_000, keyPrefix: "product-shipping-estimate", failClosed: true });
   if (limited) return limited;
   try {
@@ -53,3 +54,5 @@ export async function POST(req: NextRequest) {
     return apiError("Não foi possível consultar a entrega. Tente novamente.", 503);
   }
 }
+
+export const POST=googlePlayHandler(handlePOST);

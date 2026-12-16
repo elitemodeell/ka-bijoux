@@ -1,0 +1,11 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {context}=require('./adult-commercial-context.cjs');
+async function validate(){const {out,db}=context();try{
+ const load=f=>JSON.parse(fs.readFileSync(path.join(out,f))),decisions=load('adult-platform-decisions.json'),applied=load('adult-platform-release.json'),base=load('commercial-286-assets-verified.json'),extra=load('adult-stale-holds-verification.json'),resolved=load('adult-stale-holds-applied.json');
+ assert(base.privateBucket&&base.ready===base.expected&&base.blocked.length===0);assert(applied.applied&&applied.allImagesVariationsIdentitiesPricesAndStocksPreserved&&applied.mainShopPreserved&&applied.diditEvidencePreserved);assert(resolved.applied&&extra.rows.every(r=>r.ready));
+ const old=load('commercial-286-publication-plan.json').rows.filter(r=>r.webApproved).map(r=>r.id),verified=new Set([...old,...extra.rows.map(r=>r.id)]);
+ const rows=await db.product.findMany({where:{categoryId:'cat-sex-shop',active:true,publicationStatus:'PUBLISHED',policyReviewStatus:'APPROVED'},select:{id:true,sku:true,price:true,stock:true,distributionChannels:true,appStoreStatus:true,playStoreStatus:true}}),counts={};
+ for(const [channel,field,status]of [['WEB_FULL','webApproved',null],['APP_STORE','iosApproved','appStoreStatus'],['GOOGLE_PLAY','androidApproved','playStoreStatus']]){const expected=decisions.products.filter(p=>p[field]),actual=rows.filter(p=>p.distributionChannels.includes(channel)&&(!status||p[status]==='PLAY_ALLOWED'));assert.deepEqual(actual.map(p=>p.id).sort(),expected.map(p=>p.id).sort());assert(actual.every(p=>verified.has(p.id)));counts[channel]={approved:actual.length,inStock:actual.filter(p=>p.stock>0&&Number(p.price)>0).length};}
+ const result={at:new Date().toISOString(),passed:true,project:'sxohqngzypmxtmuulfoa',counts,verifiedOriginalAndPrivateGalleryProducts:verified.size,noQuantityQuota:true};fs.writeFileSync(path.join(out,'adult-platform-publication-validation.json'),JSON.stringify(result,null,2));return result;
+}finally{await db.$disconnect();}}
+if(require.main===module)validate().then(r=>console.log(JSON.stringify(r))).catch(e=>{console.error('Current platform evidence validation failed: '+e.name);process.exitCode=2;});module.exports={validate};

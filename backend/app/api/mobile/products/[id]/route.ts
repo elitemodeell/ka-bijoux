@@ -1,5 +1,6 @@
+import {googlePlayHandler} from '@/lib/distribution-context';
 import { isRestrictedProduct } from "@/lib/adult-policy";
-import { hasReviewedAppStoreAccess } from "@/lib/distribution-context";
+import { hasReviewedNativeAccess } from "@/lib/distribution-context";
 import { NextRequest } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -52,7 +53,7 @@ function serialize<T extends {
   };
 }
 
-export async function GET(_req: NextRequest, props: { params: Promise<{ id: string }> }) {
+async function handleGET(_req: NextRequest, props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
   try {
     const product = await prisma.product.findFirst({
@@ -62,7 +63,7 @@ export async function GET(_req: NextRequest, props: { params: Promise<{ id: stri
       include: detailInclude,
     });
 
-    if (!product || isRestrictedProduct(product) && !hasReviewedAppStoreAccess()) return apiError("Produto não encontrado.", 404);
+    if (!product || isRestrictedProduct(product) && !hasReviewedNativeAccess()) return apiError("Produto não encontrado.", 404);
 
     const [related, linkedOptions] = await Promise.all([prisma.product.findMany({
       where: googlePlayProductWhere({
@@ -94,7 +95,7 @@ export async function GET(_req: NextRequest, props: { params: Promise<{ id: stri
     // or photo-pending children stay visible as unavailable instead of
     // disappearing after another option is selected.
     publicProduct.variations = selectionVariations;
-    const relatedProducts = related.filter(entry => !isRestrictedProduct(entry) || hasReviewedAppStoreAccess()).flatMap((entry) => {
+    const relatedProducts = related.filter(entry => !isRestrictedProduct(entry) || hasReviewedNativeAccess()).flatMap((entry) => {
       const serialized = serialize(entry);
       const eligible = saleReadyProduct(serialized);
       return eligible ? [{ ...serialized, ...eligible }] : [];
@@ -110,3 +111,5 @@ export async function GET(_req: NextRequest, props: { params: Promise<{ id: stri
     return apiError("Erro ao buscar produto.", 500);
   }
 }
+
+export const GET=googlePlayHandler(handleGET);

@@ -1,5 +1,5 @@
 import { isRestrictedProduct } from "./adult-policy";
-import { hasReviewedAppStoreAccess } from "./distribution-context";
+import { hasReviewedNativeAccess } from "./distribution-context";
 import { Prisma, PrismaClient } from "@prisma/client";
 import { catalogCartPhoto, isOfficialCatalogPhoto, visibleCatalogPhotos } from "@/lib/catalog-photo";
 import { prisma } from "@/lib/prisma";
@@ -86,7 +86,7 @@ export async function sanitizeGooglePlayCart(
 
   return {
     ...safeCart,
-    items: safeCart.items.filter(item => !isRestrictedProduct(item.product) || hasReviewedAppStoreAccess()).map((item) => ({
+    items: safeCart.items.filter(item => !isRestrictedProduct(item.product) || hasReviewedNativeAccess()).map((item) => ({
       ...item,
       selectionLabel: item.variation ? null : linkedCatalogOptionLabel(item.productId, item.product.sku),
       selectedPhotoUrl: catalogCartPhoto(item.selectedPhotoUrl, item.product, item.variation),

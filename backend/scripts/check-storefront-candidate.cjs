@@ -22,6 +22,10 @@ async function main(){
  check('native reviewed selection denies a spoofed preference header without proof',()=>assert.equal(request('/api/app-store/adult-catalog',['--header','x-ka-reviewed-catalog: reviewed-v1']).status,403));
  check('native reviewed selection denies an invalid bearer',()=>assert.equal(request('/api/app-store/adult-catalog',['--header','x-ka-reviewed-catalog: reviewed-v1','--header','Authorization: Bearer invalid-contract-test']).status,403));
  check('native private media denies missing proof',()=>assert.equal(request('/api/app-store/adult-media/release-security-probe',['--header','x-ka-reviewed-catalog: reviewed-v1']).status,403));
+ check('Google personal care selection rejects an unauthenticated preference',()=>assert.equal(request('/api/mobile/adult-catalog',['--header','x-ka-reviewed-catalog: reviewed-v1']).status,403));
+ check('Google personal care rejects an invalid bearer',()=>assert.equal(request('/api/mobile/adult-catalog',['--header','x-ka-reviewed-catalog: reviewed-v1','--header','Authorization: Bearer invalid-contract-test']).status,403));
+ check('Google private photographs reject missing current proof',()=>assert.equal(request('/api/mobile/adult-media/release-security-probe',['--header','x-ka-reviewed-catalog: reviewed-v1']).status,403));
+ check('public Google catalogue does not leak age-protected care',()=>{const r=request('/api/mobile/products?category=sex-shop&pageSize=1');assert.equal(r.status,200);assert.equal(JSON.parse(r.body).data.products.length,0);});
  check('existing cart requires authentication',()=>assert.equal(request('/api/cart').status,401));
  if(candidate.webCommercial)check('scheduled commerce synchronization rejects missing secret',()=>assert.equal(request('/api/cron/adult-commercial').status,401));
  check('APP_STORE readiness remains safe',()=>{const r=request('/api/app-store/readiness');assert.equal(r.status,200);const value=JSON.parse(r.body);assert.equal(value.ready,true);assert.equal(value.adultEnabled,false);assert.equal(value.checks.adultClosed,true);});

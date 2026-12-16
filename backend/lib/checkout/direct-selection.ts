@@ -1,5 +1,5 @@
 import { isRestrictedProduct } from "@/lib/adult-policy";
-import { hasReviewedAppStoreAccess } from "@/lib/distribution-context";
+import { hasReviewedNativeAccess } from "@/lib/distribution-context";
 import type { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { catalogCartPhoto, visibleCatalogPhotos } from "@/lib/catalog-photo";
@@ -28,7 +28,7 @@ export async function readDirectSelection(db: Pick<Prisma.TransactionClient, "pr
     },
   });
   if (!product) throw new CheckoutError("Produto indisponível.", 404, "CATALOG_ITEM_UNAVAILABLE");
-  if (distribution !== "WEB_FULL" && isRestrictedProduct(product) && !hasReviewedAppStoreAccess()) throw new CheckoutError("Produto indisponível.", 404, "CATALOG_ITEM_UNAVAILABLE");
+  if (distribution !== "WEB_FULL" && isRestrictedProduct(product) && !hasReviewedNativeAccess()) throw new CheckoutError("Produto indisponível.", 404, "CATALOG_ITEM_UNAVAILABLE");
   if(isRestrictedProduct(product)) {
     const approved=await approvedAdultGalleryUrls([product.id],db);
     product.images=product.images.filter(image=>approved.has(image.url));

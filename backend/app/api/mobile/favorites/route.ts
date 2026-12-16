@@ -1,3 +1,5 @@
+import {googlePlayHandler} from '@/lib/distribution-context';
+import { isRestrictedProduct } from "@/lib/adult-policy";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { requireCustomer } from "@/lib/auth";
@@ -8,7 +10,7 @@ import { apiError, apiSuccess } from "@/lib/utils";
 
 const createSchema = z.object({ productId: z.string().min(1).max(200) }).strict();
 
-export async function GET(req: NextRequest) {
+async function handleGET(req: NextRequest) {
   try {
     const customer = await requireCustomer(req);
     const favorites = await prisma.favorite.findMany({
@@ -25,7 +27,7 @@ export async function GET(req: NextRequest) {
     });
 
     return apiSuccess(
-      toGooglePlayPublicData(favorites.map((favorite) => ({
+      toGooglePlayPublicData(favorites.filter(favorite => !isRestrictedProduct(favorite.product)).map((favorite) => ({
         favoriteId: favorite.id,
         ...favorite.product,
         price: Number(favorite.product.price),
@@ -42,7 +44,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   try {
     const customer = await requireCustomer(req);
     const input = createSchema.parse(await req.json());
@@ -74,3 +76,6 @@ export async function POST(req: NextRequest) {
     return apiError("Erro ao adicionar favorito.", 500);
   }
 }
+
+export const GET=googlePlayHandler(handleGET);
+export const POST=googlePlayHandler(handlePOST);

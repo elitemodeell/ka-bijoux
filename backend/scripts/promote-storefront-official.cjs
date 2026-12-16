@@ -4,15 +4,15 @@ const {PROJECT,TEAM}=require('./current-vercel-readonly.cjs');
 const root=path.resolve(__dirname,'../..'),out=path.join(root,'artifacts/home-adult-shortcut');
 async function main(){
  const webCommercial=process.argv.includes('--web-commercial');
- const candidate=JSON.parse(fs.readFileSync(path.join(out,'storefront-official-deployment.json'))),checks=JSON.parse(fs.readFileSync(path.join(out,'storefront-candidate-checks.json'))),tests=JSON.parse(fs.readFileSync(path.join(out,webCommercial?'commercial-286-tests.json':process.argv.includes('--ios-reviewed')?'ios-reviewed-catalog-tests.json':'storefront-completion-tests.json')));
+ const candidate=JSON.parse(fs.readFileSync(path.join(out,'storefront-official-deployment.json'))),checks=JSON.parse(fs.readFileSync(path.join(out,'storefront-candidate-checks.json'))),tests=JSON.parse(fs.readFileSync(path.join(out,webCommercial?'adult-platform-tests.json':process.argv.includes('--ios-reviewed')?'ios-reviewed-catalog-tests.json':'storefront-completion-tests.json')));
  assert.equal(candidate.project,PROJECT);assert.equal(candidate.team,TEAM);assert.equal(checks.deployment,candidate.id);assert.equal(checks.manifestSha256,candidate.manifestSha256);assert.equal(checks.passed,true);assert(checks.tests.length>=15&&checks.tests.every(row=>row.passed));assert.equal(tests.numFailedTests,0);assert(tests.numPassedTests>=1175);assert(Date.now()-Date.parse(checks.at)<3600000,'Candidate checks expired');
  const {report}=prepare();assert.equal(digest(JSON.stringify(report.sourceFiles)),candidate.manifestSha256,'Candidate source changed');
  const remote=await assertOfficialBaseline(candidate.baseline),deployment=await remote.get(`/v13/deployments/${candidate.id}`);assert.equal(deployment.projectId,PROJECT);if(candidate.regions)assert.deepEqual(deployment.regions,candidate.regions);assert.equal(deployment.readyState,'READY');assert.equal(deployment.meta.kaSourcePlanSha256,candidate.manifestSha256);
  if(webCommercial){
   assert.equal(candidate.webCommercial,true);assert.equal(candidate.candidateWebFlagsEnabled,true);assert.equal(tests.numFailedTestSuites,0);
-  const applied=JSON.parse(fs.readFileSync(path.join(out,'commercial-286-publication-applied.json'))),evidence=JSON.parse(fs.readFileSync(path.join(out,'commercial-286-integration-evidence.json')));
-  assert(applied.applied&&applied.webInStock>2&&applied.allProductImagesAndVariationsPreserved&&applied.mainStoreProductsPreserved);
-  assert.equal(evidence.web.count,applied.webInStock);assert.equal(evidence.liveBlingPaymentGuard.products,applied.webInStock);
+  const applied=await require('./validate-adult-platform-release.cjs').validate(),evidence=JSON.parse(fs.readFileSync(path.join(out,'adult-platform-integration-evidence.json')));
+  assert.equal(evidence.web.count,applied.counts.WEB_FULL.inStock);assert.equal(evidence.liveBlingPaymentGuard.products,applied.counts.WEB_FULL.inStock);
+  assert.equal(evidence.native.count,applied.counts.APP_STORE.inStock);assert.equal(evidence.android.count,applied.counts.GOOGLE_PLAY.inStock);
   assert(evidence.privatePhotos.approvedBytesRead&&evidence.privatePhotos.unverifiedDenied&&evidence.privatePhotos.historicalUnapprovedDenied);
   assert(evidence.native.revokedCachedRequestDenied&&evidence.native.timings.every(r=>r.queries===1));
  }

@@ -2,7 +2,7 @@ import { memo, useMemo } from "react";
 import { useRecyclingState } from '@shopify/flash-list';
 import { Platform, StyleSheet, View, type ImageStyle, type StyleProp, type ViewStyle } from "react-native";
 import { Image } from "expo-image";
-import { reviewedProductThumbnail, safeNativeProductMedia } from "@/lib/product-media-policy";
+import { reviewedProductThumbnail, safeNativeProductMedia, isPrivateNativePhoto } from "@/lib/product-media-policy";
 import { traceFirst } from "@/lib/performance-trace";
 import { useAuthStore } from "@/stores/authStore";
 import { privateMediaEpoch, registerPrivateImagePurge } from '@/lib/private-catalog-cache';
@@ -36,13 +36,13 @@ function ProductImage({
   const candidates = useMemo(
     () => [...new Set(sources.filter((source): source is string => safeNativeProductMedia(source))
       .map((source) => source.startsWith("/") ? `${imageOrigin.replace(/\/$/, "")}${source}` : source)
-      .map(source=>{if(compact && Platform.OS === "ios" && new URL(source).pathname.startsWith("/api/app-store/adult-media/")){const u=new URL(source);u.searchParams.set("w","256");return u.toString();}const owner=compact&&Platform.OS==='ios'?new URL(source).pathname.match(/\/products\/catalog\/products\/([^/]+)\//)?.[1]:null;return owner?reviewedProductThumbnail(owner,source,256)??source:source;}))],
+      .map(source=>{if(compact && /^\/api\/(?:app-store|mobile)\/adult-media\//.test(new URL(source).pathname)){const u=new URL(source);u.searchParams.set("w","256");return u.toString();}const owner=compact&&Platform.OS==='ios'?new URL(source).pathname.match(/\/products\/catalog\/products\/([^/]+)\//)?.[1]:null;return owner?reviewedProductThumbnail(owner,source,256)??source:source;}))],
     [sources.join("|"),compact],
   );
   const [candidateIndex, setCandidateIndex] = useRecyclingState(0,[candidates.join('|'),token,customerId]);
 
   const uri = candidates[candidateIndex];
-  const privatePhoto = Boolean(uri && new URL(uri).origin === "https://kabijoux.com.br" && new URL(uri).pathname.startsWith("/api/app-store/adult-media/"));
+  const privatePhoto = Boolean(uri && new URL(uri).origin === "https://kabijoux.com.br" && isPrivateNativePhoto(uri));
 
   return (
     <View style={[styles.frame, style as StyleProp<ViewStyle>]}>

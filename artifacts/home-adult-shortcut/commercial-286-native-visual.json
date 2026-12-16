@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T02:07:01.662Z",
+  "at": "2026-12-16T08:08:11.063Z",
   "passed": true,
   "renderer": "production React Native Web / Chromium, installed FlashList 2.0.2 and actual ProductCard",
   "physicalIPhoneTested": false,
@@ -10,21 +10,21 @@
   "results": [
     {
       "mode": "flash",
-      "rows": 8,
-      "renders": 0,
-      "live": 8,
-      "peak": 8,
-      "draw": 136,
+      "rows": 67,
+      "renders": 41,
+      "live": 12,
+      "peak": 12,
+      "draw": 103,
       "detail": 1,
       "cart": 1,
-      "domNodes": 168,
+      "domNodes": 244,
       "overflow": false,
       "screenshots": [
         "artifacts\\adult-media\\commercial-286-cards-320.png",
         "artifacts\\adult-media\\commercial-286-cards-390.png",
         "artifacts\\adult-media\\commercial-286-cards-430.png"
       ],
-      "photographsLoaded": 8,
+      "photographsLoaded": 12,
       "liveAfterUnmount": 0
     }
   ]

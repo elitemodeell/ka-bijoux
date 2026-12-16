@@ -3,6 +3,9 @@ import inventory from "../../shared/current-restricted-media-probes.json";
 const restrictedPaths = new Set(inventory.sources.map(source => decodeURIComponent(source.path)));
 const storefront = "https://kabijoux.com.br";
 const storage = "https://sxohqngzypmxtmuulfoa.supabase.co";
+export function isPrivateNativePhoto(source:string|null|undefined):boolean {
+  try {const url=new URL(source??'',storefront);return url.origin===storefront&&/^\/api\/(?:app-store|mobile)\/adult-media\//.test(url.pathname);}catch{return false;}
+}
 
 // Presentation defence only. Server authorization and private Storage remain
 // mandatory. In particular, never let a cached old URL reach expo-image.
@@ -31,8 +34,8 @@ export function reviewedProductThumbnail(productId:string,source:string|null,wid
   if(!source||!safeNativeProductMedia(source)||!/^[A-Za-z0-9_-]+$/.test(productId))return null;
   const size=width<=256?256:width<=512?512:768;
   const privatePath = new URL(source, storefront).pathname;
-  if (privatePath.startsWith("/api/app-store/adult-media/")) {
-    const mediaId = privatePath.slice("/api/app-store/adult-media/".length);
+  if (isPrivateNativePhoto(source)) {
+    const mediaId = privatePath.slice(privatePath.lastIndexOf('/')+1);
     if (!mediaId.startsWith(`${productId}~`)) return null;
     return `${storefront}${privatePath}?w=${size}`;
   }

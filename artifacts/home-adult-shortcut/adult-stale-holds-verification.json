@@ -1,0 +1,356 @@
+{
+  "at": "2026-12-16T07:55:18.866Z",
+  "rows": [
+    {
+      "id": "cmr6kdfhz000x76si41p5lkz9",
+      "sku": "3104000004778",
+      "name": "Exotic Honey Mel Feminino",
+      "ready": true,
+      "categoryCorrection": false,
+      "proof": {
+        "sku": "3104000004778",
+        "blingId": "16666940401",
+        "price": 12,
+        "stock": 2,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:22.482Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/cmr6kdfhz000x76si41p5lkz9~gallery~6cf49ec492ad4b20ceb3a48180d6f0b7a57d2a4d00a9ae1a46f72b7b9a478ccc",
+          "sha256": "6cf49ec492ad4b20ceb3a48180d6f0b7a57d2a4d00a9ae1a46f72b7b9a478ccc",
+          "originalSha256": "b03bd3d38f392aada5665304a07775f890f68c8e362300d147691e4f931da241",
+          "evidence": "adult-nongenerative-manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "cmr6kdfmo001076siebdpsabf",
+      "sku": "3104000004779",
+      "name": "Exotic Honey Mel Masculino",
+      "ready": true,
+      "categoryCorrection": false,
+      "proof": {
+        "sku": "3104000004779",
+        "blingId": "16666940407",
+        "price": 12,
+        "stock": 1,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:22.482Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/cmr6kdfmo001076siebdpsabf~gallery~b33f58101147d941c2a23548059150cfee2e13c21348996fdf2e994598c00d9b",
+          "sha256": "b33f58101147d941c2a23548059150cfee2e13c21348996fdf2e994598c00d9b",
+          "originalSha256": "4c64f682f9960086c42b14ba7c469c9fb11e3552d1403347c4b86897e875d902",
+          "evidence": "adult-nongenerative-manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "cmr96m55v000x5zirx0efdude",
+      "sku": "3104000004847",
+      "name": "Bolinhas Sexy Looping",
+      "ready": true,
+      "categoryCorrection": false,
+      "proof": {
+        "sku": "3104000004847",
+        "blingId": "16667149991",
+        "price": 12,
+        "stock": -1,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:25.681Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/cmr96m55v000x5zirx0efdude~gallery~8349896f89680b97a96a524a65f62478270f48d9d3e6a5e54a1f7e97276b1bc2",
+          "sha256": "8349896f89680b97a96a524a65f62478270f48d9d3e6a5e54a1f7e97276b1bc2",
+          "originalSha256": "21dba5f9c9cff7e15841b61f8e840339937b21eb1f5b88e204c40f30b41c4635",
+          "evidence": "lot06-private-import-receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "ka-bling-16528112877",
+      "sku": "3104000001508",
+      "name": "Preservativos Rilex — 6 unidades",
+      "ready": true,
+      "categoryCorrection": true,
+      "proof": {
+        "sku": "3104000001508",
+        "blingId": "16528112877",
+        "price": 12,
+        "stock": 3,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:28.144Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/ka-bling-16528112877~gallery~a09ed15aa1d212579f3e1963bfab01bde43c3046f2e6a2f583348716115cd828",
+          "sha256": "a09ed15aa1d212579f3e1963bfab01bde43c3046f2e6a2f583348716115cd828",
+          "originalSha256": "e41840694bd392ed3834617c320e54136c3c6aa0c5af9f99a6493ad9f4e65a6d",
+          "evidence": "lot06-sku-package-private-import-receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "cmr6kdnf7005676sie3ojnf9h",
+      "sku": "3104000004807",
+      "name": "Bolinhas Sexy Caipirinha",
+      "ready": true,
+      "categoryCorrection": false,
+      "proof": {
+        "sku": "3104000004807",
+        "blingId": "16667028200",
+        "price": 12,
+        "stock": 0,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:28.967Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/cmr6kdnf7005676sie3ojnf9h~gallery~541d22a333f7e689cde33f40eba7a3c74eb982f787ceebb5e3a2aa7356812ef2",
+          "sha256": "541d22a333f7e689cde33f40eba7a3c74eb982f787ceebb5e3a2aa7356812ef2",
+          "originalSha256": "023f9acef38717d4cc85cb7e85098216cb26496fe59902fab6f27469bbb33ca3",
+          "evidence": "lot06-private-import-receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "cmr6kdnt0005f76simvxgd5s8",
+      "sku": "3104000004806",
+      "name": "Bolinhas Sexy Smirnfuck",
+      "ready": true,
+      "categoryCorrection": false,
+      "proof": {
+        "sku": "3104000004806",
+        "blingId": "16667028199",
+        "price": 12,
+        "stock": 3,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:28.967Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/cmr6kdnt0005f76simvxgd5s8~gallery~a978136386356ae484e14f49761225324c595ac051eaffaf716fe62795c97488",
+          "sha256": "a978136386356ae484e14f49761225324c595ac051eaffaf716fe62795c97488",
+          "originalSha256": "1133ba02a90f2d85b835d190bd4d3e2be72f9399376c61ecc7275df99838515c",
+          "evidence": "lot06-private-import-receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "cmr6kdnxw005i76sisxtdnsw8",
+      "sku": "3104000004808",
+      "name": "Bolinhas Sexy Tequila",
+      "ready": true,
+      "categoryCorrection": false,
+      "proof": {
+        "sku": "3104000004808",
+        "blingId": "16667028202",
+        "price": 12,
+        "stock": 0,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:29.744Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/cmr6kdnxw005i76sisxtdnsw8~gallery~e8eb0dc537311111741900a35e506bbe21abe9c3abcebbb8ceda7a40dece260d",
+          "sha256": "e8eb0dc537311111741900a35e506bbe21abe9c3abcebbb8ceda7a40dece260d",
+          "originalSha256": "04eb5ad42edf1edc7220099e665e85a2332410853643c8f0b73e64ba9149a75b",
+          "evidence": "lot06-private-import-receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "cmr6kdo2d005l76sive60ssvs",
+      "sku": "3104000004799",
+      "name": "Bolinhas Sexy Chocolate Com Avela",
+      "ready": true,
+      "categoryCorrection": false,
+      "proof": {
+        "sku": "3104000004799",
+        "blingId": "16667028182",
+        "price": 12,
+        "stock": 0,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:31.352Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/cmr6kdo2d005l76sive60ssvs~gallery~15a2c8ff3a561960b3ea5f1ea8fbec0976c4c89041f4180fb3c497e280934c37",
+          "sha256": "15a2c8ff3a561960b3ea5f1ea8fbec0976c4c89041f4180fb3c497e280934c37",
+          "originalSha256": "048669ff3bb146a2f90ba3bd2c607520fe16cdacc943054b3b3ea84b652cdeca",
+          "evidence": "lot06-private-import-receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "cmr6kdgq1001o76sia38gelrf",
+      "sku": "3104000004797",
+      "name": "Bolinhas Sexy Sem Desconforto",
+      "ready": true,
+      "categoryCorrection": false,
+      "proof": {
+        "sku": "3104000004797",
+        "blingId": "16666997661",
+        "price": 12,
+        "stock": 0,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:31.352Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/cmr6kdgq1001o76sia38gelrf~gallery~e8efb73d5f5db8c5eb070f140d7c2dcdbd6fae04f3687b94e8eac3538d2827ad",
+          "sha256": "e8efb73d5f5db8c5eb070f140d7c2dcdbd6fae04f3687b94e8eac3538d2827ad",
+          "originalSha256": "2fb995a5477d7f66be54484062c074e5450d818e02029ae92eb22c08ade010e9",
+          "evidence": "lot06-private-import-receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "cmr96m333000n5zirxd7bxdah",
+      "sku": "3104000004859",
+      "name": "Bolinhas Sexy Olho De Tandera",
+      "ready": true,
+      "categoryCorrection": false,
+      "proof": {
+        "sku": "3104000004859",
+        "blingId": "16667161283",
+        "price": 12,
+        "stock": 2,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:31.352Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/cmr96m333000n5zirxd7bxdah~gallery~9a9807b62d1500829cd6349f19014f5470baef1c6b6da6e3b7adafefe0d3318b",
+          "sha256": "9a9807b62d1500829cd6349f19014f5470baef1c6b6da6e3b7adafefe0d3318b",
+          "originalSha256": "44142610cc0ae71918796184204cf10d4a2bd62a8c5e482fe826e527d12dd7b6",
+          "evidence": "lot06-private-import-receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "cmr6kdihb002j76sip3kguxrg",
+      "sku": "3104000004775",
+      "name": "Love Lub Hot — 60 g",
+      "ready": true,
+      "categoryCorrection": false,
+      "proof": {
+        "sku": "3104000004775",
+        "blingId": "16666902981",
+        "price": 17,
+        "stock": 0,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:31.353Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/cmr6kdihb002j76sip3kguxrg~gallery~225903b595efaf46398b6c24f6592bcce709967679789b4553ae7bb98501b048",
+          "sha256": "225903b595efaf46398b6c24f6592bcce709967679789b4553ae7bb98501b048",
+          "originalSha256": "db58ed74427148e2cba567c60cea3b05bff5f0e43e935348ee595815412c584f",
+          "evidence": "lot06-private-import-receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "cmr6kdfdf000u76sixgqs2spv",
+      "sku": "3104000004398",
+      "name": "Creme Excitante Femme 4g",
+      "ready": true,
+      "categoryCorrection": false,
+      "proof": {
+        "sku": "3104000004398",
+        "blingId": "16653246932",
+        "price": 6,
+        "stock": 0,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:31.353Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/cmr6kdfdf000u76sixgqs2spv~gallery~0bb806d7177d04a37dd2f0e91576927b03f15fcfa6a0170fcd4958d480853a75",
+          "sha256": "0bb806d7177d04a37dd2f0e91576927b03f15fcfa6a0170fcd4958d480853a75",
+          "originalSha256": "d2f10fa3cd5c256d913ada66e3669c15e5dafd71465136bd9f4843cf2ece6c6c",
+          "evidence": "lot06-private-import-receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "cmr96m9x3001l5zirl3tefk76",
+      "sku": "3104000004851",
+      "name": "Bolinhas Sexy 100 Dor",
+      "ready": true,
+      "categoryCorrection": false,
+      "proof": {
+        "sku": "3104000004851",
+        "blingId": "16667150005",
+        "price": 12,
+        "stock": 15,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:31.353Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/cmr96m9x3001l5zirl3tefk76~gallery~b1bda80622a83908534904f28def636df57bd40db209571bebde0948bd65fb0f",
+          "sha256": "b1bda80622a83908534904f28def636df57bd40db209571bebde0948bd65fb0f",
+          "originalSha256": "88d02ad8ddbed04a1bf012211e197581766e3aede08bda39b29be3c7c83b9999",
+          "evidence": "lot06-private-import-receipt.json"
+        }
+      ]
+    },
+    {
+      "id": "cmr6kdh1c001t76si1qopngov",
+      "sku": "3104000004791",
+      "name": "Bolinhas Sexy In Dolor",
+      "ready": true,
+      "categoryCorrection": false,
+      "proof": {
+        "sku": "3104000004791",
+        "blingId": "16666997655",
+        "price": 12,
+        "stock": 1,
+        "active": true,
+        "format": "S",
+        "observedAt": "2026-12-16T07:46:32.137Z",
+        "source": "official-backend-Bling"
+      },
+      "verified": [
+        {
+          "url": "/api/adult/media/cmr6kdh1c001t76si1qopngov~gallery~c39078255675a05eccdbb6d6221cfcc3a7ba8c519129638c5fa0ca46f7b59e4f",
+          "sha256": "c39078255675a05eccdbb6d6221cfcc3a7ba8c519129638c5fa0ca46f7b59e4f",
+          "originalSha256": "d6e5ea32666e62678a655ca1a4e04e2a65f1aab753ad1eda24261a2dfb90fc7d",
+          "evidence": "lot06-private-import-receipt.json"
+        }
+      ]
+    }
+  ],
+  "writes": 0
+}

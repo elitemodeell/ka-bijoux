@@ -1,0 +1,2227 @@
+{
+  "at": "2026-12-16T08:00:32.859Z",
+  "applied": true,
+  "officialProject": "sxohqngzypmxtmuulfoa",
+  "counts": {
+    "WEB_FULL": {
+      "approved": 187,
+      "inStock": 90
+    },
+    "APP_STORE": {
+      "approved": 136,
+      "inStock": 67
+    },
+    "GOOGLE_PLAY": {
+      "approved": 22,
+      "inStock": 15
+    }
+  },
+  "results": [
+    {
+      "id": "cmrcj4dy5000avrcclqwej53d",
+      "sku": "3104000004916",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6eve06000jy09w599ocmof",
+      "sku": "3104000004743",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdfhz000x76si41p5lkz9",
+      "sku": "3104000004778",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdfmo001076siebdpsabf",
+      "sku": "3104000004779",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrc5e18v0001n3i4zifwmqhr",
+      "sku": "3104000004915",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj896003413u73q3alhq7",
+      "sku": "3104000004695",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667217798",
+      "sku": "3104000004902",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16653073805",
+      "sku": "3104000004394",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1uy5005drhf8shlwohot",
+      "sku": "3104000004692",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685503912",
+      "sku": "3104000008095",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667112960",
+      "sku": "3104000004834",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667149994",
+      "sku": "3104000004848",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1v5u005jrhf8ch7tyxhc",
+      "sku": "3104000004690",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1qkm001yrhf8lx08rior",
+      "sku": "3104000004737",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrc5e325000sn3i415nd8r8v",
+      "sku": "3104000004923",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16665845000",
+      "sku": "3104000004696",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj83a003113u7ij88xiv1",
+      "sku": "3104000000801",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj6y5002g13u7m90op64y",
+      "sku": "3104000004758",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685476015",
+      "sku": "3104000008086",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685466480",
+      "sku": "3104000008084",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667101661",
+      "sku": "3104000004827",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdl10003s76si0j8aghin",
+      "sku": "3104000003403",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667158267",
+      "sku": "3104000004857",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685452431",
+      "sku": "3104000008078",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685315294",
+      "sku": "3104000008044",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667101666",
+      "sku": "3104000004828",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj79u002m13u756t7jys9",
+      "sku": "3104000004747",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdmx4004u76siobm4tgho",
+      "sku": "3104000004801",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj92t003j13u76uuai9uy",
+      "sku": "3104000004313",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdks6003m76sifegb9bcg",
+      "sku": "3104000004400",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685481740",
+      "sku": "3104000008088",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj5mf001s13u75u62awpt",
+      "sku": "3104000004718",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685305542",
+      "sku": "3104000008040",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrc5e2vi000pn3i4nry0ndqe",
+      "sku": "3104000004922",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667217794",
+      "sku": "3104000004901",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685305546",
+      "sku": "3104000008042",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdo6o005o76si3biqqlkx",
+      "sku": "3104000004800",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685503910",
+      "sku": "3104000008094",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667217787",
+      "sku": "3104000004875",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr96naa200615zird9qrqgc7",
+      "sku": "3104000004938",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667101655",
+      "sku": "3104000004826",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1qo70021rhf8nr5k2bg7",
+      "sku": "3104000004735",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6eve5y000my09wuim861qt",
+      "sku": "3104000004744",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1wic006mrhf8fg8drpmn",
+      "sku": "3104000004720",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667117384",
+      "sku": "3104000004835",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667140875",
+      "sku": "3104000004845",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667117388",
+      "sku": "3104000004836",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667150002",
+      "sku": "3104000004850",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrc5e2bg000gn3i4ir318ibj",
+      "sku": "3104000004931",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667117397",
+      "sku": "3104000004838",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685480402",
+      "sku": "3104000008087",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdn1q004x76sirxuklxo6",
+      "sku": "3104000004804",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667213696",
+      "sku": "3104000004873",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685461156",
+      "sku": "3104000008080",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i23en00bvrhf82bck2p97",
+      "sku": "3104000004754",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685466485",
+      "sku": "3104000008083",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1r3c002drhf80fp86z4e",
+      "sku": "3104000004738",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667168290",
+      "sku": "3104000004860",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685493970",
+      "sku": "3104000008092",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj6ry002d13u7lpq4ytz5",
+      "sku": "3104000004760",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685305549",
+      "sku": "3104000008041",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj8qu003d13u7fh5ibtbc",
+      "sku": "3104000004310",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i222b00avrhf82hm1w39v",
+      "sku": "3104000004664",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr96m55v000x5zirx0efdude",
+      "sku": "3104000004847",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "iosAdded": true,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16666565558",
+      "sku": "3104000004770",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1y7x007yrhf8ygscgug2",
+      "sku": "3104000004697",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16706160155",
+      "sku": "3104000010197",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj7fs002p13u7zlbkcy4e",
+      "sku": "3104000004741",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685454799",
+      "sku": "3104000008079",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685503907",
+      "sku": "3104000008097",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdm42004c76sisrcb4zan",
+      "sku": "3104000004794",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj8ww003g13u76vcoeioj",
+      "sku": "3104000004311",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685276740",
+      "sku": "3104000008035",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16706164096",
+      "sku": "3104000010198",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16595866301",
+      "sku": "3104000003410",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667134910",
+      "sku": "3104000004840",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16706173480",
+      "sku": "3104000010201",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrc5e1y4000an3i475p6zuuv",
+      "sku": "3104000004927",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667106275",
+      "sku": "3104000004829",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16668649732",
+      "sku": "3104000004947",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdoi3005u76si0xt4u8tt",
+      "sku": "3104000003408",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667137815",
+      "sku": "3104000004841",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdovb006376sihbejgewr",
+      "sku": "3104000004392",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667137819",
+      "sku": "3104000004842",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667137820",
+      "sku": "3104000004843",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrc5e1rm0007n3i4syuftwge",
+      "sku": "3104000004925",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16595847026",
+      "sku": "3104000003404",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj741002j13u7epq3c6pc",
+      "sku": "3104000004759",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj7xc002y13u771n1og3a",
+      "sku": "3104000004694",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrc5e2hv000jn3i43a1tazds",
+      "sku": "3104000004917",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16706151516",
+      "sku": "3104000010196",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16668647855",
+      "sku": "3104000004946",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685446114",
+      "sku": "3104000008076",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685279976",
+      "sku": "3104000008036",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj6lv002a13u7whp6jri1",
+      "sku": "3104000004751",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685296486",
+      "sku": "3104000008039",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdlcc003x76sixogn0sfq",
+      "sku": "3104000004688",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667094243",
+      "sku": "3104000004824",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685290445",
+      "sku": "3104000008038",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1zo8008yrhf8g2city8q",
+      "sku": "3104000004724",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16706177818",
+      "sku": "3104000010204",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667217790",
+      "sku": "3104000004900",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6evdfy000ay09whzqmw1pl",
+      "sku": "3104000004748",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj6g2002713u7y2kxa3fd",
+      "sku": "3104000004755",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj3t9000v13u7d6t74u65",
+      "sku": "3104000004709",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj5gk001p13u799ivssb9",
+      "sku": "3104000004727",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685493974",
+      "sku": "3104000008091",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrcj4dej0001vrccfvbagw2q",
+      "sku": "3104000004926",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdlzp004976sifb3ivolj",
+      "sku": "3104000004795",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdnoj005c76si072f5l8b",
+      "sku": "3104000004802",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrcj4e4e000dvrccxdiezx7o",
+      "sku": "3104000004918",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16595850096",
+      "sku": "3104000003406",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667117394",
+      "sku": "3104000004837",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrc5e2ou000mn3i4p8bau1d6",
+      "sku": "3104000004920",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16528112877",
+      "sku": "3104000001508",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "iosAdded": true,
+      "androidAdded": true
+    },
+    {
+      "id": "cmr6i23m700c1rhf80cbea0gh",
+      "sku": "3104000004752",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685548066",
+      "sku": "3104000008199",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16706184584",
+      "sku": "3104000010205",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrc5e24l000dn3i4bc6nclzg",
+      "sku": "3104000004928",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667096390",
+      "sku": "3104000004825",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrcj4eag000gvrccitv82313",
+      "sku": "3104000004919",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667150012",
+      "sku": "3104000004853",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdnaq005376si93pk7uu5",
+      "sku": "3104000004803",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrcj4egp000jvrcct508cxqt",
+      "sku": "3104000004921",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1qzj002arhf8uirbwycf",
+      "sku": "3104000004736",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667028196",
+      "sku": "3104000004805",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16706185761",
+      "sku": "3104000010206",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrcj4drq0007vrccyhc724px",
+      "sku": "3104000004930",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1qvn0027rhf8ix73t0yi",
+      "sku": "3104000004739",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i229q00b1rhf8ucu8atf2",
+      "sku": "3104000000064",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667158268",
+      "sku": "3104000004858",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667109937",
+      "sku": "3104000004830",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6evdm0000dy09whrimxq18",
+      "sku": "3104000004745",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdm8g004f76siwyz7iasc",
+      "sku": "3104000004796",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdomh005x76sizysv8rzo",
+      "sku": "3104000003407",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16706184586",
+      "sku": "3104000010207",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdnf7005676sie3ojnf9h",
+      "sku": "3104000004807",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "iosAdded": true,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdnt0005f76simvxgd5s8",
+      "sku": "3104000004806",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "iosAdded": true,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16668111224",
+      "sku": "3104000004935",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685449934",
+      "sku": "3104000008077",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6evdt4000gy09wvqhfa679",
+      "sku": "3104000004746",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685462654",
+      "sku": "3104000008081",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1wem006jrhf8879yldkf",
+      "sku": "3104000004725",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdnxw005i76sisxtdnsw8",
+      "sku": "3104000004808",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "iosAdded": true,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1qs00024rhf8epg7l24e",
+      "sku": "3104000004740",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj54s001j13u7inzci53v",
+      "sku": "3104000004719",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj35n000j13u7t2wkk0cm",
+      "sku": "3104000004698",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrc5e4d50011n3i4j40msu1s",
+      "sku": "3104000004832",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdglh001l76silmr5ykkg",
+      "sku": "3104000002207",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667111052",
+      "sku": "3104000004833",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrc5e38d000vn3i4ik9q71xw",
+      "sku": "3104000004757",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr96nawc00655zirigwdg336",
+      "sku": "3104000004943",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrc5e4jo0014n3i4w0hkgowd",
+      "sku": "3104000004831",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdodo005r76si6000w8lq",
+      "sku": "3104000004380",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16666565575",
+      "sku": "3104000004773",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdo2d005l76sive60ssvs",
+      "sku": "3104000004799",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "iosAdded": true,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16666565571",
+      "sku": "3104000004772",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdmhd004l76sic83id6x6",
+      "sku": "3104000004792",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdgq1001o76sia38gelrf",
+      "sku": "3104000004797",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "iosAdded": true,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr96m333000n5zirxd7bxdah",
+      "sku": "3104000004859",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "iosAdded": true,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj7lo002s13u70kq0pghm",
+      "sku": "3104000004742",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667150008",
+      "sku": "3104000004852",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16706166767",
+      "sku": "3104000010199",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1v9q005mrhf8204u59sv",
+      "sku": "3104000004691",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16706170629",
+      "sku": "3104000010200",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdihb002j76sip3kguxrg",
+      "sku": "3104000004775",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "iosAdded": true,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667217804",
+      "sku": "3104000004903",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685305553",
+      "sku": "3104000008043",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdfdf000u76sixgqs2spv",
+      "sku": "3104000004398",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "iosAdded": true,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667150020",
+      "sku": "3104000004856",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i23av00bsrhf8wc9yzvsj",
+      "sku": "3104000004753",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr96m9x3001l5zirl3tefk76",
+      "sku": "3104000004851",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "iosAdded": true,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1yn4008arhf81kn3sfpv",
+      "sku": "3104000004750",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667139404",
+      "sku": "3104000004844",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdh1c001t76si1qopngov",
+      "sku": "3104000004791",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "iosAdded": true,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16685469902",
+      "sku": "3104000008085",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrcj4dlf0004vrcc83ff52ba",
+      "sku": "3104000004929",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmrc5e1l30004n3i482th2tdc",
+      "sku": "3104000004924",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1xde007arhf8yb25ic92",
+      "sku": "3104000000080",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6evd9h0007y09wjqk960vj",
+      "sku": "3104000004749",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16666565564",
+      "sku": "3104000004771",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16666565555",
+      "sku": "3104000004774",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdmcz004i76sil55g7wq3",
+      "sku": "3104000004793",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6dj5aq001m13u7esvupwv5",
+      "sku": "3104000004726",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "ka-bling-16667217806",
+      "sku": "3104000004904",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6i1xp2007jrhf8hfngckb0",
+      "sku": "3104000004386",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL",
+        "APP_STORE",
+        "GOOGLE_PLAY"
+      ],
+      "iosAdded": false,
+      "androidAdded": false
+    },
+    {
+      "id": "cmr6kdgh5001i76siaup2gcmz",
+      "sku": "3104000002208",
+      "channels": [
+        "ADMIN",
+        "WEB_FULL"
+      ],
+      "unchanged": true,
+      "iosAdded": false,
+      "androidAdded": false
+    }
+  ],
+  "allImagesVariationsIdentitiesPricesAndStocksPreserved": true,
+  "mainShopPreserved": true,
+  "diditEvidencePreserved": true,
+  "webPublicationUnchanged": true,
+  "noQuantityQuota": true,
+  "clientBuild59Compatible": true,
+  "androidClientRequiresUpdate": true
+}

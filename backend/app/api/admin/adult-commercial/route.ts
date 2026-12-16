@@ -15,8 +15,10 @@ export async function GET(req: NextRequest) {
     const products = await prisma.product.findMany({ where: adultReviewWhere, include: adultReviewInclude, orderBy: [{ name: "asc" }, { id: "asc" }], take: 500 });
     const ids = products.map(p => p.id), proofs = await stockProofs(ids), media = await privateReviewMedia(products);
     const categories = await prisma.category.findMany({ where: { OR: [{ slug: "sex-shop" }, { slug: { startsWith: "sex-shop-" } }] }, orderBy: [{ order: "asc" }, { name: "asc" }] });
+    const fulfilment=await prisma.storeSettings.findFirst({select:{storePickupEnabled:true,mototaxiEnabled:true}});
+    const localFulfilment=Boolean(fulfilment?.storePickupEnabled||fulfilment?.mototaxiEnabled);
     return privateResponse(apiSuccess({ products: products.map(p => {
-      const proof = proofs.get(p.id), images = media.get(p.id), reasons = [...technicalBlockers(p, proof, images?.ready === true), ...adultVisualReviewNotes(p.sku)];
+      const proof = proofs.get(p.id), images = media.get(p.id), reasons = [...technicalBlockers(p, proof, images?.ready === true,localFulfilment), ...adultVisualReviewNotes(p.sku,images?.ready===true)];
       const group = p.policyReviewStatus === "BLOCKED" || p.stock <= 0 || proof?.stock === 0 ? "C" : reasons.length ? "B" : "A";
       const price = Number(p.price), promo = Number(p.promotionalPrice);
       return { id: p.id, active: p.active, publicationStatus: p.publicationStatus, sku: p.sku, blingId: p.blingId, name: p.name, description: p.description, category: p.category.name, subcategory: p.subcategory?.name, categoryId: p.categoryId, subcategoryId: p.subcategoryId, price, pixPrice: promo > 0 && promo < price ? promo : price, stock: p.stock, erpStock: proof?.stock ?? null, erpObservedAt: proof?.observedAt ?? null, images: images?.images ?? [], privateMediaReady: images?.ready ?? false, status: p.policyReviewStatus, reviewedAt: p.policyReviewedAt, group, technicalBlockers: reasons, fingerprint: productReviewFingerprint(p) };

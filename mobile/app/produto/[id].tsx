@@ -1,3 +1,4 @@
+import {isPrivateNativePhoto} from '@/lib/product-media-policy';
 import { goBackOr } from "@/lib/navigation";
 import { traceFirst } from "@/lib/performance-trace";
 import { useEffect, useRef, useState } from "react";
@@ -267,7 +268,7 @@ export default function ProdutoScreen() {
   const customer = useAuthStore((state) => state.customer);
 
   const [product, setProduct] = useState<Product | null>(() => {
-    if (!previewName || !previewPrice || previewImage?.includes("/api/app-store/adult-media/")) return null;
+    if (!previewName || !previewPrice || isPrivateNativePhoto(previewImage)) return null;
     const promotionalPrice = previewPromotionalPrice ? Number(previewPromotionalPrice) : null;
     return {
       id,
@@ -514,7 +515,7 @@ export default function ProdutoScreen() {
     return <View style={styles.center}><ActivityIndicator color={Colors.primary} size="large" /></View>;
   }
 
-  if (notFound || !product || (product.images.some(image => image.url.includes("/api/app-store/adult-media/")) && (!customer || productOwner !== customer.id))) {
+  if (notFound || !product || (product.images.some(image => isPrivateNativePhoto(image.url)) && (!customer || productOwner !== customer.id))) {
     return (
       <View style={styles.center}>
         <Ionicons name="alert-circle-outline" size={48} color={Colors.textMuted} />
@@ -549,7 +550,7 @@ export default function ProdutoScreen() {
     const photo = galleryPhotos[index]?.url;
     if (activeVariation || selectionPhoto || !product || !photo) return;
     setSelectedPhoto(photo);
-    if (!photo.includes("/api/app-store/adult-media/")) void AsyncStorage.setItem(`catalog-photo:${product.id}`, photo).catch(() => undefined);
+    if (!isPrivateNativePhoto(photo)) void AsyncStorage.setItem(`catalog-photo:${product.id}`, photo).catch(() => undefined);
   }
   const isAvailable = !product.purchaseReviewRequired && selectedLinked?.available !== false && (hasVariations && !product.sharedVariationStock
     ? product.variations.some((v) => v.sku?.trim() && v.stock > 0 && v.available !== false && Boolean(v.imageUrl))

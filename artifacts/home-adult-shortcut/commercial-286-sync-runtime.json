@@ -1,19 +1,19 @@
 {
-  "at": "2026-12-16T02:19:28.194Z",
+  "at": "2026-12-16T08:15:38.554Z",
   "officialProject": "sxohqngzypmxtmuulfoa",
   "authorizedStockAndPriceWrites": true,
   "erpWrites": false,
   "existingOAuthUsed": true,
   "cronSecretReadOrChanged": false,
   "result": {
-    "scoped": 173,
-    "updated": 173,
+    "scoped": 187,
+    "updated": 187,
     "failed": 0,
     "approvalsChanged": false,
     "photosChanged": false,
     "erpWrites": false
   },
-  "ms": 14108,
+  "ms": 22148,
   "mainStorePreserved": true,
   "allImagesAndVariationsPreserved": true,
   "allDistributionPoliciesPreserved": true,

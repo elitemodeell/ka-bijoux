@@ -122,12 +122,12 @@ api.interceptors.request.use(async (config) => {
   ].some((prefix) => path === prefix || path.startsWith(`${prefix}/`) || path.startsWith(`${prefix}?`));
   const publicHome = path === `${MOBILE_API_PREFIX}/home` || path === `${MOBILE_API_PREFIX}/presentation`;
   if (publicHome) { config.headers.delete('Authorization'); config.headers.delete('x-ka-reviewed-catalog'); return config; }
-  if (isPublicCatalogRead && !(Platform.OS === "ios" && reviewedCatalogRequested)) return config;
+  if (isPublicCatalogRead && !reviewedCatalogRequested) return config;
 
   try {
     const token = await SecureStore.getItemAsync(ACCESS_TOKEN_KEY);
     if (token && !config.headers.Authorization) config.headers.Authorization = `Bearer ${token}`;
-    if (token && Platform.OS === "ios" && reviewedCatalogRequested && path.startsWith("/api/app-store/")) config.headers["x-ka-reviewed-catalog"] = "reviewed-v1";
+    if (token && reviewedCatalogRequested && path.startsWith(`${MOBILE_API_PREFIX}/`)) config.headers["x-ka-reviewed-catalog"] = "reviewed-v1";
   } catch {}
   return config;
 });

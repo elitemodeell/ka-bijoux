@@ -594,7 +594,7 @@ function QuickCategories({ categories, onNavigate }: { categories: HomeQuickCate
           style={[styles.adultShortcut, { maxWidth: width >= 600 ? 80 : 48, borderRadius: width >= 600 ? 22 : 13 }]}>
           <Text allowFontScaling={false} style={[styles.adultShortcutNumber, { fontSize: width >= 600 ? 40 : 24, lineHeight: width >= 600 ? 44 : 27 }]}>+18</Text>
           <View style={[styles.adultShortcutAccent, { width: width >= 600 ? 54 : 30 }]} />
-          <Text numberOfLines={1} style={[styles.adultShortcutLabel, { fontSize: width >= 600 ? 14 : width >= 375 ? 9 : 8, lineHeight: width >= 600 ? 18 : 12 }]}>Sex Shop</Text>
+          <Text numberOfLines={1} style={[styles.adultShortcutLabel, { fontSize: width >= 600 ? 14 : width >= 375 ? 9 : 8, lineHeight: width >= 600 ? 18 : 12 }]}>{Platform.OS === "ios" ? "Sex Shop" : "Cuidados"}</Text>
         </LinearGradient> : <Image source={icons[category.icon]} style={[styles.quickIcon, { maxWidth: width >= 600 ? 80 : 48 }]} contentFit="contain" />}
         {category.icon !== "adult" && <Text numberOfLines={width < 375 ? 2 : 1} style={[styles.quickTitle, { minHeight: width < 375 ? 24 : undefined, fontSize: width >= 600 ? 14 : width >= 430 ? 10 : width >= 375 ? 9 : 8, lineHeight: width >= 600 ? 18 : 12 }]}>{category.label === "Ver categorias" ? "Categorias" : category.label}</Text>}
       </TouchableOpacity>)}

@@ -1,11 +1,13 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from './prisma';
-import { hasReviewedAppStoreAccess } from './distribution-context';
+import { hasReviewedNativeAccess, mobileDistribution } from './distribution-context';
 
 export type AdultPage = { ids: string[]; products: unknown[]; total: number; categories: Array<{id:string; name:string; slug:string; count:number; image:string|null}> };
 // Only scalar commercial references enter SQL; photos and full cards are fetched
 // for LIMIT/OFFSET ids only. The existing serializer remains a second defence.
 export function nativeAdultPageQuery(params: URLSearchParams) {
+  const channel=mobileDistribution();
+  const status=Prisma.raw(channel==='APP_STORE'?'"appStoreStatus"':'"playStoreStatus"');
   const page = Math.max(1, Math.floor(Number(params.get('page')) || 1));
   const size = Math.min(50, Math.max(1, Math.floor(Number(params.get('pageSize')) || 20)));
   const search = params.get('q')?.trim() ?? '';
@@ -26,7 +28,7 @@ export function nativeAdultPageQuery(params: URLSearchParams) {
       SELECT metadata FROM public.admin_audit_logs WHERE resource='PRODUCT' AND "resourceId"=p.id
         AND action='ADULT_BLING_RECONCILED' ORDER BY "createdAt" DESC,id DESC LIMIT 1
     ) a ON true
-    WHERE p."categoryId"='cat-sex-shop' AND p.active AND 'APP_STORE'=ANY(p."distributionChannels")
+    WHERE p."categoryId"='cat-sex-shop' AND p.active AND ${channel}::"DistributionChannel"=ANY(p."distributionChannels")
       AND a.metadata->'proof'->>'source'='official-backend-Bling' AND a.metadata->'proof'->>'active'='true'
       AND a.metadata->'proof'->>'format'='S'
       AND a.metadata->'proof'->>'sku'=p.sku AND a.metadata->'proof'->>'blingId'=p."blingId"
@@ -43,13 +45,13 @@ export function nativeAdultPageQuery(params: URLSearchParams) {
           AND a.bling_id=p."blingId" AND a.sku IS NOT DISTINCT FROM p.sku AND a.revoked_at IS NULL AND i.url=ANY(a.approved_image_urls))
       ORDER BY i."order", i.id LIMIT 1) photo ON true
     WHERE p.active AND p."contentClassification"='ADULT_PRODUCT' AND p."publicationStatus"='PUBLISHED'
-      AND p."appStoreStatus"='PLAY_ALLOWED' AND p."policyReviewStatus"='APPROVED' AND 'APP_STORE'=ANY(p."distributionChannels")
+      AND p.${status}='PLAY_ALLOWED' AND p."policyReviewStatus"='APPROVED' AND ${channel}::"DistributionChannel"=ANY(p."distributionChannels")
       AND p.price>0 AND p.stock>0 AND (p."promotionalPrice" IS NULL OR p."promotionalPrice"<=0 OR p."promotionalPrice">=p.price)
       AND (p."purchaseMode" IS NULL OR p."purchaseMode"<>'REVIEW')
-      AND c.active AND c."appStoreStatus"='PLAY_ALLOWED' AND c."policyReviewStatus"='APPROVED' AND 'APP_STORE'=ANY(c."distributionChannels")
+      AND c.active AND c.${status}='PLAY_ALLOWED' AND c."policyReviewStatus"='APPROVED' AND ${channel}::"DistributionChannel"=ANY(c."distributionChannels")
       AND c."contentClassification" IN ('GENERAL','LINGERIE_NEUTRAL','ADULT_PRODUCT')
-      AND (s.id IS NULL OR (s.active AND s."appStoreStatus"='PLAY_ALLOWED' AND s."policyReviewStatus"='APPROVED'
-        AND 'APP_STORE'=ANY(s."distributionChannels") AND s."contentClassification" IN ('GENERAL','LINGERIE_NEUTRAL','ADULT_PRODUCT')))
+      AND (s.id IS NULL OR (s.active AND s.${status}='PLAY_ALLOWED' AND s."policyReviewStatus"='APPROVED'
+        AND ${channel}::"DistributionChannel"=ANY(s."distributionChannels") AND s."contentClassification" IN ('GENERAL','LINGERIE_NEUTRAL','ADULT_PRODUCT')))
       AND ((NOT EXISTS (SELECT 1 FROM public.product_variations v WHERE v."productId"=p.id AND v.active)
         AND (p."purchaseMode" IS NULL OR p."purchaseMode"<>'OPTIONS')
         AND EXISTS (SELECT 1 FROM source b WHERE b.sku=p.sku AND (p."blingId" IS NULL OR b."blingId"=p."blingId") AND b.price=p.price AND b.stock>0))
@@ -86,7 +88,7 @@ export function nativeAdultPageQuery(params: URLSearchParams) {
     'total',(SELECT count(*)::int FROM filtered),'categories',COALESCE((SELECT jsonb_agg(facets ORDER BY name) FROM facets),'[]'::jsonb)) AS page`;
 }
 export async function readNativeAdultPage(params: URLSearchParams): Promise<AdultPage> {
-  if (!hasReviewedAppStoreAccess()) throw new Error('Current adult authorization required');
+  if (!hasReviewedNativeAccess()) throw new Error('Current adult authorization required');
   const rows = await prisma.$queryRaw<Array<{page:AdultPage}>>(nativeAdultPageQuery(params));
   return rows[0].page;
 }

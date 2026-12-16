@@ -111,7 +111,7 @@ function hookHarness() {
 const payload = (state: string, available = false) => ({ data: { data: { authenticated: true, state, available, allowed: true } } });
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
-function renderScreen(status: assurance.ServerAgeStatus | null, owner: string | null, options: { loading?: boolean; failed?: boolean; screen?: string } = {}) {
+function renderScreen(status: assurance.ServerAgeStatus | null, owner: string | null, options: { loading?: boolean; failed?: boolean; screen?: string; platform?:string } = {}) {
   const router = { push: vi.fn(), replace: vi.fn() }, check = vi.fn(), openURL = vi.fn();
   const jsx = (type: any, props: any) => ({ type, props });
   const effects: (() => void | (() => void))[] = [];
@@ -127,7 +127,7 @@ function renderScreen(status: assurance.ServerAgeStatus | null, owner: string | 
     '@/stores/authStore': { useAuthStore: Object.assign((select:any) => select({customer:owner?{id:owner}:null,token:owner?'fixture':null}), {getState:()=>({customer:owner?{id:owner}:null,token:owner?'fixture':null})}) },
     "@/components/product/ProductCard": { ProductCard: "ProductCard" },
     react: { useMemo:(fn:any)=>fn(), useCallback: (fn:any) => fn, useRef: (value:any) => ({current:value}), useState: (initial: any) => [initial, vi.fn()], useEffect: (effect: () => void) => effects.push(effect) }, "react/jsx-runtime": { jsx, jsxs: jsx },
-    "react-native": { useWindowDimensions:()=>({width:390,fontScale:1}), AppState:{addEventListener:()=>({remove(){}})}, FlatList:"List", Modal:"Modal", TextInput:"Input", RefreshControl:"Refresh", PixelRatio: { getFontScale: () => 1 }, ActivityIndicator: "Spinner", Linking: { openURL }, ScrollView: "Scroll", StyleSheet: { create: (styles: any) => styles }, Text: "Text", TouchableOpacity: "Button", View: "View" },
+    "react-native": { Platform:{OS:options.platform??"ios"}, useWindowDimensions:()=>({width:390,fontScale:1}), AppState:{addEventListener:()=>({remove(){}})}, FlatList:"List", Modal:"Modal", TextInput:"Input", RefreshControl:"Refresh", PixelRatio: { getFontScale: () => 1 }, ActivityIndicator: "Spinner", Linking: { openURL }, ScrollView: "Scroll", StyleSheet: { create: (styles: any) => styles }, Text: "Text", TouchableOpacity: "Button", View: "View" },
     "expo-router": { useFocusEffect: (effect:any) => effects.push(effect), Stack: { Screen: "Screen" }, useRouter: () => router }, "react-native-safe-area-context": { SafeAreaView: "SafeArea" },
     "@expo/vector-icons/Ionicons": "Icon", "expo-linear-gradient": { LinearGradient: "Gradient" }, "@/hooks/useAgeVerification": { useAgeVerification: () => ({ owner, status, failed: options.failed ?? false, loading: options.loading ?? false, check }) },
     "@/lib/age-assurance": assurance, "@/lib/auth-return": { authEntryRoute }, "@/lib/legalLinks": { LEGAL_LINKS: { privacy: "https://kabijoux.com.br/privacidade" } }, "@/constants/theme": { Colors: {} },

@@ -10,9 +10,7 @@ const REGULATORY={
  '4714':'PERERECARD','4704':'RIVOSEX','1491':'NABUCETIM','8089':'PIROCAEXANA','1500':'NOCUCEDIM',
  '4716':'NABUCETÃO','3960':'NAPEPEXSEGRED LOVE','4788':'SEMPRE VIRGEM MAGIC GEL'
 };
-// These neutral hygiene packages were inspected alongside the completed image
-// evidence. This records our compatibility assessment, never Apple approval.
-const IOS=new Set(['4310','4311','4664','4838','4835','4836','8087','4837']);
+// Platform eligibility comes from documented per-product assessments, never a SKU quota.
 const suffix=sku=>String(sku??'').slice(6).replace(/^0+/,'');
 async function main(){const c=context(),{root,out,env,db}=c,dir=path.join(root,'artifacts/adult-media');try{
  const load=n=>JSON.parse(fs.readFileSync(path.join(out,n))),before=JSON.parse(fs.readFileSync(path.join(dir,'commercial-286-before.json'))),erp=JSON.parse(fs.readFileSync(path.join(dir,'commercial-286-live-bling.json')));
@@ -26,6 +24,8 @@ async function main(){const c=context(),{root,out,env,db}=c,dir=path.join(root,'
  const held=await db.$queryRawUnsafe('SELECT * FROM ka_catalog_private.commercial_holds WHERE released_at IS NULL');
  const approvals=await db.$queryRawUnsafe('SELECT product_id,approved_image_urls FROM ka_catalog_private.photo_publication_approvals WHERE revoked_at IS NULL');
  const media=await db.adultMedia.findMany({where:{bucket:'adult-products-private',sourceRetiredAt:{not:null}},select:{id:true,productId:true,objectPath:true,sourceHash:true}});
+ const reviewFile=path.join(out,'adult-platform-decisions.json');
+ const platformReviews=new Map((fs.existsSync(reviewFile)?load('adult-platform-decisions.json').products:[]).map(p=>[p.id,p]));
  const rows=[];
  for(const p of before.products){const r=erp.records.find(r=>r.id===p.id),d=r.bling,reasons=[...r.errors],gallery=(evidence.get(p.id)||[]).filter(a=>p.images.some(i=>i.url===a.url)&&media.some(m=>m.id===a.url.slice('/api/adult/media/'.length)&&m.productId===p.id));
   if(!gallery.length)reasons.push(p.id===pen.productId?'CANETA_VARIANTS_WITHOUT_CONFIRMED_PARENT_IDENTITY':'NO_VALIDATED_SKU_GALLERY');
@@ -40,18 +40,19 @@ async function main(){const c=context(),{root,out,env,db}=c,dir=path.join(root,'
   for(const h of holds)if(!gallery.length||!/^Auditoria visual:|^Imagem comercial sem fotografia original|^Saldo disponível no Bling não positivo/.test(h.reason))reasons.push('EXISTING_HOLD: '+h.reason);
   if(!p.category.active||p.category.slug!=='sex-shop'||p.subcategory&&(!p.subcategory.active||p.subcategory.parentId!==p.categoryId))reasons.push('CATEGORY_LINK_INVALID');
   const eligible=reasons.length===0;
-  const ios=eligible&&IOS.has(suffix(p.sku));
+  const assessment=platformReviews.get(p.id);
+  const ios=eligible&&assessment?.iosApproved===true;
   rows.push({id:p.id,sku:p.sku,name:p.name,blingId:d?String(d.id):p.blingId,erpName:d?.nome??null,erpActive:d?.situacao==='A',erpFormat:d?.formato??null,erpPrice:d?.preco??null,erpStock:d?.estoque?.saldoVirtualTotal??null,
    identityConfirmed:!!d&&!r.errors.length,validatedGallery:gallery.length>0,galleryUrls:gallery.map(a=>a.url),galleryEvidence:gallery.map(a=>({url:a.url,sha256:a.sha256,originalSha256:a.originalSha,evidence:a.evidence})),
-   webEligible:eligible,webApproved:reasons.every(r=>r==='OUT_OF_STOCK'),iosEligible:ios,iosApproved:reasons.every(r=>r==='OUT_OF_STOCK')&&IOS.has(suffix(p.sku)),androidEligible:false,webReasons:reasons,iosReasons:ios?[]:[...reasons,...(!IOS.has(suffix(p.sku))?['INTERNAL_COMPATIBILITY_HOLD: SEXUAL_PURPOSE_OR_PACKAGING_NOT_CLEARED_UNDER_APPLE_1_1_4; NOT_AN_INDIVIDUAL_APPLE_REJECTION']:[])],
-   androidReasons:['GOOGLE_PLAY_ADULT_CATEGORY_NOT_ENABLED; SEXUAL_ACCESSORIES_AND_OBSCENE_MARKETING_PROHIBITED'],
+   webEligible:eligible,webApproved:reasons.every(r=>r==='OUT_OF_STOCK'),iosEligible:ios,iosApproved:reasons.every(r=>r==='OUT_OF_STOCK')&&assessment?.iosApproved===true,androidEligible:eligible&&assessment?.androidApproved===true,webReasons:reasons,iosReasons:ios?[]:[...reasons,assessment?.iosReason??'PLATFORM_PRESENTATION_NOT_ASSESSED'],
+   androidReasons:assessment?.androidApproved?[]:[assessment?.androidReason??'PLATFORM_PRESENTATION_NOT_ASSESSED'],
    regulatoryName:REGULATORY[suffix(p.sku)]??null,existingHolds:holds.map(h=>({reason:h.reason,productId:h.product_id})),
    freightMeasuresComplete:[p.weight,p.height,p.width,p.length].every(v=>Number(v)>0),allowedLocalFulfilment:['RETIRADA','MOTOTAXI'],
    previousApproval:approvals.some(a=>a.product_id===p.id),originalUrls:gallery.map(a=>({sha256:a.originalSha,url:(d?.midia?.imagens?.internas??[])[0]?.link??null}))});
  }
  const privateFile=path.join(dir,'commercial-286-publication-plan-private.json');protect(privateFile);fs.writeFileSync(privateFile,JSON.stringify({at:new Date().toISOString(),project:'sxohqngzypmxtmuulfoa',rows},null,2));
- const safe=rows.map(({originalUrls,...r})=>r),report={at:new Date().toISOString(),total:rows.length,identityConfirmed:rows.filter(r=>r.identityConfirmed).length,stockPositiveConfirmed:rows.filter(r=>r.identityConfirmed&&r.erpStock>0).length,outOfStockConfirmed:rows.filter(r=>r.identityConfirmed&&Number.isSafeInteger(r.erpStock)&&r.erpStock<=0).length,galleriesPreserved:208,validatedGalleryProducts:rows.filter(r=>r.validatedGallery).length,webEligible:rows.filter(r=>r.webEligible).length,iosEligible:rows.filter(r=>r.iosEligible).length,androidEligible:0,rows:safe};
+ const safe=rows.map(({originalUrls,...r})=>r),report={at:new Date().toISOString(),total:rows.length,identityConfirmed:rows.filter(r=>r.identityConfirmed).length,stockPositiveConfirmed:rows.filter(r=>r.identityConfirmed&&r.erpStock>0).length,outOfStockConfirmed:rows.filter(r=>r.identityConfirmed&&Number.isSafeInteger(r.erpStock)&&r.erpStock<=0).length,galleriesPreserved:208,validatedGalleryProducts:rows.filter(r=>r.validatedGallery).length,webEligible:rows.filter(r=>r.webEligible).length,iosEligible:rows.filter(r=>r.iosEligible).length,androidEligible:rows.filter(r=>r.androidEligible).length,rows:safe};
  fs.writeFileSync(path.join(out,'commercial-286-publication-plan.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({...report,rows:undefined}));
 }finally{await db.$disconnect();}}
 if(require.main===module)main().catch(e=>{console.error(JSON.stringify({error:e.name,code:e.code,message:e.name==='AssertionError'?e.message:'Official publication planning stopped; private data suppressed'}));process.exitCode=2;});
-module.exports={REGULATORY,IOS};
+module.exports={REGULATORY};

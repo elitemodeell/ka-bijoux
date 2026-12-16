@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-16T08:24:03.649Z",
+  "officialOrigin": "https://kabijoux.com.br",
+  "passed": true,
+  "checks": [
+    {
+      "path": "/api/app-store/readiness",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/products?line=adult&pageSize=1",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "path": "/api/app-store/adult-catalog",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "path": "/api/mobile/adult-catalog",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "path": "/api/mobile/adult-media/security-probe",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "path": "/api/adult/media/security-probe",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "path": "/categoria/sex-shop",
+      "status": 307,
+      "passed": true
+    },
+    {
+      "path": "/api/cron/adult-commercial",
+      "status": 401,
+      "passed": true
+    }
+  ],
+  "customerImpersonated": false
+}

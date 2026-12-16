@@ -10,6 +10,8 @@ import { apiError, apiSuccess } from "@/lib/utils";
 import { adultReviewInclude, privateReviewMedia, productReviewFingerprint, categoryReviewFingerprint } from "@/lib/adult-commercial";
 
 const schema = z.object({
+  channel: z.enum(["APP_STORE", "GOOGLE_PLAY"]).default("APP_STORE"),
+  acknowledgeBlocked: z.boolean().default(false),
   entity: z.enum(["PRODUCT", "CATEGORY"]), id: z.string().min(1),
   action: z.enum(["APPROVE", "BLOCK", "REVIEW_REQUIRED"]),
   classification: z.enum(["GENERAL", "LINGERIE_NEUTRAL", "ADULT_PRODUCT"]),
@@ -40,20 +42,21 @@ export async function PATCH(req: NextRequest) {
       if (approved && (restricted || input.classification === "ADULT_PRODUCT")) {
         // A separate, documented decision; neither age proof nor a generic
         // approval can reclassify explicit content or release the whole category.
-        if (record.contentClassification === "SEXUALLY_EXPLICIT" || record.policyReviewStatus === "BLOCKED" || input.classification !== "ADULT_PRODUCT" || !input.adultReview) throw new Error("RESTRICTED");
+        if (record.contentClassification === "SEXUALLY_EXPLICIT" || record.policyReviewStatus === "BLOCKED" && (!input.acknowledgeBlocked || input.notes.length<80) || input.classification !== "ADULT_PRODUCT" || !input.adultReview) throw new Error("RESTRICTED");
         const fingerprint = "images" in record ? productReviewFingerprint(record) : categoryReviewFingerprint(record);
         if (fingerprint !== input.adultReview.fingerprint) throw new Error("STALE_REVIEW");
         if ("images" in record && !(await privateReviewMedia([record], tx)).get(record.id)?.ready) throw new Error("PRIVATE_MEDIA_REQUIRED");
       }
-      const channels: DistributionChannel[] = record.distributionChannels.filter(channel => channel !== DistributionChannel.APP_STORE);
-      if (approved) channels.push(DistributionChannel.APP_STORE);
+      const channels: DistributionChannel[] = record.distributionChannels.filter(channel => channel !== input.channel);
+      if (approved) channels.push(input.channel as DistributionChannel);
+      const status=approved ? PlayStoreStatus.PLAY_ALLOWED : input.action === "BLOCK" ? PlayStoreStatus.PLAY_BLOCKED : PlayStoreStatus.PLAY_REVIEW_REQUIRED;
       const data = { distributionChannels: channels,
-        appStoreStatus: approved ? PlayStoreStatus.PLAY_ALLOWED : input.action === "BLOCK" ? PlayStoreStatus.PLAY_BLOCKED : PlayStoreStatus.PLAY_REVIEW_REQUIRED,
+        ...(input.channel==='APP_STORE'?{appStoreStatus:status}:{playStoreStatus:status,playStoreReviewedAt:new Date(),playStoreReviewedBy:admin.id,playStoreReviewNotes:input.notes}),
         ...(approved ? { contentClassification: input.classification as ContentClassification, policyReviewStatus: PolicyReviewStatus.APPROVED } : {}),
       };
       const updated = input.entity === "PRODUCT" ? await tx.product.update({ where: { id: input.id }, data }) : await tx.category.update({ where: { id: input.id }, data });
-      await tx.adminAuditLog.create({ data: { actorId: admin.id, actorEmail: admin.email, action: `APP_STORE_${input.action}`, resource: input.entity, resourceId: input.id, metadata: { notes: input.notes, reviewedImages: true, reviewedDescription: true, ...(input.adultReview ? { adultReview: input.adultReview } : {}) } } });
-      return { id: updated.id, appStoreStatus: updated.appStoreStatus };
+      await tx.adminAuditLog.create({ data: { actorId: admin.id, actorEmail: admin.email, action: `${input.channel}_${input.action}`, resource: input.entity, resourceId: input.id, metadata: { notes: input.notes, reviewedImages: true, reviewedDescription: true, ...(input.adultReview ? { adultReview: input.adultReview } : {}) } } });
+      return { id: updated.id, appStoreStatus: updated.appStoreStatus,playStoreStatus:updated.playStoreStatus };
     });
     return privateResponse(apiSuccess(result));
   } catch (error) {

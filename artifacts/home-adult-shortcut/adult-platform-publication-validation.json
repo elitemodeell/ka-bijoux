@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-16T08:22:46.729Z",
+  "passed": true,
+  "project": "sxohqngzypmxtmuulfoa",
+  "counts": {
+    "WEB_FULL": {
+      "approved": 187,
+      "inStock": 90
+    },
+    "APP_STORE": {
+      "approved": 136,
+      "inStock": 67
+    },
+    "GOOGLE_PLAY": {
+      "approved": 22,
+      "inStock": 15
+    }
+  },
+  "verifiedOriginalAndPrivateGalleryProducts": 187,
+  "noQuantityQuota": true
+}

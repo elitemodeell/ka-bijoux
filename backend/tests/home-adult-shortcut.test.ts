@@ -36,10 +36,15 @@ describe("atalho compacto +18 da home", () => {
     expect(JSON.stringify(nativeCategories)).toBe(before);
   });
 
-  it.each(["android", "web"])("preserva os atalhos e restrições recebidos da distribuição %s", platform => {
+  it.each(["web"])("preserva os atalhos e restrições recebidos da distribuição %s", platform => {
     expect(homeShortcuts(nativeCategories, platform)).toEqual(nativeCategories);
     const filtered = nativeCategories.slice(0, 5);
     expect(homeShortcuts(filtered, platform)).toEqual(filtered);
+  });
+  it('opens age-protected personal care on Android without changing the shared categories',()=>{
+    const before=JSON.stringify(nativeCategories),shortcuts=homeShortcuts(nativeCategories,'android');
+    expect(shortcuts[5]).toMatchObject({label:'Cuidados íntimos',icon:'adult',href:'/sex-shop'});
+    expect(shortcuts.slice(0,5)).toEqual(nativeCategories.slice(0,5));expect(JSON.stringify(nativeCategories)).toBe(before);
   });
 
   it("não cria um acesso se o servidor omitir os atalhos", () => {

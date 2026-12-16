@@ -1,0 +1,12 @@
+// Compare published and current SQL on the same official data/connection.
+// No HTTP identity bypass, user session, customer data or writes.
+const fs=require('node:fs'),path=require('node:path'),Module=require('node:module'),ts=require('typescript'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+const {context}=require('./adult-commercial-context.cjs');
+async function main(){const {root,out,db}=context();try{
+ const file=path.join(root,'backend/lib/native-adult-page.ts'),compile=source=>{const m=new Module(file);m.filename=file;m.paths=Module._nodeModulePaths(path.dirname(file));const requireOriginal=m.require.bind(m);m.require=k=>k==='./prisma'?{prisma:db}:k==='./distribution-context'?{hasReviewedAppStoreAccess:()=>true,hasReviewedNativeAccess:()=>true,mobileDistribution:()=> 'APP_STORE'}:requireOriginal(k);m._compile(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,file);return m.exports;};
+ const oldCommit='4f5ad6870ad6ab034f6e43ed55f7d58b3afe9f0e',old=compile(execFileSync('git',['show',oldCommit+':backend/lib/native-adult-page.ts'],{cwd:root,windowsHide:true,encoding:'utf8'})),current=compile(fs.readFileSync(file,'utf8')),runs=[];
+ for(let n=0;n<5;n++)for(const [label,mod]of [['previousPublished',old],['current',current]]){const q=mod.nativeAdultPageQuery(new URLSearchParams({pageSize:'12'})),start=performance.now(),rows=await db.$queryRaw(q);assert(rows[0].page.total>0);runs.push({label,ms:Math.round(performance.now()-start),total:rows[0].page.total,returned:rows[0].page.products.length,bytes:Buffer.byteLength(JSON.stringify(rows[0].page))});}
+ const plans={};for(const [label,mod]of [['previousPublished',old],['current',current]]){const q=mod.nativeAdultPageQuery(new URLSearchParams({pageSize:'12'})),r=await db.$queryRawUnsafe('EXPLAIN (ANALYZE,BUFFERS,FORMAT JSON) '+q.text,...q.values);const p=r[0]['QUERY PLAN'][0];plans[label]={executionMs:p['Execution Time'],planningMs:p['Planning Time']};}
+ const report={at:new Date().toISOString(),officialProject:'sxohqngzypmxtmuulfoa',readOnly:true,comparedPublishedCommit:oldCommit,sameCurrentData:true,sqlQueriesPerPage:1,physicalDeviceMeasured:false,runs,plans};fs.writeFileSync(path.join(out,'adult-platform-query-benchmark.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+}finally{await db.$disconnect();}}
+main().catch(e=>{console.error('Published/current SQL comparison stopped: '+e.name);process.exitCode=2;});

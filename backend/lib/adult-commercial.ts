@@ -7,7 +7,10 @@ import {adultInventoryBalance} from './adult-inventory-balance';
 export const ADULT_STOCK_AUDIT = "ADULT_BLING_RECONCILED";
 // Findings from the registered images inspected on 2026-12-14. These are
 // review prompts, never approval or evidence of the physical item's identity.
-export function adultVisualReviewNotes(sku: string | null) {
+export function adultVisualReviewNotes(sku: string | null, currentApprovedGallery=false) {
+  // Historical prompts apply only until their exact original/gallery review is
+  // completed. They are not permanent SKU restrictions after a verified fix.
+  if(currentApprovedGallery)return [];
   const notes: string[] = [];
   if (["3104000004694","3104000002208","3104000004688","3104000003408","3104000004392"].includes(sku ?? "")) notes.push("A foto cadastrada contém selo −30%. Confirmar a promoção antes de reutilizar essa imagem; nenhum desconto foi alterado.");
   if (sku === "3104000004694") notes.push("O nome informa Rosa; a foto mostra peças claras. Conferir cor/modelo na unidade física e na foto original. Manter o bloqueio de conteúdo.");

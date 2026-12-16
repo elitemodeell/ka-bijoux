@@ -1,3 +1,4 @@
+import {googlePlayHandler} from '@/lib/distribution-context';
 import { NextRequest } from "next/server";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
@@ -12,7 +13,7 @@ import { apiError, apiSuccess } from "@/lib/utils";
 
 const updateSchema = z.object({ quantity: z.number().int().min(1).max(99) }).strict();
 
-export async function PATCH(req: NextRequest, props: { params: Promise<{ itemId: string }> }) {
+async function handlePATCH(req: NextRequest, props: { params: Promise<{ itemId: string }> }) {
   const params = await props.params;
   try {
     const customer = await requireCustomer(req);
@@ -60,7 +61,7 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ itemId:
   }
 }
 
-export async function DELETE(req: NextRequest, props: { params: Promise<{ itemId: string }> }) {
+async function handleDELETE(req: NextRequest, props: { params: Promise<{ itemId: string }> }) {
   const params = await props.params;
   try {
     const customer = await requireCustomer(req);
@@ -77,3 +78,6 @@ export async function DELETE(req: NextRequest, props: { params: Promise<{ itemId
     return apiError("Erro ao remover item.", 500);
   }
 }
+
+export const PATCH=googlePlayHandler(handlePATCH);
+export const DELETE=googlePlayHandler(handleDELETE);

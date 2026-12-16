@@ -1,11 +1,13 @@
 {
-  "at": "2026-12-16T00:57:48.062Z",
+  "at": "2026-12-16T08:24:00.777Z",
   "appId": "6798015933",
   "appleBuildId": "170659f1-6c59-4761-98df-bd3da128486b",
   "version": "1.1.4",
   "build": "59",
   "locale": "pt-BR",
-  "notes": "Teste interno KA Bijoux 1.1.4 (59). Catalogo nativo +18 com FlashList 2, paginacao real no banco, consulta unica para produtos e categorias, prefetch de paginas depois da comprovacao Didit, cache privado somente em memoria, fotos expo-image com miniaturas e transicao e skeleton com animacao nativa. Requisicoes simultaneas sao compartilhadas e canceladas ao sair; respostas depois do logout sao descartadas. Busca, categorias, ordenacao, favoritos, detalhes, precos, Pix e carrinho preservados. A selecao oficial continua com Desodorante Intimo Doce Paixao (3104000004310) e Tutti Frutti (3104000004311), com imagens privadas e valores originais. Demais 284 cadastros adultos continuam bloqueados individualmente. Galerias e rascunhos preservados. Testar login, retorno da verificacao, entrada e retorno a loja, fotos, rolagem, carrinho e checkout. Medicoes tecnicas foram feitas em rede Windows e RN Web; nao substituem o teste no iPhone nem indicam pagamento real. Diagnostico local de desempenho disponivel no aplicativo, sem envio automatico. Funcionalidade declarada; sem catalogo paralelo, lista de usuarios ou alteracao das regras para revisores. Somente TestFlight interno, sem submissao definitiva a App Store.",
+  "notes": "Teste interno KA Bijoux 1.1.4 (59). Funcionalidade declarada: loja Sex Shop +18 nativa, com categorias, busca, ordenacao, fotografias privadas, precos, estoque, detalhes, favoritos, carrinho e checkout de produtos fisicos. O backend oficial permite 136 cadastros avaliados individualmente para iOS; 67 tem estoque nesta atualizacao. A selecao pode variar com estoque e revisao do catalogo, sem limite artificial de SKUs. A selecao web e independente (90 com estoque); itens nao compativeis com o canal iOS permanecem bloqueados. Sao avaliacoes internas de compatibilidade, nao aprovacoes individuais da Apple. Acesso exige login e maioridade validada pela Didit com documento e selfie; nao existe catalogo paralelo, lista de e-mails ou comportamento especial para revisores. Nao existe liberacao oculta posterior a revisao. FlashList 2, expo-image, paginacao real, miniaturas autenticadas, cache privado e revogacao preservados. Testar verificacao e retorno, categorias, fotos, rolagem, selecao, carrinho e checkout; nao concluir pagamento sem autorizar a compra. Verificacoes tecnicas usaram banco/Bling/Storage oficiais e autenticacao controlada localmente; nao representam teste fisico no iPhone ou pagamento real. Fotografias e sete rascunhos preservados. Atualizacao de backend para a mesma build; sem novo binario e sem submissao definitiva a App Store.",
+  "processingState": "VALID",
+  "internalBuildState": "IN_BETA_TESTING",
   "readbackConfirmed": true,
   "publicMetadataChanged": false,
   "appReviewSubmitted": false
