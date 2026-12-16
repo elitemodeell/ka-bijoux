@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T12:38:13.053Z",
+  "at": "2026-12-16T12:43:03.077Z",
   "officialRepository": "https://github.com/elitemodeell/ka-bijoux",
   "officialRoot": "C:\\projeto\\KA Bijoux",
   "noProjectCopy": true,
@@ -21,7 +21,7 @@
     ]
   },
   "android": {
-    "at": "2026-12-16T12:37:58.481Z",
+    "at": "2026-12-16T12:43:02.642Z",
     "id": "1c481c9c-cd58-493f-9fa2-23d1324284cb",
     "status": "IN_QUEUE",
     "platform": "ANDROID",
@@ -51,6 +51,7 @@
   "validation": {
     "regressionPassed": 1324,
     "regressionFailed": 0,
+    "regressionSkipped": 16,
     "mobileTypeScriptPassed": true,
     "commerceChecks": 32,
     "privacyChecks": 28,
