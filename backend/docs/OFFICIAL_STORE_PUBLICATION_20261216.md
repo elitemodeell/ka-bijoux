@@ -1,6 +1,6 @@
 # KA Bijoux — publicação oficial das lojas — 16/12/2026
 
-Estado registrado: 2026-12-16T12:45:40.641Z. Trabalhos exclusivos no repositório original; sem clone, worktree, pasta raiz ou projeto novo.
+Estado registrado: 2026-12-16T12:49:24.204Z. Trabalhos exclusivos no repositório original; sem clone, worktree, pasta raiz ou projeto novo.
 
 ## Apple
 
@@ -11,6 +11,8 @@ Classificação da nova versão: override 18+, temas maduros/sugestivos frequent
 Rascunho de revisão 9979e863-463b-4bab-8654-1b9b1b516e1b: **READY_FOR_REVIEW**, submittedDate=null. Ainda não enviado para avaliação. A conta existente autentica corretamente, mas a conferência real retornou UNVERIFIED; não acessa fotos/produtos privados sem a comprovação. É necessária a conclusão documental real nessa conta. Documento/selfie não podem ser simulados ou fornecidos por um agente. O acesso usado será o mesmo dos clientes, sem lista de e-mails nem exceção de revisão.
 
 A política pública https://kabijoux.com.br/privacidade já declara Didit, documento, selfie, biometria e retenção. O rótulo público da Apple ainda lista compras, contato, fotos e ID de usuário; sua atualização para o fluxo documental exige o painel. Tentativa de controle do Chrome foi rejeitada pelo executor: blocked by policy. Acesso via API oficial continua válido, mas não há operação pública suportada para escrever esse rótulo.
+
+Preparação para preencher Privacidade do app: manter os tipos existentes e incluir informações sensíveis para a biometria processada pela Didit; outros dados para identificação/comprovação de idade; ID do dispositivo para o token de avisos vinculado à conta; outro conteúdo do usuário para avaliações/comentários. Fotos/documentos em imagem são cobertos por Fotos ou vídeos. Finalidade: funcionalidade do app, incluindo autenticação e prevenção de fraude; dados vinculados à conta, sem uso para rastreamento publicitário. Não declarar que documentos são armazenados pela KA: o processamento documental e a retenção de imagens ocorrem na Didit, como já informado na política. Essa atualização não pede novos dados ao cliente nem muda o fluxo do aplicativo.
 
 Links: https://appstoreconnect.apple.com/apps/6798015933/distribution/ios/version/inflight e https://appstoreconnect.apple.com/apps/6798015933/distribution/privacy . Conta de revisão: obter os dados somente no painel; não enviar senha ou documentos ao chat. Concluir em https://kabijoux.com.br/maioridade .
 

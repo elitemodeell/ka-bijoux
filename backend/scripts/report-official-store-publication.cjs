@@ -18,6 +18,8 @@ Rascunho de revisão ${apple?.submissionId}: **${apple?.state}**, submittedDate=
 
 A política pública https://kabijoux.com.br/privacidade já declara Didit, documento, selfie, biometria e retenção. O rótulo público da Apple ainda lista compras, contato, fotos e ID de usuário; sua atualização para o fluxo documental exige o painel. Tentativa de controle do Chrome foi rejeitada pelo executor: blocked by policy. Acesso via API oficial continua válido, mas não há operação pública suportada para escrever esse rótulo.
 
+Preparação para preencher Privacidade do app: manter os tipos existentes e incluir informações sensíveis para a biometria processada pela Didit; outros dados para identificação/comprovação de idade; ID do dispositivo para o token de avisos vinculado à conta; outro conteúdo do usuário para avaliações/comentários. Fotos/documentos em imagem são cobertos por Fotos ou vídeos. Finalidade: funcionalidade do app, incluindo autenticação e prevenção de fraude; dados vinculados à conta, sem uso para rastreamento publicitário. Não declarar que documentos são armazenados pela KA: o processamento documental e a retenção de imagens ocorrem na Didit, como já informado na política. Essa atualização não pede novos dados ao cliente nem muda o fluxo do aplicativo.
+
 Links: https://appstoreconnect.apple.com/apps/6798015933/distribution/ios/version/inflight e https://appstoreconnect.apple.com/apps/6798015933/distribution/privacy . Conta de revisão: obter os dados somente no painel; não enviar senha ou documentos ao chat. Concluir em https://kabijoux.com.br/maioridade .
 
 ## Android
