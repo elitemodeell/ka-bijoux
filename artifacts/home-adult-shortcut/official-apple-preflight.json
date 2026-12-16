@@ -1,0 +1,198 @@
+{
+  "at": "2026-12-16T11:49:45.903Z",
+  "appId": "6798015933",
+  "bundle": "com.kabijoux.app",
+  "versions": [
+    {
+      "id": "b02fc4a3-c144-4ab7-bcf1-fe310bb113a4",
+      "platform": "IOS",
+      "versionString": "1.1.4",
+      "appStoreState": "PREPARE_FOR_SUBMISSION",
+      "appVersionState": "PREPARE_FOR_SUBMISSION",
+      "copyright": "© 2026 KA Bijoux",
+      "reviewType": "APP_STORE",
+      "releaseType": "MANUAL",
+      "earliestReleaseDate": null,
+      "usesIdfa": null,
+      "downloadable": true,
+      "createdDate": "2026-12-11T07:18:48-08:00"
+    },
+    {
+      "id": "c4e59a59-7243-402e-9b3e-48226c2f6026",
+      "platform": "IOS",
+      "versionString": "1.1.2",
+      "appStoreState": "READY_FOR_SALE",
+      "appVersionState": "READY_FOR_DISTRIBUTION",
+      "copyright": "© 2026 KA Bijoux",
+      "reviewType": "APP_STORE",
+      "releaseType": "AFTER_APPROVAL",
+      "earliestReleaseDate": null,
+      "usesIdfa": null,
+      "downloadable": true,
+      "createdDate": "2026-12-01T16:06:06-08:00"
+    },
+    {
+      "id": "9c21293f-f459-43f2-b6f5-71a2f542e0b8",
+      "platform": "IOS",
+      "versionString": "1.1.1",
+      "appStoreState": "READY_FOR_SALE",
+      "appVersionState": "READY_FOR_DISTRIBUTION",
+      "copyright": "© 2026 KA Bijoux",
+      "reviewType": "APP_STORE",
+      "releaseType": "AFTER_APPROVAL",
+      "earliestReleaseDate": null,
+      "usesIdfa": null,
+      "downloadable": true,
+      "createdDate": "2026-11-27T11:37:04-08:00"
+    },
+    {
+      "id": "8d793f58-0d85-49b6-90f8-2d151028286e",
+      "platform": "IOS",
+      "versionString": "1.1.0",
+      "appStoreState": "READY_FOR_SALE",
+      "appVersionState": "READY_FOR_DISTRIBUTION",
+      "copyright": "© 2026 KA Bijoux",
+      "reviewType": "APP_STORE",
+      "releaseType": "AFTER_APPROVAL",
+      "earliestReleaseDate": null,
+      "usesIdfa": null,
+      "downloadable": true,
+      "createdDate": "2026-11-26T17:02:04-08:00"
+    },
+    {
+      "id": "235f2e83-b543-46a1-ad46-3f25b6cc0a0f",
+      "platform": "IOS",
+      "versionString": "1.0.1",
+      "appStoreState": "READY_FOR_SALE",
+      "appVersionState": "READY_FOR_DISTRIBUTION",
+      "copyright": "© 2026 KA Bijoux",
+      "reviewType": "APP_STORE",
+      "releaseType": "AFTER_APPROVAL",
+      "earliestReleaseDate": null,
+      "usesIdfa": null,
+      "downloadable": true,
+      "createdDate": "2026-09-28T02:12:04-07:00"
+    },
+    {
+      "id": "8460089e-1bae-4d4b-b9b7-8ae3db9c396f",
+      "platform": "IOS",
+      "versionString": "1.0",
+      "appStoreState": "READY_FOR_SALE",
+      "appVersionState": "READY_FOR_DISTRIBUTION",
+      "copyright": "© 2026 KA Bijoux",
+      "reviewType": "APP_STORE",
+      "releaseType": "AFTER_APPROVAL",
+      "earliestReleaseDate": null,
+      "usesIdfa": null,
+      "downloadable": true,
+      "createdDate": "2026-08-04T13:54:54-07:00"
+    }
+  ],
+  "build": {
+    "version": "59",
+    "uploadedDate": "2026-12-15T16:56:04-08:00",
+    "expirationDate": "2027-03-15T17:56:04-07:00",
+    "expired": false,
+    "minOsVersion": "15.1",
+    "lsMinimumSystemVersion": "12.0",
+    "computedMinMacOsVersion": "12.0",
+    "computedMinVisionOsVersion": "1.0",
+    "iconAssetToken": {
+      "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6b/6e/34/6b6e3484-6d81-282d-aa25-120a0d1fd06f/AppIcon76x76@2x_U007eipad.png/{w}x{h}bb.{f}",
+      "width": 152,
+      "height": 152
+    },
+    "processingState": "VALID",
+    "buildAudienceType": "APP_STORE_ELIGIBLE",
+    "usesNonExemptEncryption": false
+  },
+  "buildIncluded": [
+    {
+      "type": "preReleaseVersions",
+      "id": "8d9047d5-e66c-4972-bea4-d40f4ab3d949",
+      "version": "1.1.4"
+    },
+    {
+      "type": "apps",
+      "id": "6798015933"
+    }
+  ],
+  "review": {
+    "id": "5360b8d6-e923-4d49-b673-070eb3ef7969",
+    "demoAccountRequired": true,
+    "hasUsername": true,
+    "hasPassword": true,
+    "hasNotes": true,
+    "hasContact": false
+  },
+  "localizations": [
+    {
+      "id": "ae7c949d-949f-4fbf-b5b7-5d402b5dbe14",
+      "description": "A KA Bijoux é o aplicativo oficial da loja KA Bijoux.\n\nEncontre uma grande variedade de produtos como bijuterias, acessórios, maquiagem, bolsas, relógios, perfumes, utilidades, presentes, itens de beleza e muito mais.\n\nCompre de forma rápida e segura, acompanhe seus pedidos, aproveite promoções exclusivas e receba novidades diretamente pelo aplicativo.\n\nRecursos:\n• Compra rápida e segura\n• Pagamento via Pix e cartão\n• Acompanhamento de pedidos\n• Promoções exclusivas\n• Novos produtos diariamente\n• Atendimento rápido",
+      "locale": "pt-BR",
+      "keywords": "bijuterias,acessórios,maquiagem,bolsas,relógios,presentes,beleza,loja,compras,moda",
+      "marketingUrl": "https://kabijoux.com.br",
+      "promotionalText": "Descubra acess?rios, bijuterias, maquiagem, presentes e muito mais. Compre com praticidade, seguran?a e receba ofertas exclusivas.",
+      "supportUrl": "https://kabijoux.com.br/contato",
+      "whatsNew": "Melhoramos sua experiência de compra na KA Bijoux! Esta atualização traz melhorias na navegação, seleção de produtos, desempenho, personalização do perfil e novas formas de interagir com nossa loja."
+    }
+  ],
+  "privacyAvailable": false,
+  "privacyError": "Apple metadata operation HTTP 404; inspect private sanitized error.",
+  "info": [
+    {
+      "id": "556f07d5-3f3d-42c7-b153-ca66b061e109",
+      "appStoreState": "READY_FOR_SALE",
+      "state": "READY_FOR_DISTRIBUTION",
+      "appStoreAgeRating": "NINE_PLUS",
+      "australiaAgeRating": null,
+      "brazilAgeRating": "TWELVE",
+      "brazilAgeRatingV2": "SELF_RATED_TWELVE",
+      "franceAgeRating": null,
+      "koreaAgeRating": null
+    },
+    {
+      "id": "65928bdf-c914-470c-a619-4a2b2ca76d8c",
+      "appStoreState": "PREPARE_FOR_SUBMISSION",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "appStoreAgeRating": "SEVENTEEN_PLUS",
+      "australiaAgeRating": null,
+      "brazilAgeRating": "EIGHTEEN",
+      "brazilAgeRatingV2": "SELF_RATED_EIGHTEEN",
+      "franceAgeRating": null,
+      "koreaAgeRating": null
+    }
+  ],
+  "submissions": [
+    {
+      "id": "0f5786a6-3fce-47e0-959d-f01107ea9733",
+      "platform": "IOS",
+      "submittedDate": "2026-12-02T00:06:19.269Z",
+      "state": "COMPLETE"
+    },
+    {
+      "id": "60d7729b-f023-460d-821d-80c5a1835af3",
+      "platform": "IOS",
+      "submittedDate": "2026-11-27T19:37:14.7Z",
+      "state": "COMPLETE"
+    },
+    {
+      "id": "df142a10-dcd9-4b4f-9469-98ec0df38af3",
+      "platform": "IOS",
+      "submittedDate": "2026-11-27T01:02:15.897Z",
+      "state": "COMPLETE"
+    },
+    {
+      "id": "6d1cd65e-222d-4f93-b34b-96872b59f67d",
+      "platform": "IOS",
+      "submittedDate": "2026-09-28T09:23:48.236Z",
+      "state": "COMPLETE"
+    },
+    {
+      "id": "5126d988-3c54-457b-ba10-ebde9ca2ca09",
+      "platform": "IOS",
+      "submittedDate": "2026-08-26T10:18:33.957Z",
+      "state": "COMPLETE"
+    }
+  ]
+}

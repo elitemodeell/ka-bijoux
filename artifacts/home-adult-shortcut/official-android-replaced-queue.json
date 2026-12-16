@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-16T12:15:18.344Z",
+  "id": "1b1a22c4-ec4a-4410-84da-61b1873df795",
+  "status": "PENDING_CANCEL",
+  "reason": "Replace uncompiled queued archive after aligning native merged permissions with the existing declared privacy configuration; unused SDK microphone/location/background services removed",
+  "newSigningKey": false,
+  "googlePlayUploadPerformed": false
+}

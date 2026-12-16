@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-16T11:51:22.782Z",
+  "reviewAccountConfigured": true,
+  "loginStatus": 200,
+  "loginPassed": true,
+  "ageStatus": 200,
+  "age": {
+    "data": {
+      "authenticated": true,
+      "state": "UNVERIFIED",
+      "allowed": false,
+      "available": true
+    }
+  }
+}

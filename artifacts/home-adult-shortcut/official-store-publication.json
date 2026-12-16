@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-16T12:22:54.816Z",
+  "officialRepository": "https://github.com/elitemodeell/ka-bijoux",
+  "officialRoot": "C:\\projeto\\KA Bijoux",
+  "noProjectCopy": true,
+  "apple": {
+    "app": "6798015933",
+    "bundle": "com.kabijoux.app",
+    "version": "1.1.4",
+    "build": "59",
+    "status": "READY_FOR_REVIEW",
+    "submissionId": "9979e863-463b-4bab-8654-1b9b1b516e1b",
+    "submitted": false,
+    "metadataPrepared": true,
+    "ageRating": "18+",
+    "ageAssuranceDeclared": true,
+    "releaseType": "AFTER_APPROVAL",
+    "pending": [
+      "Genuine Didit verification of the existing review account",
+      "Apple privacy label update through the existing official Console"
+    ]
+  },
+  "android": {
+    "at": "2026-12-16T12:22:32.163Z",
+    "id": "6e649c38-c135-4ed6-82fc-9626ae860e50",
+    "status": "IN_QUEUE",
+    "platform": "ANDROID",
+    "version": "1.1.4",
+    "versionCode": 15,
+    "project": "0d5ab81a-3a19-47f3-96e6-90d8e2767e93",
+    "profile": "production",
+    "signingKeyPreserved": true,
+    "url": "https://expo.dev/accounts/ka-bijoux/projects/ka-bijoux/builds/6e649c38-c135-4ed6-82fc-9626ae860e50",
+    "errorCode": null,
+    "submittedToGoogle": false,
+    "existingProductionVersion": "1.1.2",
+    "existingProductionVersionCode": 14,
+    "existingProductionVerifiedPublished": true,
+    "originalPublisherCredentialRestored": true,
+    "newGoogleSigningKey": false,
+    "dataSafetyApiAccepted": true,
+    "sourceFrozen": true,
+    "pending": [
+      "EAS remote compilation and actual AAB verification",
+      "Existing Google App access instructions must disclose the reviewed care flow; same genuine review account",
+      "Final production submission after required review access and declarations are ready"
+    ],
+    "fcmConfigured": false,
+    "physicalDeviceTested": false
+  },
+  "validation": {
+    "regressionPassed": 69,
+    "regressionFailed": 0,
+    "mobileTypeScriptPassed": true,
+    "commerceChecks": 32,
+    "privacyChecks": 28,
+    "pushClientChecks": 13,
+    "mergedNativeAabNotYetVerified": true,
+    "iphoneCatalogueConfirmedByUser": true,
+    "physicalPaymentNotExecuted": true
+  },
+  "preservation": {
+    "galleries": 208,
+    "canetaDrafts": 7,
+    "commercialProductsPreserved": true,
+    "blingIntegrationPreserved": true,
+    "diditPreserved": true,
+    "privateMediaPreserved": true,
+    "backendEligibilityUpdatesWithoutPerProductBuild": true
+  },
+  "gitPreviousWorkPushed": true,
+  "browserControlRejectedByExecutorPolicy": true
+}

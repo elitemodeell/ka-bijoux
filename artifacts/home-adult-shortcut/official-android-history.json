@@ -1,0 +1,471 @@
+{
+  "at": "2026-12-16T11:49:24.043Z",
+  "project": "0d5ab81a-3a19-47f3-96e6-90d8e2767e93",
+  "owner": "ka-bijoux",
+  "package": "com.kabijoux.app",
+  "builds": [
+    {
+      "id": "ed255711-110e-4b25-aac8-cecc20c65e23",
+      "status": "FINISHED",
+      "createdAt": "2026-12-02T01:27:55.791Z",
+      "appVersion": "1.1.2",
+      "appBuildVersion": "14",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "a6f7d6412882f5ac94e44e3b6b307d259ea61a4e"
+    },
+    {
+      "id": "e9f22151-2452-43fc-96e4-3acac3c16b34",
+      "status": "ERRORED",
+      "createdAt": "2026-12-02T01:05:29.459Z",
+      "appVersion": "1.1.2",
+      "appBuildVersion": "14",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "a6f7d6412882f5ac94e44e3b6b307d259ea61a4e"
+    },
+    {
+      "id": "52e4d2e6-0fed-48c4-bdda-5d1ece20342c",
+      "status": "ERRORED",
+      "createdAt": "2026-12-01T23:56:58.371Z",
+      "appVersion": "1.1.2",
+      "appBuildVersion": "14",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "a6f7d6412882f5ac94e44e3b6b307d259ea61a4e"
+    },
+    {
+      "id": "24b13c5c-8f04-48e5-a85e-f0ae50c600c6",
+      "status": "FINISHED",
+      "createdAt": "2026-12-01T23:46:34.064Z",
+      "appVersion": "1.1.2",
+      "appBuildVersion": "14",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "4d6a509cfe0aedbae41dab9c729899310bec231b"
+    },
+    {
+      "id": "80509c49-058f-40e0-9368-feb2f52881a2",
+      "status": "FINISHED",
+      "createdAt": "2026-12-01T23:05:38.957Z",
+      "appVersion": "1.1.2",
+      "appBuildVersion": "14",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "c3b359ab119a49d7ac71538bacbe2badccdeeed7"
+    },
+    {
+      "id": "1bd62e4c-63f0-4129-9f2a-39f59d01ebc5",
+      "status": "FINISHED",
+      "createdAt": "2026-11-28T11:47:09.271Z",
+      "appVersion": "1.1.1",
+      "appBuildVersion": "13",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "722efdb2140d9c1dd2bc120a9b2ee1cbd17b0292"
+    },
+    {
+      "id": "a1a0a5e0-6470-414d-acd1-a36c7ef6451b",
+      "status": "CANCELED",
+      "createdAt": "2026-11-28T11:27:06.863Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "13",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "a7f6a262701e45ce9ade22e8cb392f33f354eb04"
+    },
+    {
+      "id": "04f85ddb-6a09-470b-a637-e197aec44d78",
+      "status": "ERRORED",
+      "createdAt": "2026-11-28T11:01:52.087Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "13",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "a52bd6d8eb3d58adbcaa9899d039d7703ba85f44"
+    },
+    {
+      "id": "f999a30d-3074-439e-baf6-feba798f7c8c",
+      "status": "ERRORED",
+      "createdAt": "2026-11-28T10:54:54.408Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "13",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "a52bd6d8eb3d58adbcaa9899d039d7703ba85f44"
+    },
+    {
+      "id": "2aa7586a-b2e9-4803-acd8-fcfab140631d",
+      "status": "FINISHED",
+      "createdAt": "2026-11-04T00:08:31.391Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "12",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "b908a43371abde6d20a7d7ba05878841a99d63c4"
+    },
+    {
+      "id": "cb1215f2-76ad-4e36-8cc5-2378bb268c9a",
+      "status": "FINISHED",
+      "createdAt": "2026-11-04T00:05:47.790Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "12",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "b908a43371abde6d20a7d7ba05878841a99d63c4"
+    },
+    {
+      "id": "ad07532d-863a-4183-9eac-2eb4a4bdfda0",
+      "status": "ERRORED",
+      "createdAt": "2026-11-03T23:54:23.524Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "12",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "b908a43371abde6d20a7d7ba05878841a99d63c4"
+    },
+    {
+      "id": "0e0deef4-4370-4d54-90c4-c32647770c6c",
+      "status": "ERRORED",
+      "createdAt": "2026-11-03T23:53:25.821Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "12",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "b908a43371abde6d20a7d7ba05878841a99d63c4"
+    },
+    {
+      "id": "839058cc-75b5-454b-a9df-859f1ee06d39",
+      "status": "ERRORED",
+      "createdAt": "2026-11-03T23:53:08.687Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "12",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "b908a43371abde6d20a7d7ba05878841a99d63c4"
+    },
+    {
+      "id": "19a1cbe9-2045-400c-9fab-df913965198f",
+      "status": "ERRORED",
+      "createdAt": "2026-11-03T23:51:34.711Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "12",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "b908a43371abde6d20a7d7ba05878841a99d63c4"
+    },
+    {
+      "id": "c90ca19b-30d1-4203-b160-145d285b34c2",
+      "status": "ERRORED",
+      "createdAt": "2026-11-03T23:51:32.791Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "12",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "b908a43371abde6d20a7d7ba05878841a99d63c4"
+    },
+    {
+      "id": "9dba6fb9-9583-48fd-982a-524ac31f303d",
+      "status": "FINISHED",
+      "createdAt": "2026-11-03T21:20:42.172Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "12",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "b908a43371abde6d20a7d7ba05878841a99d63c4"
+    },
+    {
+      "id": "3d4f809d-9471-483a-a6a3-f5c0b9991d2e",
+      "status": "CANCELED",
+      "createdAt": "2026-11-03T21:13:11.287Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "12",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "b908a43371abde6d20a7d7ba05878841a99d63c4"
+    },
+    {
+      "id": "6c5867a9-229c-4be3-b7c7-401b195f9615",
+      "status": "CANCELED",
+      "createdAt": "2026-11-03T20:58:48.828Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "12",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "b908a43371abde6d20a7d7ba05878841a99d63c4"
+    },
+    {
+      "id": "0a46563f-84ed-4b5d-ac53-cc5335dcccdb",
+      "status": "CANCELED",
+      "createdAt": "2026-11-03T20:28:02.357Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "12",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": "b908a43371abde6d20a7d7ba05878841a99d63c4"
+    },
+    {
+      "id": "37c2fa4f-94a2-49b3-871d-87afd3fbd17e",
+      "status": "CANCELED",
+      "createdAt": "2026-08-04T23:02:17.793Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "10",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": "preview",
+      "gitCommitHash": null
+    },
+    {
+      "id": "44ebda97-5d72-4ac4-968f-27130aabebc3",
+      "status": "CANCELED",
+      "createdAt": "2026-08-04T23:00:50.911Z",
+      "appVersion": "1.1.0",
+      "appBuildVersion": "10",
+      "buildProfile": "production",
+      "distribution": "STORE",
+      "channel": "production",
+      "gitCommitHash": null
+    },
+    {
+      "id": "6756cc2a-f816-48f4-ae7f-38b1bea9cb9e",
+      "status": "FINISHED",
+      "createdAt": "2026-07-13T22:05:40.531Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "c4c604570dd11d48a3d3aa6d1db6f39ee5ed8dec"
+    },
+    {
+      "id": "b10d1cac-607d-4860-ba63-36713fca1a3f",
+      "status": "FINISHED",
+      "createdAt": "2026-07-13T21:48:50.832Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "c4c604570dd11d48a3d3aa6d1db6f39ee5ed8dec"
+    },
+    {
+      "id": "c474640f-afef-4a96-b3e2-a713549ed005",
+      "status": "FINISHED",
+      "createdAt": "2026-07-13T20:01:22.773Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "c4c604570dd11d48a3d3aa6d1db6f39ee5ed8dec"
+    },
+    {
+      "id": "5196129e-5568-4da0-80b1-748b4cedb62d",
+      "status": "FINISHED",
+      "createdAt": "2026-07-13T20:00:16.837Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "c4c604570dd11d48a3d3aa6d1db6f39ee5ed8dec"
+    },
+    {
+      "id": "fe1b0abc-712a-4536-a691-ccc170bd9490",
+      "status": "FINISHED",
+      "createdAt": "2026-07-13T19:50:07.792Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "c4c604570dd11d48a3d3aa6d1db6f39ee5ed8dec"
+    },
+    {
+      "id": "b0f5387f-273a-4ae8-b685-fd7fa5884b16",
+      "status": "FINISHED",
+      "createdAt": "2026-07-13T14:54:05.071Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "c4c604570dd11d48a3d3aa6d1db6f39ee5ed8dec"
+    },
+    {
+      "id": "767bf6fe-9fd3-4767-b54d-88964091e724",
+      "status": "FINISHED",
+      "createdAt": "2026-07-13T14:45:15.230Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "c4c604570dd11d48a3d3aa6d1db6f39ee5ed8dec"
+    },
+    {
+      "id": "5166ab07-4242-4ce1-b06a-1ebe7d1ce905",
+      "status": "FINISHED",
+      "createdAt": "2026-07-13T14:33:02.340Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "c4c604570dd11d48a3d3aa6d1db6f39ee5ed8dec"
+    },
+    {
+      "id": "6d495327-800d-48b5-a828-6c751d65a1e8",
+      "status": "FINISHED",
+      "createdAt": "2026-07-13T13:25:05.439Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "bd0f10772ca3ed68fb72952d0cbabef648a250d8"
+    },
+    {
+      "id": "b939c476-2906-4491-b016-ae0aa71d93f4",
+      "status": "FINISHED",
+      "createdAt": "2026-07-13T01:05:53.246Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "68082463c235cba5e8f7fc35794be1c0a195b4b9"
+    },
+    {
+      "id": "7d359696-0804-4724-98e6-7c3027bfb10e",
+      "status": "ERRORED",
+      "createdAt": "2026-07-13T00:53:24.983Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "0efb5f7fcf903a0492151a2f3d48086d746b13c5"
+    },
+    {
+      "id": "ad37dcf2-65a0-466d-ad3e-6fda4bbdfbf7",
+      "status": "ERRORED",
+      "createdAt": "2026-07-13T00:32:46.447Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "0efb5f7fcf903a0492151a2f3d48086d746b13c5"
+    },
+    {
+      "id": "338eac79-d503-4f0e-86ff-8e2697e58218",
+      "status": "FINISHED",
+      "createdAt": "2026-07-12T23:59:19.708Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "d72229f5656cb640dcd5594063204726ced466ca"
+    },
+    {
+      "id": "6b767309-9333-41e7-89e9-704dd43a4dcf",
+      "status": "FINISHED",
+      "createdAt": "2026-07-12T23:44:03.076Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "1e48844a198dff6e5ad4d48a4247218779856057"
+    },
+    {
+      "id": "507df3b2-e977-4f29-955d-2b26bf209c6f",
+      "status": "FINISHED",
+      "createdAt": "2026-07-12T23:21:52.700Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "1fadd6c00f0c19135770a634ad65a755ed4bcf0f"
+    },
+    {
+      "id": "70c691a7-a46c-4b4a-939d-8ee331141acc",
+      "status": "FINISHED",
+      "createdAt": "2026-07-12T22:34:43.105Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "a03aa79cfb7e1c7fe93aa7ad9c02a6ee80de4589"
+    },
+    {
+      "id": "af6be8a1-2b5b-4e43-af4e-d095508d6ce3",
+      "status": "ERRORED",
+      "createdAt": "2026-07-12T20:30:22.957Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "2caa30bbe8677d13327ea90d789d7b5e1ae22b10"
+    },
+    {
+      "id": "6405d0dd-8c7b-47ad-859b-7a6c9f449f61",
+      "status": "ERRORED",
+      "createdAt": "2026-07-12T20:10:47.034Z",
+      "appVersion": "1.0.0",
+      "appBuildVersion": "1",
+      "buildProfile": "preview",
+      "distribution": "INTERNAL",
+      "channel": null,
+      "gitCommitHash": "04e26a4dc81a8c287b686433c3edde84e5271727"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "14e17bf0-14b4-4986-9721-e933d3c1f3cd",
+      "status": "FINISHED",
+      "track": "production",
+      "releaseStatus": "COMPLETED",
+      "applicationIdentifier": null
+    }
+  ],
+  "credentials": {
+    "id": "00446a9d-2a27-4a41-8cee-7bfe51baf71a",
+    "applicationIdentifier": "com.kabijoux.app",
+    "submissionKey": null,
+    "fcmKey": null,
+    "buildCredentials": [
+      {
+        "id": "17ad4ec0-7f30-4855-89a5-87141adc0ac3",
+        "isDefault": true,
+        "name": "Build Credentials GaTe574mpV",
+        "keystoreId": "af1d4ed7-ae96-4a37-9f95-bba96a06f420"
+      }
+    ]
+  }
+}

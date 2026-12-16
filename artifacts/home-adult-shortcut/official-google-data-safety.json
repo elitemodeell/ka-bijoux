@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-16T12:20:56.854Z",
+  "package": "com.kabijoux.app",
+  "sourceTemplate": "https://storage.googleapis.com/support-kms-prod/b5v9It2EgwrgyY1gPFVB3jPUypc5lL3oNg2G",
+  "previousPublicSource": "https://play.google.com/store/apps/datasafety?id=com.kabijoux.app",
+  "existingTypesPreserved": 12,
+  "addedTypes": [
+    "PSL_PHOTOS",
+    "PSL_FILES_AND_DOCS"
+  ],
+  "types": [
+    "PSL_NAME",
+    "PSL_EMAIL",
+    "PSL_USER_ACCOUNT",
+    "PSL_ADDRESS",
+    "PSL_PHONE",
+    "PSL_OTHER_PERSONAL",
+    "PSL_PURCHASE_HISTORY",
+    "PSL_PHOTOS",
+    "PSL_PERFORMANCE_DIAGNOSTICS",
+    "PSL_FILES_AND_DOCS",
+    "PSL_IN_APP_SEARCH_HISTORY",
+    "PSL_USER_GENERATED_CONTENT",
+    "PSL_OTHER_APP_ACTIVITY",
+    "PSL_DEVICE_ID"
+  ],
+  "encryptedInTransit": true,
+  "deletionAvailable": true,
+  "serviceProvidersNotDeclaredAsIndependentAdvertisingSharing": true,
+  "sourceEvidence": [
+    "mobile/app/conta/editar-perfil.tsx",
+    "mobile/app/acesso-18.tsx",
+    "backend/lib/age-verification/didit-service.ts",
+    "https://kabijoux.com.br/privacidade"
+  ],
+  "sha256": "0be755a8de4d4821ca35058256f4310fa95fce19400a18c7a60cff86b1557857",
+  "submitted": true,
+  "hasCurrentAccountQuestion": true,
+  "requiresCurrentConsoleExport": false,
+  "accountMethods": [
+    "EMAIL_PASSWORD",
+    "OAUTH"
+  ],
+  "deletionUrl": "https://kabijoux.com.br/excluir-conta",
+  "apiAccepted": true
+}

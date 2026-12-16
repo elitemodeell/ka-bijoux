@@ -51,7 +51,9 @@
         "buildType": "app-bundle"
       },
       "env": {
+        "EXPO_NO_DOTENV": "1",
         "EXPO_PUBLIC_APP_DISTRIBUTION": "GOOGLE_PLAY",
+        "EXPO_PUBLIC_KA_ENVIRONMENT": "production",
         "EXPO_PUBLIC_API_URL": "https://kabijoux.com.br",
         "EXPO_PUBLIC_SITE_URL": "https://kabijoux.com.br",
         "EXPO_PUBLIC_SUPABASE_URL": "https://sxohqngzypmxtmuulfoa.supabase.co",
@@ -84,8 +86,8 @@
     },
     "production": {
       "android": {
-        "serviceAccountKeyPath": "./google-service-account.json",
-        "track": "internal"
+        "track": "production",
+        "releaseStatus": "completed"
       },
       "ios": {
         "ascAppId": "6798015933"

@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-16T11:59:33.279Z",
+  "appId": "6798015933",
+  "versionId": "b02fc4a3-c144-4ab7-bcf1-fe310bb113a4",
+  "version": "1.1.4",
+  "build": "59",
+  "appleBuildId": "170659f1-6c59-4761-98df-bd3da128486b",
+  "buildEligible": true,
+  "buildAttached": true,
+  "metadataUpdated": true,
+  "ageAssuranceDeclared": true,
+  "ageRatingOverride": "EIGHTEEN_PLUS",
+  "matureThemes": "FREQUENT_OR_INTENSE",
+  "reviewNotesUpdated": true,
+  "reviewNotes": "KA Bijoux 1.1.4 (59), production update of the existing physical-goods store. This release includes the visible Sex Shop +18 native section. Path: Home > Sex Shop +18 > sign in > confirm age > native catalogue. At preparation time, 136 products were individually assessed for iOS and 67 had stock. Availability changes with stock and documented per-product eligibility; there is no hidden SKU quota or reviewer-specific catalogue. Products not eligible for iOS remain excluded.\n\nAge verification uses the live Didit hosted flow with document, selfie, liveness and face matching. The app/backend retains the authorization state and validity, not document or selfie images. Authorization expires and may be revoked. The supplied review account uses the same access rules as every customer; no review bypass, email allowlist or concealed later activation exists.\n\nAfter valid age verification: browse categories and subcategories, inspect private photographs, select available variations, add to cart and proceed through checkout. All items are physical goods, with Pix/card payment outside StoreKit. Completing a paid order creates a real purchase; contact the review contact before doing so. Pending photographic/catalogue work does not expose unpublished products.\n\nNotifications are optional, requested only after the user chooses to enable order updates. Login/logout, account ownership and permission revocation are enforced. Privacy policy: https://kabijoux.com.br/privacidade . Account deletion: https://kabijoux.com.br/excluir-conta . The catalogue, backend and protections are identical for customers and reviewers.",
+  "releaseType": "AFTER_APPROVAL",
+  "readbackConfirmed": true,
+  "reviewSubmitted": false,
+  "remaining": [
+    "Existing reviewer account has not completed genuine Didit verification",
+    "Privacy nutrition label needs existing-console update for documented Didit collection; no supported public write API exposed"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-16T12:24:03.347Z",
+  "id": "6e649c38-c135-4ed6-82fc-9626ae860e50",
+  "status": "IN_QUEUE",
+  "platform": "ANDROID",
+  "version": "1.1.4",
+  "versionCode": 15,
+  "project": "0d5ab81a-3a19-47f3-96e6-90d8e2767e93",
+  "profile": "production",
+  "signingKeyPreserved": true,
+  "url": "https://expo.dev/accounts/ka-bijoux/projects/ka-bijoux/builds/6e649c38-c135-4ed6-82fc-9626ae860e50",
+  "errorCode": null,
+  "submittedToGoogle": false
+}

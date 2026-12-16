@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-16T12:07:53.924Z",
+  "releases": [
+    {
+      "releaseName": "1.1.2",
+      "activeArtifacts": [
+        {
+          "versionCode": 14
+        }
+      ],
+      "releaseLifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
+      "track": "production"
+    }
+  ]
+}

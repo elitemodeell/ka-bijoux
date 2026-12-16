@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-16T11:51:19.080Z",
+  "package": "com.kabijoux.app",
+  "credentialProject": "my-project-13169ka-bijoux",
+  "existingCredentialValidated": true,
+  "editId": "03344808465072282256",
+  "tracks": [
+    {
+      "track": "production",
+      "releases": [
+        {
+          "name": "1.1.2",
+          "versionCodes": [
+            "14"
+          ],
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "track": "beta"
+    },
+    {
+      "track": "alpha"
+    },
+    {
+      "track": "internal"
+    }
+  ],
+  "details": {
+    "defaultLanguage": "pt-BR",
+    "contactWebsite": "https://kabijoux.com.br",
+    "contactEmail": "contato.kabijoux@gmail.com"
+  },
+  "listings": [
+    {
+      "language": "pt-BR",
+      "title": "KA Bijoux",
+      "fullDescription": "**KA Bijoux — Sua loja de acessórios na palma da mão!**\n\nDescubra uma maneira prática de comprar bijuterias, acessórios e capinhas de celular diretamente pelo seu smartphone.\n\nNa KA Bijoux, você encontra produtos organizados por categorias, com fotos, descrições e informações para ajudar na sua escolha.\n\n**O que você encontra no aplicativo:**\n\n- Bijuterias e acessórios para diferentes estilos.\n- Capinhas e acessórios para celular.\n- Catálogo de produtos com fotos e informações.\n- Pesquisa para encontrar produtos com facilidade.\n- Lista de favoritos para guardar seus produtos preferidos.\n- Carrinho de compras para organizar seus pedidos.\n- Cadastro, login e acompanhamento do histórico de pedidos.\n\nExplore o catálogo, escolha seus produtos favoritos e faça suas compras de forma prática.\n\n**KA Bijoux — Seu estilo, suas escolhas!**\n\nAcesse também: https://kabijoux.com.br",
+      "shortDescription": "Compre bijuterias, acessórios e capinhas de celular com facilidade na KA Bijoux."
+    }
+  ],
+  "bundles": [
+    {
+      "versionCode": 12,
+      "sha1": "bb9a441637a421ca3ca3109c3376198b23b21580",
+      "sha256": "635ef67e86967d07a31e7d213b66c959e0d6a64881f5904dee20f2edb84dff87"
+    },
+    {
+      "versionCode": 14,
+      "sha1": "3038ffc9626400104169b81cd7b505637b15da1e",
+      "sha256": "88161d3a2a0420f98bd76d5320795be462b9f1f315a26eb0952232b053d3022e"
+    }
+  ],
+  "readOnlyProduction": true
+}

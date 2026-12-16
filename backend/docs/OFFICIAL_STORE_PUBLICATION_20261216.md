@@ -1,0 +1,52 @@
+# KA Bijoux — publicação oficial das lojas — 16/12/2026
+
+Estado registrado: 2026-12-16T12:22:54.816Z. Trabalhos exclusivos no repositório original; sem clone, worktree, pasta raiz ou projeto novo.
+
+## Apple
+
+Aplicativo 6798015933 / com.kabijoux.app. Versão 1.1.4, build 59, válida e APP_STORE_ELIGIBLE. Build associada à versão oficial. Descrição, texto promocional, novidades e notas de revisão atualizados e relidos; a seção Sex Shop +18 e o mesmo catálogo para clientes/revisores são declarados expressamente. Preservadas 10 capturas de iPhone e seis de iPad, todas COMPLETE. Contato de revisão existente completo. Publicação configurada para depois da aprovação.
+
+Classificação da nova versão: override 18+, temas maduros/sugestivos frequentes e mecanismo de comprovação de idade declarado. Foi corrigida a resposta antiga ageAssurance=false porque a Didit Live agora é operacional. Nenhuma prova de maioridade foi criada ou transferida por essa alteração de metadados.
+
+Rascunho de revisão 9979e863-463b-4bab-8654-1b9b1b516e1b: **READY_FOR_REVIEW**, submittedDate=null. Ainda não enviado para avaliação. A conta existente autentica corretamente, mas a conferência real retornou UNVERIFIED; não acessa fotos/produtos privados sem a comprovação. É necessária a conclusão documental real nessa conta. Documento/selfie não podem ser simulados ou fornecidos por um agente. O acesso usado será o mesmo dos clientes, sem lista de e-mails nem exceção de revisão.
+
+A política pública https://kabijoux.com.br/privacidade já declara Didit, documento, selfie, biometria e retenção. O rótulo público da Apple ainda lista compras, contato, fotos e ID de usuário; sua atualização para o fluxo documental exige o painel. Tentativa de controle do Chrome foi rejeitada pelo executor: blocked by policy. Acesso via API oficial continua válido, mas não há operação pública suportada para escrever esse rótulo.
+
+Links: https://appstoreconnect.apple.com/apps/6798015933/distribution/ios/version/inflight e https://appstoreconnect.apple.com/apps/6798015933/distribution/privacy . Conta de revisão: obter os dados somente no painel; não enviar senha ou documentos ao chat. Concluir em https://kabijoux.com.br/maioridade .
+
+## Android
+
+Histórico EAS recuperado: build ed255711-110e-4b25-aac8-cecc20c65e23, produção 1.1.2 (14), criada em 02/12/2026; submissão 14e17bf0-14b4-4986-9721-e933d3c1f3cd FINISHED, production/COMPLETED. API atual do Google confirmou RELEASE_LIFECYCLE_STATE_PUBLISHED. Não se inferiu publicação a partir de build apenas concluída.
+
+Credencial original localizada em Downloads, identificada como KA Bijoux e validada contra com.kabijoux.app. A mesma chave existente foi armazenada no EAS da conta ka-bijoux; não foi criada chave Google nova. O arquivo local google-service-account.json deixou de ser exigido. Preservado o keystore remoto af1d4ed7-ae96-4a37-9f95-bba96a06f420 e certificado SHA-256 23b9a9e4777df69fa76b549ab8bdcce88cbe23a456aba209d68d93ea5bd108a2.
+
+Nova versão de produção: **1.1.4 (15)**. Build 6e649c38-c135-4ed6-82fc-9626ae860e50: **IN_QUEUE**. Link: https://expo.dev/accounts/ka-bijoux/projects/ka-bijoux/builds/6e649c38-c135-4ed6-82fc-9626ae860e50 . Não é ainda comprovante de envio ao Google. O job inicial, ainda não compilado, foi cancelado para alinhar o manifesto nativo às permissões já bloqueadas na configuração. Removidos serviços não usados de gravação/áudio de fundo; preservados áudio em primeiro plano, vídeos, câmera contextual e demais funções. O novo fonte foi arquivado diretamente da estrutura oficial, sem cópia; 185 arquivos de runtime conferidos sem alterações após o upload.
+
+O procedimento aguarda o AAB real para validar pacote, versão, assinatura, manifesto mesclado, ausência de permissões bloqueadas, ELF 16 KB, mídias privadas e segredos. Não se declara artefato aprovado antes desses testes. Nenhum aparelho Android está conectado. O watcher local acompanha apenas o build acima e grava o resultado em official-android-build15.json.
+
+Segurança dos dados: declaração enviada e aceita pela API oficial do Google em 2026-12-16T12:20:56.854Z; preservados os 12 tipos públicos anteriores e acrescentadas fotos/documentos, com finalidade real, cadastro por senha/OAuth e exclusão por https://kabijoux.com.br/excluir-conta . A primeira amostra oficial de CSV estava desatualizada; as respostas atuais foram corrigidas e validadas pelo próprio serviço. Aceitação do formulário não é aprovação da versão.
+
+O formulário App access é exclusivo do painel Google; precisa permitir ao revisor usar o fluxo real com a conta já existente. O aplicativo Android serve a seleção real de cuidados íntimos compatível com Google Play, igual para clientes e revisores. Não há catálogo oculto. Console: https://play.google.com/console .
+
+Não há configuração Firebase/FCM no projeto ou na conta EAS oficial. O hook novo que impedia qualquer build por essa ausência foi corrigido para preservar o estado do aplicativo publicado. Nenhuma configuração existente foi descartada. Entrega push Android não foi validada. Credencial APNs iOS existente confirmada; entrega física iOS também não foi medida nesta etapa.
+
+## Validação e preservação
+
+69 testes de regressão aprovados, 0 falhas; comércio 32/32, privacidade/permissões 28/28, notificações no cliente 13/13 e TypeScript mobile aprovado. A inspeção do AAB e um teste físico Android permanecem separados dessas verificações. O usuário confirmou a navegação e os produtos na build 59 do iPhone; não se declara pagamento real executado.
+
+Preservados 208 galerias, sete rascunhos, produtos publicados, fotografias privadas, estoque/preços/SKUs/variações, sincronização Bling, Didit e otimizações. Nenhuma mudança de catálogo/backend ou liberação comercial de pendências nesta etapa. Novos produtos elegíveis continuam administráveis individualmente pelo backend, sem nova build por SKU.
+
+## Evidências
+
+- artifacts/home-adult-shortcut/official-android-history.json
+- artifacts/home-adult-shortcut/official-android-credential-restored.json
+- artifacts/home-adult-shortcut/official-google-review-status.json
+- artifacts/home-adult-shortcut/official-google-data-safety.json
+- artifacts/home-adult-shortcut/official-apple-prepared.json
+- artifacts/home-adult-shortcut/official-apple-review-draft.json
+- artifacts/home-adult-shortcut/official-review-access.json
+- artifacts/home-adult-shortcut/official-android-build15.json
+- artifacts/home-adult-shortcut/official-android-source-frozen.json
+- artifacts/home-adult-shortcut/official-store-regression-tests.json
+
+Políticas/fluxos oficiais: https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app ; https://developer.apple.com/app-store/app-privacy-details/ ; https://developers.google.com/android-publisher/api-ref/rest/v3/applications/dataSafety ; https://docs.expo.dev/submit/android/ .
