@@ -91,7 +91,20 @@ workflows:
           codesign -d --entitlements :- "$app" > "$inspect_dir/entitlements.plist"
           /usr/libexec/PlistBuddy -c 'Print :com.apple.developer.applesignin' "$inspect_dir/entitlements.plist" | grep -q Default
           /usr/libexec/PlistBuddy -c 'Print :aps-environment' "$inspect_dir/entitlements.plist" | grep -qx production
-          /usr/libexec/PlistBuddy -c 'Print :com.apple.developer.devicecheck.appattest-environment' "$inspect_dir/entitlements.plist" | grep -qx production
+          # Apple forces App Attest production after TestFlight/App Store distribution.
+          # An omitted optional environment entitlement is not a signing failure.
+          # https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.devicecheck.appattest-environment
+          security cms -D -i "$app/embedded.mobileprovision" > "$inspect_dir/profile.plist"
+          python3 - "$inspect_dir/entitlements.plist" "$inspect_dir/profile.plist" <<'PY'
+          import plistlib, sys
+          with open(sys.argv[1], 'rb') as f: entitlements = plistlib.load(f)
+          with open(sys.argv[2], 'rb') as f: profile = plistlib.load(f)
+          assert entitlements.get('com.apple.developer.devicecheck.appattest-environment') in (None, 'production')
+          assert entitlements.get('get-task-allow') is False
+          assert profile['Entitlements'].get('get-task-allow') is False
+          assert not profile.get('ProvisionedDevices') and not profile.get('ProvisionsAllDevices')
+          assert profile['Entitlements']['application-identifier'] == 'YF8JRZUL75.com.kabijoux.app'
+          PY
     artifacts:
       - mobile/build/ios/ipa/*.ipa
     publishing:
