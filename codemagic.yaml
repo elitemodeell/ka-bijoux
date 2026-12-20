@@ -62,6 +62,8 @@ workflows:
       - name: Generate and sign the original iOS application
         script: |
           set -euo pipefail
+          : "${KA_BIJOUX_CURRENT_CERTIFICATE_PRIVATE_KEY:?Missing existing KA signing secret}"
+          export CERTIFICATE_PRIVATE_KEY="$KA_BIJOUX_CURRENT_CERTIFICATE_PRIVATE_KEY"
           cd "$CM_BUILD_DIR/mobile"
           npx expo prebuild --platform ios --no-install
           cd ios
