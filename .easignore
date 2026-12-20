@@ -11,13 +11,16 @@ appstore-screenshots/
 play-store-assets/
 KA_Bijoux_Lote_003/
 Bijoux
-app.json
+/app.json
 KA-Bijoux-*.apk
 checkpoint-*.zip
 mobile/node_modules/
 mobile/.expo/
 mobile/dist/
 mobile/dist-ios-validation/
+mobile/dist-*/
+**/dist-*/
+*.pid
 mobile/*.pid
 mobile/android/.gradle/
 mobile/android/build/
@@ -48,9 +51,13 @@ google-service-account.json
 *.p12
 *.key
 *.mobileprovision
+**/local.properties
 
 .git/
+.vercel/
+**/.vercel/
 .git/**
+**/.git/**
 .github/
 .vscode/
 .idea/

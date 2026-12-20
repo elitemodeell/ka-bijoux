@@ -1,0 +1,8 @@
+// Same installed EAS GraphQL read as env:list, without Expo command discovery.
+// Called with captured stdout only; values must never be logged by the caller.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+async function main(){const cli=require('./direct-eas-archive.cjs').cliPaths(),{getStateJsonPath}=require(path.join(cli.build,'utils/paths')),auth=JSON.parse(fs.readFileSync(getStateJsonPath(),'utf8')).auth,{createGraphqlClient}=require(path.join(cli.build,'commandUtils/context/contextUtils/createGraphqlClient')),client=createGraphqlClient({accessToken:process.env.EXPO_TOKEN,sessionSecret:auth?.sessionSecret});
+const appId='0d5ab81a-3a19-47f3-96e6-90d8e2767e93',identity=await client.query('query($id:String!) { app { byId(appId:$id) { id fullName ownerAccount { name } } } }',{id:appId},{requestPolicy:'network-only',noRetry:true}).toPromise();assert(!identity.error);assert.equal(identity.data.app.byId.ownerAccount.name,'ka-bijoux');assert.equal(identity.data.app.byId.fullName,'@ka-bijoux/ka-bijoux');
+const keys=['EXPO_PUBLIC_API_URL','EXPO_PUBLIC_SITE_URL','EXPO_PUBLIC_SUPABASE_URL','EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY','EXPO_PUBLIC_SUPABASE_ANON_KEY'],{EnvironmentVariablesQuery}=require(path.join(cli.build,'graphql/queries/EnvironmentVariablesQuery')),rows=await EnvironmentVariablesQuery.byAppIdWithSensitiveAsync(client,{appId,environment:'PRODUCTION',filterNames:keys,includeFileContent:false});
+for(const r of rows){assert(keys.includes(r.name));assert(typeof r.value==='string'&&!/[\r\n]/.test(r.value));console.log('Name '+r.name+'\nValue '+r.value);}}
+main().catch(()=>{console.error('Official EAS public-environment read failed; values suppressed.');process.exitCode=2});

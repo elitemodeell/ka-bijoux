@@ -1,11 +1,14 @@
 /** Lightweight, deterministic presentation of confirmed catalog data. No inferred claims. */
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 export function catalogPriceParts(value: number) {
-  const parts = brl.formatToParts(value);
+  // Hermes on iOS supports format(), but not NumberFormat.formatToParts().
+  // Split the already rounded BRL text so card rendering works on both platforms.
+  const full = brl.format(value);
+  const [integer, fraction = "00"] = full.replace(/[^\d,.-]/g, "").split(",");
   return {
-    full: brl.format(value),
-    integer: parts.filter((part) => part.type === "integer" || part.type === "group").map((part) => part.value).join(""),
-    fraction: parts.find((part) => part.type === "fraction")?.value ?? "00",
+    full,
+    integer,
+    fraction,
   };
 }
 

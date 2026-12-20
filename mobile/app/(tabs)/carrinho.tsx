@@ -52,7 +52,7 @@ export default function CarrinhoScreen() {
           <Text style={styles.emptyIcon}>🛍️</Text>
           <Text style={styles.emptyTitle}>Faça login para ver seu carrinho</Text>
           <View style={{ marginTop: 20, width: 220 }}>
-            <Button label="Entrar na conta" onPress={() => router.push("/(auth)/entrada")} fullWidth />
+            <Button label="Entrar na conta" onPress={() => router.push({ pathname: "/(auth)/entrada", params: { returnTo: "/(tabs)/carrinho" } })} fullWidth />
           </View>
         </View>
       </SafeAreaView>
@@ -97,7 +97,7 @@ export default function CarrinhoScreen() {
       <FlatList
         data={items}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={[styles.list, { paddingBottom: 210 + Math.max(insets.bottom, 6) }]}
         initialNumToRender={6}
         maxToRenderPerBatch={4}
         updateCellsBatchingPeriod={50}
@@ -111,7 +111,7 @@ export default function CarrinhoScreen() {
                 ? (item.variation ? item.variation.imageUrl : item.product.images[0]?.url)
                 : item.selectedPhotoUrl]}
               style={styles.itemImage}
-              contentFit="cover"
+              contentFit="contain"
               compact
               accessibilityLabel={`Imagem de ${item.product.name}`}
             />
@@ -166,9 +166,13 @@ export default function CarrinhoScreen() {
         }
       />
 
-      <View style={[styles.checkoutContainer, { paddingBottom: Math.max(insets.bottom, 10) + 8 }]}>
+      <View style={[styles.checkoutContainer, { bottom: 65 + Math.max(insets.bottom, 6) }]}>
+        <View style={styles.stickyTotalRow}>
+          <Text style={styles.summaryLabel}>Total dos produtos</Text>
+          <Text style={styles.totalValue}>{formatCurrency(total)}</Text>
+        </View>
         <Button
-          label={`Finalizar Compra • ${formatCurrency(total)}`}
+          label="Finalizar compra"
           onPress={() => {
             useCheckoutStore.getState().reset({ preserveAddress: true });
             router.push("/checkout");
@@ -225,12 +229,18 @@ const styles = StyleSheet.create({
   totalLabel: { fontSize: FontSizes.md, fontWeight: "700", color: Colors.textPrimary },
   totalValue: { fontSize: FontSizes.md, fontWeight: "800", color: Colors.primary },
   checkoutContainer: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    zIndex: 2,
+    elevation: 9,
     padding: Spacing.base,
-    paddingBottom: 24,
+    paddingBottom: 12,
     backgroundColor: Colors.surface,
     borderTopWidth: 1,
     borderTopColor: Colors.border,
   },
+  stickyTotalRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 8 },
   emptyIcon: { fontSize: 56, marginBottom: 12 },
   emptyTitle: { fontSize: FontSizes.md, fontWeight: "700", color: Colors.textPrimary, textAlign: "center" },
   emptyText: { fontSize: FontSizes.sm, color: Colors.textMuted, textAlign: "center", marginTop: 6 },

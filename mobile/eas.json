@@ -51,16 +51,43 @@
         "buildType": "app-bundle"
       },
       "env": {
+        "EXPO_NO_DOTENV": "1",
         "EXPO_PUBLIC_APP_DISTRIBUTION": "GOOGLE_PLAY",
+        "EXPO_PUBLIC_KA_ENVIRONMENT": "production",
         "EXPO_PUBLIC_API_URL": "https://kabijoux.com.br",
         "EXPO_PUBLIC_SITE_URL": "https://kabijoux.com.br",
         "EXPO_PUBLIC_SUPABASE_URL": "https://sxohqngzypmxtmuulfoa.supabase.co",
         "EXPO_PUBLIC_AUTH_GOOGLE_ENABLED": "true"
       },
       "environment": "production"
+    },
+    "testflight-adult-security": {
+      "extends": "testflight-homologation",
+      "environment": "production",
+      "autoIncrement": false,
+      "channel": "testflight-adult-security",
+      "ios": {
+        "image": "macos-tahoe-26.5-xcode-26.6"
+      },
+      "env": {
+        "EXPO_NO_DOTENV": "1",
+        "EXPO_PUBLIC_APP_DISTRIBUTION": "APP_STORE",
+        "EXPO_PUBLIC_KA_ENVIRONMENT": "current-testflight",
+        "EXPO_PUBLIC_API_URL": "https://kabijoux.com.br",
+        "EXPO_PUBLIC_SITE_URL": "https://kabijoux.com.br",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://sxohqngzypmxtmuulfoa.supabase.co",
+        "KA_IOS_HOMOLOGATION_VERSION": "1.1.6",
+        "KA_IOS_HOMOLOGATION_BUILD_NUMBER": "64"
+      }
     }
   },
   "submit": {
+    "internal-test": {
+      "android": {
+        "track": "internal",
+        "releaseStatus": "completed"
+      }
+    },
     "testflight-homologation": {
       "ios": {
         "ascAppId": "6798015933"
@@ -68,9 +95,14 @@
     },
     "production": {
       "android": {
-        "serviceAccountKeyPath": "./google-service-account.json",
-        "track": "internal"
+        "track": "production",
+        "releaseStatus": "completed"
       },
+      "ios": {
+        "ascAppId": "6798015933"
+      }
+    },
+    "testflight-adult-security": {
       "ios": {
         "ascAppId": "6798015933"
       }

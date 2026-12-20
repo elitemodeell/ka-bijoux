@@ -1,4 +1,173 @@
 workflows:
+  ka-bijoux-ios-catalog-images:
+    name: KA Bijoux 1.1.6 (64) - imagens comerciais e Mercado Pago
+    triggering:
+      events: []
+    instance_type: mac_mini_m2
+    max_build_duration: 75
+    environment:
+      groups:
+        - ka_bijoux_mobile
+        - ka_bijoux_apple
+      vars:
+        BUNDLE_ID: com.kabijoux.app
+        MARKETING_VERSION: "1.1.6"
+        BUILD_NUMBER: "64"
+        APP_STORE_APPLE_ID: "6798015933"
+        EAS_BUILD_PROFILE: testflight-adult-security
+        EXPO_NO_DOTENV: "1"
+        EXPO_PUBLIC_APP_DISTRIBUTION: APP_STORE
+        EXPO_PUBLIC_KA_ENVIRONMENT: current-testflight
+        KA_IOS_HOMOLOGATION_VERSION: "1.1.6"
+        KA_IOS_HOMOLOGATION_BUILD_NUMBER: "64"
+        EXPO_PUBLIC_API_URL: https://kabijoux.com.br
+        EXPO_PUBLIC_SITE_URL: https://kabijoux.com.br
+        EXPO_PUBLIC_SUPABASE_URL: https://sxohqngzypmxtmuulfoa.supabase.co
+      node: 22.12.0
+      xcode: 26.6
+      cocoapods: default
+    scripts:
+      - name: Verify original application and exact release identity
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR"
+          test "$(git remote get-url origin)" = "https://github.com/elitemodeell/ka-bijoux.git" || git remote get-url origin | grep -Eq 'github.com[:/]elitemodeell/ka-bijoux(\.git)?$'
+          node - <<'NODE'
+          const c=require('./mobile/app.json').expo;
+          if(c.ios.bundleIdentifier!=='com.kabijoux.app'||c.extra.eas.projectId!=='0d5ab81a-3a19-47f3-96e6-90d8e2767e93'||c.version!=='1.1.6'||c.ios.buildNumber!=='64')throw Error('Original application identity mismatch');
+          NODE
+      - name: Install existing locked dependencies and validate native source
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR"
+          npm ci
+          npm ci --prefix mobile
+          cd mobile
+          npm run typecheck
+          npm run test:masonry
+          node scripts/testflight-security-preflight.cjs --config-only
+          node - <<'NODE'
+          const c=require('@expo/config').getConfig(process.cwd(),{skipSDKVersionRequirement:true}).exp;
+          if(c.updates.enabled!==false||c.ios.buildNumber!=='64'||c.extra.distribution!=='APP_STORE')throw Error('Release or private catalogue configuration mismatch');
+          NODE
+      - name: Verify live backend and available Apple build number
+        script: |
+          set -euo pipefail
+          node - <<'NODE'
+          (async()=>{const r=await fetch('https://kabijoux.com.br/api/app-store/readiness');const b=await r.json();if(!r.ok||!b.ready||!Object.values(b.checks).every(v=>v===true))throw Error('Original backend not ready');})().catch(()=>process.exit(1));
+          NODE
+          latest="$(app-store-connect get-latest-build-number "$APP_STORE_APPLE_ID" --platform IOS --all-versions)"
+          [[ "$latest" =~ ^[0-9]+$ ]]
+          test "$latest" -lt "$BUILD_NUMBER"
+      - name: Generate and sign the original iOS application
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/mobile"
+          npx expo prebuild --platform ios --no-install
+          cd ios
+          pod install
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --strict-match-identifier
+          keychain add-certificates
+          xcode-project use-profiles
+          xcode-project build-ipa --workspace "$CM_BUILD_DIR/mobile/ios/KABijoux.xcworkspace" --scheme KABijoux
+      - name: Verify signed IPA identity, complete media layout and existing capabilities
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/mobile"
+          ipa="$(find build/ios/ipa -name '*.ipa' -type f -print -quit)"
+          test -n "$ipa"
+          inspect_dir="$(mktemp -d /tmp/ka-bijoux-ios64.XXXXXX)"
+          unzip -q "$ipa" -d "$inspect_dir"
+          app="$(find "$inspect_dir/Payload" -maxdepth 1 -name '*.app' -type d -print -quit)"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" = "$BUNDLE_ID"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Info.plist")" = "$MARKETING_VERSION"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Info.plist")" = "$BUILD_NUMBER"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :EXUpdatesEnabled' "$app/Expo.plist")" = false
+          codesign --verify --deep --strict "$app"
+          codesign -d --entitlements :- "$app" > "$inspect_dir/entitlements.plist"
+          /usr/libexec/PlistBuddy -c 'Print :com.apple.developer.applesignin' "$inspect_dir/entitlements.plist" | grep -q Default
+          /usr/libexec/PlistBuddy -c 'Print :aps-environment' "$inspect_dir/entitlements.plist" | grep -qx production
+          /usr/libexec/PlistBuddy -c 'Print :com.apple.developer.devicecheck.appattest-environment' "$inspect_dir/entitlements.plist" | grep -qx production
+    artifacts:
+      - mobile/build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: false
+        submit_to_app_store: false
+
+  ka-bijoux-ios-launch-smoke:
+    name: KA Bijoux - reproduce iOS release startup
+    triggering:
+      events: []
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    environment:
+      groups:
+        - ka_bijoux_mobile
+      node: 22.12.0
+      xcode: 26.6
+      cocoapods: default
+    cache:
+      cache_paths:
+        - $CM_BUILD_DIR/mobile/node_modules
+        - $CM_BUILD_DIR/node_modules
+        - $HOME/Library/Caches/CocoaPods
+    scripts:
+      - name: Verify source and install dependencies
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR"
+          case "$(git remote get-url origin)" in
+            *github.com/elitemodeell/ka-bijoux|*github.com/elitemodeell/ka-bijoux.git) ;;
+            *) exit 1 ;;
+          esac
+          npm ci
+          npm ci --prefix mobile
+      - name: Prepare instrumented simulator entry without changing app behavior
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/mobile"
+          node - <<'NODE'
+          const fs = require('fs');
+          const config = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const entry = config.main;
+          fs.writeFileSync('ka-smoke-entry.js', `
+            require('react-native');
+            const previous = global.ErrorUtils.getGlobalHandler();
+            global.ErrorUtils.setGlobalHandler((error, fatal) => {
+              console.error('KA_SMOKE_FATAL ' + String(error?.message) + '\\n' + String(error?.stack));
+              previous(error, fatal);
+            });
+            require(${JSON.stringify(entry)});
+          `);
+          config.main = './ka-smoke-entry.js';
+          fs.writeFileSync('package.json', JSON.stringify(config));
+          NODE
+          npx expo prebuild --platform ios --clean --no-install
+          cd ios
+          pod install --repo-update
+      - name: Compile simulator Release with the production bundle
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/mobile"
+          mkdir -p build/ios-launch-smoke
+          xcodebuild -workspace ios/KABijoux.xcworkspace -scheme KABijoux \
+            -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$CM_BUILD_DIR/mobile/build/ios-simulator" \
+            CODE_SIGNING_ALLOWED=NO build > build/ios-launch-smoke/compile.log 2>&1 || {
+              tail -n 100 build/ios-launch-smoke/compile.log
+              exit 1
+            }
+      - name: Observe startup before and after onboarding
+        script: bash "$CM_BUILD_DIR/mobile/scripts/smoke-ios-launch.sh"
+    artifacts:
+      - mobile/build/ios-launch-smoke/*
+
   ka-bijoux-ios-release: &ka_bijoux_ios_release
     name: KA Bijoux iOS 1.1.3 - App Store público
     triggering:

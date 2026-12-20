@@ -3,7 +3,7 @@
     "name": "KA Bijoux",
     "slug": "ka-bijoux",
     "owner": "ka-bijoux",
-    "version": "1.1.3",
+    "version": "1.1.6",
     "newArchEnabled": true,
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -16,13 +16,16 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.kabijoux.app",
-      "buildNumber": "49",
+      "buildNumber": "64",
       "usesAppleSignIn": true,
+      "entitlements": {
+        "com.apple.developer.declared-age-range": true
+      },
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSLocationWhenInUseUsageDescription": "A KA Bijoux usa sua localização somente quando você solicitar, para preencher seu endereço de entrega.",
-        "NSCameraUsageDescription": "A KA Bijoux usa a c?mera somente quando voc? escolhe tirar uma foto para seu perfil.",
-        "NSPhotoLibraryUsageDescription": "A KA Bijoux acessa apenas a foto que voc? escolher para seu perfil."
+        "NSCameraUsageDescription": "A KA Bijoux usa a câmera somente quando você escolhe tirar uma foto para seu perfil.",
+        "NSPhotoLibraryUsageDescription": "A KA Bijoux acessa apenas a foto que você escolher para seu perfil."
       }
     },
     "android": {
@@ -31,12 +34,14 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.kabijoux.app",
-      "versionCode": 14,
+      "versionCode": 23,
       "permissions": ["android.permission.POST_NOTIFICATIONS"],
       "blockedPermissions": [
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.CALL_PHONE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
         "android.permission.READ_CONTACTS",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.READ_MEDIA_IMAGES",
@@ -67,8 +72,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "A KA Bijoux acessa apenas a foto que voc? escolher para seu perfil.",
-          "cameraPermission": "A KA Bijoux usa a c?mera somente quando voc? escolhe tirar uma foto para seu perfil.",
+          "photosPermission": "A KA Bijoux acessa apenas a foto que você escolher para seu perfil.",
+          "cameraPermission": "A KA Bijoux usa a câmera somente quando você escolhe tirar uma foto para seu perfil.",
           "microphonePermission": false
         }
       ],

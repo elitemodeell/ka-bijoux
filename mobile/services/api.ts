@@ -1,12 +1,23 @@
+import { mobileApiPrefix, mobileApiBase } from "@/lib/distribution";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { safeNativeProductMedia } from "@/lib/product-media-policy";
+import { trace } from "@/lib/performance-trace";
+import { loadRevalidatedHome } from "../../shared/revalidated-home-cache.cjs";
+import { clearPrivateCatalog } from '@/lib/private-catalog-cache';
 import axios from "axios";
 import * as SecureStore from "expo-secure-store";
 import Constants from "expo-constants";
+import * as Application from "expo-application";
 import { Platform } from "react-native";
 import { getSupabaseClientIfConfigured } from "@/lib/supabase";
 import { logAuthFailure } from "@/lib/authDiagnostics";
+import { requestAgeStatus } from "@/lib/age-status-request";
 
-const BASE_URL = process.env.EXPO_PUBLIC_API_URL || (__DEV__ ? "http://127.0.0.1:3000" : "https://kabijoux.com.br");
-export const MOBILE_API_PREFIX = "/api/mobile" as const;
+const BASE_URL = mobileApiBase(process.env.EXPO_PUBLIC_API_URL,process.env.EXPO_PUBLIC_KA_ENVIRONMENT??Constants.expoConfig?.extra?.environment,__DEV__);
+export const MOBILE_API_PREFIX = mobileApiPrefix(Platform.OS);
+let reviewedCatalogRequested = false;
+// In-memory request preference only. The backend checks identity and evidence.
+export function requestReviewedAppStoreCatalog(enabled: boolean) { reviewedCatalogRequested = enabled; if (!enabled) clearPrivateCatalog(); }
 
 export const api = axios.create({
   baseURL: BASE_URL,
@@ -15,6 +26,7 @@ export const api = axios.create({
     "Content-Type": "application/json",
     "x-ka-platform": Platform.OS === "ios" ? "IOS" : "ANDROID",
     "x-ka-app-version": Constants.expoConfig?.version ?? "unknown",
+    ...(Platform.OS === "android" && Application.nativeBuildVersion ? { "x-ka-android-version-code": Application.nativeBuildVersion } : {}),
   },
 });
 
@@ -44,6 +56,7 @@ async function persistSession(data: {
 }
 
 export async function clearStoredAuthSession() {
+  requestReviewedAppStoreCatalog(false);
   const authMode = await SecureStore.getItemAsync(AUTH_MODE_KEY);
   if (authMode === "supabase") {
     await getSupabaseClientIfConfigured()?.auth.signOut({ scope: "local" }).catch(() => undefined);
@@ -99,6 +112,7 @@ async function refreshAccessToken() {
 
 // Interceptor: adicionar token automaticamente
 api.interceptors.request.use(async (config) => {
+  requestStarted.set(config,performance.now());
   const method = config.method?.toLowerCase() ?? "get";
   const path = config.url ?? "";
   const isPublicCatalogRead = method === "get" && [
@@ -106,20 +120,27 @@ api.interceptors.request.use(async (config) => {
     `${MOBILE_API_PREFIX}/products`,
     `${MOBILE_API_PREFIX}/categories`,
     `${MOBILE_API_PREFIX}/stories`,
+    `${MOBILE_API_PREFIX}/presentation`,
   ].some((prefix) => path === prefix || path.startsWith(`${prefix}/`) || path.startsWith(`${prefix}?`));
-  if (isPublicCatalogRead) return config;
+  const publicHome = path === `${MOBILE_API_PREFIX}/home` || path === `${MOBILE_API_PREFIX}/presentation`;
+  if (publicHome) { config.headers.delete('Authorization'); config.headers.delete('x-ka-reviewed-catalog'); return config; }
+  if (isPublicCatalogRead && !reviewedCatalogRequested) return config;
 
   try {
     const token = await SecureStore.getItemAsync(ACCESS_TOKEN_KEY);
     if (token && !config.headers.Authorization) config.headers.Authorization = `Bearer ${token}`;
+    if (token && reviewedCatalogRequested && path.startsWith(`${MOBILE_API_PREFIX}/`)) config.headers["x-ka-reviewed-catalog"] = "reviewed-v1";
   } catch {}
   return config;
 });
 
 // Interceptor: tratar erros globais
+const requestStarted = new WeakMap<object,number>();
+function traceRequest(config:object|undefined,url:string|undefined,status?:number){const at=config&&requestStarted.get(config);if(at===undefined||!url)return;const path=url.split('?')[0];if(/\/home$|\/categories$|\/presentation$|\/products(?:\/[^/]+)?$/.test(path))trace('http.'+path.replace(/\/products\/[^/]+$/,'/products/:id'),performance.now()-at,status);}
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {traceRequest(response.config,response.config.url,response.status);return response;},
   async (error) => {
+    traceRequest(error.config,error.config?.url,error.response?.status);
     const original = error.config as (typeof error.config & { _kaRetried?: boolean }) | undefined;
     const isAuthBootstrap =
       typeof original?.url === "string" &&
@@ -161,6 +182,18 @@ export const authApi = {
 };
 
 export { persistSession };
+
+export const ageVerificationApi = {
+  start: (signal?: AbortSignal) => api.post("/api/age-verification/start", { client: Platform.OS === "android" ? "android" : "ios" }, { signal }),
+  platformChallenge: (signal?: AbortSignal) => api.post(`${MOBILE_API_PREFIX}/age/challenge`, {}, { signal }),
+  platformComplete: (body: { id: string; challenge: string; claim: import("@/lib/platform-age-signal").NativeAgeSignal; integrityToken?: string; keyId?: string; attestation?: string }, signal?: AbortSignal) => api.post(`${MOBILE_API_PREFIX}/age/complete`, body, { signal }),
+  // Authenticated request; deliberately outside public catalogue exemptions.
+  status: (signal?: AbortSignal) => requestAgeStatus(
+    () => api.get("/api/age-verification/status", { signal }),
+    async () => Boolean(await SecureStore.getItemAsync(ACCESS_TOKEN_KEY)),
+    () => api.get("/api/customers/me", { signal }),
+  ),
+};
 
 // ─── Products ─────────────────────────────────────────────────────────────────
 
@@ -219,6 +252,7 @@ export interface DirectSelection {
 // ─── Orders ───────────────────────────────────────────────────────────────────
 
 export interface CreateOrderInput {
+  paymentProvider?: "ASAAS" | "MERCADO_PAGO";
   directSelection?: DirectSelection;
   addressId?: string;
   shippingType: "CORREIOS" | "MOTOTAXI" | "RETIRADA";
@@ -233,7 +267,7 @@ export interface CreateOrderInput {
 export const ordersApi = {
   create: (data: CreateOrderInput) => api.post(`${MOBILE_API_PREFIX}/orders`, data),
 
-  list: () => api.get(`${MOBILE_API_PREFIX}/orders`),
+  list: (signal?: AbortSignal) => api.get(`${MOBILE_API_PREFIX}/orders`, { signal, headers: { "Cache-Control": "no-cache" } }),
 
   getById: (id: string) => api.get(`${MOBILE_API_PREFIX}/orders/${id}`),
 };
@@ -246,9 +280,9 @@ export interface PaymentMethodOption {
 }
 
 export const paymentsApi = {
-  methods: () =>
-    api.get<{ data: { methods: PaymentMethodOption[] } }>(
-      `${MOBILE_API_PREFIX}/payments/methods`
+  methods: (provider: "ASAAS" | "MERCADO_PAGO" = "ASAAS") =>
+    api.get<{ data: { methods: PaymentMethodOption[]; providers?: ("ASAAS" | "MERCADO_PAGO")[] } }>(
+      `${MOBILE_API_PREFIX}/payments/methods?provider=${provider}`
     ),
 };
 
@@ -300,7 +334,16 @@ export const instagramStoriesApi = {
 };
 
 export const homeApi = {
-  get: (signal?: AbortSignal) => api.get(`${MOBILE_API_PREFIX}/home`, { signal, headers: { 'x-ka-home-editorial-order': 'v2' } }),
+  initial: (signal?: AbortSignal) => api.get(`${MOBILE_API_PREFIX}/home`, { signal, params: { phase: 'initial' }, headers: { 'x-ka-home-editorial-order': 'v2' } }),
+  get: (signal?: AbortSignal) => Platform.OS !== 'ios'
+    ? api.get(`${MOBILE_API_PREFIX}/home`, { signal, headers: { 'x-ka-home-editorial-order': 'v2' } })
+    : loadRevalidatedHome({signal,
+      read:()=>AsyncStorage.getItem('ka-app-store-home-fresh-v1'),write:(value:string)=>AsyncStorage.setItem('ka-app-store-home-fresh-v1',value),
+      validate:(body:any)=>{const p=body?.data;return p?.schemaVersion===2&&p?.catalogCacheContract==='app-store-fresh-v1'&&p?.catalogPhase==='catalogue'&&Array.isArray(p.sections)&&Array.isArray(p.categories)&&p.categories.every((c:any)=>c.slug!=='sex-shop')&&p.sections.every((s:any)=>Array.isArray(s.products)&&s.products.every((v:any)=>Array.isArray(v.images)&&v.images.every((i:any)=>safeNativeProductMedia(i.url))));},
+      request:(etag?:string)=>api.get(`${MOBILE_API_PREFIX}/home`,{signal,params:{phase:'catalogue'},headers:{'x-ka-home-editorial-order':'v2',...(etag?{'If-None-Match':etag}:{})},validateStatus:s=>s===200||s===304}),
+    }),
+  presentation: (signal?:AbortSignal)=>api.get(`${MOBILE_API_PREFIX}/presentation`,{signal}),
+  social: (signal?:AbortSignal)=>api.get(`${MOBILE_API_PREFIX}/home`,{signal,params:{phase:'social'},headers:{'x-ka-home-editorial-order':'v2'}}),
 };
 
 export const storeLikesApi = {

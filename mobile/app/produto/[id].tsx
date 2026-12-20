@@ -1,4 +1,6 @@
+import {isPrivateNativePhoto} from '@/lib/product-media-policy';
 import { goBackOr } from "@/lib/navigation";
+import { traceFirst } from "@/lib/performance-trace";
 import { useEffect, useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { catalogAttributeChoices, catalogOptionMatrix, catalogSelectionPhoto, chooseCatalogAttribute, resolveCatalogCombination } from "@shared/catalog-options";
@@ -15,6 +17,7 @@ import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/t
 import { productsApi, reviewsApi, favoritesApi } from "@/services/api";
 import { useCartStore } from "@/stores/cartStore";
 import { useCheckoutStore } from "@/stores/checkoutStore";
+import { authEntryRoute, commerceReturnPath } from "@/lib/auth-return";
 import { useAuthStore } from "@/stores/authStore";
 import { ProductCard } from "@/components/product/ProductCard";
 import { MasonryColumns, masonryImageAspectRatio } from "@/components/product/MasonryColumns";
@@ -266,7 +269,7 @@ export default function ProdutoScreen() {
   const customer = useAuthStore((state) => state.customer);
 
   const [product, setProduct] = useState<Product | null>(() => {
-    if (!previewName || !previewPrice) return null;
+    if (!previewName || !previewPrice || isPrivateNativePhoto(previewImage)) return null;
     const promotionalPrice = previewPromotionalPrice ? Number(previewPromotionalPrice) : null;
     return {
       id,
@@ -284,6 +287,7 @@ export default function ProdutoScreen() {
     };
   });
   const [linkedFamilyOptions, setLinkedFamilyOptions] = useState<Product["linkedOptions"]>(undefined);
+  const [productOwner, setProductOwner] = useState<string | null>(null);
   const [related, setRelated] = useState<RelatedProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
@@ -314,6 +318,7 @@ export default function ProdutoScreen() {
     let current = true;
     const controller = new AbortController();
     setSecondaryVisible(false);
+    setProductOwner(null);
     setLoading(true);
     setNotFound(false);
     setSelectedPhoto(null);
@@ -332,6 +337,8 @@ export default function ProdutoScreen() {
         const confirmedSavedPhoto = confirmedImages.find((url) => sameCatalogPhoto(url, savedPhoto)) ?? null;
         const confirmedPreviewPhoto = confirmedImages.find((url) => sameCatalogPhoto(url, previewImage)) ?? null;
         setProduct(p);
+        setProductOwner(customer?.id ?? null);
+        traceFirst('product.detail_ready');
         if (p.linkedOptions?.some((option) => option.id === p.id)) {
           setLinkedFamilyOptions((current) => {
             if (!current?.length) return p.linkedOptions;
@@ -349,7 +356,7 @@ export default function ProdutoScreen() {
       .catch(() => { if (current) setNotFound(true); })
       .finally(() => { if (current) setLoading(false); });
     return () => { current = false; controller.abort(); };
-  }, [id]);
+  }, [id, customer?.id]);
 
   useEffect(() => {
     if (loading || !product) return;
@@ -465,10 +472,6 @@ export default function ProdutoScreen() {
   async function handleCartAction(action: "add" | "buy") {
     if (!product || loading || product.purchaseReviewRequired || product.linkedOptions?.find((option) => option.id === product.id)?.available === false || (product.id !== id && product.slug !== id)) return;
     if (cartActionLock.current) return;
-    if (!customer) {
-      router.push("/(auth)/entrada");
-      return;
-    }
     const selectedOption = activeVariation;
     if (product.variations.length > 0 && !selectedOption) {
       setVariationError(true);
@@ -477,6 +480,12 @@ export default function ProdutoScreen() {
     const availableStock = product.sharedVariationStock ? product.stock : selectedOption?.stock ?? product.stock;
     if (quantity > availableStock) {
       Alert.alert("Estoque insuficiente", "Reduza a quantidade ou escolha outra opção.");
+      return;
+    }
+    if (!customer) {
+      router.push(authEntryRoute("/(auth)/entrada", commerceReturnPath({
+        mode: action, productId: product.id, quantity, variationId: selectedOption?.id,
+      })));
       return;
     }
     cartActionLock.current = true;
@@ -509,7 +518,7 @@ export default function ProdutoScreen() {
     return <View style={styles.center}><ActivityIndicator color={Colors.primary} size="large" /></View>;
   }
 
-  if (notFound || !product) {
+  if (notFound || !product || (product.images.some(image => isPrivateNativePhoto(image.url)) && (!customer || productOwner !== customer.id))) {
     return (
       <View style={styles.center}>
         <Ionicons name="alert-circle-outline" size={48} color={Colors.textMuted} />
@@ -544,7 +553,7 @@ export default function ProdutoScreen() {
     const photo = galleryPhotos[index]?.url;
     if (activeVariation || selectionPhoto || !product || !photo) return;
     setSelectedPhoto(photo);
-    void AsyncStorage.setItem(`catalog-photo:${product.id}`, photo).catch(() => undefined);
+    if (!isPrivateNativePhoto(photo)) void AsyncStorage.setItem(`catalog-photo:${product.id}`, photo).catch(() => undefined);
   }
   const isAvailable = !product.purchaseReviewRequired && selectedLinked?.available !== false && (hasVariations && !product.sharedVariationStock
     ? product.variations.some((v) => v.sku?.trim() && v.stock > 0 && v.available !== false && Boolean(v.imageUrl))
@@ -666,20 +675,19 @@ export default function ProdutoScreen() {
   const material = publicText(product.composition);
   const care = publicText(product.careInstructions);
   const packageContents = publicText(product.packageContents);
-  const hasUsage = !!(howToUse || material || care || packageContents);
+  const hasUsage = !!(howToUse || material || care);
 
   const usageSections = [
     { title: "Modo de uso", value: howToUse },
     { title: "Material e composição", value: material },
     { title: "Cuidados", value: care },
-    { title: "Conteúdo da embalagem", value: packageContents },
   ].filter((s): s is { title: string; value: string } => Boolean(s.value));
 
   const caracteristicaItems = [
-    `Produto: ${product.name}`,
-    `Categoria: ${product.category.name}`,
-    ...(product.subcategory ? [`Subcategoria: ${product.subcategory.name}`] : []),
     ...(publicText(product.brand) ? [`Marca: ${product.brand!}`] : []),
+    ...(publicText(product.fixedColor) ? [`Cor: ${product.fixedColor!}`] : []),
+    ...(product.assortedColors ? ["Cor: Enviada conforme disponibilidade"] : []),
+    ...(packageContents ? [`Conteúdo: ${packageContents}`] : []),
   ];
 
   const relatedA = related.slice(0, 4);
@@ -827,7 +835,7 @@ export default function ProdutoScreen() {
         </View>
 
         {/* ── CARACTERÍSTICAS ── */}
-        <View style={styles.cardSection}>
+        {caracteristicaItems.length > 0 && <View style={styles.cardSection}>
           <SectionLabel label="Características" />
           <View style={styles.card}>
             <View style={styles.caracterGrid}>
@@ -844,27 +852,14 @@ export default function ProdutoScreen() {
               })}
             </View>
           </View>
-        </View>
+        </View>}
 
         {/* ── MODO DE USO ── */}
         {hasUsage && (
           <View style={styles.cardSection}>
-            <SectionLabel label="Modo de Uso" />
+            <SectionLabel label="Uso e conservação" />
             <View style={styles.card}>
-              {/* Dark "Cuidados" card */}
-              <View style={styles.cuidadosCard}>
-                <Text style={styles.cuidadosSmallLabel}>CUIDADOS</Text>
-                <Text style={styles.cuidadosTitle}>Use com atenção</Text>
-                <View style={styles.cuidadosItem}>
-                  <View style={styles.cuidadosNumber}>
-                    <Text style={styles.cuidadosNumberText}>1</Text>
-                  </View>
-                  <Text style={styles.cuidadosText}>Siga as instruções de limpeza indicadas na embalagem do fabricante.</Text>
-                </View>
-              </View>
-
-              {/* Usage sections */}
-              <View style={{ marginTop: 12, gap: 10 }}>
+              <View style={{ gap: 10 }}>
                 {usageSections.map((section, idx) => (
                   <View key={section.title} style={styles.usageCard}>
                     <View style={styles.usageCardHeader}>
@@ -998,8 +993,11 @@ export default function ProdutoScreen() {
           <TouchableOpacity style={styles.qtyBtn} accessibilityLabel="Aumentar quantidade" onPress={() => setQuantity(Math.min(activeStock, quantity + 1))} disabled={quantity >= activeStock}><Text style={styles.qtyBtnText}>+</Text></TouchableOpacity>
         </View>
         <View style={styles.footerActions}>
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel={added ? "Adicionado ao carrinho" : "Adicionar ao carrinho"} onPress={() => handleCartAction("add")} disabled={loading || !isAvailable || matrixPurchaseBlocked || added || cartAction !== null} style={[styles.primaryCart, (loading || !isAvailable || matrixPurchaseBlocked || added || cartAction !== null) && { opacity: 0.5 }]}>
-            {cartAction === "add" ? <ActivityIndicator color="#fff" /> : <><Ionicons name={added ? "checkmark" : "cart-outline"} size={23} color="#fff" /><Text style={styles.primaryCartText}>{added ? "Adicionado!" : "Adicionar ao carrinho"}</Text></>}
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={added ? "Adicionado ao carrinho" : "Adicionar ao carrinho"} onPress={() => handleCartAction("add")} disabled={loading || !isAvailable || matrixPurchaseBlocked || added || cartAction !== null} style={[styles.primaryCart, styles.secondaryCart, (loading || !isAvailable || matrixPurchaseBlocked || added || cartAction !== null) && { opacity: 0.5 }]}>
+            {cartAction === "add" ? <ActivityIndicator color={Colors.primary} /> : <><Ionicons name={added ? "checkmark" : "cart-outline"} size={20} color={Colors.primary} /><Text style={[styles.primaryCartText, styles.secondaryCartText]}>{added ? "Adicionado!" : "Adicionar"}</Text></>}
+          </TouchableOpacity>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Comprar agora" onPress={() => handleCartAction("buy")} disabled={loading || !isAvailable || matrixPurchaseBlocked || cartAction !== null} style={[styles.primaryCart, (loading || !isAvailable || matrixPurchaseBlocked || cartAction !== null) && { opacity: 0.5 }]}>
+            {cartAction === "buy" ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryCartText}>Comprar agora</Text>}
           </TouchableOpacity>
         </View>
       </View>
@@ -1016,6 +1014,8 @@ const styles = StyleSheet.create({
   headerLogo: { width: 112, height: 64 },
   primaryCart: { flex: 1, minHeight: 52, backgroundColor: "#F51D58", borderRadius: 14, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7, paddingHorizontal: 10 },
   primaryCartText: { color: "#fff", fontSize: 14, fontWeight: "700", flexShrink: 1 },
+  secondaryCart: { backgroundColor: "#fff", borderWidth: 2, borderColor: Colors.primary },
+  secondaryCartText: { color: Colors.primary },
   featureRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
   featureChip: { backgroundColor: "#F0F0F2", borderRadius: 8, paddingHorizontal: 12, paddingVertical: 6, fontSize: 14, color: "#171717" },
   productPaymentRow: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", columnGap: 22, rowGap: 8 },
@@ -1216,9 +1216,9 @@ const styles = StyleSheet.create({
   feitoSub: { fontSize: FontSizes.sm, color: Colors.textMuted },
 
   // Footer
-  footer: { flexDirection: "row", alignItems: "center", gap: 10, padding: Spacing.base, backgroundColor: Colors.surface, borderTopWidth: 1, borderTopColor: Colors.border },
+  footer: { flexDirection: "column", alignItems: "stretch", gap: 10, padding: Spacing.base, backgroundColor: Colors.surface, borderTopWidth: 1, borderTopColor: Colors.border },
   footerPrice: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  footerActions: { flex: 1, flexDirection: "row", gap: 10 },
+  footerActions: { width: "100%", flexDirection: "row", gap: 10 },
   footerPriceLabel: { fontSize: FontSizes.xs, color: Colors.textMuted },
   footerPriceValue: { fontSize: FontSizes.lg, fontWeight: "800", color: Colors.primary },
 });

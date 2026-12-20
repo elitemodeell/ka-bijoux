@@ -23,5 +23,18 @@ allprojects {
   }
 }
 
+// Expo's age-range bridge still declares Play Age Signals 0.0.4. Use the
+// current Google release without changing unrelated Android dependencies.
+subprojects {
+  configurations.configureEach {
+    resolutionStrategy.eachDependency { details ->
+      if (details.requested.group == 'com.google.android.play' && details.requested.name == 'age-signals') {
+        details.useVersion '0.0.6'
+        details.because 'Play Age Signals 0.0.6 is the current production API'
+      }
+    }
+  }
+}
+
 apply plugin: "expo-root-project"
 apply plugin: "com.facebook.react.rootproject"

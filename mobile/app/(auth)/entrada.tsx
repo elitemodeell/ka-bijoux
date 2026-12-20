@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { ActivityIndicator, Alert, Image, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { authEntryRoute, authReturnPath } from "@/lib/auth-return";
+import { finishCommerceLogin } from "@/lib/finish-commerce-login";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import * as AppleAuthentication from "expo-apple-authentication";
 import { Platform } from "react-native";
@@ -40,6 +42,12 @@ function MethodButton({ label, icon, iconColor, onPress, disabled = false, loadi
 
 export default function EntradaScreen() {
   const router = useRouter();
+  const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
+  async function finishLogin() {
+    if (await finishCommerceLogin(router, returnTo)) return;
+    if (authReturnPath(returnTo) === "/acesso-18") router.dismissTo("/acesso-18");
+    else router.replace(authReturnPath(returnTo));
+  }
   const [googleLoading, setGoogleLoading] = useState(false);
   const [appleLoading, setAppleLoading] = useState(false);
 
@@ -48,7 +56,7 @@ export default function EntradaScreen() {
     setAppleLoading(true);
     try {
       const result = await signInWithApple();
-      if (result.status === "authenticated") router.replace("/(tabs)");
+      if (result.status === "authenticated") await finishLogin();
     } catch (reason: unknown) {
       Alert.alert("Não foi possível entrar com Apple", appleAuthErrorMessage(reason));
     } finally {
@@ -69,7 +77,7 @@ export default function EntradaScreen() {
     setGoogleLoading(true);
     try {
       const result = await signInWithGoogle();
-      if (result.status === "authenticated") router.replace("/(tabs)");
+      if (result.status === "authenticated") await finishLogin();
     } catch (reason: unknown) {
       Alert.alert("Não foi possível entrar com Google", googleAuthErrorMessage(reason));
     } finally {
@@ -129,7 +137,7 @@ export default function EntradaScreen() {
             label="Continuar com e-mail"
             icon="mail-outline"
             iconColor={Colors.primary}
-            onPress={() => router.push("/(auth)/login")}
+            onPress={() => router.push(authEntryRoute("/(auth)/login", returnTo))}
           />
         </View>
 

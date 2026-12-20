@@ -1,0 +1,25 @@
+{
+  "status": "LOCAL_DRAFT_NOT_SUBMITTED",
+  "candidateVersion": "1.1.4",
+  "candidateBuild": "50",
+  "proposedMinimumAge": 18,
+  "requiresHonestQuestionnaireAndRegionalReview": true,
+  "requestHigherAgeRatingOverrideIfCalculatedLower": true,
+  "explicitSexualContentAllowed": false,
+  "adultProductsAutomaticallyApproved": false,
+  "nativeAdultEntry": "Information and authenticated verification status only; no catalogue, media or outbound adult-store link.",
+  "declaredAgeRangeApi": {
+    "integrated": false,
+    "currentExpoSdk": "54",
+    "nativeModuleInstalled": false,
+    "capabilityChanged": false,
+    "clientAgeSignalMayGrantBackendAccess": false,
+    "nextStep": "Evaluate a supported Expo/native SDK and entitlement in a separately tested build; retain server authorization and unknown/minor denial."
+  },
+  "sources": [
+    "https://developer.apple.com/app-store/review/guidelines/",
+    "https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating",
+    "https://developer.apple.com/support/age-assurance/",
+    "https://docs.expo.dev/versions/v55.0.0/sdk/age-range/"
+  ]
+}

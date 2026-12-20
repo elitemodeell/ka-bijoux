@@ -203,7 +203,7 @@ export default function CheckoutEntregaScreen() {
               : item.selectedPhotoUrl;
             return Platform.OS === "ios" ? (
               <View key={item.id} style={styles.iosItemRow}>
-                <ResilientProductImage sources={[image]} style={styles.itemImage} contentFit="cover" compact />
+                <ResilientProductImage sources={[image]} style={styles.itemImage} contentFit="contain" compact />
                 <View style={styles.iosItemCopy}>
                   <Text style={styles.iosItemName} numberOfLines={2}>{item.product.name}</Text>
                   {item.variation ? <Text style={styles.itemVariation}>{catalogOptionLabel(item.variation.name, item.variation.value)}</Text>
