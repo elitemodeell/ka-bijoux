@@ -72,6 +72,7 @@ workflows:
           app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --strict-match-identifier
           keychain add-certificates
           xcode-project use-profiles
+          cd "$CM_BUILD_DIR/mobile"
           xcode-project build-ipa --workspace "$CM_BUILD_DIR/mobile/ios/KABijoux.xcworkspace" --scheme KABijoux
       - name: Verify signed IPA identity, complete media layout and existing capabilities
         script: |
