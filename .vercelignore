@@ -1,9 +1,299 @@
-generated-product-images/
-reports/
-scripts/
-tmp/
-/mobile/
+backend/.next
+backend/.next-*
+backend/data/**/*.png
+backend/data/**/*.webp
+backend/data/catalog-lot-*/images
+backend/data/catalog-lot-004/audit
+backend/data/catalog-content-review-2026-12-02
+artifacts
+appstore-screenshots
+play-store-assets
+KA_Bijoux_Lote_003
+*.apk
+tmp
+.git
+/mobile
+node_modules
+backend/node_modules
+
+# BEGIN adult-security deployment exclusions
 .env*
-backend/.env*
-/backend/.next*/
-/backend/node_modules/
+**/.env*
+**/*.p8
+**/*.p12
+**/*.pem
+**/*.key
+**/credentials.json
+**/*service-account*.json
+**/*.mobileprovision
+**/*.dump
+**/*.zip
+**/*.log
+artifacts/
+tmp/
+**/*.tsbuildinfo
+**/.next*/
+**/node_modules/
+**/.vercel/
+**/.git/
+backend/data/*
+!backend/data/approved-lot05-sale-gate.json
+!backend/data/catalog-lot-004
+backend/data/catalog-lot-004/*
+!backend/data/adult-media-manifest.json
+!backend/data/product-content-overrides.json
+!backend/data/catalog-photo-quarantine.json
+!backend/data/catalog-photo-link-quarantine.json
+!backend/data/produtos-bling.json
+!backend/data/catalog-lot-004/publication-record.json
+!backend/data/catalog-lot-004/publication-record-initial-30.json
+!backend/data/mapeamento-imagens-produtos.json
+!backend/data/bling-image-files.json
+!backend/data/staging-catalog.json
+!backend/data/linked-catalog-options.json
+!backend/data/verified-bling-case-release.json
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_40 (1).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_41 (2) - Copia.png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_41 (2).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_41 (3).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_42 (4).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_43 (5).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_43 (6).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_43 (7).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_44 (8).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_45 (10) - Copia.png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_45 (10).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_45 (9).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_45 (1).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_45 (2).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_46 (3).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_47 (4).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_47 (5).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_48 (6).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_49 (7).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_49 (8).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_50 (10).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_50 (9).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_41 (1).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_41 (2).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_42 (4).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_43 (5).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_44 (6).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_45 (7).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_46 (8).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_47 (9).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_49 (10).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_57_40 (2).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_57_41 (3) - Copia.png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_57_41 (3).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 20_00_33 (3).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 20_00_34 (4).png
+backend/public/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 20_00_34 (6).png
+backend/public/uploads/products/161-sabonete-intimo-com-opcoes-de-aroma-3104000000321-aromas-sortidos.png
+backend/public/uploads/products/162-sabonete-intimo-com-opcoes-de-aroma-3104000000321-barbatimao.png
+backend/public/uploads/products/163-sabonete-intimo-com-opcoes-de-aroma-3104000000321-chocolate-e-menta.png
+backend/public/uploads/products/164-sabonete-intimo-com-opcoes-de-aroma-3104000000321-morango.png
+backend/public/uploads/products/165-sabonete-intimo-com-opcoes-de-aroma-3104000000321-aroeira.png
+backend/public/uploads/products/166-sabonete-intimo-com-opcoes-de-aroma-3104000000321-tutti-frutti.png
+backend/public/uploads/products/167-sabonete-intimo-com-opcoes-de-aroma-3104000000321-amora-negra.png
+backend/public/uploads/products/algema-branca-veludo-3104000004737.jpg
+backend/public/uploads/products/algema-onca-veludo-3104000004735.jpg
+backend/public/uploads/products/algema-prata-tradicional-3104000004740.jpg
+backend/public/uploads/products/algema-preta-veludo-3104000004739.jpg
+backend/public/uploads/products/algema-rosa-veludo-3104000004736.jpg
+backend/public/uploads/products/algema-vermelha-veludo-3104000004738.jpg
+backend/public/uploads/products/amoxsex-gel.png
+backend/public/uploads/products/anel-peniano-bolinha-cores.png
+backend/public/uploads/products/anel-peniano-orelha-cores.png
+backend/public/uploads/products/anel-peniano-orelha-rosa-roxo.png
+backend/public/uploads/products/anel-peniano-rosa-de-orelha-3104000004742.jpg
+backend/public/uploads/products/anel-peniano-roxo-de-orelha-3104000004741.jpg
+backend/public/uploads/products/anel-peniano-sexy-3104000000791.jpg
+backend/public/uploads/products/anel-peniano-sexy-bolinha-preto-3104000004745.jpg
+backend/public/uploads/products/anel-peniano-sexy-bolinha-rosa-3104000004746.jpg
+backend/public/uploads/products/anel-peniano-sexy-ursinho-preto-3104000004749.jpg
+backend/public/uploads/products/anel-peniano-sexy-ursinho-transp-3104000004748.jpg
+backend/public/uploads/products/anis-sex-gel.png
+backend/public/uploads/products/beijo-adormecida-loka-sensacao.png
+backend/public/uploads/products/beijo-grego-gel.png
+backend/public/uploads/products/bg-hot-baba-loob-bala-gel-50g.png
+backend/public/uploads/products/bg-hot-neguinha-nordeste-morango.png
+backend/public/uploads/products/bolinhas-excitantes-50-unidades.png
+backend/public/uploads/products/bolinhas-sexy-triplo-x-3104000004862.jpg
+backend/public/uploads/products/bomba-vacuo-plastica-clink-rosa.jpg
+backend/public/uploads/products/bomba-vacuo-plastica-clink-vermelha-3104000004129.jpg
+backend/public/uploads/products/calcinha-fio-strass-bandida-3104000004573.jpg
+backend/public/uploads/products/calcinha-fio-strass-cachorra.jpg
+backend/public/uploads/products/calcinha-fio-strass-fogosa.jpg
+backend/public/uploads/products/calcinha-fio-strass-vadia.jpg
+backend/public/uploads/products/caneta-comestivel-sexy-3104000000812.jpg
+backend/public/uploads/products/close-love-15g.png
+backend/public/uploads/products/come-anel-gel.png
+backend/public/uploads/products/creme-dessensibilizante-3104000004692.jpg
+backend/public/uploads/products/creme-feminino-sexy-3104000004690.jpg
+backend/public/uploads/products/creme-multifuncoes-sexy-3104000004691.jpg
+backend/public/uploads/products/dando-uma-gostoso-gel.png
+backend/public/uploads/products/dedeira-com-textura-sexy-rosa-3104000004743.jpg
+backend/public/uploads/products/dedeira-com-textura-sexy-roxo-3104000004744.jpg
+backend/public/uploads/products/desodorante-intimo-doce-paixao.png
+backend/public/uploads/products/desodorante-intimo-morango.png
+backend/public/uploads/products/desodorante-intimo-tutti-frutti.png
+backend/public/uploads/products/duelo-do-prazer-36-posicoes-3104000004953.jpg
+backend/public/uploads/products/duelo-do-prazer-namoro-3104000004955.jpg
+backend/public/uploads/products/egg-milky.png
+backend/public/uploads/products/egg-silky.png
+backend/public/uploads/products/egg-stepper.png
+backend/public/uploads/products/egg-twister.png
+backend/public/uploads/products/egg-wavy.png
+backend/public/uploads/products/excita-femme-cream-lub-4g.png
+backend/public/uploads/products/exotic-honey-mel-feminino-5g.png
+backend/public/uploads/products/exotic-honey-mel-masculino-5g.png
+backend/public/uploads/products/fofatoba-gel.png
+backend/public/uploads/products/garganta-profunda-maca-verde.png
+backend/public/uploads/products/garganta-profunda-morango-lichia.png
+backend/public/uploads/products/garganta-profunda-sex-on-the-beach.png
+backend/public/uploads/products/garji-beijo-fresh-morango-15ml.png
+backend/public/uploads/products/garji-beijo-fresh-uva-15ml.png
+backend/public/uploads/products/gel-chines-sexy-3104000004725.jpg
+backend/public/uploads/products/gel-for-sexy-hot-caramelo-3104000004831.jpg
+backend/public/uploads/products/gel-for-sexy-leite-condensado-3104000004832.jpg
+backend/public/uploads/products/gel-ku-loko-15g.png
+backend/public/uploads/products/gel-sensual-3104000004720.jpg
+backend/public/uploads/products/gel-xana-loka-15g.png
+backend/public/uploads/products/hot-ball-plus-conforto.png
+backend/public/uploads/products/hot-ice-gel-3104000004719.jpg
+backend/public/uploads/products/hot-ice-gel.png
+backend/public/uploads/products/in-dolor-gel.png
+backend/public/uploads/products/intt-lis-in-sete-gel-anal-17g.png
+backend/public/uploads/products/intt-ooh-delicia-tutti-frutti-17g.png
+backend/public/uploads/products/janumete-gel.png
+backend/public/uploads/products/jogo-de-seducao-sexy-3104000001671.jpg
+backend/public/uploads/products/jogo-duelo-do-prazer-sexy-3104000004391.jpg
+backend/public/uploads/products/k-med-gel-intimo-25g.png
+backend/public/uploads/products/k-med-gel-intimo.png
+backend/public/uploads/products/kama-sutra-gel.png
+backend/public/uploads/products/kit-completo-45-itens.png
+backend/public/uploads/products/kit-lubrificantes-intimos-10-sabores.png
+backend/public/uploads/products/kit-tapa-mamilo-descartavel-3104000000080.jpg
+backend/public/uploads/products/lamb-frost-pessego-chantilly-15ml.png
+backend/public/uploads/products/lamb-hortela-oleo-massagem-15ml.png
+backend/public/uploads/products/lamb-yogurte-oleo-massagem-15ml.png
+backend/public/uploads/products/lenco-umedecido-intimo-3104000004386.jpg
+backend/public/uploads/products/love-lub-lubrificante-hot-60g.png
+backend/public/uploads/products/lub-plus-100ml.png
+backend/public/uploads/products/lub-plus-15ml.png
+backend/public/uploads/products/magic-gel-sempre-virgem-15ml.png
+backend/public/uploads/products/magical-kiss-capsule-silky.png
+backend/public/uploads/products/magical-kiss-capsule-spider.png
+backend/public/uploads/products/magical-kiss-capsule-stepper.png
+backend/public/uploads/products/magical-kiss-capsule-twister.png
+backend/public/uploads/products/magical-kiss-capsule-wavy.png
+backend/public/uploads/products/mais-bumbum-gel-3104000004717.jpg
+backend/public/uploads/products/masturbador-egg-laranja-sexy-3104000000801.jpg
+backend/public/uploads/products/masturbador-egg-rosa-sexy-3104000004694.jpg
+backend/public/uploads/products/masturbador-egg-roxo-sexy-3104000004695.jpg
+backend/public/uploads/products/masturbador-egg-verde-sexy-3104000004697.jpg
+backend/public/uploads/products/max-men-intense-30ml.png
+backend/public/uploads/products/melzinho-arabe-chillies.png
+backend/public/uploads/products/mete-ficha-gel.png
+backend/public/uploads/products/metioulate-gel.png
+backend/public/uploads/products/mini-bullet-duplo-linguinha-roxo-3104000004758.jpg
+backend/public/uploads/products/mini-bullet-duplo-linguinha.png
+backend/public/uploads/products/mini-bullet-duplo-rosa.png
+backend/public/uploads/products/mini-bullet-duplo-sugador-rosa-3104000004757.jpg
+backend/public/uploads/products/mini-bullet-rosa-ponta-fina.png
+backend/public/uploads/products/mini-vibrador-sexy-3104000004750.jpg
+backend/public/uploads/products/nabucetao-gel-3104000004716.jpg
+backend/public/uploads/products/nabucetim-18ml.png
+backend/public/uploads/products/nocucedim-18ml.png
+backend/public/uploads/products/oleo-massagem-morango-15ml.png
+backend/public/uploads/products/paracetaduro-gel.png
+backend/public/uploads/products/pau-de-cavalo-gel-40ml-2.png
+backend/public/uploads/products/pau-de-cavalo-gel-40ml.png
+backend/public/uploads/products/pau-de-cavalo-spray-40ml.png
+backend/public/uploads/products/pau-erguido-sexy-3104000004724.jpg
+backend/public/uploads/products/pepper-ball-beijavel-morango-260g.png
+backend/public/uploads/products/pererecard-gel.png
+backend/public/uploads/products/pirocadura-gel.png
+backend/public/uploads/products/pirocaexana-gel.png
+backend/public/uploads/products/plug-metal-premium-sexy-3104000001499.jpg
+backend/public/uploads/products/plug-metal-sexy-3104000000804.jpg
+backend/public/uploads/products/plug-silicone-cobrinha-vermelho-3104000005027.jpg
+backend/public/uploads/products/plug-silicone-sexy-ancora-rosa-3104000005026.jpg
+backend/public/uploads/products/plug-silicone-textura-lilas-3104000005028.jpg
+backend/public/uploads/products/pocao-do-amor.png
+backend/public/uploads/products/pop-ball-frutas-vermelhas.png
+backend/public/uploads/products/pop-ball-morango-champanhe.png
+backend/public/uploads/products/pop-ball-morango.png
+backend/public/uploads/products/pop-ball-sensacao.png
+backend/public/uploads/products/pop-ball-uva.png
+backend/public/uploads/products/prazer-ste-pico-pulse-gel-20ml.png
+backend/public/uploads/products/prendedores-sensuais-guizos-rosa.jpg
+backend/public/uploads/products/prendedores-sensuais-guizos-vermelho.jpg
+backend/public/uploads/products/rala-loka-mel-8ml.png
+backend/public/uploads/products/revisado-tapa-mamilo-silicone-3104000000064-02.png
+backend/public/uploads/products/rivosex-gel.png
+backend/public/uploads/products/roleta-sexy-3104000001682.jpg
+backend/public/uploads/products/sabonete-intimo-morango-3104000004664.png
+backend/public/uploads/products/satisfaction-caps-anal-love.png
+backend/public/uploads/products/satisfaction-caps-babaluu-morango.png
+backend/public/uploads/products/satisfaction-caps-babaluu-moranguinho.png
+backend/public/uploads/products/satisfaction-caps-babaluu-tutti-frutti.png
+backend/public/uploads/products/satisfaction-caps-caipirinha.png
+backend/public/uploads/products/satisfaction-caps-hot-redbull.png
+backend/public/uploads/products/satisfaction-caps-love-livre.png
+backend/public/uploads/products/satisfaction-caps-smirnfuck.png
+backend/public/uploads/products/satisfaction-caps-tequila.png
+backend/public/uploads/products/satisfaction-caps-viber-chocolate-avela.png
+backend/public/uploads/products/satisfaction-caps-viber-morango.png
+backend/public/uploads/products/sempre-virgem-gel.png
+backend/public/uploads/products/sexy-drink-extra-forte-1g.png
+backend/public/uploads/products/tapa-mamilo-brilho-coracao-preto-3104000004900.jpg
+backend/public/uploads/products/tapa-mamilo-brilho-coracao-vermelho-3104000004875.jpg
+backend/public/uploads/products/tapa-mamilo-brilho-x-prata-3104000004901.jpg
+backend/public/uploads/products/tapa-mamilo-de-silicone-3104000000064.png
+backend/public/uploads/products/tapa-mamilo-fosco-x-vermelho-3104000004935.jpg
+backend/public/uploads/products/tapa-mamilo-premium-sexy-3104000004402.jpg
+backend/public/uploads/products/tapa-mamilo-sexy-3104000001688.jpg
+backend/public/uploads/products/tesao-de-egua-10ml.png
+backend/public/uploads/products/tesao-de-jegue-10ml.png
+backend/public/uploads/products/tesao-de-touro-10ml.png
+backend/public/uploads/products/tesao-de-vaca-10ml.png
+backend/public/uploads/products/tesao-sexy-energy-10ml.png
+backend/public/uploads/products/vamos-ser-feliz-gel.png
+backend/public/uploads/products/vibrador-golfinho-rosa-3104000004751.png
+backend/public/uploads/products/vibrador-golfinho-rosa.png
+backend/public/uploads/products/vibrador-premium-1-rosa-3104000004915.jpg
+backend/public/uploads/products/vibrador-premium-10-rosa-3104000004916.png
+backend/public/uploads/products/vibrador-premium-11-roxo-3104000004917.jpg
+backend/public/uploads/products/vibrador-premium-12-rosa-3104000004918.png
+backend/public/uploads/products/vibrador-premium-13-roxo-3104000004919.png
+backend/public/uploads/products/vibrador-premium-14-roxo-3104000004920.jpg
+backend/public/uploads/products/vibrador-premium-15-rosa-3104000004921.png
+backend/public/uploads/products/vibrador-premium-16-rosa-3104000004922.jpg
+backend/public/uploads/products/vibrador-premium-17-roxo-3104000004923.jpg
+backend/public/uploads/products/vibrador-premium-2-rosa-3104000004924.jpg
+backend/public/uploads/products/vibrador-premium-3-rosa-3104000004925.jpg
+backend/public/uploads/products/vibrador-premium-4-rosa-3104000004926.png
+backend/public/uploads/products/vibrador-premium-5-roxo-3104000004927.jpg
+backend/public/uploads/products/vibrador-premium-6-vermelho-3104000004928.jpg
+backend/public/uploads/products/vibrador-premium-7-roxo-3104000004929.png
+backend/public/uploads/products/vibrador-premium-8-rosa-3104000004930.png
+backend/public/uploads/products/vibrador-premium-9-roxo-3104000004931.jpg
+backend/public/uploads/products/vibrador-sexy-controle-branco-3104000004753.jpg
+backend/public/uploads/products/vibrador-sexy-controle-cores.png
+backend/public/uploads/products/vibrador-sexy-controle-marrom-3104000004754.jpg
+backend/public/uploads/products/vibrador-sexy-controle-preto-3104000004756.jpg
+backend/public/uploads/products/vibrador-sexy-controle-rosa-3104000004755.jpg
+backend/public/uploads/products/vibrador-sexy-controle-vermelho-3104000004752.jpg
+backend/public/uploads/products/virginite-gel.png
+backend/public/uploads/products/volumetrao-gel-excitante-feminino-15ml.png
+backend/public/uploads/products/xana-eletrica-vibrador-liquido-20ml.png
+backend/public/uploads/products/yummy-chiclete-gel-termico-15ml.png
+backend/public/uploads/products/yummy-drinks-caipirinha-15ml.png
+backend/public/uploads/products/yummy-drinks-vinho-tinto-15ml.png
+backend/public/uploads/products/yummy-framboesa-gel-termico-15ml.png
+backend/public/uploads/products/yummy-ice-menta-gel-termico-15ml.png
+backend/public/uploads/products/yummy-menta-gel-termico-15ml.png
+backend/public/uploads/products/yummy-morango-gel-termico-15ml.png
+# END adult-security deployment exclusions

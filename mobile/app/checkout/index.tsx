@@ -2,7 +2,7 @@ import { goBackOr } from "@/lib/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
-  TextInput, ActivityIndicator, Platform,
+  ActivityIndicator, Platform,
 } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
@@ -53,6 +53,8 @@ export default function CheckoutEntregaScreen() {
   const [selectedAddressId, setSelectedAddressId] = useState<string | null>(null);
   const [loadingAddr, setLoadingAddr]       = useState(false);
   const [shippingError, setShippingError]   = useState("");
+  const [deliveryMode, setDeliveryMode] = useState<ShippingOption["type"]>(selectedShipping?.type ?? "RETIRADA");
+  const [deliveryConfig, setDeliveryConfig] = useState<Awaited<ReturnType<typeof shippingApi.configuration>>["data"]["data"] | null>(null);
   const shippingRequest = useRef(0);
 
   const loadAddresses = useCallback(async () => {
@@ -89,7 +91,9 @@ export default function CheckoutEntregaScreen() {
 
   useFocusEffect(useCallback(() => {
     void loadAddresses();
-    return () => { shippingRequest.current += 1; };
+    let active = true;
+    void shippingApi.configuration().then(r => { if (active) setDeliveryConfig(r.data.data); }).catch(() => {});
+    return () => { active = false; shippingRequest.current += 1; };
   }, [loadAddresses]));
 
   function selectAddress(addr: Address) {
@@ -106,8 +110,15 @@ export default function CheckoutEntregaScreen() {
       router.push("/(auth)/entrada");
       return;
     }
-    const requestedZip = (zipOverride ?? zip).replace(/\D/g, "");
-    const requestedAddressId = addressOverride === undefined ? selectedAddressId : addressOverride;
+    const requestedZip = deliveryMode === "RETIRADA" ? "" : (zipOverride ?? zip).replace(/\D/g, "");
+    const requestedAddressId = deliveryMode === "RETIRADA" ? null : addressOverride === undefined ? selectedAddressId : addressOverride;
+    if (deliveryMode !== "RETIRADA" && !requestedAddressId) {
+      shippingRequest.current += 1;
+      setCalculatingShipping(false);
+      setShippingOptions([]);
+      setShippingError("");
+      return;
+    }
     if (requestedZip.length !== 0 && requestedZip.length !== 8) {
       setShippingError("Informe um CEP válido com 8 dígitos.");
       return;
@@ -116,19 +127,23 @@ export default function CheckoutEntregaScreen() {
     setCalculatingShipping(true);
     setShippingError("");
     try {
-      const res = await shippingApi.calculate(requestedZip, requestedAddressId ?? undefined, purchase?.selection);
+      const res = await shippingApi.calculate(requestedZip, requestedAddressId ?? undefined, purchase?.selection, deliveryMode);
       if (request !== shippingRequest.current || (direct && useCartStore.getState().directCheckout?.key !== direct)) return;
-      const options: ShippingOption[] = res.data.data ?? [];
+      const options: ShippingOption[] = (res.data.data ?? []).filter((o: ShippingOption) => o.type === deliveryMode);
       setShippingOptions(options);
+      const first = options.find(o => o.available);
+      if (first && deliveryMode !== "CORREIOS") selectShipping(first);
+      if (!first) setShippingError(deliveryMode === "MOTOTAXI" ? "Mototáxi disponível somente para endereços confirmados de Itaúna/MG." : "Nenhuma transportadora disponível para este pedido agora. A retirada na loja continua disponível.");
       setZipCode(requestedZip);
-    } catch {
+    } catch (cause) {
       if (request !== shippingRequest.current) return;
       setShippingOptions([]);
-      setShippingError("Não foi possível calcular o frete agora. Tente novamente.");
+      const message = (cause as { response?: { data?: { error?: string } } })?.response?.data?.error;
+      setShippingError(message ?? "Não foi possível calcular o frete agora. Tente novamente.");
     } finally {
       if (request === shippingRequest.current) setCalculatingShipping(false);
     }
-  }, [customer, direct, purchase, router, selectedAddressId, setCalculatingShipping, setShippingOptions, setZipCode, zip]);
+  }, [customer, deliveryMode, direct, purchase, router, selectedAddressId, selectShipping, setCalculatingShipping, setShippingOptions, setZipCode, zip]);
 
   const cartSignature = useMemo(
     () => items.map((item) => `${item.id}:${item.quantity}`).sort().join("|"),
@@ -140,12 +155,12 @@ export default function CheckoutEntregaScreen() {
   );
 
   useEffect(() => {
-    if (!customer || loadingAddr || items.length === 0) return;
+    if (!customer || deliveryMode !== "RETIRADA" && loadingAddr || items.length === 0) return;
     void calcularFrete(selectedAddress?.zipCode ?? "", selectedAddress?.id ?? null);
-  }, [direct, cartSignature, selectedAddress?.id, selectedAddress?.zipCode, selectedAddress?.city, selectedAddress?.state, customer, loadingAddr]);
+  }, [deliveryMode, direct, cartSignature, selectedAddress?.id, selectedAddress?.zipCode, selectedAddress?.city, selectedAddress?.state, customer, loadingAddr, calcularFrete]);
 
   const needsAddress = selectedShipping?.type !== "RETIRADA";
-  const canProceed   = items.length > 0 && !isCalculatingShipping && !!selectedShipping?.available && (!needsAddress || !!selectedAddressId);
+  const canProceed   = items.length > 0 && !isCalculatingShipping && selectedShipping?.type === deliveryMode && !!selectedShipping?.available && (!needsAddress || !!selectedAddressId);
   const blockedReason = items.length === 0
     ? "Seu carrinho está vazio."
     : !selectedShipping
@@ -203,7 +218,7 @@ export default function CheckoutEntregaScreen() {
               : item.selectedPhotoUrl;
             return Platform.OS === "ios" ? (
               <View key={item.id} style={styles.iosItemRow}>
-                <ResilientProductImage sources={[image]} style={styles.itemImage} contentFit="cover" compact />
+                <ResilientProductImage sources={[image]} style={styles.itemImage} contentFit="contain" compact />
                 <View style={styles.iosItemCopy}>
                   <Text style={styles.iosItemName} numberOfLines={2}>{item.product.name}</Text>
                   {item.variation ? <Text style={styles.itemVariation}>{catalogOptionLabel(item.variation.name, item.variation.value)}</Text>
@@ -228,8 +243,22 @@ export default function CheckoutEntregaScreen() {
           </View>
         </View>
 
-        {/* Endereço de entrega */}
         <View style={styles.card}>
+          <Text style={styles.cardTitle}>Como você deseja receber?</Text>
+          {([
+            ["RETIRADA", "Retirar na loja", deliveryConfig?.storeAddress ?? "KA Bijoux — Itaúna/MG", "Grátis"],
+            ["MOTOTAXI", "Entrega por mototáxi", "Disponível para Itaúna/MG", deliveryConfig ? fmt(deliveryConfig.mototaxiPrice) : "Consultar taxa"],
+            ["CORREIOS", "Receber em casa", "Consulte transportadoras e prazos para seu endereço", "Frete calculado"],
+          ] as const).map(([type, title, description, price]) => <TouchableOpacity key={type} accessibilityRole="radio" accessibilityState={{ checked: deliveryMode === type }} style={[styles.shippingOption, deliveryMode === type && styles.shippingOptionSelected]} onPress={() => { if (deliveryMode === type) return; shippingRequest.current += 1; setShippingOptions([]); setShippingError(""); setDeliveryMode(type); }}>
+            <View style={styles.radio}>{deliveryMode === type && <View style={styles.radioFill} />}</View>
+            <View style={{ flex: 1 }}><Text style={styles.shippingName}>{title}</Text><Text style={styles.shippingDesc}>{description}</Text></View>
+            <Text style={styles.shippingPrice}>{price}</Text>
+          </TouchableOpacity>)}
+          {deliveryMode === "RETIRADA" && <Text style={styles.zipHint}>{deliveryConfig?.pickupInstructions ?? "Aguarde a confirmação do pedido pronto para retirada."}</Text>}
+        </View>
+
+        {/* Endereço é solicitado apenas para entregas. */}
+        {deliveryMode !== "RETIRADA" && <View style={styles.card}>
           <View style={styles.cardTitleRow}>
             {Platform.OS === "ios" ? <View style={styles.sectionTitleRow}><Ionicons name="location-outline" size={22} color={Colors.primary} /><Text style={styles.cardTitle}>Endereço de Entrega</Text></View> : <Text style={styles.cardTitle}>Endereço de Entrega</Text>}
             <TouchableOpacity onPress={() => router.push({ pathname: "/endereco", params: { select: "1" } })}>
@@ -283,22 +312,13 @@ export default function CheckoutEntregaScreen() {
               ))}
             </View>
           )}
-        </View>
+        </View>}
 
-        {/* Calcular frete */}
-        <View style={styles.card}>
+        {/* Cotação usa exclusivamente o endereço selecionado. */}
+        {deliveryMode !== "RETIRADA" && <View style={styles.card}>
           {Platform.OS === "ios" ? <View style={styles.sectionTitleRow}><Ionicons name="car-outline" size={22} color={Colors.primary} /><Text style={styles.cardTitle}>Calcular Frete</Text></View> : <Text style={styles.cardTitle}>Calcular Frete</Text>}
           <View style={styles.zipRow}>
-            <TextInput
-              value={formatCep(zip)}
-              onChangeText={(v) => setZip(v.replace(/\D/g, "").substring(0, 8))}
-              placeholder="00000000"
-              keyboardType="number-pad"
-              style={styles.zipInput}
-              placeholderTextColor={Colors.textLight}
-              maxLength={9}
-              editable={!selectedAddressId}
-            />
+            <Text style={styles.zipHint}>{selectedAddress ? `CEP ${formatCep(selectedAddress.zipCode)}` : "Cadastre ou selecione um endereço para continuar."}</Text>
             <Button
               label="Calcular"
               onPress={() => calcularFrete()}
@@ -314,7 +334,9 @@ export default function CheckoutEntregaScreen() {
           )}
           {!!selectedAddressId && <Text style={styles.zipHint}>CEP do endereço selecionado. Para alterar, escolha ou edite outro endereço.</Text>}
           {shippingError ? <Text style={styles.shippingError}>{shippingError}</Text> : null}
-        </View>
+        </View>}
+
+        {deliveryMode === "RETIRADA" && !!shippingError && <Text style={styles.shippingError}>{shippingError}</Text>}
 
         {/* Opções de entrega */}
         {shippingOptions.length > 0 && (
@@ -366,7 +388,12 @@ export default function CheckoutEntregaScreen() {
           </View>
         )}
 
-        <View style={{ height: (Platform.OS === "ios" ? 164 : 112) + insets.bottom }} />
+        <View style={styles.card}>
+          <View style={styles.summaryRow}><Text>Produtos</Text><Text>{fmt(subtotal)}</Text></View>
+          <View style={styles.summaryRow}><Text>Entrega</Text><Text>{selectedShipping ? selectedShipping.price === 0 ? "Grátis" : fmt(selectedShipping.price) : "Selecione a modalidade"}</Text></View>
+          <View style={styles.summaryRow}><Text style={styles.summaryValue}>Total</Text><Text style={styles.summaryValue}>{fmt(total)}</Text></View>
+        </View>
+        <View style={{ height: 20 + insets.bottom }} />
       </ScrollView>
 
       {/* Footer */}
@@ -419,7 +446,7 @@ const styles = StyleSheet.create({
   itemRow:   { flexDirection: "row", justifyContent: "space-between", marginBottom: 6 },
   itemName:  { flex: 1, fontSize: FontSizes.sm, color: Colors.textSecondary, marginRight: 8 },
   itemPrice: { fontSize: FontSizes.sm, fontWeight: "600", color: Colors.textPrimary },
-  iosHero: { height: 205, marginBottom: -18, overflow: "hidden" },
+  iosHero: { height: 126, marginBottom: 8, overflow: "hidden" },
   iosHeroArt: { ...StyleSheet.absoluteFillObject },
   iosBackBtn: { position: "absolute", left: 16, top: 8, width: 46, height: 46, borderRadius: 23, backgroundColor: "rgba(255,255,255,0.9)", alignItems: "center", justifyContent: "center", shadowColor: "#c96a87", shadowOpacity: 0.13, shadowRadius: 9, shadowOffset: { width: 0, height: 4 } },
   iosHeroCopy: { position: "absolute", left: 66, top: 13, width: 180, alignItems: "center" },

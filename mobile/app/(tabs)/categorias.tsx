@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
-  View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator,
+  View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator, Platform,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
@@ -12,6 +12,7 @@ import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/t
 import { categoriesApi } from "@/services/api";
 import { getMobileProductCount, getVisibleMobileCategories } from "@/lib/catalogVisibility";
 import { categoryArtwork } from "@/components/home/brand";
+import { traceFirst } from "@/lib/performance-trace";
 
 function artworkFor(slug: string) {
   if (slug.includes("capinha") || slug.includes("celular")) return categoryArtwork.phone;
@@ -41,7 +42,7 @@ export default function CategoriasScreen() {
     let cancelled = false;
     void (async () => {
       try {
-        const cached = await AsyncStorage.getItem(HOME_CACHE_KEY);
+        const cached = Platform.OS==='ios' ? null : await AsyncStorage.getItem(HOME_CACHE_KEY);
         const parsed = cached ? JSON.parse(cached) : null;
         if (Array.isArray(parsed?.categories)) {
           if (!cancelled) {
@@ -55,7 +56,7 @@ export default function CategoriasScreen() {
       }
       try {
         const response = await categoriesApi.list();
-        if (!cancelled) setCategories(getVisibleMobileCategories(response.data.data ?? []));
+        if (!cancelled) {setCategories(getVisibleMobileCategories(response.data.data ?? []));traceFirst('categories.data_ready');}
       } catch {
         if (!cancelled) setCategories([]);
       } finally {

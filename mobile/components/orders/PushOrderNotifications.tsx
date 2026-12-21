@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
 import { AppState } from "react-native";
 import { useRootNavigationState, useRouter } from "expo-router";
-import * as Notifications from "expo-notifications";
+import { nativeNotifications } from "@/lib/native-notifications";
 import { registerPushToken } from "@/lib/pushNotifications";
 import { useAuthStore } from "@/stores/authStore";
 
-export function PushOrderNotifications() {
+const Notifications = nativeNotifications!;
+export const PushOrderNotifications = nativeNotifications ? function PushOrderNotifications() {
   const customerId = useAuthStore((state) => state.customer?.id);
   const navigation = useRootNavigationState();
   const router = useRouter();
@@ -15,6 +16,7 @@ export function PushOrderNotifications() {
   useEffect(() => {
     if (!customerId) return;
     const sync = () => void registerPushToken(customerId).catch(() => {});
+    sync();
     const stateSubscription = AppState.addEventListener("change", (state) => {
       if (state === "active") sync();
     });
@@ -40,4 +42,4 @@ export function PushOrderNotifications() {
   }, [customerId, navigation?.key, response, router]);
 
   return null;
-}
+} : function UnsupportedPushOrderNotifications() { return null; };

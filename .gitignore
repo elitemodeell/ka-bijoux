@@ -32,6 +32,9 @@ google-service-account.json
 .env.development
 .env.production
 .env.test
+.env.homologation.local
+.env*
+!.env.example
 
 # ─── Prisma ───────────────────────────────────────────────────
 prisma/migrations/dev/
@@ -63,6 +66,7 @@ coverage/
 *.tsbuildinfo
 tmp/bling-products-report.*
 tmp/bling-token.local.json
+backend/.secrets/
 tmp/bling-catalog-snapshot.local.json*
 tmp/bling-catalog-reconciliation.local.json*
 tmp/bling-catalog-review.local.json*
@@ -76,13 +80,17 @@ checkpoint-etapa4-android-antes.zip
 # Backups de banco podem conter dados pessoais e nunca devem entrar no Git
 artifacts/database-backups/*.dump
 artifacts/database-backups/*.backup
+artifacts/database-backups/*.manifest.json
+artifacts/adult-media/
 
 .vercel
 
 .vercel
 
-# Configuração do Firebase usada na compilação Android
+# Firebase Android configuration is supplied by EAS
 mobile/android/app/google-services.json
 
-# Local platform credentials must never be committed
-backend/.secrets/
+# Private catalogue references, contact sheets, store receipts and signed binaries.
+# Keep existing tracked files untouched; do not publish new internal evidence.
+artifacts/home-adult-shortcut/
+artifacts/android/release/*.aab

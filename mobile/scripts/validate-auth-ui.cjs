@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, "..");
 const read = (relative) => fs.readFileSync(path.join(root, relative), "utf8");
 
 const entry = read("app/(auth)/entrada.tsx");
+const social = read("components/auth/SocialSignIn.tsx");
 const login = read("app/(auth)/login.tsx");
 const register = read("app/(auth)/cadastro.tsx");
 const providers = read("constants/authProviders.ts");
@@ -17,10 +18,11 @@ for (const label of [
   "Continuar com Google",
   "Continuar com e-mail",
 ]) {
-  assert.ok(entry.includes(label), `Texto obrigatório ausente: ${label}`);
+  assert.ok((entry + social).includes(label), `Texto obrigatório ausente: ${label}`);
 }
 
-assert.ok(login.includes("Entrar com e-mail"), "Login por e-mail não está separado");
+assert.ok(login.includes("Entrar na KA Bijoux") && login.includes("handleLogin"), "Login por e-mail ausente");
+for (const screen of [entry, login, register]) assert.ok(screen.includes("<SocialSignIn returnTo={returnTo}"), "Provedores compartilhados devem preservar o destino nas três telas");
 assert.ok(login.includes("Mostrar senha"), "Login não possui controle de visibilidade da senha");
 assert.ok(register.includes("Nome completo *"), "Cadastro não solicita nome");
 assert.ok(register.includes("E-mail *"), "Cadastro não solicita e-mail");
@@ -34,8 +36,8 @@ assert.ok(!entry.includes("Em breve"), "A tela não pode usar mensagem 'Em breve
 for (const flag of ["EXPO_PUBLIC_AUTH_GOOGLE_ENABLED", "EXPO_PUBLIC_AUTH_HIDE_GOOGLE"]) {
   assert.ok(providers.includes(flag), `Flag obrigatória ausente: ${flag}`);
 }
-assert.ok(entry.includes("AppleAuthenticationButton"), "Botão oficial Sign in with Apple ausente");
-assert.ok(entry.includes('Platform.OS === "ios"'), "Apple deve ser exibido no iOS");
+assert.ok(social.includes("AppleAuthenticationButton"), "Botão oficial Sign in with Apple ausente");
+assert.ok(social.includes('Platform.OS === "ios"'), "Apple deve ser exibido no iOS");
 assert.ok(providers.includes("APPLE_AUTH_CONFIG"), "Configuração Apple ausente");
 assert.ok(apple.includes("Crypto.CryptoDigestAlgorithm.SHA256"), "Apple não recebe nonce em SHA-256");
 assert.ok(apple.includes("nonce: hashedNonce"), "Apple ainda recebe o nonce bruto");
@@ -47,8 +49,8 @@ assert.ok(!diagnostics.includes("password:"), "Diagnóstico não pode registrar 
 
 assert.deepEqual(
   entry.match(/label="Continuar com [^"]+"/g),
-  ['label="Continuar com Google"', 'label="Continuar com e-mail"'],
-  "Os botões customizados devem expor Google e e-mail; Apple usa o componente oficial",
+  ['label="Continuar com e-mail"'],
+  "E-mail permanece na entrada; Google e Apple usam o componente compartilhado",
 );
 assert.deepEqual(
   [...new Set(providers.match(/EXPO_PUBLIC_AUTH_[A-Z_]+/g))],
@@ -56,7 +58,7 @@ assert.deepEqual(
   "A configuração pública deve conter somente flags de Google e Apple",
 );
 assert.deepEqual(
-  [...entry.matchAll(/icon="logo-([^"]+)"/g)].map((match) => match[1]),
+  [...social.matchAll(/name="logo-([^"]+)"/g)].map((match) => match[1]),
   ["google"],
   "A entrada deve conter somente o ícone do provedor Google",
 );

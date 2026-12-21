@@ -117,7 +117,7 @@ export default function FavoritosScreen() {
           <Text style={styles.emptyIcon}>🤍</Text>
           <Text style={styles.emptyTitle}>Faça login para ver seus favoritos</Text>
           <View style={{ marginTop: 20, width: 220 }}>
-            <Button label="Entrar na conta" onPress={() => router.push("/(auth)/entrada")} fullWidth />
+            <Button label="Entrar na conta" onPress={() => router.push({pathname:"/(auth)/entrada",params:{returnTo:"/favoritos"}})} fullWidth />
           </View>
         </View>
       </SafeAreaView>

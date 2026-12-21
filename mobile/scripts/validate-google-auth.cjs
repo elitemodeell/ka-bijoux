@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, "..");
 const read = (relative) => fs.readFileSync(path.join(root, relative), "utf8");
 
 const entry = read("app/(auth)/entrada.tsx");
+const social = read("components/auth/SocialSignIn.tsx");
 const callback = read("app/auth/callback.tsx");
 const google = read("services/googleAuth.ts");
 const supabase = read("lib/supabase.ts");
@@ -16,8 +17,8 @@ const manifest = read("android/app/src/main/AndroidManifest.xml");
 const envExample = read(".env.example");
 const diagnostics = read("lib/authDiagnostics.ts");
 
-assert.ok(entry.includes("signInWithGoogle"), "O botão Google não chama a integração real");
-assert.ok(entry.includes("googleLoading"), "O botão Google não bloqueia clique duplo");
+assert.ok(entry.includes("<SocialSignIn") && social.includes("signInWithGoogle()"), "O botão Google não chama a integração real");
+assert.ok(social.includes("if (locked.current) return;") && social.includes("locked.current = true"), "O botão Google não bloqueia clique duplo");
 assert.ok(google.includes('provider: "google"'), "Provider Google ausente");
 assert.ok(google.includes("signInWithOAuth"), "signInWithOAuth ausente");
 assert.ok(google.includes("openAuthSessionAsync"), "Navegador seguro OAuth ausente");

@@ -1,3 +1,4 @@
+import { traceFirst } from "@/lib/performance-trace";
 import { useEffect, useState } from "react";
 import { Stack } from "expo-router";
 import { Platform } from "react-native";
@@ -27,6 +28,7 @@ export default function RootLayout() {
   const [savingOnboarding, setSavingOnboarding] = useState(false);
 
   useEffect(() => {
+    traceFirst('app.root_effect');
     let mounted = true;
 
     hasCompletedOnboarding()
@@ -62,7 +64,7 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaProvider>
+      <SafeAreaProvider onLayout={()=>traceFirst('app.first_layout')}>
         <SeasonalAudioProvider>
           <StatusBar style={isDark ? "light" : "dark"} backgroundColor={Colors.background} />
           {onboardingCompleted && Platform.OS !== "web" && <PushOrderNotifications />}
@@ -82,6 +84,7 @@ export default function RootLayout() {
             <Stack.Screen name="conta/editar-perfil" options={{ presentation: "card" }} />
             <Stack.Screen name="conta/excluir" options={{ presentation: "card" }} />
             <Stack.Screen name="privacidade-permissoes" options={{ presentation: "card" }} />
+            <Stack.Screen name="acesso-18" options={{ presentation: "card" }} />
             <Stack.Screen name="avaliar/[productId]" options={{ presentation: "modal" }} />
           </Stack>}
         </SeasonalAudioProvider>

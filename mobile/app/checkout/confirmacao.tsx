@@ -210,7 +210,7 @@ export default function ConfirmacaoScreen() {
             <Text style={styles.cardTitle}>Detalhes do pedido</Text>
             {order.items?.map((item) => (
               <View key={item.id} style={styles.orderItem}>
-                <ResilientProductImage sources={[item.productImage]} style={styles.orderImage} contentFit="cover" compact />
+                <ResilientProductImage sources={[item.productImage]} style={styles.orderImage} contentFit="contain" compact />
                 <View style={{ flex: 1 }}>
                   <Text style={styles.rowValue}>{item.productName}</Text>
                   {!!item.variationName && <Text style={styles.rowLabel}>{item.variationName}</Text>}

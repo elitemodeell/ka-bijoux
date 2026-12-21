@@ -1,15 +1,14 @@
 import { goBackOr } from "@/lib/navigation";
-import { useCallback, useState } from "react";
 import { getOrderDeliveryEstimate } from "@/lib/order-progress";
 import {
   View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useFocusEffect, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Colors, FontSizes, Spacing, BorderRadius, Shadows } from "@/constants/theme";
-import { ordersApi } from "@/services/api";
 import { useAuthStore } from "@/stores/authStore";
+import { useCustomerOrders } from "@/hooks/useCustomerOrders";
 
 type Order = {
   id: string; orderNumber: string; status: string;
@@ -29,6 +28,8 @@ const statusConfig: Record<string, { label: string; color: string; bg: string }>
   REEMBOLSADO:          { label: "Reembolsado",         color: Colors.info,        bg: Colors.infoLight },
   PAGAMENTO_APROVADO:   { label: "Pago",                color: Colors.success,     bg: Colors.successLight },
   EM_SEPARACAO:         { label: "Em Separação",        color: Colors.info,        bg: Colors.infoLight },
+  EMBALADO:             { label: "Embalado",             color: Colors.primary,     bg: Colors.pinkSoft },
+  DESPACHADO:           { label: "Despachado",           color: Colors.info,        bg: Colors.infoLight },
   PRONTO_PARA_RETIRADA: { label: "Pronto p/ Retirada",  color: Colors.primary,     bg: Colors.pinkSoft },
   SAIU_PARA_ENTREGA:    { label: "Saiu p/ Entrega",     color: Colors.primaryDark, bg: Colors.pinkSoft },
   ENVIADO_CORREIOS:     { label: "Correios",            color: Colors.info,        bg: Colors.infoLight },
@@ -42,22 +43,7 @@ const formatCurrency = (v: number) =>
 export default function PedidosScreen() {
   const router = useRouter();
   const customerId = useAuthStore((state) => state.customer?.id);
-  const [loaded, setLoaded] = useState<{ customerId: string; orders: Order[] }>();
-  const [loadError, setLoadError] = useState(false);
-
-  useFocusEffect(useCallback(() => {
-    if (!customerId) return;
-    let active = true;
-    setLoadError(false);
-    ordersApi.list()
-      .then((res) => {
-        if (active) setLoaded({ customerId, orders: res.data.data ?? [] });
-      })
-      .catch(() => {
-        if (active) setLoadError(true);
-      });
-    return () => { active = false; };
-  }, [customerId]));
+  const { orders, loading, error: loadError, refreshing, refresh } = useCustomerOrders();
 
   if (!customerId) {
     return (
@@ -77,7 +63,7 @@ export default function PedidosScreen() {
     );
   }
 
-  if (loaded?.customerId !== customerId && !loadError) {
+  if (loading) {
     return (
       <View style={styles.center}>
         <ActivityIndicator color={Colors.primary} size="large" />
@@ -96,7 +82,10 @@ export default function PedidosScreen() {
       </View>
 
       <FlatList
-        data={loaded?.customerId === customerId ? loaded.orders : []}
+        data={orders}
+        refreshing={refreshing}
+        onRefresh={refresh}
+        ListHeaderComponent={loadError && orders.length > 0 ? <Text style={styles.emptyText}>Não foi possível atualizar. Exibindo a última informação recebida.</Text> : null}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
         renderItem={({ item }) => {
@@ -129,7 +118,8 @@ export default function PedidosScreen() {
           <View style={styles.center}>
             <Text style={styles.emptyIcon}>📦</Text>
             <Text style={styles.emptyTitle}>{loadError ? "Não foi possível carregar os pedidos" : "Nenhum pedido ainda"}</Text>
-            <Text style={styles.emptyText}>{loadError ? "Confira a conexão e volte a esta tela." : "Seus pedidos aparecerão aqui"}</Text>
+            <Text style={styles.emptyText}>{loadError ? "Confira a conexão e tente novamente." : "Seus pedidos aparecerão aqui, inclusive antes da confirmação do pagamento."}</Text>
+            {loadError && <TouchableOpacity accessibilityRole="button" onPress={refresh} style={{ padding: 16 }}><Text style={{ color: Colors.primary, fontWeight: "700" }}>Tentar novamente</Text></TouchableOpacity>}
           </View>
         }
       />

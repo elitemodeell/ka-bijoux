@@ -402,7 +402,7 @@ export default function BuscaScreen() {
                       setSuggestionsVisible(false);
                       router.push({ pathname: "/produto/[id]", params: { id: item.id } });
                     }}>
-                      <Image source={{ uri: item.image ?? item.images[0]?.url }} style={styles.suggestionImage} contentFit="cover" />
+                      <Image source={{ uri: item.image ?? item.images[0]?.url }} style={styles.suggestionImage} contentFit="contain" />
                       <View style={styles.productSuggestionInfo}>
                         <Text numberOfLines={2} style={styles.suggestionText}>{item.name}</Text>
                         <Text style={styles.suggestionPrice}>{formatPrice(price)}</Text>

@@ -1,0 +1,10 @@
+// Read-only Apple audit. No credentials or private review text in console output.
+const fs=require('node:fs'),path=require('node:path');
+const {auditApple}=require('./check-apple-testflight.cjs');
+async function main(){const report={at:new Date().toISOString(),app:'6798015933',bundle:'com.kabijoux.app',officialIndividualSkuRejections:[],coverage:[],googleConsoleAccess:false};let inspected=false;
+ const request=async(url,options)=>{const response=await fetch(url,options);if(!inspected&&new URL(url).pathname==='/v1/apps/6798015933'){inspected=true;for(const [name,route]of [['versions','/v1/apps/6798015933/appStoreVersions?limit=200'],['reviewSubmissions','/v1/reviewSubmissions?filter[app]=6798015933&limit=200'],['betaReview','/v1/apps/6798015933/betaAppReviewDetail']]){const r=await fetch('https://api.appstoreconnect.apple.com'+route,options);report.coverage.push({name,status:r.status});if(r.ok){const b=await r.json();report[name]=(Array.isArray(b.data)?b.data:[b.data]).filter(Boolean).map(x=>({id:x.id,type:x.type,version:x.attributes?.versionString,state:x.attributes?.appStoreState??x.attributes?.state,hasReviewNotes:Boolean(x.attributes?.notes)}));}}}return response;};
+ try{const result=await auditApple(process.env,request);report.appleIdentityVerified=result.bundle===report.bundle;report.inspectedBuilds=result.inspectedBuilds;report.maxBuild=result.maxBuild;report.ageRating18Configured=result.ageRating18Configured;}catch(e){report.error=e.message.replace(/Bearer\s+\S+/g,'[redacted]');}
+ report.limitations=['Resolution Center correspondence not exposed by the inspected API responses','No Google Play Console decision history available in this audit','Absence of a retrieved rejection is not proof of platform approval'];
+ fs.writeFileSync(path.resolve(__dirname,'../../artifacts/home-adult-shortcut/adult-official-platform-decisions.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+}
+main().catch(()=>{console.error('Read-only platform decision audit stopped');process.exitCode=2;});

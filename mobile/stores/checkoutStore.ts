@@ -22,6 +22,8 @@ interface CheckoutState {
   shippingOptions: ShippingOption[];
   selectedShipping: ShippingOption | null;
   checkoutAttemptKey: string | null;
+  paymentProvider: "ASAAS" | "MERCADO_PAGO";
+  setPaymentProvider: (provider: "ASAAS" | "MERCADO_PAGO") => void;
   paymentMethod: CheckoutPaymentMethod;
   installmentCount: number;
   isCalculatingShipping: boolean;
@@ -70,6 +72,7 @@ export const useCheckoutStore = create<CheckoutState>()(
   shippingOptions: [],
   selectedShipping: null,
   checkoutAttemptKey: null,
+  paymentProvider: "MERCADO_PAGO",
   paymentMethod: "PIX",
   installmentCount: 1,
   isCalculatingShipping: false,
@@ -116,6 +119,7 @@ export const useCheckoutStore = create<CheckoutState>()(
     set({ checkoutAttemptKey });
     return checkoutAttemptKey;
   },
+  setPaymentProvider: paymentProvider => set(state => state.checkoutAttemptKey ? {} : { paymentProvider }),
   setPaymentMethod: (paymentMethod) =>
     set((state) => ({
       paymentMethod,
@@ -141,6 +145,7 @@ export const useCheckoutStore = create<CheckoutState>()(
       shippingOptions: [],
       selectedShipping: null,
       checkoutAttemptKey: null,
+      paymentProvider: "MERCADO_PAGO",
       paymentMethod: "PIX",
       installmentCount: 1,
       isCalculatingShipping: false,
@@ -156,6 +161,7 @@ export const useCheckoutStore = create<CheckoutState>()(
       shippingOptions: state.shippingOptions,
       selectedShipping: state.selectedShipping,
       checkoutAttemptKey: state.checkoutAttemptKey,
+      paymentProvider: state.paymentProvider,
       paymentMethod: state.paymentMethod,
       installmentCount: state.installmentCount,
     }),

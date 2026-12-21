@@ -1,5 +1,6 @@
 import Constants from "expo-constants";
-import * as Notifications from "expo-notifications";
+import type { DevicePushToken } from "expo-notifications";
+import { nativeNotifications } from "@/lib/native-notifications";
 import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 import { notificationsApi } from "@/services/api";
@@ -11,9 +12,10 @@ let loggingOut = false;
 let synced: { customerId: string; token: string } | undefined;
 
 const isNative = Platform.OS === "android" || Platform.OS === "ios";
+const tokenRequests=new Map<string,Promise<{data:string}>>();
 
-if (isNative) {
-  Notifications.setNotificationHandler({
+if (isNative && nativeNotifications) {
+  nativeNotifications.setNotificationHandler({
     handleNotification: async () => ({
       shouldShowBanner: true,
       shouldShowList: true,
@@ -26,9 +28,10 @@ if (isNative) {
 export async function registerPushToken(
   customerId: string,
   requestPermission = false,
-  devicePushToken?: Notifications.DevicePushToken,
+  devicePushToken?: DevicePushToken,
 ): Promise<"enabled" | "denied" | "unavailable"> {
-  if (!isNative || loggingOut) return "unavailable";
+  const Notifications = nativeNotifications;
+  if (!isNative || !Notifications || loggingOut) return "unavailable";
   const currentGeneration = generation;
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync("orders", {
@@ -62,7 +65,17 @@ export async function registerPushToken(
   const projectId = Constants.expoConfig?.extra?.eas?.projectId ?? Constants.easConfig?.projectId;
   if (!projectId) return "unavailable";
 
-  const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId, devicePushToken });
+  // Coalesce only the provider network request, not permission checks. A fresh
+  // foreground event must still notice revocation or an account/token change.
+  const key=JSON.stringify([currentGeneration,customerId,projectId,devicePushToken??null]);
+  let tokenRequest=tokenRequests.get(key);
+  if(!tokenRequest){
+    const pending=Notifications.getExpoPushTokenAsync({projectId,devicePushToken}).finally(()=>{if(tokenRequests.get(key)===pending)tokenRequests.delete(key);});
+    tokenRequests.set(key,pending);tokenRequest=pending;
+  }
+  const { data: token } = await tokenRequest;
+  if (currentGeneration !== generation || loggingOut) return "unavailable";
+  if(!(await Notifications.getPermissionsAsync()).granted)return "denied";
   if (currentGeneration !== generation || loggingOut) return "unavailable";
 
   const write = pendingWrite.catch(() => undefined).then(async () => {

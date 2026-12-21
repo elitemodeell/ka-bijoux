@@ -1,15 +1,11 @@
-import { useState } from "react";
-import { ActivityIndicator, Alert, Image, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Image, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { authEntryRoute } from "@/lib/auth-return";
+import { SocialSignIn } from "@/components/auth/SocialSignIn";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import * as AppleAuthentication from "expo-apple-authentication";
-import { Platform } from "react-native";
-import { APPLE_AUTH_CONFIG, GOOGLE_AUTH_CONFIG } from "@/constants/authProviders";
 import { BorderRadius, Colors, FontSizes, Shadows, Spacing } from "@/constants/theme";
-import { googleAuthErrorMessage, signInWithGoogle } from "@/services/googleAuth";
 import { LEGAL_LINKS } from "@/lib/legalLinks";
-import { appleAuthErrorMessage, signInWithApple } from "@/services/appleAuth";
 
 type MethodButtonProps = {
   label: string;
@@ -40,42 +36,7 @@ function MethodButton({ label, icon, iconColor, onPress, disabled = false, loadi
 
 export default function EntradaScreen() {
   const router = useRouter();
-  const [googleLoading, setGoogleLoading] = useState(false);
-  const [appleLoading, setAppleLoading] = useState(false);
-
-  async function continueWithApple() {
-    if (appleLoading) return;
-    setAppleLoading(true);
-    try {
-      const result = await signInWithApple();
-      if (result.status === "authenticated") router.replace("/(tabs)");
-    } catch (reason: unknown) {
-      Alert.alert("Não foi possível entrar com Apple", appleAuthErrorMessage(reason));
-    } finally {
-      setAppleLoading(false);
-    }
-  }
-
-  async function continueWithGoogle() {
-    if (googleLoading) return;
-    if (!GOOGLE_AUTH_CONFIG.enabled) {
-      Alert.alert(
-        "Não foi possível entrar agora",
-        "Tente novamente.",
-      );
-      return;
-    }
-
-    setGoogleLoading(true);
-    try {
-      const result = await signInWithGoogle();
-      if (result.status === "authenticated") router.replace("/(tabs)");
-    } catch (reason: unknown) {
-      Alert.alert("Não foi possível entrar com Google", googleAuthErrorMessage(reason));
-    } finally {
-      setGoogleLoading(false);
-    }
-  }
+  const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
 
   return (
     <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
@@ -96,28 +57,7 @@ export default function EntradaScreen() {
         </View>
 
         <View style={styles.methods}>
-          {Platform.OS === "ios" && APPLE_AUTH_CONFIG.visible && APPLE_AUTH_CONFIG.enabled && (
-            <View accessibilityState={{ busy: appleLoading }} style={appleLoading && styles.methodButtonDisabled}>
-              <AppleAuthentication.AppleAuthenticationButton
-                buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
-                buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
-                cornerRadius={10}
-                style={styles.appleButton}
-                onPress={continueWithApple}
-              />
-            </View>
-          )}
-
-          {GOOGLE_AUTH_CONFIG.visible && (
-            <MethodButton
-              label="Continuar com Google"
-              icon="logo-google"
-              iconColor="#4285F4"
-              onPress={continueWithGoogle}
-              disabled={googleLoading}
-              loading={googleLoading}
-            />
-          )}
+          <SocialSignIn returnTo={returnTo} />
 
           <View style={styles.divider}>
             <View style={styles.dividerLine} />
@@ -129,7 +69,7 @@ export default function EntradaScreen() {
             label="Continuar com e-mail"
             icon="mail-outline"
             iconColor={Colors.primary}
-            onPress={() => router.push("/(auth)/login")}
+            onPress={() => router.push(authEntryRoute("/(auth)/login", returnTo))}
           />
         </View>
 

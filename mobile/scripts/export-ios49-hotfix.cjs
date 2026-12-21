@@ -1,0 +1,10 @@
+const cp=require('node:child_process'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const required=['EXPO_PUBLIC_API_URL','EXPO_PUBLIC_SITE_URL','EXPO_PUBLIC_SUPABASE_URL','EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY'];
+for(const key of required)if(!process.env[key])throw Error('Missing production environment '+key);
+if(process.env.EXPO_PUBLIC_API_URL!=='https://kabijoux.com.br')throw Error('Wrong production API');
+if(process.env.EXPO_PUBLIC_SITE_URL!=='https://kabijoux.com.br')throw Error('Wrong production site');
+const config=require('../app.json').expo;
+if(config.runtimeVersion!=='1.2.0'||config.ios.buildNumber!=='49'||config.extra.eas.projectId!=='0d5ab81a-3a19-47f3-96e6-90d8e2767e93')throw Error('Wrong native target');
+const result=cp.spawnSync(process.execPath,[require.resolve('expo/bin/cli'),'export','--platform','ios','--output-dir','dist-ios-price-hotfix-49','--source-maps','--max-workers','2'],{cwd:root,env:{...process.env,EXPO_NO_DOTENV:'1',EXPO_OVERRIDE_METRO_CONFIG:path.join(root,'metro.ios49-hotfix.config.cjs')},stdio:'inherit'});
+process.exitCode=result.status??1;

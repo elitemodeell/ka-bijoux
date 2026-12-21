@@ -1,0 +1,12 @@
+const config=require('./metro.config.js');
+const path=require('node:path'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'..');
+const {commit}=require('../backend/data/ios49-price-hotfix-source.json');
+const escape=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const appFiles=cp.execFileSync('git',['ls-files','--','mobile/app'],{cwd:root,encoding:'utf8'}).trim().split('\n');
+const release=new Set(cp.execFileSync('git',['ls-tree','-r','--name-only',commit,'--','mobile/app'],{cwd:root,encoding:'utf8'}).trim().split('\n'));
+const extra=appFiles.filter(file=>!release.has(file)).map(file=>new RegExp('^'+escape(path.resolve(root,file))+'$'));
+config.resolver.blockList=[...(Array.isArray(config.resolver.blockList)?config.resolver.blockList:config.resolver.blockList?[config.resolver.blockList]:[]),...extra];
+config.transformer.babelTransformerPath=require.resolve('./scripts/ios49-hotfix-transformer.cjs');
+config.cacheVersion='ios49-price-hotfix-v2-'+commit;
+module.exports=config;

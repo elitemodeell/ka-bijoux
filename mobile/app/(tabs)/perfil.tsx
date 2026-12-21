@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/Button";
 import { api, customerApi } from "@/services/api";
 import { Image } from "expo-image";
 import { LuxuryBackground } from "@/components/ios/LuxuryBackground";
+import { ActiveOrderCard } from "@/components/orders/ActiveOrderCard";
+import Constants from "expo-constants";
 
 const SITE_URL = process.env.EXPO_PUBLIC_SITE_URL ?? "https://kabijoux.com.br";
 
@@ -28,6 +30,7 @@ const menuItems: MenuItem[] = [
   { icon: "location-outline",    label: "Endereços",        route: "/endereco" },
   { icon: "shield-checkmark-outline", label: "Privacidade e permissões", route: "/privacidade-permissoes" },
   { icon: "lock-closed-outline", label: "Alterar Senha",    route: "/(auth)/alterar-senha" },
+  ...(Constants.expoConfig?.extra?.environment==='current-testflight'?[{icon:'speedometer-outline' as const,label:'Desempenho no TestFlight',route:'/diagnostico-desempenho'}]:[]),
 ];
 
 export default function PerfilScreen() {
@@ -59,8 +62,9 @@ export default function PerfilScreen() {
           <Text style={styles.guestTitle}>Entre na sua conta</Text>
           <Text style={styles.guestText}>Faça login para ver seus pedidos e dados</Text>
           <View style={{ marginTop: 24, gap: 10, width: 220 }}>
-            <Button label="Entrar ou criar conta" onPress={() => router.push("/(auth)/entrada")} fullWidth />
+            <Button label="Entrar ou criar conta" onPress={() => router.push({pathname:"/(auth)/entrada",params:{returnTo:"/(tabs)/perfil"}})} fullWidth />
             <Button label="Privacidade e permissões" variant="ghost" onPress={() => router.push("/privacidade-permissoes")} fullWidth />
+            {Constants.expoConfig?.extra?.environment==='current-testflight'&&<Button label="Desempenho no TestFlight" variant="ghost" onPress={()=>router.push('/diagnostico-desempenho')} fullWidth/>}
           </View>
         </View>
       </SafeAreaView>
@@ -102,6 +106,7 @@ export default function PerfilScreen() {
             </TouchableOpacity>
           </View>
 
+          <ActiveOrderCard />
           <TouchableOpacity accessibilityRole="button" onPress={() => router.push("/pedidos")} style={iosStyles.communityCard}>
             <View style={iosStyles.communityIcon}><Ionicons name="diamond-outline" size={30} color="#e06482" /></View>
             <View style={{ flex: 1 }}><Text style={iosStyles.communityTitle}>Você faz parte da nossa comunidade! 💖</Text><Text style={iosStyles.communityText}>Acompanhe seus pedidos, salve seus favoritos e fique por dentro das novidades.</Text></View>
@@ -155,6 +160,7 @@ export default function PerfilScreen() {
           </View>
         </View>
 
+        <ActiveOrderCard />
         {/* Menu */}
         <View style={styles.menuContainer}>
           {menuItems.map((item) => (

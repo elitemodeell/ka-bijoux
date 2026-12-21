@@ -12,16 +12,20 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { authEntryRoute, authReturnPath } from "@/lib/auth-return";
+import { finishCommerceLogin } from "@/lib/finish-commerce-login";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { LinearGradient } from "expo-linear-gradient";
 import { Colors } from "@/constants/theme";
 import { useAuthStore } from "@/stores/authStore";
 import { LEGAL_LINKS } from "@/lib/legalLinks";
 import { authErrorMessage, isValidEmail } from "@/lib/authFeedback";
+import { SocialSignIn } from "@/components/auth/SocialSignIn";
 
 export default function LoginScreen() {
   const router = useRouter();
+  const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
   const login = useAuthStore((state) => state.login);
   const passwordRef = useRef<TextInput>(null);
   const [email, setEmail] = useState("");
@@ -56,7 +60,9 @@ export default function LoginScreen() {
     setError("");
     try {
       await login(email.trim().toLowerCase(), password);
-      router.replace("/(tabs)");
+      if (await finishCommerceLogin(router, returnTo)) return;
+      if (authReturnPath(returnTo) === "/acesso-18") router.dismissTo("/acesso-18");
+      else router.replace(authReturnPath(returnTo));
     } catch (reason: unknown) {
       setError(authErrorMessage(reason, "login"));
     } finally {
@@ -101,8 +107,9 @@ export default function LoginScreen() {
           </LinearGradient>
 
           <View style={styles.body}>
-            <Text style={styles.title}>Entrar com e-mail</Text>
+            <Text style={styles.title}>Entrar na KA Bijoux</Text>
             <Text style={styles.subtitle}>Informe seu e-mail e senha para acessar sua conta.</Text>
+            <SocialSignIn returnTo={returnTo} />
 
             {!!error && (
               <View accessibilityLiveRegion="polite" style={styles.errorBox}>
@@ -186,7 +193,7 @@ export default function LoginScreen() {
 
             <View style={styles.registerRow}>
               <Text style={styles.registerText}>Ainda não tem conta? </Text>
-              <TouchableOpacity onPress={() => router.push("/(auth)/cadastro")}>
+              <TouchableOpacity onPress={() => router.push(authEntryRoute("/(auth)/cadastro", returnTo))}>
                 <Text style={styles.registerLink}>Criar conta</Text>
               </TouchableOpacity>
             </View>

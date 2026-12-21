@@ -1,5 +1,6 @@
 {
   "framework": "nextjs",
+  "regions": ["gru1"],
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": ".next",
@@ -8,6 +9,8 @@
   },
   "git": {
     "deploymentEnabled": {
+      "release/owner-validation-20261221": false,
+      "release/catalog-images-20261220": false,
       "codex/catalog-variations-homologation": false,
       "codex/catalog-integrity-p47": false
     }

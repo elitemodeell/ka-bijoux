@@ -1,0 +1,2320 @@
+{
+  "version": 1,
+  "inventoryAt": "2026-12-11T14:38:35.289Z",
+  "scope": "known-local-and-current-database-only",
+  "unsupportedOrigins": [],
+  "sources": [
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-1-rosa-3104000004915.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/161-sabonete-intimo-com-opcoes-de-aroma-3104000000321-aromas-sortidos.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/162-sabonete-intimo-com-opcoes-de-aroma-3104000000321-barbatimao.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/163-sabonete-intimo-com-opcoes-de-aroma-3104000000321-chocolate-e-menta.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/164-sabonete-intimo-com-opcoes-de-aroma-3104000000321-morango.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/165-sabonete-intimo-com-opcoes-de-aroma-3104000000321-aroeira.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/166-sabonete-intimo-com-opcoes-de-aroma-3104000000321-tutti-frutti.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/167-sabonete-intimo-com-opcoes-de-aroma-3104000000321-amora-negra.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/creme-dessensibilizante-3104000004692.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/anis-sex-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mete-ficha-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/anel-peniano-sexy-ursinho-transp-3104000004748.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-golfinho-rosa.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-sexy-controle-rosa-3104000004755.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/creme-feminino-sexy-3104000004690.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/creme-multifuncoes-sexy-3104000004691.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/lenco-umedecido-intimo-3104000004386.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tapa-mamilo-de-silicone-3104000000064.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/revisado-tapa-mamilo-silicone-3104000000064-02.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-6-vermelho-3104000004928.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/lub-plus-100ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-10-rosa-3104000004916.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-8-rosa-3104000004930.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-11-roxo-3104000004917.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-16-rosa-3104000004922.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-17-roxo-3104000004923.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mini-vibrador-sexy-3104000004750.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/come-anel-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/dando-uma-gostoso-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/janumete-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/paracetaduro-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-metal-premium-sexy-3104000001499.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-metal-premium-sexy-mlnoej-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-metal-premium-sexy-mlnoej-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-metal-premium-sexy-mlnoej-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-metal-premium-sexy-mlnoej-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-metal-premium-sexy-mlnoej-05.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pirocaexana-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vamos-ser-feliz-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/caneta-comestivel-sexy-3104000000812.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/desodorante-intimo-doce-paixao.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/nabucetim-18ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/dedeira-com-textura-sexy-roxo-3104000004744.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/algema-branca-veludo-3104000004737.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/algema-branca-veludo-08rior-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/gel-chines-sexy-3104000004725.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/gel-sensual-3104000004720.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mais-bumbum-gel-3104000004717.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sabonete-intimo-morango-3104000004664.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/gel-ku-loko-15g.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/satisfaction-caps-love-livre.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pop-ball-sensacao.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/satisfaction-caps-babaluu-morango.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/gel-for-sexy-leite-condensado-3104000004832.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-drink-extra-forte-1g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/gel-for-sexy-hot-caramelo-3104000004831.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/satisfaction-caps-anal-love.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pop-ball-morango-champanhe.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pop-ball-uva.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-metal-sexy-3104000000804.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-metal-sexy-0jtm4e-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-metal-sexy-0jtm4e-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-metal-sexy-0jtm4e-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/anel-peniano-rosa-de-orelha-3104000004742.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/anel-peniano-roxo-de-orelha-3104000004741.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/desodorante-intimo-tutti-frutti.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/beijo-grego-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/fofatoba-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/kama-sutra-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/metioulate-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pau-de-cavalo-spray-40ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pererecard-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/rivosex-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tesao-de-egua-10ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tesao-de-vaca-10ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/dedeira-com-textura-sexy-rosa-3104000004743.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/jogo-duelo-do-prazer-sexy-3104000004391.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-4-rosa-3104000004926.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-12-rosa-3104000004918.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-3-rosa-3104000004925.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/egg-wavy.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mini-bullet-rosa-ponta-fina.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mini-bullet-duplo-rosa.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-14-roxo-3104000004920.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/masturbador-egg-verde-sexy-3104000004697.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-sexy-controle-vermelho-3104000004752.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/egg-twister.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/egg-stepper.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mini-bullet-duplo-linguinha.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-7-roxo-3104000004929.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-2-rosa-3104000004924.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-13-roxo-3104000004919.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-15-rosa-3104000004921.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/amoxsex-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/anel-peniano-sexy-bolinha-preto-3104000004745.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/forsexy-ice-cereja-15ml-71ov0d-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/forsexy-ice-cereja-15ml-71ov0d-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/forsexy-ice-cereja-15ml-71ov0d-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/forsexy-ice-cereja-15ml-71ov0d-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/anel-peniano-sexy-ursinho-preto-3104000004749.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/algema-onca-veludo-3104000004735.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/algema-prata-tradicional-3104000004740.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/algema-preta-veludo-3104000004739.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/algema-rosa-veludo-3104000004736.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/algema-vermelha-veludo-3104000004738.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/jogo-duelo-do-prazer-sexy-3104000004391.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/kit-tapa-mamilo-descartavel-3104000000080.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/nabucetao-gel-3104000004716.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pau-erguido-sexy-3104000004724.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/roleta-sexy-3104000001682.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tapa-mamilo-premium-sexy-3104000004402.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tapa-mamilo-sexy-3104000001688.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/bolinhas-excitantes-50-unidades.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/jogo-de-seducao-sexy-3104000001671.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/beijo-adormecida-loka-sensacao.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/garganta-profunda-maca-verde.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/forsexy-ice-menta-15ml-1pwvs5-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/forsexy-ice-menta-15ml-1pwvs5-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/hot-ball-plus-conforto.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/in-dolor-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/love-lub-lubrificante-hot-60g.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/exotic-honey-mel-feminino-5g.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/satisfaction-caps-caipirinha.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/satisfaction-caps-smirnfuck.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/napepex-18ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pau-de-cavalo-gel-40ml-2.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pau-de-cavalo-gel-40ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pocao-do-amor.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/rala-loka-mel-8ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/calcinha-com-cinta-3104000004680.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/yummy-drinks-caipirinha-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/yummy-ice-menta-gel-termico-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/yummy-menta-gel-termico-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tesao-de-touro-10ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/perfume-de-cueca-sexy-6vkto3-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/perfume-de-cueca-sexy-6vkto3-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/perfume-de-cueca-sexy-6vkto3-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/perfume-de-cueca-sexy-6vkto3-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/perfume-de-cueca-sexy-6vkto3-05.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/perfume-de-calcinha-sexy-atlmbs-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/perfume-de-calcinha-sexy-atlmbs-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/perfume-de-calcinha-sexy-atlmbs-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/perfume-de-calcinha-sexy-atlmbs-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/perfume-de-calcinha-sexy-atlmbs-05.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/forsexy-hot-leite-condensado-30ml-tkwxhb-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/forsexy-hot-leite-condensado-30ml-tkwxhb-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/forsexy-hot-leite-condensado-30ml-tkwxhb-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/forsexy-hot-leite-condensado-30ml-tkwxhb-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tattoo-temporaria-sexy-5hnt5f-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tattoo-temporaria-sexy-5hnt5f-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/meia-arrastao-adulto-xclzqx-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/meia-arrastao-adulto-xclzqx-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/meia-arrastao-adulto-xclzqx-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/meia-arrastao-adulto-xclzqx-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/meia-arrastao-adulto-xclzqx-05.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mascara-sensual-preta-6szjek-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mascara-sensual-preta-6szjek-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mascara-sensual-preta-6szjek-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mascara-sensual-preta-6szjek-05.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/desodorante-intimo-babasoul-wn4994-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/desodorante-intimo-babasoul-wn4994-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/desodorante-intimo-babasoul-wn4994-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/desodorante-intimo-babasoul-wn4994-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/desodorante-intimo-babasoul-wn4994-05.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/magic-gel-sempre-virgem-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/yummy-chiclete-gel-termico-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/yummy-framboesa-gel-termico-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/yummy-morango-gel-termico-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/yummy-drinks-vinho-tinto-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/lamb-hortela-oleo-massagem-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/lamb-frost-pessego-chantilly-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/lamb-yogurte-oleo-massagem-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/garganta-profunda-morango-lichia.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/garganta-profunda-sex-on-the-beach.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/kit-lubrificantes-intimos-10-sabores.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/exotic-honey-mel-masculino-5g.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/satisfaction-caps-babaluu-tutti-frutti.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pop-ball-frutas-vermelhas.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/satisfaction-caps-babaluu-moranguinho.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/satisfaction-caps-hot-redbull.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/satisfaction-caps-tequila.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/satisfaction-caps-viber-chocolate-avela.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/anel-peniano-sexy-bolinha-rosa-3104000004746.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/anel-peniano-sexy-bolinha-transp-3104000004747.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/desodorante-intimo-morango.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/garji-beijo-fresh-morango-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/garji-beijo-fresh-uva-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/bg-hot-baba-loob-bala-gel-50g.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/close-love-15g.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/excita-femme-cream-lub-4g.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/volumetrao-gel-excitante-feminino-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/gel-xana-loka-15g.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/bg-hot-neguinha-nordeste-morango.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/hot-ice-gel-3104000004719.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/hot-ice-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/intt-lis-in-sete-gel-anal-17g.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/intt-ooh-delicia-tutti-frutti-17g.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/k-med-gel-intimo.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/k-med-gel-intimo-25g.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/lub-plus-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/max-men-intense-30ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/melzinho-arabe-chillies.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/nocucedim-18ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/oleo-massagem-morango-15ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pepper-ball-beijavel-morango-260g.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pirocadura-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/prazer-ste-pico-pulse-gel-20ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sempre-virgem-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tesao-de-jegue-10ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tesao-sexy-energy-10ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/virginite-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/kit-completo-45-itens.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/kit-lubrificantes-intimos-10-sabores.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pop-ball-morango.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/jogo-de-seducao-sexy-3104000001671.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-golfinho-rosa.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-9-roxo-3104000004931.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-premium-5-roxo-3104000004927.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-sexy-controle-branco-3104000004753.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/mini-bullet-duplo-sugador-rosa-3104000004757.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/magical-kiss-capsule-stepper.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/magical-kiss-capsule-wavy.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/satisfaction-caps-viber-morango.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-balls-olho-de-tandera-7bxdah-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-balls-100-dor-6x1-tefk76-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-balls-100-dor-6x1-tefk76-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-m-coracao-roxo-gkkibp-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-m-coracao-roxo-gkkibp-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-m-coracao-roxo-gkkibp-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-m-coracao-roxo-gkkibp-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-m-coracao-roxo-gkkibp-05.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/protese-p-sexy-nude-wdg336-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-balls-looping-forsexy-efdude-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-balls-looping-forsexy-efdude-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-balls-looping-forsexy-efdude-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-balls-looping-forsexy-efdude-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-balls-looping-forsexy-efdude-05.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/bolinha-tailandesa-sexy-xd4nal-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/bolinha-tailandesa-sexy-xd4nal-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/bolinha-tailandesa-sexy-xd4nal-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/quero-mais-gel-segred-love-20ml-h72p9x-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/chicote-sexy-ma2giq-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/chicote-sexy-ma2giq-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/chicote-sexy-ma2giq-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/chicote-sexy-ma2giq-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-m-coracao-cristal-ij0jsg-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-m-coracao-cristal-ij0jsg-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-m-coracao-cristal-ij0jsg-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-m-coracao-cristal-ij0jsg-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-m-coracao-cristal-ij0jsg-05.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mydick-protese-com-escroto-qrqgc7-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/protese-pp-com-escroto-fw8heu-01.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/egg-silky.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/egg-milky.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/magical-kiss-capsule-silky.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/magical-kiss-capsule-spider.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/magical-kiss-capsule-twister.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/xana-eletrica-vibrador-liquido-20ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-sexy-controle-cores.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-sexy-controle-marrom-3104000004754.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-sexy-controle-preto-3104000004756.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/amoxsex-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/anel-peniano-bolinha-cores.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/anel-peniano-orelha-cores.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/anel-peniano-orelha-rosa-roxo.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/anis-sex-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/beijo-grego-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/close-love-15g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/come-anel-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/dando-uma-gostoso-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/desodorante-intimo-doce-paixao.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/desodorante-intimo-morango.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/desodorante-intimo-tutti-frutti.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/egg-silky.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/egg-stepper.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/egg-twister.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/egg-wavy.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/fofatoba-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/hot-ice-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/janumete-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/k-med-gel-intimo.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/kama-sutra-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/mete-ficha-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/metioulate-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/mini-bullet-duplo-linguinha.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/mini-bullet-duplo-rosa.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/mini-bullet-rosa-ponta-fina.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/nabucetim-18ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/nocucedim-18ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/paracetaduro-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pererecard-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pirocadura-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pirocaexana-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/rivosex-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/sempre-virgem-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vamos-ser-feliz-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-sexy-controle-cores.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/virginite-gel.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/colar-couro-comprido-3104000004674.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/adesivo-brasil-3104000004728.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vaso-decorativo-72-00-3104000004678.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/cachecol-xadrez-3104000004763.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/cachecol-liso-3104000004733.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/carimbo-de-francesinha-3104000004685.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/bracelete-do-brasil-3104000004731.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/cachecol-liso-pompom-3104000004762.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/cachecol-xadrez-premium-3104000004761.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vale-presente-200-00-3104000004683.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/creme-facial-noturno-3104000004665.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/laco-brasil-3104000004686.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/escova-finalizadora-para-cabelo-3104000004672.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/chinelo-de-time-3104000004675.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/cesta-dia-dos-namorados-3104000004677.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pulseira-premium-3104000004687.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vale-presente-100-00-3104000004682.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tapete-escorredor-de-copos-3104000004681.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/broche-do-brasil-3104000004732.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vaso-decorativo-60-00-3104000004679.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pulseira-casal-3104000004670.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pulseira-missanga-do-brasil-3104000004730.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/conjunto-colar-brinco-brasil-3104000004734.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/chinelo-havaianas-branca-3104000004676.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vale-presente-50-00-3104000004684.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/pente-airbag-massage-comb-3104000004671.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mini-bullet-duplo-sugador-rosa-3104000004757.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/gel-for-sexy-hot-caramelo-3104000004831.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/lub-plus-100ml.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/anel-peniano-bolinha-cores.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/anel-peniano-orelha-cores.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/gel-for-sexy-leite-condensado-3104000004832.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/anel-peniano-orelha-rosa-roxo.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/algodao-demaquilante-miamake-3104000004667.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/bota-de-chuva-para-tenis-3104000004689.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/blush-bobbi-rara-3104000004668.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/case-ip-16e-cor-branco.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/case-ip-16e-cor-vermelho.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/case-ip-16e-cor-rosa.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-silicone-sexy-ancora-rosa-3104000005026.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/escova-eletrica-de-dente-3104000004673.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tattoo-temporaria-sexy-5hnt5f-05.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-balls-olho-de-tandera-7bxdah-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/oleo-hidratante-de-cuticula-3104000004669.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-premium-16-rosa-3104000004922.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-premium-3-rosa-3104000004925.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-premium-1-rosa-3104000004915.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-balls-olho-de-tandera-7bxdah-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-premium-17-roxo-3104000004923.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-premium-5-roxo-3104000004927.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-premium-6-vermelho-3104000004928.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-premium-14-roxo-3104000004920.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-premium-11-roxo-3104000004917.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-premium-9-roxo-3104000004931.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/vibrador-premium-2-rosa-3104000004924.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/progressiva-de-chuveiro-sache-3104000004666.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-balls-olho-de-tandera-7bxdah-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-balls-100-dor-6x1-tefk76-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/bolinha-tailandesa-sexy-xd4nal-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/quero-mais-gel-segred-love-20ml-h72p9x-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/quero-mais-gel-segred-love-20ml-h72p9x-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/quero-mais-gel-segred-love-20ml-h72p9x-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/quero-mais-gel-segred-love-20ml-h72p9x-05.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mascara-sensual-preta-6szjek-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/algema-branca-veludo-08rior-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/algema-branca-veludo-08rior-05.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/algema-branca-veludo-08rior-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/duelo-do-prazer-36-posicoes-3104000004953.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/algema-branca-veludo-08rior-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/duelo-do-prazer-namoro-3104000004955.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/anel-peniano-sexy-3104000000791.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/bolinha-tailandesa-sexy-xd4nal-05.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/bolinhas-sexy-triplo-x-3104000004862.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/bomba-vacuo-plastica-clink-rosa.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/bomba-vacuo-plastica-clink-vermelha-3104000004129.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/calcinha-fio-strass-bandida-3104000004573.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/calcinha-fio-strass-cachorra.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/calcinha-fio-strass-fogosa.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/calcinha-fio-strass-vadia.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/case-ip-16e-cor-preto.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tattoo-temporaria-sexy-5hnt5f-04.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/faixa-brasil-3104000004729.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/forsexy-ice-menta-15ml-1pwvs5-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/sexy-balls-100-dor-6x1-tefk76-03.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/masturbador-egg-laranja-sexy-3104000000801.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/masturbador-egg-rosa-sexy-3104000004694.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/masturbador-egg-roxo-sexy-3104000004695.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/mini-bullet-duplo-linguinha-roxo-3104000004758.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tattoo-temporaria-sexy-5hnt5f-02.png"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-silicone-cobrinha-vermelho-3104000005027.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/plug-silicone-textura-lilas-3104000005028.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/prendedores-sensuais-guizos-rosa.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/prendedores-sensuais-guizos-vermelho.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tapa-mamilo-brilho-coracao-preto-3104000004900.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tapa-mamilo-brilho-coracao-vermelho-3104000004875.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tapa-mamilo-brilho-x-prata-3104000004901.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/tapa-mamilo-fosco-x-vermelho-3104000004935.jpg"
+    },
+    {
+      "origin": "SUPABASE",
+      "path": "/storage/v1/object/public/products/test-anel.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_40 (1).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_41 (2) - Copia.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_41 (2).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_41 (3).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_42 (4).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_43 (5).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_43 (6).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_43 (7).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_44 (8).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_45 (10) - Copia.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_45 (10).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_20_45 (9).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_45 (1).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_45 (2).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_46 (3).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_47 (4).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_47 (5).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_48 (6).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_49 (7).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_49 (8).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_50 (10).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 17_44_50 (9).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_41 (1).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_41 (2).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_42 (4).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_43 (5).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_44 (6).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_45 (7).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_46 (8).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_47 (9).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_52_49 (10).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_57_40 (2).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_57_41 (3) - Copia.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 19_57_41 (3).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 20_00_33 (3).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 20_00_34 (4).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/imagens/Bijoux/ChatGPT Image 18 de jun. de 2026, 20_00_34 (6).png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/161-sabonete-intimo-com-opcoes-de-aroma-3104000000321-aromas-sortidos.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/162-sabonete-intimo-com-opcoes-de-aroma-3104000000321-barbatimao.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/163-sabonete-intimo-com-opcoes-de-aroma-3104000000321-chocolate-e-menta.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/164-sabonete-intimo-com-opcoes-de-aroma-3104000000321-morango.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/165-sabonete-intimo-com-opcoes-de-aroma-3104000000321-aroeira.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/166-sabonete-intimo-com-opcoes-de-aroma-3104000000321-tutti-frutti.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/167-sabonete-intimo-com-opcoes-de-aroma-3104000000321-amora-negra.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/algema-branca-veludo-3104000004737.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/algema-onca-veludo-3104000004735.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/algema-prata-tradicional-3104000004740.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/algema-preta-veludo-3104000004739.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/algema-rosa-veludo-3104000004736.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/algema-vermelha-veludo-3104000004738.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/anel-peniano-rosa-de-orelha-3104000004742.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/anel-peniano-roxo-de-orelha-3104000004741.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/anel-peniano-sexy-3104000000791.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/anel-peniano-sexy-bolinha-preto-3104000004745.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/anel-peniano-sexy-bolinha-rosa-3104000004746.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/anel-peniano-sexy-ursinho-preto-3104000004749.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/anel-peniano-sexy-ursinho-transp-3104000004748.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/beijo-adormecida-loka-sensacao.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/bg-hot-baba-loob-bala-gel-50g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/bg-hot-neguinha-nordeste-morango.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/bolinhas-excitantes-50-unidades.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/bolinhas-sexy-triplo-x-3104000004862.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/bomba-vacuo-plastica-clink-rosa.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/bomba-vacuo-plastica-clink-vermelha-3104000004129.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/calcinha-fio-strass-bandida-3104000004573.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/calcinha-fio-strass-cachorra.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/calcinha-fio-strass-fogosa.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/calcinha-fio-strass-vadia.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/caneta-comestivel-sexy-3104000000812.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/creme-dessensibilizante-3104000004692.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/creme-feminino-sexy-3104000004690.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/creme-multifuncoes-sexy-3104000004691.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/dedeira-com-textura-sexy-rosa-3104000004743.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/dedeira-com-textura-sexy-roxo-3104000004744.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/duelo-do-prazer-36-posicoes-3104000004953.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/duelo-do-prazer-namoro-3104000004955.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/egg-milky.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/excita-femme-cream-lub-4g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/exotic-honey-mel-feminino-5g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/exotic-honey-mel-masculino-5g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/garganta-profunda-maca-verde.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/garganta-profunda-morango-lichia.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/garganta-profunda-sex-on-the-beach.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/garji-beijo-fresh-morango-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/garji-beijo-fresh-uva-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/gel-chines-sexy-3104000004725.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/gel-ku-loko-15g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/gel-sensual-3104000004720.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/gel-xana-loka-15g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/hot-ball-plus-conforto.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/hot-ice-gel-3104000004719.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/in-dolor-gel.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/intt-lis-in-sete-gel-anal-17g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/intt-ooh-delicia-tutti-frutti-17g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/k-med-gel-intimo-25g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/kit-completo-45-itens.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/kit-tapa-mamilo-descartavel-3104000000080.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/lamb-frost-pessego-chantilly-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/lamb-hortela-oleo-massagem-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/lamb-yogurte-oleo-massagem-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/lenco-umedecido-intimo-3104000004386.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/love-lub-lubrificante-hot-60g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/lub-plus-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/magic-gel-sempre-virgem-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/magical-kiss-capsule-silky.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/magical-kiss-capsule-spider.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/magical-kiss-capsule-stepper.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/magical-kiss-capsule-twister.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/magical-kiss-capsule-wavy.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/mais-bumbum-gel-3104000004717.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/masturbador-egg-laranja-sexy-3104000000801.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/masturbador-egg-rosa-sexy-3104000004694.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/masturbador-egg-roxo-sexy-3104000004695.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/masturbador-egg-verde-sexy-3104000004697.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/max-men-intense-30ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/melzinho-arabe-chillies.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/mini-bullet-duplo-linguinha-roxo-3104000004758.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/mini-vibrador-sexy-3104000004750.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/nabucetao-gel-3104000004716.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/oleo-massagem-morango-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pau-de-cavalo-gel-40ml-2.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pau-de-cavalo-gel-40ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pau-de-cavalo-spray-40ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pau-erguido-sexy-3104000004724.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pepper-ball-beijavel-morango-260g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/plug-metal-premium-sexy-3104000001499.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/plug-metal-sexy-3104000000804.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/plug-silicone-cobrinha-vermelho-3104000005027.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/plug-silicone-sexy-ancora-rosa-3104000005026.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/plug-silicone-textura-lilas-3104000005028.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pocao-do-amor.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pop-ball-frutas-vermelhas.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pop-ball-morango-champanhe.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pop-ball-morango.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pop-ball-sensacao.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/pop-ball-uva.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/prazer-ste-pico-pulse-gel-20ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/prendedores-sensuais-guizos-rosa.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/prendedores-sensuais-guizos-vermelho.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/rala-loka-mel-8ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/revisado-tapa-mamilo-silicone-3104000000064-02.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/roleta-sexy-3104000001682.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/sabonete-intimo-morango-3104000004664.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/satisfaction-caps-anal-love.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/satisfaction-caps-babaluu-morango.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/satisfaction-caps-babaluu-moranguinho.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/satisfaction-caps-babaluu-tutti-frutti.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/satisfaction-caps-caipirinha.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/satisfaction-caps-hot-redbull.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/satisfaction-caps-love-livre.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/satisfaction-caps-smirnfuck.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/satisfaction-caps-tequila.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/satisfaction-caps-viber-chocolate-avela.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/satisfaction-caps-viber-morango.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/sexy-drink-extra-forte-1g.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/tapa-mamilo-brilho-coracao-preto-3104000004900.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/tapa-mamilo-brilho-coracao-vermelho-3104000004875.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/tapa-mamilo-brilho-x-prata-3104000004901.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/tapa-mamilo-de-silicone-3104000000064.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/tapa-mamilo-fosco-x-vermelho-3104000004935.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/tapa-mamilo-premium-sexy-3104000004402.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/tapa-mamilo-sexy-3104000001688.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/tesao-de-egua-10ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/tesao-de-jegue-10ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/tesao-de-touro-10ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/tesao-de-vaca-10ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/tesao-sexy-energy-10ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-golfinho-rosa-3104000004751.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-sexy-controle-branco-3104000004753.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-sexy-controle-marrom-3104000004754.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-sexy-controle-preto-3104000004756.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-sexy-controle-rosa-3104000004755.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/vibrador-sexy-controle-vermelho-3104000004752.jpg"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/volumetrao-gel-excitante-feminino-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/xana-eletrica-vibrador-liquido-20ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/yummy-chiclete-gel-termico-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/yummy-drinks-caipirinha-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/yummy-drinks-vinho-tinto-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/yummy-framboesa-gel-termico-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/yummy-ice-menta-gel-termico-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/yummy-menta-gel-termico-15ml.png"
+    },
+    {
+      "origin": "WEB",
+      "path": "/uploads/products/yummy-morango-gel-termico-15ml.png"
+    }
+  ]
+}

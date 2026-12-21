@@ -106,10 +106,10 @@ export function ProductImageGallery({
           )}
         />
 
-        <View style={styles.positionBadge} pointerEvents="none">
+        {images.length > 1 && <View style={styles.positionBadge} pointerEvents="none">
           <Ionicons name="expand-outline" size={14} color="#fff" />
           <Text style={styles.positionText}>{selectedIndex + 1} / {images.length}</Text>
-        </View>
+        </View>}
       </View>
 
       {modalVisible && <Modal visible animationType="fade" transparent={false} onRequestClose={close}>
@@ -158,7 +158,7 @@ export function ProductImageGallery({
           </View>
 
           <View style={[styles.modalHint, { bottom: insets.bottom + 18 }]} pointerEvents="none">
-            <Text style={styles.modalPosition} accessibilityLiveRegion="polite" accessibilityLabel={`Foto ${modalIndex + 1} de ${images.length}`}>{modalIndex + 1} / {images.length}</Text>
+            {images.length > 1 && <Text style={styles.modalPosition} accessibilityLiveRegion="polite" accessibilityLabel={`Foto ${modalIndex + 1} de ${images.length}`}>{modalIndex + 1} / {images.length}</Text>}
             <Text style={styles.modalHintText}>Deslize para os lados · use dois dedos para ampliar</Text>
           </View>
         </GestureHandlerRootView>

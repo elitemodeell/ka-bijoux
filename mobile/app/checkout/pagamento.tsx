@@ -1,3 +1,4 @@
+import { openBrowserAsync } from "expo-web-browser";
 import { goBackOr } from "@/lib/navigation";
 import { useCallback, useRef, useState } from "react";
 import {
@@ -42,7 +43,10 @@ export default function PagamentoScreen() {
     selectedShipping,
     addressId,
     ensureIdempotencyKey,
+    checkoutAttemptKey,
     paymentMethod,
+    paymentProvider,
+    setPaymentProvider,
     installmentCount,
     setPaymentMethod,
     setInstallmentCount,
@@ -53,6 +57,7 @@ export default function PagamentoScreen() {
   const [error, setError] = useState("");
   const [canRetry, setCanRetry] = useState(false);
   const [methods, setMethods] = useState<PaymentMethodOption[]>([]);
+  const [providers, setProviders] = useState<("ASAAS" | "MERCADO_PAGO")[]>(["MERCADO_PAGO"]);
   const [methodsLoading, setMethodsLoading] = useState(true);
 
   const estimatedTotal = subtotal + (selectedShipping?.price ?? 0);
@@ -81,9 +86,15 @@ export default function PagamentoScreen() {
         });
       setMethodsLoading(true);
       paymentsApi
-        .methods()
+        .methods(paymentProvider)
         .then((response) => {
           if (!active) return;
+          const permittedProviders = response.data.data.providers ?? ["MERCADO_PAGO"];
+          setProviders(permittedProviders);
+          if (!permittedProviders.includes(paymentProvider)) {
+            if (checkoutAttemptKey) setError("Acompanhe o pagamento iniciado em Meus pedidos antes de iniciar outro pagamento.");
+            else setPaymentProvider(permittedProviders[0] ?? "MERCADO_PAGO");
+          }
           const available = response.data.data.methods;
           setMethods(available);
           if (
@@ -105,7 +116,7 @@ export default function PagamentoScreen() {
       return () => {
         active = false;
       };
-    }, [customer?.id, paymentMethod, setCustomer, setPaymentMethod])
+    }, [customer?.id, paymentMethod, paymentProvider, checkoutAttemptKey, setCustomer, setPaymentMethod, setPaymentProvider])
   );
 
   async function finalizarPedido() {
@@ -138,11 +149,12 @@ export default function PagamentoScreen() {
     try {
       const response = await ordersApi.create({
         directSelection: purchase?.selection,
-        ...(addressId ? { addressId } : {}),
+        ...(selectedShipping.type !== "RETIRADA" && addressId ? { addressId } : {}),
         shippingType: selectedShipping.type,
         shippingOptionId: selectedShipping.id,
         idempotencyKey: ensureIdempotencyKey(),
         paymentMethod,
+        paymentProvider,
         installmentCount: paymentMethod === "CREDIT_CARD" ? effectiveInstallmentCount : 1,
       });
       const order = response.data.data;
@@ -157,7 +169,8 @@ export default function PagamentoScreen() {
         if (!supported) {
           throw new Error("CHECKOUT_URL_UNSUPPORTED");
         }
-        await Linking.openURL(order.payment.checkoutUrl);
+        if (order.payment.provider === "MERCADO_PAGO") await openBrowserAsync(order.payment.checkoutUrl);
+        else await Linking.openURL(order.payment.checkoutUrl);
       }
       router.replace(`/checkout/confirmacao?orderId=${order.id}`);
     } catch (requestError: unknown) {
@@ -228,6 +241,13 @@ export default function PagamentoScreen() {
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Como você quer pagar?</Text>
+          {providers.length > 1 && <View style={styles.installmentRow}>
+            {providers.map(provider => <TouchableOpacity key={provider} disabled={loading || methodsLoading || Boolean(checkoutAttemptKey)}
+              onPress={() => setPaymentProvider(provider)}
+              style={[styles.installmentButton, paymentProvider === provider && styles.installmentButtonSelected]}>
+              <Text style={styles.optionLabel}>{provider === "MERCADO_PAGO" ? "Mercado Pago" : "Asaas"}</Text>
+            </TouchableOpacity>)}
+          </View>}
           {methodsLoading ? (
             <ActivityIndicator color={Colors.primary} />
           ) : (
@@ -243,6 +263,7 @@ export default function PagamentoScreen() {
                 return (
                   <TouchableOpacity
                     key={option.method}
+                    disabled={loading || Boolean(checkoutAttemptKey)}
                     style={[
                       styles.methodOption,
                       selected && styles.methodOptionSelected,
@@ -282,6 +303,7 @@ export default function PagamentoScreen() {
               {installmentOptions.map((count) => (
                 <TouchableOpacity
                   key={count}
+                  disabled={loading || Boolean(checkoutAttemptKey)}
                   style={[
                     styles.installmentButton,
                     effectiveInstallmentCount === count && styles.installmentButtonSelected,

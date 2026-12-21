@@ -21,14 +21,8 @@ export const storyArtwork: Record<string, number> = {
   ofertas: require('../../assets/home/story-ofertas.webp'),
 };
 
-// Reuse the site's existing image optimizer only for its own static assets.
-// External product providers keep their original URLs and existing cache keys.
+// The generic Next optimizer is deliberately disabled. Static artwork already
+// has mobile variants; never queue a known-failing optimizer request.
 export function thumbnail(source: string | null, width: number): string | null {
-  if (!source) return null;
-  try {
-    const url = new URL(source);
-    if (url.hostname !== 'kabijoux.com.br' || !/^\/(uploads|images|banners)\//.test(url.pathname)) return source;
-    const size = [64, 128, 256, 384, 640, 750, 828, 1080, 1200].find(size => size >= width) ?? 1200;
-    return `${url.origin}/_next/image?url=${encodeURIComponent(url.pathname + url.search)}&w=${size}&q=75`;
-  } catch { return source; }
+  return source;
 }
